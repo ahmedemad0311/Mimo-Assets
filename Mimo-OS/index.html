@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo OS | نظام تشغيل في المتصفح</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--ac2:#2f6be0;--bg:#0b0b0d;--card:#151519;--line:#26262b;--mut:#9aa0a6;--txt:#fff}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;height:100vh;overflow:hidden}
+#desk{position:fixed;inset:0;overflow:hidden}
+#wall{position:absolute;inset:0;transition:.5s;background:radial-gradient(circle at 20% 10%,#152a55,#0b0b0d 60%)}
+#wall.w1{background:radial-gradient(circle at 20% 10%,#152a55,#0b0b0d 60%)}
+#wall.w2{background:radial-gradient(circle at 80% 15%,#4a1030,#0b0b0d 60%)}
+#wall.w3{background:radial-gradient(circle at 30% 80%,#0d3b32,#0b0b0d 60%)}
+#wall.w4{background:radial-gradient(circle at 70% 70%,#3a2a08,#0b0b0d 60%)}
+#wall.w5{background:linear-gradient(160deg,#1b1035,#0b0b0d 55%,#101a2e)}
+#wall.w6{background:radial-gradient(circle at 50% 0%,#2a2a33,#08080a 70%)}
+#wall:after{content:'';position:absolute;inset:0;background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:22px 22px;opacity:.5}
+#icons{position:absolute;top:14px;right:12px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,100px);gap:4px;z-index:5}
+.icon{width:88px;padding:8px 4px;border-radius:12px;text-align:center;cursor:pointer;user-select:none;transition:.15s}
+.icon:hover{background:#ffffff12}
+.icon .g{font-size:26px;line-height:1.2;display:block}
+.icon .n{display:block;font-size:.7rem;margin-top:5px;line-height:1.3;word-break:break-word}
+#wins{position:absolute;inset:0;pointer-events:none}
+.win{position:absolute;pointer-events:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 60px #000a;min-width:300px;min-height:200px;animation:pop .16s ease}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+.win.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - 52px)!important;border-radius:0}
+.win .tb{height:38px;flex:0 0 38px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#1c1c22;border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none}
+.win .tb .tt{font-size:.78rem;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win .tb .ct{display:flex;gap:6px}
+.win .tb .ct button{width:22px;height:22px;border-radius:6px;border:0;background:#2a2a31;color:#cfd3d7;cursor:pointer;font-size:11px;line-height:1;padding:0}
+.win .tb .ct button:hover{background:var(--ac);color:#fff}
+.win .body{flex:1;min-height:0;overflow:auto;padding:10px;font-size:.84rem;line-height:1.7}
+.win .rs{position:absolute;left:0;bottom:0;width:18px;height:18px;cursor:nesw-resize;background:linear-gradient(45deg,transparent 48%,#ffffff33 50%);z-index:3}
+#bar{position:absolute;bottom:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#0d0d10e8;border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:9000}
+#startBtn{display:flex;align-items:center;gap:7px;background:var(--ac);border:0;color:#fff;font-family:inherit;font-weight:800;font-size:.8rem;padding:8px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+#tasks{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden}
+.task{display:flex;align-items:center;gap:6px;background:#1d1d24;border:1px solid var(--line);color:#d5d9dd;font-family:inherit;font-size:.72rem;padding:6px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.task.on{background:#243a63;border-color:var(--ac);color:#fff}
+#clock{font-size:.75rem;color:var(--mut);white-space:nowrap;text-align:center;line-height:1.2}
+#start{position:absolute;bottom:60px;right:10px;width:330px;max-width:calc(100vw - 20px);max-height:66vh;overflow:auto;background:#14141a;border:1px solid var(--line);border-radius:16px;padding:10px;display:none;z-index:9500;box-shadow:0 20px 50px #000a}
+#start.open{display:block}
+#start h4{font-size:.72rem;color:var(--mut);margin:6px 4px;font-weight:600}
+#sq{width:100%;background:#0f0f14;border:1px solid var(--line);color:#fff;font-family:inherit;font-size:.8rem;padding:9px 12px;border-radius:10px;margin-bottom:8px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sitem{background:#1b1b22;border:1px solid transparent;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:.15s;font-family:inherit;color:#dfe3e7}
+.sitem:hover{border-color:var(--ac);background:#20202a}
+.sitem .g{font-size:20px;display:block}
+.sitem .n{font-size:.64rem;margin-top:3px;display:block;line-height:1.2;word-break:break-word}
+#ctx{position:absolute;z-index:9600;background:#14141a;border:1px solid var(--line);border-radius:10px;padding:5px;display:none;min-width:170px;box-shadow:0 14px 34px #000a}
+#ctx button{display:block;width:100%;text-align:right;background:none;border:0;color:#dfe3e7;font-family:inherit;font-size:.78rem;padding:8px 10px;border-radius:7px;cursor:pointer}
+#ctx button:hover{background:var(--ac);color:#fff}
+#boot{position:fixed;inset:0;background:#07070a;z-index:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:.5s}
+#boot.hide{opacity:0;pointer-events:none}
+#boot .lg{font-size:2rem;font-weight:900;letter-spacing:1px}
+#boot .lg span{color:var(--ac)}
+#boot .bar2{width:190px;height:4px;background:#1d1d24;border-radius:99px;overflow:hidden}
+#boot .bar2 i{display:block;height:100%;width:0;background:var(--ac);animation:load 1.3s ease forwards}
+@keyframes load{to{width:100%}}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:.76rem;cursor:pointer;white-space:nowrap}
+.btn.g{background:#22222b;color:#dfe3e7}
+.btn:active{transform:scale(.97)}
+input.tx,textarea.tx,select.tx{background:#0f0f14;border:1px solid var(--line);color:#fff;font-family:inherit;font-size:.8rem;padding:8px 10px;border-radius:9px;width:100%}
+.crumb{display:flex;gap:4px;align-items:center;font-size:.74rem;color:var(--mut);flex:1;min-width:0;overflow:auto;white-space:nowrap}
+.crumb b{color:#fff;font-weight:600}
+.flist{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.fitem{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.fitem:hover{background:#1e1e26;border-color:var(--line)}
+.fitem .g{font-size:17px}
+.fitem .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem}
+.fitem .x{opacity:.5;font-size:.7rem;padding:2px 6px;border-radius:6px;background:#22222b}
+.fitem .x:hover{opacity:1;background:#3a2028}
+#tout{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left;color:#c9d1d9}
+#tout .c{color:#4f8cff}
+#tout .e{color:#ff6b81}
+.tline{display:flex;gap:7px;align-items:center;margin-top:6px;direction:ltr}
+.tline span{color:#4f8cff;font-family:ui-monospace,monospace;font-size:.76rem;white-space:nowrap}
+.tline input{background:transparent;border:0;color:#e6edf3;font-family:ui-monospace,monospace;font-size:.76rem;outline:0;flex:1;min-width:0}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+.appc{background:#1b1b22;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;transition:.15s;color:#dfe3e7;font-family:inherit}
+.appc:hover{border-color:var(--ac);transform:translateY(-2px)}
+.appc .g{font-size:22px;display:block}
+.appc .n{font-size:.66rem;margin-top:5px;display:block;line-height:1.25}
+.wsw{display:flex;gap:8px;flex-wrap:wrap}
+.wsw button{width:58px;height:40px;border-radius:9px;border:2px solid transparent;cursor:pointer}
+.wsw button.on{border-color:#fff}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.acc button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.acc button.on{border-color:#fff}
+.card{background:#1b1b22;border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px}
+.card h3{font-size:.82rem;margin-bottom:6px}
+.card p{font-size:.74rem;color:var(--mut);line-height:1.7}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #22222b;font-size:.78rem}
+.sw:last-child{border:0}
+.tg{width:44px;height:24px;border-radius:99px;background:#2c2c36;border:0;position:relative;cursor:pointer;flex:0 0 auto}
+.tg i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#8b8f95;transition:.2s}
+.tg.on{background:var(--ac)}
+.tg.on i{right:23px;background:#fff}
+.mimo-sfx-t{bottom:64px!important;z-index:9400!important}
+@media (max-width:700px){
+ #icons{grid-template-rows:repeat(auto-fill,84px);gap:0}
+ .icon{width:74px}
+ .icon .g{font-size:22px}
+ .icon .n{font-size:.62rem}
+ .win{left:0!important;top:0!important;width:100%!important;height:calc(100% - 52px)!important;border-radius:0}
+ .win .rs{display:none}
+ #start{right:6px;left:6px;width:auto}
+ #clock{display:none}
+ .task{max-width:110px}
+ .win .body{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<div id="boot"><div class="lg">Mimo <span>OS</span></div><div class="bar2"><i></i></div></div>
+<div id="desk">
+  <div id="wall" class="w1"></div>
+  <div id="icons"></div>
+  <div id="wins"></div>
+  <div id="bar">
+    <button id="startBtn">▦ <span>ابدأ</span></button>
+    <div id="tasks"></div>
+    <div id="clock"></div>
+  </div>
+  <div id="start">
+    <input id="sq" class="tx" placeholder="دوّر على تطبيق...">
+    <h4>تطبيقات النظام</h4>
+    <div class="sgrid" id="sysGrid"></div>
+    <h4>مواقع Mimo جوه النظام</h4>
+    <div class="sgrid" id="siteGrid"></div>
+  </div>
+  <div id="ctx"></div>
+</div>
+<script>
+(function(){
+'use strict';
+var SITES = [{"n": "Mimo Store (Shoes)", "u": "https://ahmedemad0311.github.io/Mimo-Store-Shoes/", "i": "🛍️"}, {"n": "Mimo Restaurant", "u": "https://ahmedemad0311.github.io/Mimo-Restaurant/", "i": "🍽️"}, {"n": "Mimo Pass", "u": "https://ahmedemad0311.github.io/Mimo-Pass/", "i": "🔐"}, {"n": "Mimo Tasks", "u": "https://ahmedemad0311.github.io/Mimo-Tasks/", "i": "✅"}, {"n": "Mimo Intro", "u": "https://ahmedemad0311.github.io/Mimo-Intro/", "i": "✨"}, {"n": "Mimo Clock", "u": "https://ahmedemad0311.github.io/Mimo-Clock/", "i": "🕒"}, {"n": "Mimo Dice", "u": "https://ahmedemad0311.github.io/Mimo-Dice/", "i": "🎲"}, {"n": "Mimo Calculator", "u": "https://ahmedemad0311.github.io/Mimo-Calc/", "i": "🧮"}, {"n": "Mimo Stopwatch", "u": "https://ahmedemad0311.github.io/Mimo-Stopwatch/", "i": "⏱️"}, {"n": "Mimo Coin", "u": "https://ahmedemad0311.github.io/Mimo-Coin/", "i": "🪙"}, {"n": "Mimo Colors", "u": "https://ahmedemad0311.github.io/Mimo-Colors/", "i": "🎨"}, {"n": "Mimo Notes", "u": "https://ahmedemad0311.github.io/Mimo-Notes/", "i": "📝"}, {"n": "Mimo Clicker", "u": "https://ahmedemad0311.github.io/Mimo-Click/", "i": "👆"}, {"n": "Mimo Quotes", "u": "https://ahmedemad0311.github.io/Mimo-Quotes/", "i": "💬"}, {"n": "Mimo Hamo", "u": "https://ahmedemad0311.github.io/Mimo-Hamo/", "i": "🎤"}, {"n": "Mimo Paint", "u": "https://ahmedemad0311.github.io/Mimo-Paint/", "i": "🎨"}, {"n": "Mimo Flix", "u": "https://ahmedemad0311.github.io/Mimo-Flix/", "i": "🎬"}, {"n": "Mimo Kanban", "u": "https://ahmedemad0311.github.io/Mimo-Kanban/", "i": "📋"}, {"n": "Mimo Music", "u": "https://ahmedemad0311.github.io/Mimo-Music/", "i": "🎧"}, {"n": "Mimo Fit", "u": "https://ahmedemad0311.github.io/Mimo-Fit/", "i": "🔥"}, {"n": "Mimo Learn", "u": "https://ahmedemad0311.github.io/Mimo-Learn/", "i": "🎓"}, {"n": "Mimo Game Hub", "u": "https://ahmedemad0311.github.io/Mimo-Games/", "i": "🎮"}, {"n": "Mimo Weather", "u": "https://ahmedemad0311.github.io/Mimo-Weather/", "i": "⛅"}, {"n": "Mimo Shop Pro", "u": "https://ahmedemad0311.github.io/Mimo-Shop/", "i": "🛍️"}, {"n": "Mimo Studio", "u": "https://ahmedemad0311.github.io/Mimo-Studio/", "i": "✦"}, {"n": "Mimo World", "u": "https://ahmedemad0311.github.io/Mimo-World/", "i": "🚪"}, {"n": "Mimo WordBeat", "u": "https://ahmedemad0311.github.io/Mimo-WordBeat/", "i": "🎵"}, {"n": "Mimo SoundMap", "u": "https://ahmedemad0311.github.io/Mimo-SoundMap/", "i": "🎵"}, {"n": "Mimo Echo", "u": "https://ahmedemad0311.github.io/Mimo-Echo/", "i": "🔊"}, {"n": "Mimo GravityDraw", "u": "https://ahmedemad0311.github.io/Mimo-GravityDraw/", "i": "🪂"}, {"n": "Mimo SpeakNumber", "u": "https://ahmedemad0311.github.io/Mimo-SpeakNumber/", "i": "🔢"}, {"n": "Mimo Constellation", "u": "https://ahmedemad0311.github.io/Mimo-Constellation/", "i": "✨"}, {"n": "Mimo Shadow", "u": "https://ahmedemad0311.github.io/Mimo-Shadow/", "i": "🌑"}, {"n": "Mimo Chess", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Chess/", "i": "♟️"}, {"n": "Mimo TypeRacer", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-TypeRacer/", "i": "⌨️"}, {"n": "Mimo VoicePaint", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-VoicePaint/", "i": "🎤"}, {"n": "Mimo Maze3D", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Maze3D/", "i": "🧊"}, {"n": "Mimo BeatBox", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-BeatBox/", "i": "🥁"}, {"n": "Mimo PixelCam", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PixelCam/", "i": "📷"}, {"n": "Mimo PhysicsRope", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PhysicsRope/", "i": "🪢"}, {"n": "Mimo Piano", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Piano/", "i": "🎹"}, {"n": "Mimo Quiz", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Quiz/", "i": "❓"}, {"n": "Mimo Breathe", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Breathe/", "i": "🌬️"}, {"n": "Mimo Memory", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Memory/", "i": "🃏"}, {"n": "Mimo Snake", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Snake/", "i": "🐍"}];
+var LS_FS='mimo_os_fs_v1', LS_SET='mimo_os_set_v1';
+var AC=0, Z=100, WINS={}, winCount=0;
+
+/* ---------- state ---------- */
+var settings={wall:'w1',accent:'#4f8cff',sound:true};
+try{var s0=JSON.parse(localStorage.getItem(LS_SET)||'{}');for(var k in s0)settings[k]=s0[k];}catch(e){}
+function saveSet(){try{localStorage.setItem(LS_SET,JSON.stringify(settings))}catch(e){}}
+
+function defFS(){
+  return {n:'/',t:'d',c:[
+    {n:'Desktop',t:'d',c:[
+      {n:'readme.txt',t:'f',body:'أهلاً بيك في Mimo OS 👋\n\nده نظام تشغيل كامل جوه المتصفح:\n- ويندوزز بتتسحب وبتتكبر وبتتصغر\n- ملفات وفولدرز بتتحفظ لوحدها (localStorage)\n- تيرمنال بأوامر حقيقية بتشتغل على نفس الملفات\n- إعدادات: خلفيات وألوان وصوت\n- كل مواقع Mimo بتفتح جوه النظام كتطبيقات\n\nجرّب: افتح التيرمنال واكتب help'},
+      {n:'خطة-2027.txt',t:'f',body:'الهدف: 100 مشروع في البورتفوليو قبل نهاية 2026.\nبعدها: Mimo OS يبقى المنتج الأساسي.'}
+    ]},
+    {n:'Documents',t:'d',c:[
+      {n:'ملاحظات.txt',t:'f',body:'اكتب هنا أي حاجة. اتفتح من تطبيق Notes واتحفظ في الملفات.'}
+    ]},
+    {n:'Projects',t:'d',c:[
+      {n:'mimo-os.txt',t:'f',body:'Mimo OS\n- ويندوزز\n- ملفات\n- تيرمنال\n- إعدادات\n- مواقع Mimo كتطبيقات'}
+    ]},
+    {n:'Pictures',t:'d',c:[]}
+  ]};
+}
+var FS=null;
+try{FS=JSON.parse(localStorage.getItem(LS_FS)||'null')}catch(e){}
+if(!FS||!FS.c)FS=defFS();
+function saveFS(){try{localStorage.setItem(LS_FS,JSON.stringify(FS))}catch(e){}}
+function parts(p){return p.split('/').filter(Boolean)}
+function nodeAt(p){
+  var a=parts(p),cur=FS;
+  for(var i=0;i<a.length;i++){
+    if(!cur||cur.t!=='d')return null;
+    var nx=null;
+    for(var j=0;j<cur.c.length;j++)if(cur.c[j].n===a[i]){nx=cur.c[j];break}
+    if(!nx)return null;cur=nx;
+  }
+  return cur;
+}
+function parentOf(p){var a=parts(p);a.pop();return '/'+a.join('/')}
+function baseOf(p){var a=parts(p);return a.length?a[a.length-1]:''}
+
+/* ---------- helpers ---------- */
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function sfx(n){try{if(window.MimoSFX)window.MimoSFX.play(n)}catch(e){}}
+function $(id){return document.getElementById(id)}
+function isMobile(){return window.innerWidth<=700}
+
+/* ---------- window manager ---------- */
+function mkWin(o){
+  o=o||{};
+  var id='w'+(++winCount);
+  var w=el('div','win');
+  var wd=o.w||560, ht=o.h||420;
+  if(isMobile()){w.classList.add('max')}
+  else{
+    var maxW=Math.max(300,Math.min(wd,window.innerWidth-40));
+    var maxH=Math.max(200,Math.min(ht,window.innerHeight-110));
+    var left=Math.max(10,Math.round((window.innerWidth-maxW)/2)+((winCount%5)-2)*26);
+    var top=Math.max(10,Math.round((window.innerHeight-maxH)/2)-30+((winCount%5)-2)*20);
+    w.style.width=maxW+'px';w.style.height=maxH+'px';w.style.left=left+'px';w.style.top=top+'px';
+  }
+  var tb=el('div','tb');
+  tb.appendChild(el('span','g',o.icon||'▣'));
+  tb.appendChild(el('div','tt',o.title||'نافذة'));
+  var ct=el('div','ct');
+  var bMin=el('button',null,'—'), bMax=el('button',null,'▢'), bCl=el('button',null,'✕');
+  bMin.title='تصغير';bMax.title='تكبير';bCl.title='قفل';
+  ct.appendChild(bMin);ct.appendChild(bMax);ct.appendChild(bCl);
+  tb.appendChild(ct);
+  var body=el('div','body');
+  var rs=el('div','rs');
+  w.appendChild(tb);w.appendChild(body);w.appendChild(rs);
+  $('wins').appendChild(w);
+  var rec={id:id,el:w,body:body,title:o.title||'',icon:o.icon||'▣',min:false};
+  WINS[id]=rec;
+  function focus(){w.style.zIndex=++Z;for(var k in WINS)WINS[k].el.classList.remove('act');w.classList.add('act')}
+  focus();
+  bCl.onclick=function(){close(id)};
+  bMin.onclick=function(){toggleMin(id)};
+  bMax.onclick=function(){w.classList.toggle('max');sfx('tap')};
+  w.addEventListener('pointerdown',focus);
+  /* drag */
+  var drag=null;
+  tb.addEventListener('pointerdown',function(e){
+    if(e.target.closest('button'))return;
+    if(isMobile()||w.classList.contains('max'))return;
+    drag={x:e.clientX,y:e.clientY,l:parseInt(w.style.left,10)||0,t:parseInt(w.style.top,10)||0};
+    tb.setPointerCapture(e.pointerId);
+  });
+  tb.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var nl=drag.l+(e.clientX-drag.x), nt=drag.t+(e.clientY-drag.y);
+    nl=Math.min(Math.max(-w.offsetWidth+90,0)===0?0:nl,window.innerWidth-90);
+    nl=Math.max(Math.min(nl,window.innerWidth-90),-w.offsetWidth+90);
+    nt=Math.max(Math.min(nt,window.innerHeight-90),0);
+    w.style.left=nl+'px';w.style.top=nt+'px';
+  });
+  tb.addEventListener('pointerup',function(){drag=null});
+  tb.addEventListener('pointercancel',function(){drag=null});
+  tb.addEventListener('dblclick',function(){w.classList.toggle('max')});
+  /* resize */
+  var rs2=null;
+  rs.addEventListener('pointerdown',function(e){
+    if(isMobile())return;
+    rs2={x:e.clientX,y:e.clientY,w:w.offsetWidth,h:w.offsetHeight};
+    rs.setPointerCapture(e.pointerId);e.stopPropagation();
+  });
+  rs.addEventListener('pointermove',function(e){
+    if(!rs2)return;
+    var nw=Math.max(300,rs2.w+(rs2.x-e.clientX)), nh=Math.max(200,rs2.h+(e.clientY-rs2.y));
+    w.style.width=nw+'px';w.style.height=nh+'px';
+  });
+  rs.addEventListener('pointerup',function(){rs2=null});
+  renderTasks();
+  sfx('pop');
+  return rec;
+}
+function close(id){
+  var r=WINS[id];if(!r)return;
+  r.el.style.opacity='0';r.el.style.transform='scale(.97)';
+  setTimeout(function(){if(r.el.parentNode)r.el.parentNode.removeChild(r.el);delete WINS[id];renderTasks()},130);
+  sfx('whoosh');
+}
+function toggleMin(id){
+  var r=WINS[id];if(!r)return;
+  r.min=!r.min;
+  r.el.style.display=r.min?'none':'flex';
+  renderTasks();sfx('tap');
+}
+function renderTasks(){
+  var t=$('tasks');t.innerHTML='';
+  for(var id in WINS){
+    (function(id){
+      var r=WINS[id];
+      var b=el('button','task'+(r.min?'':' on'),(r.icon||'')+' '+(r.title||''));
+      b.onclick=function(){
+        if(r.min){r.min=false;r.el.style.display='flex';}
+        r.el.style.zIndex=++Z;
+        renderTasks();
+      };
+      t.appendChild(b);
+    })(id);
+  }
+}
+
+/* ---------- apps ---------- */
+var APPS={};
+function reg(id,def){APPS[id]=def}
+function openApp(id,arg){
+  var a=APPS[id];if(!a)return;
+  sfx('confirm');
+  var w=mkWin({title:a.title,icon:a.icon,w:a.w,h:a.h});
+  try{a.render(w.body,arg,w)}catch(e){w.body.textContent='خطأ: '+e.message}
+  return w;
+}
+
+/* Files */
+reg('files',{title:'الملفات',icon:'📁',w:620,h:440,render:function(b,arg){
+  var cwd=arg||'/';
+  function draw(){
+    b.innerHTML='';
+    var top=el('div','row');
+    var up=el('button','btn g','↑ فوق');
+    up.onclick=function(){if(cwd!=='/'){cwd=parentOf(cwd);draw()}};
+    var cr=el('div','crumb');
+    var segs=parts(cwd);
+    var acc='';
+    var rootB=el('b',null,'/');rootB.style.cursor='pointer';
+    rootB.onclick=function(){cwd='/';draw()};
+    cr.appendChild(rootB);
+    for(var i=0;i<segs.length;i++){
+      acc+='/'+segs[i];
+      (function(p){
+        cr.appendChild(el('span',null,' › '));
+        var s=el('b',null,segs[i]);s.style.cursor='pointer';
+        s.onclick=function(){cwd=p;draw()};
+        cr.appendChild(s);
+      })(acc);
+    }
+    top.appendChild(up);top.appendChild(cr);
+    var nf=el('button','btn','+ فولدر');
+    nf.onclick=function(){
+      var n=prompt('اسم الفولدر الجديد:');if(!n)return;
+      var d=nodeAt(cwd);if(!d)return;
+      if(nodeAt((cwd==='/'?'':cwd)+'/'+n)){alert('الاسم موجود بالفعل');return}
+      d.c.push({n:n,t:'d',c:[]});saveFS();sfx('success');draw();
+    };
+    var nt=el('button','btn','+ ملف');
+    nt.onclick=function(){
+      var n=prompt('اسم الملف:');if(!n)return;
+      var d=nodeAt(cwd);if(!d)return;
+      if(nodeAt((cwd==='/'?'':cwd)+'/'+n)){alert('الاسم موجود بالفعل');return}
+      d.c.push({n:n,t:'f',body:''});saveFS();sfx('success');draw();
+    };
+    top.appendChild(nf);top.appendChild(nt);
+    b.appendChild(top);
+    var list=el('div','flist');
+    var d=nodeAt(cwd)||FS;
+    var items=d.c.slice().sort(function(x,y){if(x.t!==y.t)return x.t==='d'?-1:1;return x.n.localeCompare(y.n)});
+    if(!items.length){var e=el('div',null,'الفولدر فاضي. اعمل ملف أو فولدر جديد.');e.style.color='#9aa0a6';e.style.padding='14px 4px';list.appendChild(e)}
+    items.forEach(function(it){
+      var row=el('div','fitem');
+      row.appendChild(el('span','g',it.t==='d'?'📁':'📄'));
+      row.appendChild(el('span','nm',it.n));
+      var del=el('span','x','حذف');
+      del.onclick=function(ev){
+        ev.stopPropagation();
+        if(!confirm('تحذف "'+it.n+'"؟'))return;
+        var dd=nodeAt(cwd);var idx=dd.c.indexOf(it);
+        if(idx>-1)dd.c.splice(idx,1);saveFS();sfx('error');draw();
+      };
+      var rn=el('span','x','تسمية');
+      rn.onclick=function(ev){
+        ev.stopPropagation();
+        var nn=prompt('الاسم الجديد:',it.n);if(!nn||nn===it.n)return;
+        it.n=nn;saveFS();sfx('success');draw();
+      };
+      row.appendChild(rn);row.appendChild(del);
+      row.onclick=function(){
+        if(it.t==='d'){cwd=(cwd==='/'?'':cwd)+'/'+it.n;draw();sfx('tap')}
+        else{openApp('notes',{path:(cwd==='/'?'':cwd)+'/'+it.n,node:it})}
+      };
+      list.appendChild(row);
+    });
+    b.appendChild(list);
+    var info=el('div',null,'المسار: '+cwd);
+    info.style.cssText='margin-top:10px;font-size:.7rem;color:#6f767d;direction:ltr;text-align:right';
+    b.appendChild(info);
+  }
+  draw();
+}});
+
+/* Notes */
+reg('notes',{title:'المفكرة',icon:'📝',w:540,h:420,render:function(b,arg){
+  var path=arg&&arg.path||'';
+  var node=arg&&arg.node||null;
+  var r1=el('div','row');
+  var nm=el('input','tx');nm.placeholder='اسم الملف (مثال: /Documents/فكرة.txt)';nm.value=path||'/Documents/ملاحظة.txt';
+  nm.style.flex='1';nm.style.minWidth='140px';
+  r1.appendChild(nm);
+  var sv=el('button','btn','حفظ');
+  r1.appendChild(sv);
+  b.appendChild(r1);
+  var ta=el('textarea','tx');ta.style.cssText='margin-top:9px;height:calc(100% - 92px);min-height:170px;resize:none;line-height:1.8';
+  ta.value=node?node.body:'';
+  ta.placeholder='اكتب هنا...';
+  b.appendChild(ta);
+  var st=el('div',null,'');
+  st.style.cssText='margin-top:7px;font-size:.7rem;color:#6f767d';
+  b.appendChild(st);
+  sv.onclick=function(){
+    var p=nm.value.trim();if(!p)return;
+    if(p[0]!=='/')p='/'+p;
+    var par=parentOf(p), nmb=baseOf(p);
+    var d=nodeAt(par);
+    if(!d||d.t!=='d'){st.textContent='المسار مش موجود: '+par;sfx('error');return}
+    var tgt=null;
+    for(var i=0;i<d.c.length;i++)if(d.c[i].n===nmb)tgt=d.c[i];
+    if(!tgt){tgt={n:nmb,t:'f',body:''};d.c.push(tgt)}
+    tgt.body=ta.value;saveFS();st.textContent='اتحفظ في '+p;sfx('success');
+  };
+}});
+
+/* Terminal */
+reg('term',{title:'Terminal',icon:'⌨️',w:620,h:400,render:function(b){
+  var cwd='/';
+  var out=el('div');out.id='tout';
+  b.appendChild(out);
+  function pr(t,cls){var d=el('div',cls||null,t);out.appendChild(d);b.scrollTop=b.scrollHeight}
+  pr('Mimo OS Terminal v1.0 — اكتب help للأوامر','c');
+  var line=el('div','tline');
+  var ps=el('span');var inp=el('input');
+  line.appendChild(ps);line.appendChild(inp);
+  b.appendChild(line);
+  function prompt2(){ps.textContent='mimo:'+(cwd==='/'?'/':cwd)+'$'}
+  prompt2();
+  b.onclick=function(){inp.focus()};
+  setTimeout(function(){inp.focus()},150);
+  function resolve(p){
+    if(!p)return cwd;
+    if(p[0]==='/')return '/'+parts(p).join('/');
+    if(p==='..')return parentOf(cwd);
+    if(p==='.')return cwd;
+    return (cwd==='/'?'':cwd)+'/'+p;
+  }
+  function run(cmd){
+    var a=cmd.trim().split(/\s+/),c=a[0]||'';
+    if(!c)return;
+    var n=nodeAt(cwd);
+    switch(c){
+      case 'help':
+        pr('الأوامر المتاحة:','c');
+        pr('  ls            اعرض محتويات الفولدر');
+        pr('  cd <dir>      ادخل فولدر (cd .. للرجوع)');
+        pr('  pwd           المسار الحالي');
+        pr('  cat <file>    اعرض ملف');
+        pr('  mkdir <name>  اعمل فولدر');
+        pr('  touch <name>  اعمل ملف فاضي');
+        pr('  write <file> <text>   اكتب في ملف');
+        pr('  rm <name>     امسح ملف أو فولدر');
+        pr('  open <app>    افتح تطبيق (files, notes, settings, apps)');
+        pr('  apps          كل التطبيقات');
+        pr('  sites         كل مواقع Mimo');
+        pr('  date          التاريخ والوقت');
+        pr('  theme <color> غيّر لون النظام (hex)');
+        pr('  wall <1-6>    غيّر الخلفية');
+        pr('  reset         رجّع الملفات للأصل');
+        pr('  clear         نضّف الشاشة');
+        break;
+      case 'ls':
+        if(!n||n.t!=='d'){pr('مش فولدر','e');break}
+        if(!n.c.length)pr('(فاضي)');
+        n.c.slice().sort(function(x,y){return x.n.localeCompare(y.n)}).forEach(function(it){
+          pr((it.t==='d'?'📁 ':'📄 ')+it.n+(it.t==='d'?'/':''));
+        });
+        break;
+      case 'cd':{
+        var p=resolve(a[1]);var t=nodeAt(p);
+        if(!t||t.t!=='d'){pr('المسار مش موجود: '+p,'e');break}
+        cwd=p;prompt2();break;
+      }
+      case 'pwd':pr(cwd);break;
+      case 'cat':{
+        var f=nodeAt(resolve(a[1]));
+        if(!f||f.t!=='f'){pr('ملف مش موجود','e');break}
+        pr(f.body||'(فاضي)');break;
+      }
+      case 'mkdir':{
+        if(!a[1]){pr('اكتب اسم الفولدر','e');break}
+        if(!n||n.t!=='d'){pr('مش فولدر','e');break}
+        n.c.push({n:a[1],t:'d',c:[]});saveFS();pr('اتعمل فولدر: '+a[1]);break;
+      }
+      case 'touch':{
+        if(!a[1]){pr('اكتب اسم الملف','e');break}
+        if(!n||n.t!=='d'){pr('مش فولدر','e');break}
+        n.c.push({n:a[1],t:'f',body:''});saveFS();pr('اتعمل ملف: '+a[1]);break;
+      }
+      case 'write':{
+        var fn=a[1],txt=a.slice(2).join(' ');
+        if(!fn){pr('write <file> <text>','e');break}
+        var tgt=null;
+        for(var i=0;i<n.c.length;i++)if(n.c[i].n===fn)tgt=n.c[i];
+        if(!tgt){tgt={n:fn,t:'f',body:''};n.c.push(tgt)}
+        tgt.body=txt;saveFS();pr('اتكتب في '+fn);break;
+      }
+      case 'rm':{
+        if(!a[1]){pr('اكتب اسم الملف','e');break}
+        var idx=-1;
+        for(var j=0;j<n.c.length;j++)if(n.c[j].n===a[1])idx=j;
+        if(idx<0){pr('مش موجود','e');break}
+        n.c.splice(idx,1);saveFS();pr('اتمسح: '+a[1]);break;
+      }
+      case 'open':
+        if(APPS[a[1]]){openApp(a[1]);pr('اتفتح: '+a[1])}
+        else pr('تطبيق غير معروف. جرّب: files, notes, settings, apps, term','e');
+        break;
+      case 'apps':pr('files, notes, term, settings, apps, about');break;
+      case 'sites':pr('مواقع Mimo ('+SITES.length+'):');SITES.forEach(function(s){pr('  '+s.n+' — '+s.u)});break;
+      case 'date':pr(new Date().toLocaleString('ar-EG'));break;
+      case 'theme':{
+        var c2=a[1]||'#4f8cff';
+        if(!/^#[0-9a-f]{3,6}$/i.test(c2)){pr('لون غلط','e');break}
+        setAccent(c2);pr('اتغير اللون لـ '+c2);break;
+      }
+      case 'wall':{
+        var wv=parseInt(a[1],10);
+        if(!(wv>=1&&wv<=6)){pr('1 لحد 6','e');break}
+        setWall('w'+wv);pr('اتغيرت الخلفية');break;
+      }
+      case 'reset':
+        FS=defFS();saveFS();pr('الملفات رجعت للأصل');break;
+      case 'clear':out.innerHTML='';break;
+      default:pr('أمر غير معروف: '+c+' — اكتب help','e');
+    }
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){pr(ps.textContent+' '+inp.value);var v=inp.value;inp.value='';run(v);prompt2();b.scrollTop=b.scrollHeight}
+  });
+}});
+
+/* Settings */
+reg('settings',{title:'الإعدادات',icon:'⚙️',w:520,h:460,render:function(b){
+  function draw(){
+    b.innerHTML='';
+    var c1=el('div','card');
+    c1.appendChild(el('h3',null,'الخلفية'));
+    var ws=el('div','wsw');
+    for(var i=1;i<=6;i++){
+      (function(i){
+        var btn=el('button',(settings.wall==='w'+i?'on':''));
+        btn.style.background=['radial-gradient(circle at 30% 20%,#152a55,#0b0b0d 70%)','radial-gradient(circle at 70% 20%,#4a1030,#0b0b0d 70%)','radial-gradient(circle at 30% 70%,#0d3b32,#0b0b0d 70%)','radial-gradient(circle at 70% 70%,#3a2a08,#0b0b0d 70%)','linear-gradient(160deg,#1b1035,#0b0b0d 55%,#101a2e)','radial-gradient(circle at 50% 0%,#2a2a33,#08080a 70%)'][i-1];
+        btn.onclick=function(){setWall('w'+i);draw()};
+        ws.appendChild(btn);
+      })(i);
+    }
+    c1.appendChild(ws);
+    b.appendChild(c1);
+
+    var c2=el('div','card');
+    c2.appendChild(el('h3',null,'لون النظام'));
+    var acc=el('div','acc');
+    ['#4f8cff','#ff4757','#22c55e','#a855f7','#f59e0b','#06b6d4'].forEach(function(col){
+      var btn=el('button',(settings.accent===col?'on':''));
+      btn.style.background=col;
+      btn.onclick=function(){setAccent(col);draw()};
+      acc.appendChild(btn);
+    });
+    c2.appendChild(acc);
+    b.appendChild(c2);
+
+    var c3=el('div','card');
+    c3.appendChild(el('h3',null,'الصوت'));
+    var sw=el('div','sw');
+    sw.appendChild(el('span',null,'أصوات النظام'));
+    var tg=el('button','tg'+(settings.sound?' on':''));tg.appendChild(el('i'));
+    tg.onclick=function(){
+      settings.sound=!settings.sound;saveSet();
+      try{if(window.MimoSFX)window.MimoSFX.mute(!settings.sound)}catch(e){}
+      sfx('tap');draw();
+    };
+    sw.appendChild(tg);
+    c3.appendChild(sw);
+    b.appendChild(c3);
+
+    var c4=el('div','card');
+    c4.appendChild(el('h3',null,'النظام'));
+    var r=el('div','row');
+    var rb=el('button','btn g','رجّع الملفات للأصل');
+    rb.onclick=function(){
+      if(!confirm('هتمسح كل الملفات اللي عملتها وترجع الأصلية. متأكد؟'))return;
+      FS=defFS();saveFS();sfx('confirm');alert('تم');
+    };
+    r.appendChild(rb);
+    var ob=el('button','btn','عن النظام');
+    ob.onclick=function(){openApp('about')};
+    r.appendChild(ob);
+    c4.appendChild(r);
+    var p=el('p',null,'Mimo OS v1.0 — نظام تشغيل جوه المتصفح. كل حاجة بتتحفظ محلياً على جهازك، مفيش سيرفر ولا حساب.');
+    p.style.marginTop='9px';
+    c4.appendChild(p);
+    b.appendChild(c4);
+  }
+  draw();
+}});
+
+/* Apps store */
+reg('apps',{title:'متجر التطبيقات',icon:'🧩',w:660,h:470,render:function(b){
+  var q=el('input','tx');q.placeholder='دوّر على موقع Mimo...';
+  b.appendChild(q);
+  var g=el('div','apps-grid');g.style.marginTop='10px';
+  b.appendChild(g);
+  function draw(){
+    g.innerHTML='';
+    var term=(q.value||'').trim().toLowerCase();
+    SITES.filter(function(s){return !term||s.n.toLowerCase().indexOf(term)>-1}).forEach(function(s){
+      var c=el('button','appc');
+      c.appendChild(el('span','g',s.i||'🌐'));
+      c.appendChild(el('span','n',s.n.replace('Mimo ','').trim()));
+      c.onclick=function(){openSite(s)};
+      g.appendChild(c);
+    });
+  }
+  q.addEventListener('input',draw);
+  draw();
+}});
+
+/* About */
+reg('about',{title:'عن Mimo OS',icon:'ℹ️',w:480,h:380,render:function(b){
+  b.innerHTML='';
+  var c=el('div','card');
+  c.appendChild(el('h3',null,'Mimo OS v1.0'));
+  var p=el('p',null,'نظام تشغيل كامل جوه المتصفح: نوافذ بتتسحب وبتتكبر، ملفات وفولدرز بتتحفظ، تيرمنال بأوامر حقيقية، إعدادات وخلفيات، وكل مواقع Mimo بتفتح جوه النظام كتطبيقات.');
+  c.appendChild(p);
+  var p2=el('p',null,'HTML/CSS/JS بس. مفيش مكتبات ومفيش سيرفر — كل البيانات على جهازك في localStorage.');
+  p2.style.marginTop='8px';
+  c.appendChild(p2);
+  b.appendChild(c);
+  var c2=el('div','card');
+  c2.appendChild(el('h3',null,'اختصارات'));
+  c2.appendChild(el('p',null,'دبل كليك على شريط النافذة = تكبير • كليك يمين على سطح المكتب = قائمة سريعة • Esc = قفل القوائم'));
+  b.appendChild(c2);
+  var c3=el('div','card');
+  c3.appendChild(el('h3',null,'من أحمد قننة'));
+  var l=el('div','row');
+  var a1=el('a','btn','GitHub 🔗');a1.href='https://github.com/ahmedemad0311';a1.target='_blank';
+  var a2=el('a','btn g','واتساب 💬');a2.href='https://wa.me/201022734368';a2.target='_blank';
+  l.appendChild(a1);l.appendChild(a2);
+  c3.appendChild(l);
+  b.appendChild(c3);
+}});
+
+/* Site windows */
+function openSite(s){
+  var w=mkWin({title:s.n,icon:s.i||'🌐',w:Math.min(980,window.innerWidth-60),h:Math.min(700,window.innerHeight-100)});
+  var bar=el('div','row');
+  bar.style.marginBottom='8px';
+  var o=el('a','btn g','فتح في تاب جديد 🔗');o.href=s.u;o.target='_blank';
+  var rl=el('button','btn','إعادة تحميل ⟳');
+  bar.appendChild(o);bar.appendChild(rl);
+  var f=el('iframe');
+  f.src=s.u;f.style.cssText='width:100%;height:calc(100% - 44px);border:0;border-radius:10px;background:#0b0b0d';
+  f.setAttribute('loading','lazy');
+  rl.onclick=function(){f.src=f.src;sfx('tap')};
+  w.body.appendChild(bar);w.body.appendChild(f);
+  w.body.style.padding='10px';
+}
+
+/* ---------- desktop / shell ---------- */
+function setWall(w){settings.wall=w;$('wall').className=w;saveSet()}
+function setAccent(c){
+  settings.accent=c;saveSet();
+  document.documentElement.style.setProperty('--ac',c);
+  document.documentElement.style.setProperty('--ac2',c);
+}
+
+var DESK=[
+  {id:'files',n:'الملفات',g:'📁'},
+  {id:'term',n:'Terminal',g:'⌨️'},
+  {id:'notes',n:'المفكرة',g:'📝'},
+  {id:'apps',n:'متجر التطبيقات',g:'🧩'},
+  {id:'settings',n:'الإعدادات',g:'⚙️'},
+  {id:'about',n:'عن النظام',g:'ℹ️'}
+];
+function drawIcons(){
+  var c=$('icons');c.innerHTML='';
+  DESK.forEach(function(d){
+    var e=el('div','icon');
+    e.appendChild(el('span','g',d.g));
+    e.appendChild(el('span','n',d.n));
+    e.onclick=function(){openApp(d.id)};
+    c.appendChild(e);
+  });
+}
+function drawStart(){
+  var sg=$('sysGrid');sg.innerHTML='';
+  DESK.forEach(function(d){
+    var b=el('button','sitem');
+    b.appendChild(el('span','g',d.g));
+    b.appendChild(el('span','n',d.n));
+    b.onclick=function(){openApp(d.id);$('start').classList.remove('open')};
+    sg.appendChild(b);
+  });
+  var tg=$('siteGrid');tg.innerHTML='';
+  SITES.forEach(function(s){
+    var b=el('button','sitem');
+    b.appendChild(el('span','g',s.i||'🌐'));
+    b.appendChild(el('span','n',s.n.replace('Mimo ','').trim()));
+    b.onclick=function(){openSite(s);$('start').classList.remove('open')};
+    tg.appendChild(b);
+  });
+  $('sq').addEventListener('input',function(){
+    var t=this.value.trim().toLowerCase();
+    var items=tg.querySelectorAll('.sitem');
+    for(var i=0;i<items.length;i++){
+      var txt=items[i].textContent.toLowerCase();
+      items[i].style.display=(!t||txt.indexOf(t)>-1)?'':'none';
+    }
+  });
+}
+function tick(){
+  var d=new Date();
+  $('clock').innerHTML=d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short'})+'<br>'+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+}
+$('startBtn').onclick=function(e){
+  e.stopPropagation();
+  $('start').classList.toggle('open');sfx('tap');
+};
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#start')&&!e.target.closest('#startBtn'))$('start').classList.remove('open');
+  if(!e.target.closest('#ctx'))$('ctx').style.display='none';
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){$('start').classList.remove('open');$('ctx').style.display='none'}
+});
+$('desk').addEventListener('contextmenu',function(e){
+  if(e.target.closest('.win'))return;
+  e.preventDefault();
+  var c=$('ctx');c.innerHTML='';
+  [{t:'📁 فولدر جديد',f:function(){openApp('files')}},
+   {t:'⌨️ افتح Terminal',f:function(){openApp('term')}},
+   {t:'🎨 غيّر الخلفية',f:function(){openApp('settings')}},
+   {t:'🧩 متجر التطبيقات',f:function(){openApp('apps')}}].forEach(function(it){
+    var b=el('button',null,it.t);
+    b.onclick=function(){c.style.display='none';it.f()};
+    c.appendChild(b);
+  });
+  c.style.display='block';
+  var x=Math.min(e.clientX,window.innerWidth-190), y=Math.min(e.clientY,window.innerHeight-170);
+  c.style.left=x+'px';c.style.top=y+'px';
+});
+window.addEventListener('resize',function(){
+  if(isMobile()){
+    for(var k in WINS)WINS[k].el.classList.add('max');
+  }
+});
+
+/* ---------- boot ---------- */
+setWall(settings.wall);
+setAccent(settings.accent);
+drawIcons();drawStart();tick();setInterval(tick,20000);
+try{if(window.MimoSFX&&settings.sound===false)window.MimoSFX.mute(true)}catch(e){}
+setTimeout(function(){$('boot').classList.add('hide')},1300);
+setTimeout(function(){
+  if(!localStorage.getItem('mimo_os_seen')){
+    try{localStorage.setItem('mimo_os_seen','1')}catch(e){}
+    openApp('about');
+  }
+},1600);
+
+window.MimoOS={openApp:openApp,openSite:openSite,apps:APPS,sites:SITES,fs:function(){return FS},win:mkWin};
+})();
+</script>
+</body>
+</html>
