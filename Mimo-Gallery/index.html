@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Gallery | معرض صور</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a855f7;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#1e0b33,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:40px}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:1;cursor:pointer;animation:up .35s ease both}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.ph:hover img{transform:scale(1.07)}
+.ph .x{position:absolute;top:6px;left:6px;background:#000000aa;border:0;color:#fff;border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:.8rem}
+.ph .nm{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,#000c);color:#fff;font-size:.66rem;padding:12px 8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:50px 20px;text-align:center;color:var(--mut);font-size:.82rem;margin-bottom:40px}
+#lb{position:fixed;inset:0;background:#000000ee;z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:76vh;border-radius:12px;box-shadow:0 20px 60px #000}
+#lb .ctrl{display:flex;gap:10px;margin-top:14px;align-items:center}
+#lb .ctrl button{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:.8rem}
+#lb .cap{color:#cfd3d7;font-size:.78rem;margin-top:8px}
+#close{position:absolute;top:16px;left:16px;font-size:1.2rem}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Gallery</div></div></div>
+<div class="wrap">
+<h1>Mimo Gallery</h1>
+<p class="sub">معرض صور بيحفظ صورك في المتصفح: ارفع أي عدد صور، شبكة بتتحرك، عرض كبير بالسابق والتالي ولوحة المفاتيح، بحث بالاسم، تحميل وحذف.</p>
+
+<div class="top">
+<label class="btn" style="cursor:pointer">+ أضف صور<input type="file" id="up" accept="image/*" multiple style="display:none"></label>
+<input id="q" placeholder="دور على صورة بالاسم" style="max-width:220px">
+<span id="cnt" style="font-size:.75rem;color:var(--mut)"></span>
+</div>
+<div id="grid" class="grid"></div>
+<div id="empty" class="empty">مفيش صور لسه. اضغط «أضف صور» واختار من جهازك، والصور بتفضل محفوظة بعد ما تقفل الصفحة.</div>
+<div id="lb"><button id="close">✕</button><img id="big" alt=""><div class="cap" id="cap"></div>
+<div class="ctrl"><button id="prev">‹ السابقة</button><button id="next">التالية ›</button><button id="dload">تحميل</button><button id="del">حذف</button></div></div>
+
+</div>
+<script>
+
+const KEY='mimo_gallery_v1', $=function(s){return document.querySelector(s)};
+let imgs=[];try{imgs=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){imgs=[]}
+let idx=-1;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(imgs))}
+  catch(e){alert('المساحة اتملت. امسح صورة أو اتنين وجرب تاني.')}
+}
+function render(){
+  const g=$('#grid'), q=$('#q').value.trim().toLowerCase();
+  g.innerHTML='';
+  const list=imgs.filter(function(i){return !q||i.name.toLowerCase().indexOf(q)>-1});
+  list.forEach(function(it){
+    const d=document.createElement('div');d.className='ph';
+    const im=document.createElement('img');im.src=it.data;im.alt=it.name;im.loading='lazy';
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=it.name;
+    const x=document.createElement('button');x.className='x';x.textContent='✕';
+    x.onclick=function(e){e.stopPropagation();remove(it.id)};
+    d.appendChild(im);d.appendChild(nm);d.appendChild(x);
+    d.onclick=function(){openById(it.id)};
+    g.appendChild(d);
+  });
+  $('#empty').style.display=imgs.length?'none':'block';
+  $('#cnt').textContent=imgs.length+' صورة';
+}
+function remove(id){
+  if(!confirm('تحذف الصورة؟'))return;
+  imgs=imgs.filter(function(i){return i.id!==id});save();closeLb();render();
+}
+function openById(id){
+  idx=imgs.findIndex(function(i){return i.id===id});
+  if(idx<0)return;
+  show();
+}
+function show(){
+  const it=imgs[idx];if(!it)return;
+  $('#big').src=it.data;$('#cap').textContent=it.name+' · '+(idx+1)+' / '+imgs.length;
+  $('#lb').classList.add('on');
+}
+function closeLb(){$('#lb').classList.remove('on')}
+function step(n){if(!imgs.length)return;idx=(idx+n+imgs.length)%imgs.length;show()}
+$('#close').onclick=closeLb;
+$('#prev').onclick=function(){step(-1)};
+$('#next').onclick=function(){step(1)};
+$('#lb').onclick=function(e){if(e.target.id==='lb')closeLb()};
+document.addEventListener('keydown',function(e){
+  if(!$('#lb').classList.contains('on'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')step(1);
+  if(e.key==='ArrowRight')step(-1);
+});
+$('#del').onclick=function(){if(imgs[idx])remove(imgs[idx].id)};
+$('#dload').onclick=function(){
+  const it=imgs[idx];if(!it)return;
+  const a=document.createElement('a');a.href=it.data;a.download=it.name;a.click();
+};
+$('#q').oninput=render;
+$('#up').onchange=function(e){
+  const files=Array.prototype.slice.call(e.target.files||[]);
+  let done=0;
+  files.forEach(function(f){
+    const r=new FileReader();
+    r.onload=function(){
+      const im=new Image();
+      im.onload=function(){
+        const max=900, sc=Math.min(1,max/Math.max(im.width,im.height));
+        const cv=document.createElement('canvas');
+        cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        imgs.unshift({id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name,data:cv.toDataURL('image/jpeg',0.82),ts:Date.now()});
+        save();render();
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+};
+render();
+window.MimoGallery={images:function(){return imgs},render:render,open:openById};
+
+</script>
+</body>
+</html>
