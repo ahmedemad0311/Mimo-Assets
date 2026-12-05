@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Racing | سباق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff4757;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a0a12,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.gwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:40px}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#0b0b12;touch-action:none}
+.hud{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 4px 10px;font-size:.8rem;color:#cfd3d7}
+.hud b{color:var(--ac)}
+.pad{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.pad button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:12px;width:64px;height:52px;font-size:1.2rem;cursor:pointer;font-family:inherit;user-select:none}
+.pad button:active{background:var(--ac)}
+.hint{font-size:.72rem;color:var(--mut);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Racing</div></div></div>
+<div class="wrap">
+<h1>Mimo Racing</h1>
+<p class="sub">سباق طريق بمنظور 3D: الطريق بيتلوي والعربيات بتيجي عليك، السرعة بتزيد كل ما تمشي، وأفضل مسافة بتتحفظ على جهازك.</p>
+
+<div class="gwrap">
+<div class="hud"><div>السرعة: <b id="spd">0</b> كم/س</div><div>المسافة: <b id="dist">0</b> م</div><div>أفضل نتيجة: <b id="best">0</b></div></div>
+<canvas id="c" width="900" height="480"></canvas>
+<div class="pad"><button id="bl">◀</button><button id="br">▶</button></div>
+<p class="hint">الأسهم يمين وشمال أو A/D، أو الأزرار تحت. ابعد عن العربيات الحمراء. كل ما تمشي أسرع الطريق بيصعب.</p>
+</div>
+
+</div>
+<script>
+
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const $=function(s){return document.querySelector(s)};
+const W=cv.width,H=cv.height,HOR=H*0.42;
+let px=0, speed=0.5, dist=0, best=0, crash=false, curve=0, curveT=0, objs=[], lines=[], t=0;
+try{best=+(localStorage.getItem('mimo_race_best')||0)}catch(e){}
+$('#best').textContent=Math.round(best);
+const keys={};
+addEventListener('keydown',function(e){keys[e.code]=true;if(['ArrowLeft','ArrowRight'].indexOf(e.code)>-1)e.preventDefault()});
+addEventListener('keyup',function(e){keys[e.code]=false});
+function press(id,k){const b=$(id);
+  b.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=true});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){keys[k]=false})});
+}
+press('#bl','touchL');press('#br','touchR');
+function proj(z,x){
+  const s=1/(z*2.6+0.18);
+  const y=HOR+(H-HOR)*Math.min(1,s*0.95);
+  const half=W*0.10*s+22;
+  return {x:W/2+curve*40*s+x*half,y:y,half:half,s:s};
+}
+function reset(){
+  px=0;speed=0.5;dist=0;crash=false;objs=[];curve=0;curveT=0;
+  for(let i=0;i<14;i++)objs.push({z:1+i*0.22,x:(Math.random()*2-1)*0.72,hit:false});
+}
+function update(){
+  if(crash)return;
+  t++;
+  const left=(keys.ArrowLeft||keys.KeyA||keys.touchL)?1:0, right=(keys.ArrowRight||keys.KeyD||keys.touchR)?1:0;
+  px+=(right-left)*0.045;
+  px=Math.max(-0.95,Math.min(0.95,px));
+  speed=Math.min(2.2,speed+0.00022);
+  dist+=speed;
+  if(t%70===0){curveT=(Math.random()-0.5)*1.6}
+  curve+= (curveT-curve)*0.02;
+  objs.forEach(function(o){
+    o.z-=0.006*speed;
+    if(o.z<0){
+      o.z=1.25;o.x=(Math.random()*2-1)*0.72;o.hit=false;
+      dist+=2;
+    }
+    if(!o.hit&&o.z<0.06&&Math.abs(o.x-px)<0.22){
+      o.hit=true;crash=true;
+      if(dist>best){best=dist;try{localStorage.setItem('mimo_race_best',String(Math.round(best)))}catch(e){}}
+      $('#best').textContent=Math.round(best);
+    }
+  });
+  $('#spd').textContent=Math.round(speed*110);
+  $('#dist').textContent=Math.round(dist);
+}
+function car(x,y,w,h,color){
+  g.fillStyle=color;g.fillRect(x-w/2,y-h,w,h);
+  g.fillStyle='rgba(255,255,255,.55)';g.fillRect(x-w/2+2,y-h*0.35,w-4,h*0.28);
+  g.fillStyle='#0b0b12';g.fillRect(x-w/2-2,y-3,w+4,3);
+}
+function draw(){
+  const sky=g.createLinearGradient(0,0,0,HOR);
+  sky.addColorStop(0,'#0a0f1f');sky.addColorStop(1,'#20233a');
+  g.fillStyle=sky;g.fillRect(0,0,W,HOR);
+  g.fillStyle='#12121a';g.fillRect(0,HOR,W,H-HOR);
+  for(let i=0;i<26;i++){
+    const z=(i/26+ (t*0.004*speed))%1;
+    const a=proj(z,0), b=proj(Math.min(1,z+0.02),0);
+    const w1=a.half*2, w2=b.half*2;
+    g.fillStyle=(i%2)?'#1b1b26':'#22222e';
+    g.beginPath();
+    g.moveTo(W/2+curve*40*a.s-w1/2,a.y);
+    g.lineTo(W/2+curve*40*a.s+w1/2,a.y);
+    g.lineTo(W/2+curve*40*b.s+w2/2,b.y);
+    g.lineTo(W/2+curve*40*b.s-w2/2,b.y);
+    g.fill();
+  }
+  for(let i=0;i<40;i++){
+    const z=(i/40+(t*0.01*speed))%1;
+    const p=proj(z,0);
+    g.fillStyle='rgba(255,255,255,.75)';
+    g.fillRect(p.x-2,p.y,4,Math.max(2,7*p.s));
+  }
+  objs.forEach(function(o){
+    if(o.z<=0.02||o.z>1.2)return;
+    const p=proj(o.z,o.x);
+    const w=Math.max(6,26*p.s), h=Math.max(8,34*p.s);
+    car(p.x,p.y,w,h,'#ff4757');
+  });
+  const pp=proj(0.02,px);
+  car(pp.x,pp.y,52,78,'#4f8cff');
+  g.fillStyle='#fff';g.font='bold 15px Cairo,sans-serif';g.textAlign='left';
+  g.fillText('السرعة '+Math.round(speed*110)+' كم/س',14,26);
+  if(crash){
+    g.fillStyle='rgba(0,0,0,.75)';g.fillRect(0,0,W,H);
+    g.textAlign='center';g.fillStyle='#fff';g.font='bold 30px Cairo,sans-serif';
+    g.fillText('خبطت! 💥',W/2,H/2-16);
+    g.font='16px Cairo,sans-serif';g.fillStyle='#a4b0be';
+    g.fillText('المسافة: '+Math.round(dist)+' م · أفضل: '+Math.round(best)+' م',W/2,H/2+18);
+    g.fillText('اضغط على الكانفس تجرب تاني',W/2,H/2+50);
+  }
+}
+cv.addEventListener('click',function(){if(crash)reset()});
+function loop(){update();draw();requestAnimationFrame(loop)}
+reset();loop();
+window.MimoRace={reset:reset,dist:function(){return dist},crash:function(){return crash},speed:function(){return speed}};
+
+</script>
+</body>
+</html>
