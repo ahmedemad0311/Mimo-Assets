@@ -127,7 +127,7 @@ function loop(now){
 }
 function step(dt){
   var g=120+ (parseInt(gravEl.value,10)/100)*1500;
-  var floor=H-6;
+  var floor=H-(window.innerWidth>640?68:58);
   letters.forEach(function(L){
     if(drag&&drag.L===L)return;
     L.vy+=g*dt;
@@ -172,7 +172,7 @@ function draw(){
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   // floor line
   ctx.strokeStyle='#ffffff14';ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(0,H-6);ctx.lineTo(W,H-6);ctx.stroke();
+  var fl=H-(window.innerWidth>640?68:58);ctx.beginPath();ctx.moveTo(0,fl);ctx.lineTo(W,fl);ctx.stroke();
   letters.forEach(function(L){
     ctx.save();
     ctx.translate(L.x,L.y);
