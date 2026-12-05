@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Mimo PhotoLevel | ارفع صورة تلعبها</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ac:#7c5cff;--ac2:#5b3ee8;--bg:#08080c;--card:#14141acc;--line:#2a2a34;--mut:#9aa0a6}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#cv{display:block;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
+#hud{position:absolute;inset:0;pointer-events:none;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;backdrop-filter:blur(8px);font-size:.74rem}
+.panel b{color:var(--ac)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:11px;padding:9px 15px;font-family:inherit;font-weight:800;font-size:.78rem;cursor:pointer;pointer-events:auto}
+.btn.g{background:#1d1d26;border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+#up{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:radial-gradient(circle at 50% 15%,#1b1338,#08080c 70%);z-index:30}
+#up.hide{display:none}
+#up h1{font-size:clamp(1.4rem,6vw,2.5rem);font-weight:900;letter-spacing:.5px}
+#up h1 span{color:var(--ac)}
+#up p{color:var(--mut);font-size:.82rem;max-width:520px;line-height:1.9}
+#drop{width:min(560px,92vw);border:2px dashed #3a3a4a;border-radius:18px;padding:26px 18px;background:#0f0f18cc;cursor:pointer;transition:.2s}
+#drop:hover,#drop.on{border-color:var(--ac);background:#16112b}
+#drop .g{font-size:34px;display:block;margin-bottom:6px}
+#drop .t{font-weight:800;font-size:.92rem}
+#drop .s{color:var(--mut);font-size:.72rem;margin-top:5px}
+#sens{display:flex;align-items:center;gap:9px;font-size:.72rem;color:#cfd3d7}
+#sens input{width:130px}
+#tip{font-size:.7rem;color:#6f767d}
+#touch{position:absolute;inset:auto 0 0 0;height:150px;display:none;justify-content:space-between;align-items:flex-end;padding:0 16px 16px;pointer-events:none;z-index:20}
+#stick{width:104px;height:104px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff2e;position:relative;pointer-events:auto}
+#stick i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#ffffff33;border:1px solid #ffffff55}
+#win{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#08080ce8;z-index:40;text-align:center;padding:20px}
+#win.on{display:flex}
+#win h2{font-size:clamp(1.2rem,5vw,1.9rem)}
+#win p{color:#cfd3d7;font-size:.84rem;line-height:1.9}
+.mimo-sfx-t{bottom:14px!important;left:14px!important;right:auto!important;z-index:45!important}
+@media (max-width:820px){#touch{display:flex}.panel{font-size:.68rem;padding:6px 10px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud">
+  <div class="row" style="justify-content:space-between">
+    <div class="panel">💎 <b id="gems">0</b>/<span id="gemsMax">10</span> · ⏱ <span id="time">0:00</span></div>
+    <div class="panel" id="lvlname">المرحلة: —</div>
+    <div class="row">
+      <button class="btn g" id="restart">↺ إعادة</button>
+      <button class="btn" id="newimg">🖼️ صورة تانية</button>
+    </div>
+  </div>
+  <div class="row" style="justify-content:flex-start">
+    <div class="panel">🎮 WASD أو الأسهم · اسحب بإيدك على الموبايل</div>
+  </div>
+</div>
+
+<div id="touch"><div id="stick"><i></i></div></div>
+
+<div id="up">
+  <h1>Mimo <span>PhotoLevel</span></h1>
+  <p>ارفع أي صورة، وهي بتبقى مرحلة تلعبها: الصورة هي الخريطة، الأجزاء الغامقة بتبقى حواجز، وانت بتمشي تجمع الجواهر وتوصل للنهاية.</p>
+  <div id="drop">
+    <span class="g">📷</span>
+    <div class="t">دوس هنا واختار صورة</div>
+    <div class="s">أو اسحب الصورة وارميها هنا · PNG / JPG / أي صورة</div>
+  </div>
+  <input type="file" id="file" accept="image/*" style="display:none">
+  <div id="sens">حساسية الحواجز <input type="range" id="sensR" min="10" max="90" value="45"> <span id="sensV">45</span></div>
+  <div id="tip">لو الصورة فاضية أو الحواجز كتير، حرّك الحساسية وجرب تاني.</div>
+</div>
+
+<div id="win">
+  <h2>خلصت المرحلة! 🎉</h2>
+  <p id="winp"></p>
+  <div class="row">
+    <button class="btn" id="again">العب تاني</button>
+    <button class="btn g" id="another">صورة تانية</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var W=0,H=0;
+function resize(){W=cv.width=Math.min(window.innerWidth,1100);H=cv.height=Math.min(window.innerHeight,760)}
+resize();window.addEventListener('resize',resize);
+
+function $(id){return document.getElementById(id)}
+function sfx(n){try{if(window.MimoSFX)window.MimoSFX.play(n)}catch(e){}}
+
+/* ---------- level state ---------- */
+var GW=0,GH=0;            // grid size
+var solid=null;           // Uint8Array walls
+var artCanvas=document.createElement('canvas');
+var player={x:1.5,y:1.5};
+var gems=[],goal=null;
+var collected=0, total=10, running=false, won=false, t0=0;
+var scale=26;             // pixels per cell
+var cam={x:0,y:0};
+var particles=[];
+var imgName='';
+
+function threshold(v){return parseInt($('sensR').value,10)/100}
+
+/* build level from an image */
+function buildLevel(img){
+  var maxW=90;
+  var ratio=img.height/img.width;
+  GW=Math.min(maxW,img.width);
+  GH=Math.max(8,Math.round(GW*ratio));
+  if(GH>90){GH=90;GW=Math.max(8,Math.round(GH/ratio))}
+  artCanvas.width=GW;artCanvas.height=GH;
+  var ac=artCanvas.getContext('2d');
+  ac.clearRect(0,0,GW,GH);
+  ac.drawImage(img,0,0,GW,GH);
+  var data=ac.getImageData(0,0,GW,GH).data;
+  solid=new Uint8Array(GW*GH);
+  var th=threshold();
+  for(var y=0;y<GH;y++){
+    for(var x=0;x<GW;x++){
+      var i=(y*GW+x)*4;
+      var lum=(0.299*data[i]+0.587*data[i+1]+0.114*data[i+2])/255;
+      var alpha=data[i+3]/255;
+      solid[y*GW+x]=(alpha<0.35||lum<th)?1:0;
+    }
+  }
+  // find biggest open area from the centre
+  var start=findOpen(Math.floor(GW/2),Math.floor(GH/2));
+  if(!start)start=findAnyOpen();
+  if(!start){alert('الصورة دي كلها حواجز. جرّب صورة تانية أو قلّل الحساسية.');return false}
+  var reach=bfs(start.x,start.y);
+  if(reach.cells.length<40){alert('المساحة الفاضية صغيرة جداً في الصورة دي. جرّب حساسية أقل.');return false}
+  player={x:start.x+0.5,y:start.y+0.5};
+  // goal = farthest reachable cell
+  var far=reach.cells[0],fd=0;
+  reach.cells.forEach(function(c){var d=Math.hypot(c.x-start.x,c.y-start.y);if(d>fd){fd=d;far=c}});
+  goal={x:far.x+0.5,y:far.y+0.5};
+  // gems spread across reachable cells
+  gems=[];collected=0;
+  var pool=reach.cells.filter(function(c){
+    var d=Math.hypot(c.x-start.x,c.y-start.y);
+    return d>4 && !(c.x===far.x&&c.y===far.y);
+  });
+  for(var k=0;k<400&&gems.length<total&&pool.length;k++){
+    var c2=pool[Math.floor(Math.random()*pool.length)];
+    var ok=true;
+    gems.forEach(function(g){if(Math.hypot(g.x-c2.x,g.y-c2.y)<4)ok=false});
+    if(ok)gems.push({x:c2.x+0.5,y:c2.y+0.5,got:false,ph:Math.random()*6});
+  }
+  if(gems.length<3){alert('مش لاقي مكان كفاية للجواهر. جرّب صورة أكبر أو حساسية أقل.');return false}
+  $('gemsMax').textContent=gems.length;
+  $('gems').textContent='0';
+  $('lvlname').textContent='المرحلة: '+(imgName||'صورتك');
+  fitCamera();
+  return true;
+}
+function findOpen(cx,cy){
+  for(var r=0;r<Math.max(GW,GH);r++){
+    for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){
+      var x=cx+dx,y=cy+dy;
+      if(x>0&&y>0&&x<GW-1&&y<GH-1&&!solid[y*GW+x])return {x:x,y:y};
+    }
+  }
+  return null;
+}
+function findAnyOpen(){
+  for(var y=1;y<GH-1;y++)for(var x=1;x<GW-1;x++)if(!solid[y*GW+x])return {x:x,y:y};
+  return null;
+}
+function bfs(sx,sy){
+  var seen=new Uint8Array(GW*GH),q=[[sx,sy]],cells=[];
+  seen[sy*GW+sx]=1;
+  while(q.length){
+    var c=q.shift();cells.push({x:c[0],y:c[1]});
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      var nx=c[0]+d[0],ny=c[1]+d[1];
+      if(nx<0||ny<0||nx>=GW||ny>=GH)return;
+      var i=ny*GW+nx;
+      if(seen[i]||solid[i])return;
+      seen[i]=1;q.push([nx,ny]);
+    });
+  }
+  return {cells:cells};
+}
+function fitCamera(){
+  var cw=W/scale, ch=H/scale;
+  if(cw>GW*1.05&&ch>GH*1.05){
+    scale=Math.min(W/(GW*1.02),H/(GH*1.02));
+  }
+}
+function blocked(x,y){
+  var gx=Math.floor(x),gy=Math.floor(y);
+  if(gx<0||gy<0||gx>=GW||gy>=GH)return true;
+  return !!solid[gy*GW+gx];
+}
+function canStand(x,y){
+  var r=0.32;
+  return !(blocked(x-r,y-r)||blocked(x+r,y-r)||blocked(x-r,y+r)||blocked(x+r,y+r));
+}
+
+/* ---------- input ---------- */
+var keys={},jv={x:0,y:0},jid=null;
+document.addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;if(e.key===' ')e.preventDefault()});
+document.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false});
+var stick=$('stick'),knob=stick.querySelector('i');
+stick.addEventListener('pointerdown',function(e){jid=e.pointerId;stick.setPointerCapture(jid);mv(e)});
+stick.addEventListener('pointermove',function(e){if(e.pointerId===jid)mv(e)});
+stick.addEventListener('pointerup',function(){jid=null;jv.x=0;jv.y=0;knob.style.transform='translate(0,0)'});
+function mv(e){
+  var r=stick.getBoundingClientRect();
+  var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  var m=Math.min(36,Math.hypot(dx,dy))||0,a=Math.atan2(dy,dx);
+  knob.style.transform='translate('+Math.cos(a)*m+'px,'+Math.sin(a)*m+'px)';
+  jv.x=Math.cos(a)*(m/36);jv.y=Math.sin(a)*(m/36);
+}
+
+/* ---------- update ---------- */
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(running&&!won)update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+function update(dt){
+  var sp=3.4*dt;
+  var dx=0,dy=0;
+  if(keys['w']||keys['arrowup'])dy-=1;
+  if(keys['s']||keys['arrowdown'])dy+=1;
+  if(keys['a']||keys['arrowleft'])dx-=1;
+  if(keys['d']||keys['arrowright'])dx+=1;
+  dx+=jv.x;dy+=jv.y;
+  var len=Math.hypot(dx,dy);
+  if(len>0){dx=dx/len*sp;dy=dy/len*sp}
+  if(canStand(player.x+dx,player.y))player.x+=dx;
+  if(canStand(player.x,player.y+dy))player.y+=dy;
+  if(len>0&&Math.random()<0.5){
+    particles.push({x:player.x,y:player.y,life:0.5,c:'#7c5cff'});
+  }
+  particles=particles.filter(function(p){p.life-=dt;return p.life>0});
+
+  gems.forEach(function(g){
+    g.ph+=dt*3;
+    if(!g.got&&Math.hypot(g.x-player.x,g.y-player.y)<0.55){
+      g.got=true;collected++;$('gems').textContent=collected;sfx('coin');
+      for(var i=0;i<10;i++)particles.push({x:g.x,y:g.y,life:0.6,c:'#4fd1ff'});
+      if(collected===gems.length)sfx('success');
+    }
+  });
+  if(goal&&collected===gems.length&&Math.hypot(goal.x-player.x,goal.y-player.y)<0.7)winGame();
+  var s=Math.floor((performance.now()-t0)/1000);
+  $('time').textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+  // camera follows player
+  var cw=W/scale,ch=H/scale;
+  cam.x=player.x-cw/2;cam.y=player.y-ch/2;
+  cam.x=Math.max(-0.5,Math.min(cam.x,GW-cw+0.5));
+  cam.y=Math.max(-0.5,Math.min(cam.y,GH-ch+0.5));
+  if(GW*scale<W)cam.x=(GW-cw)/2;
+  if(GH*scale<H)cam.y=(GH-ch)/2;
+}
+function winGame(){
+  won=true;running=false;sfx('success');
+  var s=Math.floor((performance.now()-t0)/1000);
+  $('winp').innerHTML='جمعت <b>'+collected+'</b> جوهرة في <b>'+s+'</b> ثانية.<br>جرّب صورة تانية وخليها أصعب.';
+  $('win').classList.add('on');
+}
+
+/* ---------- render ---------- */
+function render(){
+  ctx.fillStyle='#08080c';ctx.fillRect(0,0,W,H);
+  if(!solid){return}
+  ctx.save();
+  ctx.translate(-cam.x*scale,-cam.y*scale);
+  // the photo as the level art
+  ctx.imageSmoothingEnabled=false;
+  ctx.globalAlpha=0.92;
+  ctx.drawImage(artCanvas,0,0,GW*scale,GH*scale);
+  ctx.globalAlpha=1;
+  // wall overlay so blocks read clearly
+  ctx.fillStyle='rgba(18,16,38,0.62)';
+  for(var y=0;y<GH;y++){
+    for(var x=0;x<GW;x++){
+      if(solid[y*GW+x])ctx.fillRect(x*scale,y*scale,scale+0.5,scale+0.5);
+    }
+  }
+  // goal
+  if(goal){
+    var pulse=1+Math.sin(performance.now()/320)*0.12;
+    ctx.fillStyle='rgba(61,220,132,0.85)';
+    ctx.beginPath();ctx.arc(goal.x*scale,goal.y*scale,scale*0.42*pulse,0,7);ctx.fill();
+    ctx.strokeStyle='#3ddc84';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(goal.x*scale,goal.y*scale,scale*0.62*pulse,0,7);ctx.stroke();
+  }
+  // gems
+  gems.forEach(function(g){
+    if(g.got)return;
+    var fl=1+Math.sin(g.ph)*0.16;
+    ctx.save();ctx.translate(g.x*scale,g.y*scale);ctx.scale(fl,fl);
+    ctx.fillStyle='#4fd1ff';
+    ctx.beginPath();ctx.moveTo(0,-scale*0.34);ctx.lineTo(scale*0.26,0);ctx.lineTo(0,scale*0.34);ctx.lineTo(-scale*0.26,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#eaf9ff';ctx.lineWidth=1.6;ctx.stroke();
+    ctx.restore();
+  });
+  // particles
+  particles.forEach(function(p){
+    ctx.globalAlpha=Math.max(0,p.life);
+    ctx.fillStyle=p.c;
+    ctx.fillRect(p.x*scale-2,p.y*scale-2,4,4);
+  });
+  ctx.globalAlpha=1;
+  // player
+  var bob=Math.sin(performance.now()/180)*1.5;
+  ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(player.x*scale,player.y*scale+bob,scale*0.34,0,7);ctx.fill();
+  ctx.fillStyle='#7c5cff';
+  ctx.beginPath();ctx.arc(player.x*scale,player.y*scale+bob,scale*0.24,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(124,92,255,0.55)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(player.x*scale,player.y*scale+bob,scale*0.5+Math.sin(performance.now()/300)*2,0,7);ctx.stroke();
+  ctx.restore();
+  // vignette
+  var g2=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.35,W/2,H/2,Math.max(W,H)*0.75);
+  g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,0.55)');
+  ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+}
+
+/* ---------- wiring ---------- */
+var drop=$('drop'),fileIn=$('file');
+drop.onclick=function(){fileIn.click()};
+drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('on')});
+drop.addEventListener('dragleave',function(){drop.classList.remove('on')});
+drop.addEventListener('drop',function(e){
+  e.preventDefault();drop.classList.remove('on');
+  if(e.dataTransfer.files&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);
+});
+fileIn.onchange=function(){if(fileIn.files&&fileIn.files[0])loadFile(fileIn.files[0])};
+function loadFile(f){
+  if(!/^image\//.test(f.type)){alert('اختار صورة من فضلك');return}
+  imgName=f.name.replace(/\.[a-z0-9]+$/i,'').slice(0,26);
+  var rd=new FileReader();
+  rd.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      if(buildLevel(im)){
+        $('up').classList.add('hide');
+        $('win').classList.remove('on');
+        won=false;running=true;t0=performance.now();particles=[];
+        sfx('confirm');
+      }
+    };
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+}
+$('sensR').addEventListener('input',function(){$('sensV').textContent=this.value});
+$('restart').onclick=function(){
+  if(!solid)return;
+  // rebuild with the same art
+  var im=new Image();
+  im.onload=function(){
+    if(buildLevel(im)){won=false;running=true;t0=performance.now();particles=[];$('win').classList.remove('on');sfx('tap')}
+  };
+  im.src=artCanvas.toDataURL();
+};
+$('newimg').onclick=function(){
+  running=false;$('up').classList.remove('hide');$('win').classList.remove('on');sfx('tap');
+};
+$('again').onclick=function(){$('restart').onclick()};
+$('another').onclick=function(){$('newimg').onclick()};
+
+window.MimoPhoto={state:function(){return {grid:[GW,GH],gems:collected,total:gems.length,running:running,won:won,player:{x:player.x,y:player.y},goal:goal}},buildFromDataUrl:function(u){return new Promise(function(res){var im=new Image();im.onload=function(){res(buildLevel(im))};im.src=u})},setScale:function(s){scale=s}};
+
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
