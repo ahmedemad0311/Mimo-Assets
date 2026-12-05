@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Sheet | جداول ودوال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4ade80;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0b2a1c,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+#bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#fbar{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:10px}
+#addr{font-weight:900;color:var(--ac);font-size:.8rem;min-width:42px;text-align:center}
+#formula{background:none;border:0;padding:4px}
+#gridwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:62vh;background:var(--card)}
+table{border-collapse:collapse;font-size:.78rem;min-width:100%}
+th{position:sticky;top:0;background:#1b1b24;color:#b9c0c7;font-weight:700;padding:5px 0;border:1px solid var(--line);z-index:2;min-width:86px;font-size:.7rem}
+td{border:1px solid #23232c;padding:0;min-width:86px;height:26px;cursor:cell}
+td.sel{outline:2px solid var(--ac);outline-offset:-2px;background:#4f8cff18}
+td .c{padding:3px 6px;min-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left}
+td input{border:0;border-radius:0;padding:3px 6px;height:26px;font-size:.78rem;background:#0f0f16;direction:ltr;text-align:left}
+td.num .c{color:#7dd3fc}
+.stat{font-size:.72rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Sheet</div></div></div>
+<div class="wrap">
+<h1>Mimo Sheet</h1>
+<p class="sub">شيت إكسل في المتصفح: خلايا قابلة للتعديل، دوال SUM وAVG وMIN وMAX وCOUNT، شريط معادلات، حفظ تلقائي، وتحميل CSV.</p>
+
+<div id="bar">
+<button class="btn" id="addrow">+ صف</button>
+<button class="btn g" id="csv">تحميل CSV</button>
+<button class="btn g" id="b">عريض</button>
+<button class="btn g" id="clr">مسح الخلية</button>
+<span class="stat" id="stat"></span>
+</div>
+<div id="fbar"><span id="addr">A1</span><input id="formula" placeholder="اكتب قيمة أو =SUM(A1:A5)"></div>
+<div id="gridwrap"><table id="t"></table></div>
+
+</div>
+<script>
+
+const COLS='ABCDEFGHIJKL'.split(''), $=function(s){return document.querySelector(s)};
+let ROWS=25, cells={}, sel='A1';
+const KEY='mimo_sheet_v1';
+try{cells=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){cells={}}
+function save(){localStorage.setItem(KEY,JSON.stringify(cells))}
+function num(v){const n=parseFloat(String(v).replace(/,/g,''));return isNaN(n)?0:n}
+function refVal(ref){
+  const raw=cells[ref];
+  if(raw===undefined||raw==='')return 0;
+  if(String(raw).charAt(0)==='=')return num(evalCell(ref,0));
+  return num(raw);
+}
+function rangeVals(a,b){
+  const m1=/^([A-L])(\d+)$/.exec(a), m2=/^([A-L])(\d+)$/.exec(b);
+  if(!m1||!m2)return [];
+  let c1=COLS.indexOf(m1[1]),c2=COLS.indexOf(m2[1]),r1=+m1[2],r2=+m2[2];
+  if(c1>c2){const t=c1;c1=c2;c2=t}
+  if(r1>r2){const t=r1;r1=r2;r2=t}
+  const out=[];
+  for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)out.push(refVal(COLS[c]+r));
+  return out;
+}
+function evalCell(ref,depth){
+  if(depth>8)return '#REF!';
+  let f=String(cells[ref]||'').slice(1);
+  if(!f.trim())return '';
+  f=f.replace(/(SUM|AVG|AVERAGE|MIN|MAX|COUNT)\(([A-L]\d+):([A-L]\d+)\)/gi,function(_,fn,a,b){
+    const v=rangeVals(a,b);
+    if(/SUM/i.test(fn))return String(v.reduce(function(x,y){return x+y},0));
+    if(/AVG|AVERAGE/i.test(fn))return String(v.length?v.reduce(function(x,y){return x+y},0)/v.length:0);
+    if(/MIN/i.test(fn))return String(Math.min.apply(null,v));
+    if(/MAX/i.test(fn))return String(Math.max.apply(null,v));
+    return String(v.filter(function(x){return x!==0}).length);
+  });
+  f=f.replace(/([A-L]\d+)/g,function(m){return refVal(m)});
+  if(!/^[0-9+\-*/(). %]+$/.test(f))return '#ERR';
+  try{
+    const r=Function('"use strict";return ('+f+')')();
+    return (typeof r==='number'&&isFinite(r))?String(Math.round(r*1e6)/1e6):'#ERR';
+  }catch(e){return '#ERR'}
+}
+function display(ref){
+  const raw=cells[ref];
+  if(raw===undefined)return '';
+  if(String(raw).charAt(0)==='=')return evalCell(ref,0);
+  return raw;
+}
+function build(){
+  const t=$('#t');t.innerHTML='';
+  const head=document.createElement('tr');
+  head.appendChild(document.createElement('th'));
+  COLS.forEach(function(c){const th=document.createElement('th');th.textContent=c;head.appendChild(th)});
+  t.appendChild(head);
+  for(let r=1;r<=ROWS;r++){
+    const tr=document.createElement('tr');
+    const rh=document.createElement('th');rh.textContent=r;rh.style.minWidth='34px';tr.appendChild(rh);
+    for(let i=0;i<COLS.length;i++){
+      const ref=COLS[i]+r;
+      const td=document.createElement('td');td.dataset.ref=ref;
+      const c=document.createElement('div');c.className='c';c.textContent=display(ref);
+      if(c.textContent!==''&&!isNaN(parseFloat(c.textContent)))td.classList.add('num');
+      td.appendChild(c);tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+  markSel();
+  $('#stat').textContent='خلايا فيها بيانات: '+Object.keys(cells).filter(function(k){return cells[k]!==''}).length;
+}
+function markSel(){
+  document.querySelectorAll('td.sel').forEach(function(td){td.classList.remove('sel')});
+  const td=document.querySelector('td[data-ref="'+sel+'"]');
+  if(td)td.classList.add('sel');
+  $('#addr').textContent=sel;
+  $('#formula').value=cells[sel]===undefined?'':cells[sel];
+}
+function commit(ref,v){
+  if(v==='')delete cells[ref];else cells[ref]=v;
+  save();
+  const td=document.querySelector('td[data-ref="'+ref+'"]');
+  if(td){
+    const c=td.querySelector('.c');
+    if(c){c.textContent=display(ref);td.classList.toggle('num',c.textContent!==''&&!isNaN(parseFloat(c.textContent)))}
+  }
+  build();
+}
+$('#t').addEventListener('click',function(e){
+  const td=e.target.closest('td');if(!td)return;
+  sel=td.dataset.ref;markSel();
+});
+$('#t').addEventListener('dblclick',function(e){
+  const td=e.target.closest('td');if(!td)return;
+  startEdit(td);
+});
+function startEdit(td){
+  if(td.querySelector('input'))return;
+  const ref=td.dataset.ref, val=cells[ref]===undefined?'':cells[ref];
+  td.innerHTML='';
+  const inp=document.createElement('input');inp.value=val;td.appendChild(inp);inp.focus();inp.select();
+  inp.onkeydown=function(e){
+    if(e.key==='Enter'){e.preventDefault();commit(ref,inp.value);}
+    if(e.key==='Escape'){build();}
+  };
+  inp.onblur=function(){commit(ref,inp.value)};
+}
+$('#formula').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){commit(sel,this.value);this.blur();}
+});
+$('#formula').addEventListener('blur',function(){commit(sel,this.value)});
+$('#addrow').onclick=function(){ROWS+=5;build()};
+$('#clr').onclick=function(){commit(sel,'')};
+$('#b').onclick=function(){
+  const td=document.querySelector('td[data-ref="'+sel+'"]');
+  if(!td)return;
+  const c=td.querySelector('.c');
+  if(c)c.style.fontWeight=c.style.fontWeight==='900'?'400':'900';
+};
+$('#csv').onclick=function(){
+  const rows=[];
+  for(let r=1;r<=ROWS;r++){
+    const row=[];
+    for(let i=0;i<COLS.length;i++)row.push('"'+String(display(COLS[i]+r)).replace(/"/g,'""')+'"');
+    rows.push(row.join(','));
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));
+  a.download='mimo-sheet.csv';a.click();URL.revokeObjectURL(a.href);
+};
+build();
+window.MimoSheet={cells:function(){return cells},evalCell:evalCell,display:display,set:commit};
+
+</script>
+</body>
+</html>
