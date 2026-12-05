@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Studio | استوديو تصميم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a855f7;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#1c1030,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+input.tx,textarea.tx,select.tx{background:#0f0f15;border:1px solid var(--line);color:#fff;font-family:inherit;font-size:.82rem;padding:9px 11px;border-radius:9px;width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mimo-sfx-t{bottom:14px!important;left:14px!important;right:auto!important;z-index:60!important}
+@media(max-width:700px){.wrap{padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="logo">🎨 Mimo Studio</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a></div></header>
+<div class="wrap">
+
+<style>
+.st{display:grid;grid-template-columns:1fr 230px;gap:10px}
+@media(max-width:820px){.st{grid-template-columns:1fr}}
+.cvwrap{background:#111118;border:1px solid var(--line);border-radius:14px;padding:9px;overflow:auto}
+canvas#c{background:#fff;border-radius:9px;display:block;max-width:100%;touch-action:none;cursor:crosshair}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:9px}
+.side label{font-size:.7rem;color:var(--mut)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tools button{padding:9px 0;border-radius:9px;border:1px solid var(--line);background:#1b1b24;color:#dfe3e7;font-family:inherit;font-size:.74rem;cursor:pointer}
+.tools button.on{background:var(--ac);color:#fff;border-color:transparent}
+.lay{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;font-size:.7rem;background:#171720;cursor:pointer}
+.lay.on{outline:1px solid var(--ac)}
+</style>
+<h1>Mimo Studio</h1>
+<p class="sub">استوديو تصميم: أضف أشكال ونصوص، حرّكها بالماوس، رتّب الطبقات، وصدّر التصميم PNG.</p>
+<div class="st">
+  <div class="cvwrap"><canvas id="c" width="900" height="560"></canvas></div>
+  <div class="side">
+    <div class="tools">
+      <button data-t="rect" class="on">مستطيل</button>
+      <button data-t="circle">دايرة</button>
+      <button data-t="tri">مثلث</button>
+      <button data-t="text">نص</button>
+      <button data-t="line">خط</button>
+      <button data-t="img">صورة</button>
+    </div>
+    <div><label>اللون</label><input type="color" id="col" value="#4f8cff" style="width:100%;height:34px;border:0;background:none"></div>
+    <div><label>الحجم <b id="szv">80</b></label><input type="range" id="sz" min="10" max="300" value="80" style="width:100%"></div>
+    <div class="row"><button class="btn" id="exp">⬇ PNG</button><button class="btn g" id="del">🗑 حذف</button></div>
+    <div class="row"><button class="btn g" id="front">⬆ فوق</button><button class="btn g" id="back">⬇ تحت</button></div>
+    <div><label>الطبقات</label><div id="layers" style="display:flex;flex-direction:column;gap:4px;margin-top:5px"></div></div>
+  </div>
+</div>
+<input type="file" id="file" accept="image/*" style="display:none">
+
+</div>
+<script>
+
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var shapes=[],sel=null,tool='rect',drag=null,imgBuf=null;
+function sfx(n){try{if(window.MimoSFX)window.MimoSFX.play(n)}catch(e){}}
+document.querySelectorAll('.tools button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.tools button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');tool=b.getAttribute('data-t');
+    if(tool==='img')document.getElementById('file').click();
+    sfx('tap');
+  };
+});
+document.getElementById('sz').addEventListener('input',function(){document.getElementById('szv').textContent=this.value});
+document.getElementById('file').onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      shapes.push({t:'img',x:120,y:120,w:im.width>400?400:im.width,h:im.height*(im.width>400?400/im.width:1),img:im});
+      render();sfx('confirm');
+    };
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+};
+function addAt(x,y){
+  var col=document.getElementById('col').value;
+  var sz=parseInt(document.getElementById('sz').value,10);
+  if(tool==='text'){
+    var t=prompt('اكتب النص:','Mimo');if(!t)return;
+    shapes.push({t:'text',x:x,y:y,txt:t,col:col,size:sz});
+  }else if(tool==='line'){
+    shapes.push({t:'line',x:x,y:y,x2:x+sz*1.4,y2:y+sz*0.6,col:col,w:Math.max(2,sz/12)});
+  }else{
+    shapes.push({t:tool,x:x,y:y,w:sz,h:sz*0.7,col:col});
+  }
+  sel=shapes[shapes.length-1];render();sfx('pop');
+}
+function hit(s,x,y){
+  if(s.t==='text')return x>s.x-10&&x<s.x+s.size*3&&y>s.y-s.size&&y<s.y+10;
+  if(s.t==='line')return Math.abs(y-s.y)<12&&x>Math.min(s.x,s.x2)-10&&x<Math.max(s.x,s.x2)+10;
+  return x>s.x&&x<s.x+s.w&&y>s.y&&y<s.y+s.h;
+}
+cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect();
+  var x=(e.clientX-r.left)*(cv.width/r.width),y=(e.clientY-r.top)*(cv.height/r.height);
+  var found=null;
+  for(var i=shapes.length-1;i>=0;i--){if(hit(shapes[i],x,y)){found=shapes[i];break}}
+  if(found){sel=found;drag={s:found,dx:x-found.x,dy:y-found.y};sfx('tap');render()}
+  else{addAt(x,y)}
+});
+cv.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var r=cv.getBoundingClientRect();
+  var x=(e.clientX-r.left)*(cv.width/r.width),y=(e.clientY-r.top)*(cv.height/r.height);
+  drag.s.x=x-drag.dx;drag.s.y=y-drag.dy;
+  render();
+});
+cv.addEventListener('pointerup',function(){if(drag){drag=null;sfx('tick')}});
+document.getElementById('del').onclick=function(){
+  if(!sel)return;
+  shapes=shapes.filter(function(s){return s!==sel});sel=null;render();sfx('error');
+};
+document.getElementById('front').onclick=function(){
+  if(!sel)return;
+  shapes=shapes.filter(function(s){return s!==sel});shapes.push(sel);render();sfx('tap');
+};
+document.getElementById('back').onclick=function(){
+  if(!sel)return;
+  shapes=shapes.filter(function(s){return s!==sel});shapes.unshift(sel);render();sfx('tap');
+};
+document.getElementById('exp').onclick=function(){
+  var a=document.createElement('a');
+  a.href=cv.toDataURL('image/png');a.download='mimo-studio.png';a.click();sfx('success');
+};
+function drawShape(s){
+  ctx.fillStyle=s.col||'#000';ctx.strokeStyle=s.col||'#000';
+  if(s.t==='rect')ctx.fillRect(s.x,s.y,s.w,s.h);
+  else if(s.t==='circle'){ctx.beginPath();ctx.ellipse(s.x+s.w/2,s.y+s.h/2,s.w/2,s.h/2,0,0,7);ctx.fill()}
+  else if(s.t==='tri'){ctx.beginPath();ctx.moveTo(s.x+s.w/2,s.y);ctx.lineTo(s.x+s.w,s.y+s.h);ctx.lineTo(s.x,s.y+s.h);ctx.closePath();ctx.fill()}
+  else if(s.t==='line'){ctx.lineWidth=s.w;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x2,s.y2);ctx.stroke()}
+  else if(s.t==='text'){ctx.font='900 '+s.size+'px Cairo,sans-serif';ctx.textBaseline='alphabetic';ctx.fillText(s.txt,s.x,s.y)}
+  else if(s.t==='img'&&s.img)ctx.drawImage(s.img,s.x,s.y,s.w,s.h);
+}
+function render(){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  shapes.forEach(drawShape);
+  if(sel){
+    ctx.strokeStyle='#4f8cff';ctx.lineWidth=2;ctx.setLineDash([6,4]);
+    var b=sel.t==='text'?{x:sel.x-6,y:sel.y-sel.size,w:sel.size*3,h:sel.size+8}:
+          (sel.t==='line'?{x:Math.min(sel.x,sel.x2)-8,y:sel.y-12,w:Math.abs(sel.x2-sel.x)+16,h:24}:
+          (sel.t==='img'?{x:sel.x,y:sel.y,w:sel.w,h:sel.h}:{x:sel.x,y:sel.y,w:sel.w,h:sel.h}));
+    ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.setLineDash([]);
+  }
+  var L=document.getElementById('layers');L.innerHTML='';
+  shapes.slice().reverse().forEach(function(s,i){
+    var d=document.createElement('div');
+    d.className='lay'+'ay'+(s===sel?' on':'');
+    d.className='lay'+(s===sel?' on':'');
+    d.textContent=(s.t==='text'?('نص: '+s.txt):(s.t==='img'?'صورة':s.t))+' #'+(shapes.length-i);
+    d.onclick=function(){sel=s;render();sfx('tap')};
+    L.appendChild(d);
+  });
+}
+render();
+window.MimoStudio={shapes:function(){return shapes},add:addAt,count:function(){return shapes.length}};
+
+</script>
+</body>
+</html>
