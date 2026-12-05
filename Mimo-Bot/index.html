@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Bot | مساعد ذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#08222b,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:min(72vh,640px);margin-bottom:40px}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:78%;padding:10px 13px;border-radius:14px;font-size:.85rem;line-height:1.7;animation:up .3s ease both;white-space:pre-wrap;word-break:break-word}
+.m.b{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-bottom-right-radius:4px}
+.m.u{background:var(--ac);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
+.m.typing{color:var(--mut);font-style:italic}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:#101017}
+.chip{background:var(--card2);border:1px solid var(--line);color:#dfe3e7;border-radius:99px;padding:6px 12px;font-family:inherit;font-size:.72rem;cursor:pointer}
+.chip:hover{border-color:var(--ac);color:#fff}
+.input{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card2)}
+.input input{background:#0f0f16}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Bot</div></div></div>
+<div class="wrap">
+<h1>Mimo Bot</h1>
+<p class="sub">بوت شغال جوه المتصفح من غير سيرفر: بيحسب معادلات، يقولك الوقت والتاريخ، نكت ونصايح، ويعرّفك على مشاريع Mimo، والمحادثة بتتحفظ.</p>
+
+<div class="chat">
+<div id="msgs"></div>
+<div class="chips" id="chips"></div>
+<div class="input"><input id="msg" placeholder="اكتب لميمو..."><button class="btn" id="send">إرسال</button></div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_bot_v1';
+let hist=[];try{hist=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){hist=[]}
+const CHIPS=['/وقت','/تاريخ','/احسب 12*8','/نكتة','/نصيحة','/مشاريع','/عنك','/مسح'];
+const PROJECTS=['Mimo Chat','Mimo Code','Mimo Studio Pro','Mimo Learn Pro','Mimo Auth','Mimo Docs','Mimo Sheet','Mimo Paint Pro','Mimo Gallery','Mimo Player','Mimo Bot','Mimo Chess','Mimo Snake','Mimo OS','Mimo DNA'];
+function save(){localStorage.setItem(KEY,JSON.stringify(hist.slice(-80)))}
+function bubble(text,who,typing){
+  const d=document.createElement('div');
+  d.className='m '+(who==='user'?'u':'b')+(typing?' typing':'');
+  d.textContent=text;$('#msgs').appendChild(d);
+  $('#msgs').scrollTop=$('#msgs').scrollHeight;
+  return d;
+}
+function renderAll(){
+  $('#msgs').innerHTML='';
+  if(!hist.length){bubble('أهلا! أنا ميمو 🤖\nأقدر أحسبلك أي معادلة، أقولك الوقت والتاريخ، أنصحك، أو أعرّفك على مشاريع Mimo. اكتب / لتعرف الأوامر.','bot')}
+  hist.forEach(function(h){bubble(h.t,h.w)});
+}
+function calc(expr){
+  const clean=expr.replace(/[^0-9+\-*/().%\s^]/g,'').replace(/\^/g,'**');
+  if(!clean.trim())return null;
+  try{
+    const r=Function('"use strict";return ('+clean+')')();
+    if(typeof r==='number'&&isFinite(r))return String(Math.round(r*1e8)/1e8);
+    return null;
+  }catch(e){return null}
+}
+const JOKES=['واحد بيقول لصاحبه: عايز أتعلم البرمجة. قاله: ابدأ بالـ CSS، قاله: ليه؟ قاله: عشان تتعلم تصبر.','مرة مبرمج دخل مطعم، قاله الجرسون: تحب إيه؟ قال: console.log("أي حاجة")','فيه مبرمج قال لمراته: هصلّح البوت، قالتله: صلّح نفسك الأول 😅','الفرق بين المبرمج والمحاسب؟ المبرمج بيعد لـ 10 من 0.'];
+const TIPS=['قسم شغلك لـ ٢٥ دقيقة تركيز و٥ راحة.','لو الكود مش شغال، اقرأ الإيرور من الأول لآخره، هو بيقولك المشكلة فين.','اكتب اسم المتغير بيوصف اللي جواه، وهتوفر على نفسك وقت بعد شهر.','جرب تعمل commit صغير كل شوية بدل واحد كبير في الآخر.'];
+function reply(text){
+  const t=text.trim();
+  const low=t.toLowerCase();
+  if(low==='/وقت'||low.indexOf('الوقت')>-1||low.indexOf('الساعة')>-1){
+    return 'الساعة دلوقتي '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+' ⏰';
+  }
+  if(low==='/تاريخ'||low.indexOf('التاريخ')>-1||low.indexOf('النهاردة')>-1){
+    return 'النهاردة '+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' 📅';
+  }
+  if(low.indexOf('/احسب')===0||low.indexOf('احسب')===0){
+    const e=t.replace(/^\/?احسب/,'').trim();
+    const r=calc(e);
+    return r?e+' = '+r+' 🧮':'مش فاهم المعادلة، جرب مثلا: /احسب 12*8';
+  }
+  const m=calc(t);
+  if(m&&/[0-9]/.test(t)&&/[+\-*/%^]/.test(t))return t+' = '+m+' 🧮';
+  if(low==='/نكتة'||low.indexOf('نكتة')>-1)return JOKES[Math.floor(Math.random()*JOKES.length)];
+  if(low==='/نصيحة'||low.indexOf('نصيحة')>-1)return TIPS[Math.floor(Math.random()*TIPS.length)];
+  if(low==='/مشاريع'||low.indexOf('مشاريع')>-1){
+    return 'عندي دلوقتي '+PROJECTS.length+' مشروع زي: '+PROJECTS.slice(0,6).join('، ')+' وغيرهم كتير. كلهم في البورتفوليو: https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/';
+  }
+  if(low==='/عنك'||low.indexOf('مين انت')>-1||low.indexOf('اسمك')>-1){
+    return 'أنا ميمو، بوت شغال جوه المتصفح بالكامل من غير أي سيرفر. بفهم أوامر، بحسب معادلات، وبرد على طول من غير انتظار.';
+  }
+  if(low==='/مساعدة'||low==='/'||low.indexOf('مساعدة')>-1){
+    return 'الأوامر: /وقت /تاريخ /احسب /نكتة /نصيحة /مشاريع /عنك /مسح';
+  }
+  if(low.indexOf('سلام')>-1||low.indexOf('ازيك')>-1||low.indexOf('أهلا')>-1)return 'أهلا بيك! اسألني أي حاجة أو اكتب /مساعدة';
+  if(low.indexOf('شكرا')>-1)return 'العفو 😄';
+  return 'مش متأكد إني فهمت. جرب /مساعدة وتشوف اللي أقدر أعمله، أو ابعتلي معادلة زي 25*4.';
+}
+function send(text){
+  const t=(text||$('#msg').value).trim();
+  if(!t)return;
+  $('#msg').value='';
+  if(t.toLowerCase()==='/مسح'){hist=[];save();renderAll();return}
+  hist.push({w:'user',t:t});bubble(t,'user');save();
+  const ty=bubble('ميمو بيكتب...','bot',true);
+  setTimeout(function(){
+    ty.remove();
+    const r=reply(t);
+    hist.push({w:'bot',t:r});bubble(r,'bot');save();
+  },350+Math.random()*400);
+}
+$('#send').onclick=function(){send()};
+$('#msg').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+const cw=$('#chips');
+CHIPS.forEach(function(c){
+  const b=document.createElement('button');b.className='chip';b.textContent=c;
+  b.onclick=function(){send(c)};cw.appendChild(b);
+});
+renderAll();
+window.MimoBot={send:send,reply:reply,hist:function(){return hist},calc:calc};
+
+</script>
+</body>
+</html>
