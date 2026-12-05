@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Mimo DNA | كائن حي من اسمك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ac:#3ddc84;--ac2:#1fae63;--bg:#06070a;--card:#12141acc;--line:#262a33;--mut:#9aa0a6}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+#ui{position:absolute;inset:0;pointer-events:none;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;backdrop-filter:blur(8px);font-size:.72rem;line-height:1.7}
+.panel b{color:var(--ac)}
+.btn{background:var(--ac);color:#04170d;border:0;border-radius:10px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:.76rem;cursor:pointer}
+.btn.g{background:#1b1f26;color:#e6e9ec;border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+#nm{background:#0e1016;border:1px solid var(--line);color:#fff;font-family:inherit;font-size:.82rem;padding:9px 12px;border-radius:10px;flex:1;max-width:280px;min-width:0}
+h1#t{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:clamp(.95rem,3.6vw,1.4rem);font-weight:900;pointer-events:none;color:#fff9}
+h1#t span{color:var(--ac)}
+#stats{position:absolute;top:64px;right:12px;max-width:220px;font-size:.68rem;color:#cfd3d7;pointer-events:none}
+#stats div{margin-bottom:3px}
+#stats b{color:var(--ac)}
+#share{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:#0b3d26e6;border:1px solid var(--ac);color:#d6ffe9;border-radius:10px;padding:8px 14px;font-size:.74rem;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+#share.on{opacity:1}
+.mimo-sfx-t{bottom:14px!important;left:14px!important;right:auto!important;z-index:40!important}
+@media(max-width:640px){#nm{max-width:150px}#stats{display:none}.panel{font-size:.66rem;padding:6px 9px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<h1 id="t">Mimo <span>DNA</span></h1>
+<div id="stats"></div>
+<div id="ui">
+  <div class="row" style="justify-content:center;margin-top:46px">
+    <input id="nm" maxlength="22" placeholder="اكتب اسم أو أي كلمة">
+    <button class="btn" id="gen">ولّد كائن 🧬</button>
+    <button class="btn g" id="rand">🎲 عشوائي</button>
+    <button class="btn g" id="cp">🔗 لينك المشاركة</button>
+  </div>
+  <div>
+    <div class="row">
+      <div class="panel">كل حرف في الاسم بيحدد جينة: شكل الجسم، الحركة، والعيون والألوان. نفس الاسم = نفس الكائن عند أي حد.</div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <div class="panel">جيل: <b id="age">1</b> · حروف: <b id="len">0</b></div>
+    </div>
+  </div>
+</div>
+<div id="share">اتنسخ اللينك ✅</div>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var W=0,H=0;
+function resize(){W=cv.width=Math.min(window.innerWidth,1200);H=cv.height=Math.min(window.innerHeight,800)}
+resize();window.addEventListener('resize',resize);
+function $(id){return document.getElementById(id)}
+function sfx(n){try{if(window.MimoSFX)window.MimoSFX.play(n)}catch(e){}}
+
+/* deterministic gene pool from a name */
+function hashName(s){
+  var h=2166136261;
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return h>>>0;
+}
+function rng(seed){
+  var a=seed>>>0;
+  return function(){
+    a=(a+0x6D2B79F5)>>>0;
+    var t=a;
+    t=Math.imul(t^(t>>>15),t|1);
+    t^=t+Math.imul(t^(t>>>7),t|61);
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+var G=null, name='';
+function genes(nm){
+  var seed=hashName(nm||'mimo');
+  var r=rng(seed);
+  var letters=nm.replace(/\s+/g,'').length||4;
+  var hue=Math.floor(r()*360);
+  var g={
+    seed:seed,
+    name:nm,
+    hue:hue,
+    hue2:(hue+40+r()*160)%360,
+    segs:3+Math.floor(r()*5),          // body length in segments
+    width:0.7+r()*0.9,                 // body thickness
+    legs:2+Math.floor(r()*4),          // pairs of limbs
+    legsLen:0.5+r()*0.9,
+    eyes:1+Math.floor(r()*3),
+    horns:Math.floor(r()*4),
+    tail:0.4+r()*1.4,
+    wobble:0.5+r()*2.2,                // body undulation
+    speed:0.25+r()*0.9,                // movement speed
+    wander:0.4+r()*1.6,                // wander amplitude
+    blink:1.5+r()*3,
+    glow:0.3+r()*0.9,
+    spots:Math.floor(r()*7),
+    letters:letters
+  };
+  return g;
+}
+
+/* growth per visit, stored locally per name */
+function ageOf(nm){
+  var key='mimo_dna_age_'+hashName(nm);
+  var a=1;
+  try{a=parseInt(localStorage.getItem(key)||'1',10)||1;a=Math.min(9,a+1);localStorage.setItem(key,String(a))}catch(e){}
+  return a;
+}
+
+var pos={x:0,y:0,vx:1,vy:0.4},t=0,blinkT=0,pointer={x:0,y:0};
+
+function setCreature(nm,noAge){
+  name=nm;
+  G=genes(nm);
+  pos.x=W*0.5;pos.y=H*0.55;
+  var a=noAge?1:ageOf(nm);
+  G.age=a;
+  $('age').textContent=a;
+  $('len').textContent=G.letters;
+  $('nm').value=nm;
+  drawStats();
+  history.replaceState(null,'','?dna='+encodeURIComponent(nm));
+}
+function drawStats(){
+  var el=$('stats');
+  el.innerHTML=''+
+    '<div>الاسم: <b>'+G.name+'</b></div>'+
+    '<div>الجسم: <b>'+G.segs+'</b> قطع · عرض <b>'+G.width.toFixed(1)+'</b></div>'+
+    '<div>أطراف: <b>'+G.legs+'</b> · قرون: <b>'+G.horns+'</b> · عيون: <b>'+G.eyes+'</b></div>'+
+    '<div>سرعة: <b>'+G.speed.toFixed(2)+'</b> · تمايل: <b>'+G.wobble.toFixed(1)+'</b></div>'+
+    '<div>الجيل: <b>'+G.age+'</b></div>';
+}
+
+/* ---------- drawing ---------- */
+function draw(){
+  var bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#080a10');bg.addColorStop(1,'#04050a');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  // soft ground glow
+  var gr=ctx.createRadialGradient(W/2,H*0.78,10,W/2,H*0.78,Math.max(W,H)*0.6);
+  gr.addColorStop(0,'hsla('+G.hue+',60%,30%,0.25)');gr.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  if(!G)return;
+  var grow=0.7+Math.min(1.1,G.age*0.12);
+  var scale=Math.min(W,H)/9*grow*G.width;
+  var dir=Math.atan2(pos.vy,pos.vx);
+  var cx=pos.x,cy=pos.y;
+  var segs=G.segs;
+  var pts=[];
+  for(var i=0;i<segs;i++){
+    var f=i/(segs-1||1);
+    var off=Math.sin(t*G.wobble+i*0.9)*scale*0.35;
+    var px=cx-Math.cos(dir)*i*scale*0.9+Math.cos(dir+Math.PI/2)*off;
+    var py=cy-Math.sin(dir)*i*scale*0.9+Math.sin(dir+Math.PI/2)*off;
+    pts.push({x:px,y:py,r:scale*(0.62-f*0.42)});
+  }
+  // tail
+  var tl=pts[pts.length-1];
+  var tx=tl.x-Math.cos(dir)*scale*G.tail, ty=tl.y-Math.sin(dir)*scale*G.tail;
+  // legs
+  ctx.strokeStyle='hsla('+G.hue2+',70%,60%,0.85)';
+  ctx.lineWidth=Math.max(2,scale*0.16);
+  ctx.lineCap='round';
+  for(var L=0;L<G.legs;L++){
+    var idx=Math.min(pts.length-1,1+L%Math.max(1,pts.length-1));
+    var p=pts[idx];
+    var side=(L%2===0?1:-1);
+    var swing=Math.sin(t*3.2+L*1.3)*scale*0.28;
+    var kx=p.x+Math.cos(dir+Math.PI/2)*side*scale*G.legsLen+swing*0.5;
+    var ky=p.y+Math.sin(dir+Math.PI/2)*side*scale*G.legsLen*0.7+scale*0.4;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(kx,ky-scale*0.1,kx+swing,ky+scale*0.25);ctx.stroke();
+  }
+  // body glow
+  ctx.save();
+  ctx.shadowColor='hsla('+G.hue+',80%,60%,'+G.glow+')';
+  ctx.shadowBlur=scale*0.9;
+  // tail
+  ctx.strokeStyle='hsla('+G.hue+',70%,52%,0.9)';
+  ctx.lineWidth=Math.max(2,scale*0.28);
+  ctx.beginPath();ctx.moveTo(tl.x,tl.y);ctx.quadraticCurveTo((tl.x+tx)/2,(tl.y+ty)/2-scale*0.2,tx,ty);ctx.stroke();
+  // body segments
+  for(var i2=pts.length-1;i2>=0;i2--){
+    var p2=pts[i2];
+    var f2=i2/(pts.length-1||1);
+    ctx.fillStyle='hsla('+((G.hue+f2*60)%360)+',68%,'+(58-f2*10)+'%,1)';
+    ctx.beginPath();ctx.arc(p2.x,p2.y,p2.r,0,7);ctx.fill();
+  }
+  ctx.restore();
+  // spots
+  ctx.fillStyle='hsla('+G.hue2+',85%,70%,0.55)';
+  for(var s=0;s<G.spots;s++){
+    var sp=pts[(s*2)%pts.length];
+    var ang=s*1.7;
+    ctx.beginPath();ctx.arc(sp.x+Math.cos(ang)*sp.r*0.45,sp.y+Math.sin(ang)*sp.r*0.45,sp.r*0.16,0,7);ctx.fill();
+  }
+  // horns
+  var head=pts[0];
+  for(var h=0;h<G.horns;h++){
+    var ha=-0.6+h*0.5;
+    var hx=head.x+Math.cos(dir+ha)*head.r*1.1, hy=head.y+Math.sin(dir+ha)*head.r*1.1;
+    ctx.strokeStyle='hsla('+G.hue2+',80%,72%,0.9)';
+    ctx.lineWidth=Math.max(2,scale*0.1);
+    ctx.beginPath();ctx.moveTo(head.x,head.y);ctx.lineTo(hx+Math.cos(dir+ha)*scale*0.3,hy+Math.sin(dir+ha)*scale*0.3);ctx.stroke();
+  }
+  // eyes
+  var blinking=(Math.sin(t*0.9)>0.985);
+  for(var e=0;e<G.eyes;e++){
+    var ea=dir-0.5+e*(1.0/Math.max(1,G.eyes-1||1));
+    var ex=head.x+Math.cos(ea)*head.r*0.45, ey=head.y+Math.sin(ea)*head.r*0.45;
+    ctx.fillStyle='#f4fbff';
+    ctx.beginPath();ctx.ellipse(ex,ey,head.r*0.24,head.r*(blinking?0.05:0.24),0,0,7);ctx.fill();
+    if(!blinking){
+      var pa=Math.atan2(pointer.y-ey,pointer.x-ex);
+      ctx.fillStyle='#0b0b12';
+      ctx.beginPath();ctx.arc(ex+Math.cos(pa)*head.r*0.09,ey+Math.sin(pa)*head.r*0.09,head.r*0.11,0,7);ctx.fill();
+    }
+  }
+}
+
+/* ---------- loop ---------- */
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.04,(now-last)/1000);last=now;
+  t+=dt;
+  if(G){
+    var a=t*G.speed;
+    var tx=W/2+Math.sin(a*0.7)*W*0.24*G.wander+Math.sin(a*1.7)*W*0.05;
+    var ty=H/2+Math.sin(a*1.1)*H*0.16*G.wander+Math.cos(a*2.1)*H*0.04;
+    var dx=tx-pos.x,dy=ty-pos.y;
+    pos.vx=dx*0.9+Math.cos(a)*0.4;pos.vy=dy*0.9+Math.sin(a)*0.4;
+    pos.x+=pos.vx*dt*1.6;pos.y+=pos.vy*dt*1.6;
+    pos.x=Math.max(W*0.15,Math.min(W*0.85,pos.x));
+    pos.y=Math.max(H*0.25,Math.min(H*0.8,pos.y));
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- ui ---------- */
+$('gen').onclick=function(){
+  var v=($('nm').value||'').trim()||'ميمو';
+  setCreature(v);
+  sfx('confirm');
+};
+$('nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('gen').onclick()});
+$('rand').onclick=function(){
+  var pool=['نور','زيزو','فهد','ميرا','كوين','دينو','رامي','سلمى','بطة','صقر','لولو','حمو','نيمو','توتو'];
+  var v=pool[Math.floor(Math.random()*pool.length)]+Math.floor(Math.random()*99);
+  setCreature(v);
+  sfx('pop');
+};
+$('cp').onclick=function(){
+  var url=location.origin+location.pathname+'?dna='+encodeURIComponent(name||'ميمو');
+  var done=function(){
+    var s=$('share');s.textContent='اتنسخ اللينك ✅';s.classList.add('on');
+    setTimeout(function(){s.classList.remove('on')},1800);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('انسخ اللينك:',url)})}
+  else prompt('انسخ اللينك:',url);
+  sfx('success');
+};
+cv.addEventListener('pointermove',function(e){
+  var r=cv.getBoundingClientRect();
+  pointer.x=(e.clientX-r.left)*(cv.width/r.width);
+  pointer.y=(e.clientY-r.top)*(cv.height/r.height);
+});
+cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect();
+  pointer.x=(e.clientX-r.left)*(cv.width/r.width);
+  pointer.y=(e.clientY-r.top)*(cv.height/r.height);
+  sfx('tap');
+});
+
+var q=new URLSearchParams(location.search);
+var startName=q.get('dna')||'ميمو';
+setCreature(startName,q.has('dna'));
+window.MimoDNA={genes:function(){return G},set:function(n){setCreature(n)},state:function(){return {name:name,age:G.age,segs:G.segs,hue:G.hue}}};
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
