@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Platformer | منصات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4ade80;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0b2a1c,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.gwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:40px}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#0b0b12;touch-action:none}
+.hud{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 4px 10px;font-size:.8rem;color:#cfd3d7}
+.hud b{color:var(--ac)}
+.pad{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.pad button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:12px;width:64px;height:52px;font-size:1.2rem;cursor:pointer;font-family:inherit;user-select:none}
+.pad button:active{background:var(--ac)}
+.hint{font-size:.72rem;color:var(--mut);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Platformer</div></div></div>
+<div class="wrap">
+<h1>Mimo Platformer</h1>
+<p class="sub">لعبة منصات كاملة: تلات مستويات، قفز وجاذبية وصدامات حقيقية، عملات وأعداء متحركين وكاميرا بتتبعك، وأزرار لمس للموبايل.</p>
+
+<div class="gwrap">
+<div class="hud"><div>المستوى: <b id="lvl">1</b></div><div>العملات: <b id="coins">0</b></div><div>الأرواح: <b id="lives">3</b></div><div>النقاط: <b id="score">0</b></div></div>
+<canvas id="c" width="900" height="480"></canvas>
+<div class="pad"><button id="bl">◀</button><button id="br">▶</button><button id="bj">⤒</button></div>
+<p class="hint">الأسهم أو A/D للحركة، مسافة/سهم فوق للقفز. اجمع العملات واوصل للعلم الأخضر، وابعد عن الأعداء الحمراء.</p>
+</div>
+
+</div>
+<script>
+
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const $=function(s){return document.querySelector(s)};
+const W=cv.width,H=cv.height;
+const LEVELS=[
+ {w:2400,plats:[[0,440,900,40],[980,440,520,40],[1600,440,800,40],[420,360,180,18],[1120,340,200,18],[1760,350,220,18],[700,250,160,18],[1300,240,140,18]],
+  coins:[[470,310],[520,310],[1150,290],[1200,290],[1810,300],[740,200],[1330,190],[200,380],[1000,380],[2100,380]],
+  foes:[[600,410,220],[1650,410,260],[1900,410,200]], goal:[2300,380]},
+ {w:2600,plats:[[0,440,700,40],[820,400,420,40],[1340,440,400,40],[1840,380,760,40],[300,320,200,18],[900,280,180,18],[1500,300,180,18],[2000,260,200,18],[2350,180,200,18]],
+  coins:[[350,270],[950,230],[1550,250],[2050,210],[2400,130],[100,390],[900,350],[1500,390],[1900,330],[2200,330]],
+  foes:[[400,410,240],[1500,410,200],[2000,350,300],[900,370,180]], goal:[2500,320]},
+ {w:2800,plats:[[0,440,600,40],[720,400,300,40],[1140,360,300,40],[1560,320,300,40],[1980,280,320,40],[2400,240,400,40],[200,300,180,18],[600,240,160,18],[1100,190,160,18],[1600,150,160,18]],
+  coins:[[250,250],[650,190],[1150,140],[1650,100],[2450,190],[100,390],[800,350],[1200,310],[1620,270],[2050,230]],
+  foes:[[900,370,220],[1600,290,240],[2100,250,260],[1300,330,180]], goal:[2700,180]}
+];
+let lv=0,score=0,coinsGot=0,lives=3,cam=0;
+const P={x:60,y:300,w:26,h:34,vx:0,vy:0,on:false};
+let coins=[],foes=[],parts=[];
+const keys={};
+addEventListener('keydown',function(e){keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code)>-1)e.preventDefault()});
+addEventListener('keyup',function(e){keys[e.code]=false});
+function loadLv(n){
+  lv=n;const L=LEVELS[n];
+  P.x=60;P.y=300;P.vx=0;P.vy=0;
+  coins=L.coins.map(function(c){return {x:c[0],y:c[1],got:false,t:Math.random()*6}});
+  foes=L.foes.map(function(f){return {x:f[0],y:f[1],x0:f[0],r:f[2],dir:1}});
+  parts=[];
+  $('#lvl').textContent=n+1;
+  $('#coins').textContent=coinsGot;
+  $('#lives').textContent=lives;
+  $('#score').textContent=score;
+}
+function reset(){P.x=60;P.y=300;P.vx=0;P.vy=0}
+function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function update(){
+  const L=LEVELS[lv];
+  const acc=(keys.ArrowRight||keys.KeyD||keys.touchR)?1:0, left=(keys.ArrowLeft||keys.KeyA||keys.touchL)?1:0;
+  P.vx=(acc-left)*4.4;
+  if((keys.Space||keys.ArrowUp||keys.KeyW||keys.touchJ)&&P.on){P.vy=-11.4;P.on=false}
+  P.vy+=0.62;
+  P.x+=P.vx;P.y+=P.vy;
+  if(P.x<0)P.x=0;
+  if(P.x+P.w>L.w)P.x=L.w-P.w;
+  P.on=false;
+  L.plats.forEach(function(pl){
+    const p={x:pl[0],y:pl[1],w:pl[2],h:pl[3]};
+    if(hit(P,p)){
+      if(P.vy>=0&&P.y+P.h-P.vy<=p.y+2){P.y=p.y-P.h;P.vy=0;P.on=true}
+      else if(P.vy<0){P.y=p.y+p.h;P.vy=0}
+    }
+  });
+  if(P.y>H+200){lives--;if(lives<=0){gameOver();return}reset();$('#lives').textContent=lives}
+  coins.forEach(function(c){
+    c.t+=0.08;
+    if(!c.got&&Math.abs((P.x+P.w/2)-c.x)<26&&Math.abs((P.y+P.h/2)-c.y)<28){
+      c.got=true;coinsGot++;score+=10;$('#coins').textContent=coinsGot;$('#score').textContent=score;
+      for(let i=0;i<8;i++)parts.push({x:c.x,y:c.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:24,c:'#ffd93d'});
+    }
+  });
+  foes.forEach(function(f){
+    f.x+=f.dir*1.6;
+    if(f.x>f.x0+f.r||f.x<f.x0-f.r)f.dir*=-1;
+    const box={x:f.x,y:f.y,w:26,h:26};
+    if(hit(P,box)){
+      lives--;if(lives<=0){gameOver();return}
+      reset();$('#lives').textContent=lives;
+    }
+  });
+  parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.18;p.l--});
+  parts=parts.filter(function(p){return p.l>0});
+  const goal={x:L.goal[0],y:L.goal[1],w:30,h:60};
+  if(hit(P,goal)){
+    score+=100;
+    if(lv<LEVELS.length-1){loadLv(lv+1)}else{win()}
+  }
+  cam=Math.max(0,Math.min(L.w-W,P.x-W*0.35));
+}
+let over=false,won=false;
+function gameOver(){over=true}
+function win(){won=true}
+function draw(){
+  const L=LEVELS[lv];
+  g.clearRect(0,0,W,H);
+  const sky=g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#101a2e');sky.addColorStop(1,'#0b0b12');
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  g.save();g.translate(-cam,0);
+  for(let i=0;i<40;i++){
+    const sx=(i*173)%L.w;
+    g.fillStyle='rgba(255,255,255,.18)';
+    g.fillRect(sx,(i*97)%260,2,2);
+  }
+  L.plats.forEach(function(pl){
+    g.fillStyle='#1d2740';g.fillRect(pl[0],pl[1],pl[2],pl[3]);
+    g.fillStyle='#4f8cff';g.fillRect(pl[0],pl[1],pl[2],4);
+  });
+  coins.forEach(function(c){
+    if(c.got)return;
+    const s=Math.abs(Math.sin(c.t))*3+7;
+    g.fillStyle='#ffd93d';g.beginPath();g.ellipse(c.x,c.y,6,s,0,0,Math.PI*2);g.fill();
+    g.fillStyle='#b8860b';g.beginPath();g.ellipse(c.x,c.y,3,s*0.55,0,0,Math.PI*2);g.fill();
+  });
+  foes.forEach(function(f){
+    g.fillStyle='#ff4757';g.fillRect(f.x,f.y,26,26);
+    g.fillStyle='#fff';g.fillRect(f.x+5,f.y+7,5,5);g.fillRect(f.x+16,f.y+7,5,5);
+    g.fillStyle='#000';g.fillRect(f.x+7,f.y+9,2,2);g.fillRect(f.x+18,f.y+9,2,2);
+  });
+  const gl=L.goal;
+  g.fillStyle='#4ade80';g.fillRect(gl[0],gl[1],4,60);
+  g.fillStyle='#4ade80';g.beginPath();g.moveTo(gl[0]+4,gl[1]);g.lineTo(gl[0]+40,gl[1]+12);g.lineTo(gl[0]+4,gl[1]+24);g.fill();
+  g.fillStyle='#4f8cff';g.fillRect(P.x,P.y,P.w,P.h);
+  g.fillStyle='#fff';g.fillRect(P.x+5,P.y+8,5,5);g.fillRect(P.x+16,P.y+8,5,5);
+  parts.forEach(function(p){g.globalAlpha=p.l/24;g.fillStyle=p.c;g.fillRect(p.x,p.y,3,3);g.globalAlpha=1});
+  g.restore();
+  g.fillStyle='#fff';g.font='bold 14px Cairo,sans-serif';g.textAlign='left';
+  g.fillText('النقاط: '+score,14,24);
+  if(over||won){
+    g.fillStyle='rgba(0,0,0,.72)';g.fillRect(0,0,W,H);
+    g.fillStyle='#fff';g.font='bold 30px Cairo,sans-serif';g.textAlign='center';
+    g.fillText(won?'كسبت! كل المستويات خلصت 🎉':'خسرت 😅',W/2,H/2-20);
+    g.font='16px Cairo,sans-serif';g.fillStyle='#a4b0be';
+    g.fillText('نقاطك: '+score,W/2,H/2+20);
+    g.fillText('اضغط على الكانفس للعب تاني',W/2,H/2+52);
+  }
+}
+cv.addEventListener('click',function(){
+  if(over||won){over=false;won=false;score=0;coinsGot=0;lives=3;loadLv(0)}
+});
+function loop(){if(!over&&!won)update();draw();requestAnimationFrame(loop)}
+function press(id,key){const b=$(id);
+  b.addEventListener('pointerdown',function(e){e.preventDefault();keys[key]=true});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){keys[key]=false})});
+}
+press('#bl','touchL');press('#br','touchR');press('#bj','touchJ');
+loadLv(0);loop();
+window.MimoPlatformer={player:P,level:function(){return lv},score:function(){return score},load:loadLv};
+
+</script>
+</body>
+</html>
