@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Code | محرر كود مباشر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22c55e;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0d2318,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+input.tx,textarea.tx,select.tx{background:#0f0f15;border:1px solid var(--line);color:#fff;font-family:inherit;font-size:.82rem;padding:9px 11px;border-radius:9px;width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mimo-sfx-t{bottom:14px!important;left:14px!important;right:auto!important;z-index:60!important}
+@media(max-width:700px){.wrap{padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="logo">💻 Mimo Code</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a></div></header>
+<div class="wrap">
+
+<style>
+.ide{display:grid;grid-template-columns:200px 1fr;gap:10px;height:min(76vh,640px)}
+@media(max-width:760px){.ide{grid-template-columns:1fr;height:auto}.files{max-height:150px}}
+.files{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;padding:8px}
+.fi{display:flex;justify-content:space-between;align-items:center;padding:8px 9px;border-radius:9px;font-size:.76rem;cursor:pointer}
+.fi:hover{background:#1c1c25}
+.fi.on{background:#1d2740;color:#cfe1ff}
+.fi .x{opacity:.5;font-size:.7rem}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;gap:7px;padding:9px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+textarea{flex:1;min-height:180px;background:#0c0c12;border:0;color:#dbe4ee;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;padding:11px;resize:none;direction:ltr;text-align:left;outline:0}
+iframe{flex:1;min-height:180px;border:0;border-top:1px solid var(--line);background:#fff}
+.split{display:flex;flex-direction:column;flex:1;min-height:0}
+</style>
+<h1>محرر الكود</h1>
+<p class="sub">اكتب HTML/CSS/JS وشوف النتيجة فوراً. الملفات بتتحفظ على جهازك وتنزّلها وقت ما تحب.</p>
+<div class="ide">
+  <div class="files" id="files"></div>
+  <div class="pane">
+    <div class="bar">
+      <input class="tx" id="fname" style="flex:1;min-width:120px" placeholder="اسم الملف">
+      <button class="btn" id="run">▶ شغّل</button>
+      <button class="btn g" id="save">حفظ</button>
+      <button class="btn g" id="dl">تنزيل</button>
+      <button class="btn g" id="newf">+ ملف</button>
+    </div>
+    <div class="split">
+      <textarea id="code" spellcheck="false"></textarea>
+      <iframe id="prev" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+
+var LS='mimo_code_files';
+var files={};
+try{files=JSON.parse(localStorage.getItem(LS)||'null')||{}}catch(e){files={}}
+if(!Object.keys(files).length){
+  files['index.html']='<!doctype html>\n<html lang="ar" dir="rtl">\n<head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head>\n<body>\n  <h1>أهلاً من Mimo Code</h1>\n  <p>عدّل الكود وشوف النتيجة على طول.</p>\n  <button onclick="document.body.style.background=\'#ffe08a\'">غيّر الخلفية</button>\n</body>\n</html>';
+  files['style.css']='body{font-family:sans-serif;padding:20px}';
+  files['app.js']='console.log("hello from Mimo Code");';
+  saveLS();
+}
+var cur='index.html';
+function saveLS(){try{localStorage.setItem(LS,JSON.stringify(files))}catch(e){alert('الذاكرة اتملت')}}
+function sfx(n){try{if(window.MimoSFX)window.MimoSFX.play(n)}catch(e){}}
+function renderFiles(){
+  var box=document.getElementById('files');box.innerHTML='';
+  Object.keys(files).forEach(function(n){
+    var d=document.createElement('div');
+    d.className='fi'+(n===cur?' on':'');
+    var nm=document.createElement('span');nm.textContent=n;
+    var x=document.createElement('span');x.className='x';x.textContent='x';
+    x.onclick=function(e){
+      e.stopPropagation();
+      if(Object.keys(files).length<2){alert('سيب ملف واحد على الأقل');return}
+      delete files[n];if(cur===n)cur=Object.keys(files)[0];
+      saveLS();renderFiles();openFile(cur);sfx('error');
+    };
+    d.appendChild(nm);d.appendChild(x);
+    d.onclick=function(){cur=n;renderFiles();openFile(n);sfx('tap')};
+    box.appendChild(d);
+  });
+}
+function openFile(n){
+  document.getElementById('fname').value=n;
+  document.getElementById('code').value=files[n]||'';
+  run();
+}
+function build(){
+  var html=files['index.html']||'<h1>لا يوجد index.html</h1>';
+  var css=files['style.css']||'';
+  var js=files['app.js']||'';
+  html=html.replace(/<link[^>]*style\.css[^>]*>/gi,'<style>'+css+'</style>');
+  if(!/<style>/.test(html)&&css)html=html.replace('</head>','<style>'+css+'</style></head>');
+  if(js)html=html.replace('</body>','<script>'+js+'</'+'script></body>');
+  return html;
+}
+function run(){document.getElementById('prev').srcdoc=build()}
+document.getElementById('run').onclick=function(){run();sfx('tap')};
+document.getElementById('save').onclick=function(){
+  var n=document.getElementById('fname').value.trim()||cur;
+  files[n]=document.getElementById('code').value;
+  if(n!==cur){delete files[cur];cur=n}
+  saveLS();renderFiles();sfx('success');
+};
+document.getElementById('dl').onclick=function(){
+  var blob=new Blob([document.getElementById('code').value],{type:'text/plain'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=document.getElementById('fname').value||cur;
+  a.click();sfx('tap');
+};
+document.getElementById('newf').onclick=function(){
+  var n=prompt('اسم الملف (مثال: page.html)');if(!n)return;
+  files[n]='';cur=n;saveLS();renderFiles();openFile(n);sfx('confirm');
+};
+document.getElementById('code').addEventListener('keydown',function(e){
+  if(e.key==='Tab'){e.preventDefault();var s=this.selectionStart;this.value=this.value.slice(0,s)+'  '+this.value.slice(this.selectionEnd);this.selectionStart=this.selectionEnd=s+2}
+});
+renderFiles();openFile(cur);
+window.MimoCode={files:function(){return files},run:run,current:function(){return cur}};
+
+</script>
+</body>
+</html>
