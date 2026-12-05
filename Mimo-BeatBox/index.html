@@ -1,0 +1,130 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo BeatBox | بيت بوكس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff4757;--ac2:#e11d2e;--bg:#0b0b0d;--card:#151518;--line:#26262b;--mut:#9aa0a6}
+body{background:radial-gradient(circle at 20% 0%,#1c0a0e,#0b0b0d 55%);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:#0b0b0dcc;border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;color:var(--ac)}
+.back{color:#cfd3d7;text-decoration:none;font-size:.85rem;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.2s}
+.back:hover{border-color:var(--ac);color:#fff}
+main{padding-bottom:40px}
+h1{font-size:clamp(1.25rem,5vw,1.9rem);margin:18px 0 4px}
+.sub{color:var(--mut);font-size:.88rem;margin-bottom:14px;line-height:1.7}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px #0006}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:#08080a;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:700;cursor:pointer;transition:.2s;font-size:.88rem;white-space:nowrap}
+.btn:hover{background:#ff5f6d}
+.btn.ghost{background:#1d1d22;border:1px solid var(--line);color:#e9e9e9}
+.btn:active{transform:scale(.96)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--mut)}
+input[type=range]{accent-color:var(--ac);width:120px}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.chip.on{border-color:#fff;transform:scale(1.1)}
+.msg{font-size:.82rem;color:#ffb4bb;min-height:18px;margin-top:6px}
+.foot{text-align:center;color:#5b5f66;font-size:.75rem;padding:18px 0}
+
+.grid{display:grid;grid-template-columns:64px repeat(8,1fr);gap:6px;margin-top:10px}
+.lbl{display:flex;align-items:center;justify-content:center;font-size:.78rem;color:#cfd3d7;background:#151518;border:1px solid var(--line);border-radius:10px;padding:6px 2px}
+.st{aspect-ratio:1/1;border-radius:10px;background:#1b1b20;border:1px solid #2a2a33;cursor:pointer;transition:transform .08s,background .12s,border-color .12s}
+.st.on{background:linear-gradient(160deg,#ff4757,#b31f2c);border-color:#ff8f98;box-shadow:0 0 14px #ff475755}
+.st.cur{outline:2px solid #ffd166}
+.st:active{transform:scale(.92)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;font-size:.85rem;color:var(--mut)}
+.bpm{font-weight:900;color:#fff;font-size:1rem}
+@media(max-width:520px){.grid{grid-template-columns:38px repeat(8,1fr);gap:4px}.lbl{font-size:.58rem;padding:4px 1px;min-width:0}.st{min-width:0}}
+.st,.lbl{min-width:0}
+</style></head><body>
+<div class="nav"><div class="wrap"><div class="logo">🥁 Mimo BeatBox</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
+<main class="wrap">
+<h1>بيت بوكس 🥁</h1>
+<p class="sub">اضغط المربعات تعمل لوب درمز، وسمعه بيتكرر. تقدر تصدّره ملف WAV وتاخده معاك.</p>
+<div class="panel">
+<div class="grid" id="grid"></div>
+<div class="row">
+<span>السرعة <b class="bpm" id="bpmv">110</b> BPM</span>
+<input type="range" id="bpm" min="70" max="170" value="110">
+</div>
+</div>
+<div class="tools">
+<button class="btn" id="play">▶️ شغّل</button>
+<button class="btn ghost" id="clr">🧹 امسح</button>
+<button class="btn ghost" id="wav">💾 نزّل WAV</button>
+</div>
+<div class="msg" id="msg"></div>
+<div class="foot">Mimo BeatBox · كل الأصوات مولّدة من المتصفح</div>
+</main>
+<script>
+const TRACKS=[['kick','كيك'],['snare','سنير'],['hat','هاي'],['clap','كلاب']];
+const STEPS=8;
+let pat=TRACKS.map(()=>new Array(STEPS).fill(0));
+let playing=false,step=0,nextT=0,timer=0,AC=null;
+const $=id=>document.getElementById(id);
+const soundOn=()=>{try{return localStorage.getItem('mimo_sfx')!=='0'}catch(e){return true}};
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC}
+function noiseBuf(a,dur){const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function hit(a,kind,t,dest){
+ const out=dest||a.destination;
+ if(kind==='kick'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3)}
+ else if(kind==='snare'){const s=a.createBufferSource();s.buffer=noiseBuf(a,.2);const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1400;const g=a.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.18)}
+ else if(kind==='hat'){const s=a.createBufferSource();s.buffer=noiseBuf(a,.06);const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=a.createGain();g.gain.setValueAtTime(.28,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.06)}
+ else {const s=a.createBufferSource();s.buffer=noiseBuf(a,.18);const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;const g=a.createGain();g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.16)}
+}
+function build(){
+ const g=$('grid');g.innerHTML='';
+ TRACKS.forEach((t,ri)=>{
+  const l=document.createElement('div');l.className='lbl';l.textContent=t[1];g.appendChild(l);
+  for(let s=0;s<STEPS;s++){
+   const c=document.createElement('div');c.className='st';c.dataset.r=ri;c.dataset.s=s;
+   if(pat[ri][s])c.classList.add('on');
+   c.onclick=()=>{pat[ri][s]=pat[ri][s]?0:1;c.classList.toggle('on');if(window.MimoSFX)window.MimoSFX.play('tap');if(pat[ri][s])hit(ac(),t[0],ac().currentTime+.01)};
+   g.appendChild(c);
+  }
+ });
+}
+function schedule(){
+ const a=ac(),bpm=+$('bpm').value,stepDur=60/bpm/2;
+ while(nextT<a.currentTime+.1){
+  const t=nextT;
+  TRACKS.forEach((tr,ri)=>{if(pat[ri][step])hit(a,tr[0],t)});
+  const cur=step;
+  setTimeout(()=>{document.querySelectorAll('.st.cur').forEach(e=>e.classList.remove('cur'));
+   document.querySelectorAll('.st[data-s="'+cur+'"]').forEach(e=>e.classList.add('cur'))},Math.max(0,(t-a.currentTime)*1000));
+  step=(step+1)%STEPS;
+  nextT+=stepDur;
+ }
+}
+function start(){
+ if(playing)return;
+ if(!soundOn()){$('msg').textContent='الصوت مكتوم — دوس على 🔊 تحت.'}
+ const a=ac();playing=true;step=0;nextT=a.currentTime+.05;
+ timer=setInterval(schedule,25);
+}
+function stop(){playing=false;clearInterval(timer);document.querySelectorAll('.st.cur').forEach(e=>e.classList.remove('cur'))}
+$('play').onclick=()=>{playing?stop():start();$('play').textContent=playing?'⏸️ وقف':'▶️ شغّل'};
+$('clr').onclick=()=>{pat=TRACKS.map(()=>new Array(STEPS).fill(0));build();$('msg').textContent='اتمسح'};
+$('bpm').oninput=()=>{$('bpmv').textContent=$('bpm').value};
+$('wav').onclick=async()=>{
+ try{
+  const bpm=+$('bpm').value,stepDur=60/bpm/2,total=stepDur*STEPS*2+0.6;
+  const off=new OfflineAudioContext(1,Math.ceil(44100*total),44100);
+  for(let rep=0;rep<2;rep++)for(let s=0;s<STEPS;s++){
+   const t=0.05+(rep*STEPS+s)*stepDur;
+   TRACKS.forEach((tr,ri)=>{if(pat[ri][s])hit(off,tr[0],t)});
+  }
+  const buf=await off.startRendering();
+  const d=buf.getChannelData(0),n=d.length;
+  const ab=new ArrayBuffer(44+n*2),v=new DataView(ab);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+  let o=44;for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,d[i]));v.setInt16(o,s<0?s*0x8000:s*0x7fff,true);o+=2}
+  const url=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));
+  const a2=document.createElement('a');a2.href=url;a2.download='mimo-beat.wav';a2.click();
+  $('msg').textContent='الملف نزل ✅';
+ }catch(e){$('msg').textContent='التصدير مش شغال في المتصفح ده'}
+};
+build();
+</script></body></html>
