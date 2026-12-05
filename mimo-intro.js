@@ -64,6 +64,7 @@ ready(function(){
  d.addEventListener('submit',function(){S.confirm()},true);
  var skip=/Mimo-World/i.test(location.pathname);
  var b=d.createElement('button');b.className='mimo-sfx-t';b.setAttribute('aria-label','الصوت');b.type='button';
+ b.setAttribute('style','position:fixed!important;bottom:10px!important;left:10px!important;top:auto!important;right:auto!important;z-index:2147483000!important;width:38px;height:38px;box-sizing:border-box;border-radius:50%;border:1px solid #ffffff44;background:#000a;color:#fff;font-size:17px;line-height:1;padding:0;margin:0;display:block;opacity:.7');
  function ui(){b.textContent=on?'🔊':'🔇';b.title=on?'كتم المؤثرات':'تشغيل المؤثرات'}ui();
  b.addEventListener('click',function(e){e.stopPropagation();on=!on;try{localStorage.setItem('mimo_sfx',on?'1':'0')}catch(x){}ui();if(on){ctx();S.pop()}});
  if(!skip)d.body.appendChild(b);
