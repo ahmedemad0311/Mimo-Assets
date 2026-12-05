@@ -1,0 +1,95 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo Memory | لعبة الذاكرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff4757;--ac2:#e11d2e;--bg:#0b0b0d;--card:#151518;--line:#26262b;--mut:#9aa0a6}
+body{background:radial-gradient(circle at 20% 0%,#1c0a0e,#0b0b0d 55%);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:#0b0b0dcc;border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;color:var(--ac)}
+.back{color:#cfd3d7;text-decoration:none;font-size:.85rem;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.2s}
+.back:hover{border-color:var(--ac);color:#fff}
+main{padding-bottom:40px}
+h1{font-size:clamp(1.25rem,5vw,1.9rem);margin:18px 0 4px}
+.sub{color:var(--mut);font-size:.88rem;margin-bottom:14px;line-height:1.7}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px #0006}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:#08080a;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:700;cursor:pointer;transition:.2s;font-size:.88rem;white-space:nowrap}
+.btn:hover{background:#ff5f6d}
+.btn.ghost{background:#1d1d22;border:1px solid var(--line);color:#e9e9e9}
+.btn:active{transform:scale(.96)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--mut)}
+input[type=range]{accent-color:var(--ac);width:120px}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.chip.on{border-color:#fff;transform:scale(1.1)}
+.msg{font-size:.82rem;color:#ffb4bb;min-height:18px;margin-top:6px}
+.foot{text-align:center;color:#5b5f66;font-size:.75rem;padding:18px 0}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:min(94vw,460px);margin:0 auto}
+.card{aspect-ratio:1/1;perspective:700px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:14px;backface-visibility:hidden;font-size:clamp(1.4rem,7vw,2.2rem)}
+.back{background:linear-gradient(150deg,#241a2c,#151018);border:1px solid #33333c;color:#5b5f66}
+.front{background:linear-gradient(150deg,#2a1016,#3a1218);border:1px solid var(--ac);transform:rotateY(180deg)}
+.card.done .front{background:linear-gradient(150deg,#12351f,#0d2417);border-color:#22c55e}
+.hud{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);max-width:min(94vw,460px);margin:0 auto 10px}
+.win{text-align:center;padding:16px;font-weight:800;color:#ffd166}
+</style></head><body>
+<div class="nav"><div class="wrap"><div class="logo">🃏 Mimo Memory</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
+<main class="wrap">
+<h1>لعبة الذاكرة 🃏</h1>
+<p class="sub">اقلِب الكروت ولاقي كل شكل مع شكله التاني. كل ما تخلص بأقل حركات، تبقى أحسن.</p>
+<div class="hud"><span>الحركات: <b id="mv">0</b></span><span>الوقت: <b id="tm">0.0s</b></span><span>أحسن: <b id="bs">—</b></span></div>
+<div class="panel" style="padding:12px"><div class="grid4" id="grid"></div><div class="win" id="win"></div></div>
+<div class="tools"><button class="btn" id="new">🔄 لعبة جديدة</button></div>
+<div class="foot">Mimo Memory · ٨ أزواج</div>
+</main>
+<script>
+const ICONS=['🍕','🚀','🎧','🌙','🔥','🐙','⚽','🎸'];
+let deck=[],open=[],moves=0,matched=0,lock=false,t0=0,timerId=0,best=null;
+const $=id=>document.getElementById(id);
+try{best=parseInt(localStorage.getItem('mimo_mem_best')||'0',10)||null}catch(e){}
+if(best)$('bs').textContent=best+' حركة';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+ deck=shuffle(ICONS.concat(ICONS).map((ic,i)=>({ic,id:i})));
+ open=[];moves=0;matched=0;lock=false;$('mv').textContent='0';$('win').textContent='';
+ const g=$('grid');g.innerHTML='';
+ deck.forEach((c,i)=>{
+  const el=document.createElement('div');el.className='card';el.dataset.i=i;
+  el.innerHTML='<div class="inner"><div class="face back">?</div><div class="face front">'+c.ic+'</div></div>';
+  el.onclick=()=>flip(el,i);
+  g.appendChild(el);
+ });
+ clearInterval(timerId);t0=performance.now();
+ timerId=setInterval(()=>{$('tm').textContent=((performance.now()-t0)/1000).toFixed(1)+'s'},100);
+}
+function flip(el,i){
+ if(lock||el.classList.contains('flip')||el.classList.contains('done'))return;
+ el.classList.add('flip');open.push({el,i});
+ if(window.MimoSFX)window.MimoSFX.play('tap');
+ if(open.length===2){
+  moves++;$('mv').textContent=moves;
+  const [a,b]=open;
+  if(deck[a.i].ic===deck[b.i].ic){
+   a.el.classList.add('done');b.el.classList.add('done');open=[];matched++;
+   if(window.MimoSFX)window.MimoSFX.play('success');
+   if(matched===ICONS.length){
+    clearInterval(timerId);
+    const secs=((performance.now()-t0)/1000).toFixed(1);
+    $('win').textContent='خلصت في '+moves+' حركة و '+secs+' ثانية 🎉';
+    if(window.MimoSFX)window.MimoSFX.play('coin');
+    if(best===null||moves<best){best=moves;try{localStorage.setItem('mimo_mem_best',best)}catch(e){}$('bs').textContent=best+' حركة'}
+   }
+  } else {
+   lock=true;
+   setTimeout(()=>{a.el.classList.remove('flip');b.el.classList.remove('flip');open=[];lock=false;if(window.MimoSFX)window.MimoSFX.play('error')},760);
+  }
+ }
+}
+$('new').onclick=build;
+build();
+</script></body></html>
