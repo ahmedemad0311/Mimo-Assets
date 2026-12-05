@@ -1,0 +1,132 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo Maze3D | متاهة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff4757;--ac2:#e11d2e;--bg:#0b0b0d;--card:#151518;--line:#26262b;--mut:#9aa0a6}
+body{background:radial-gradient(circle at 20% 0%,#1c0a0e,#0b0b0d 55%);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:#0b0b0dcc;border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;color:var(--ac)}
+.back{color:#cfd3d7;text-decoration:none;font-size:.85rem;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.2s}
+.back:hover{border-color:var(--ac);color:#fff}
+main{padding-bottom:40px}
+h1{font-size:clamp(1.25rem,5vw,1.9rem);margin:18px 0 4px}
+.sub{color:var(--mut);font-size:.88rem;margin-bottom:14px;line-height:1.7}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px #0006}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:#08080a;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:700;cursor:pointer;transition:.2s;font-size:.88rem;white-space:nowrap}
+.btn:hover{background:#ff5f6d}
+.btn.ghost{background:#1d1d22;border:1px solid var(--line);color:#e9e9e9}
+.btn:active{transform:scale(.96)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--mut)}
+input[type=range]{accent-color:var(--ac);width:120px}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.chip.on{border-color:#fff;transform:scale(1.1)}
+.msg{font-size:.82rem;color:#ffb4bb;min-height:18px;margin-top:6px}
+.foot{text-align:center;color:#5b5f66;font-size:.75rem;padding:18px 0}
+
+#cv{aspect-ratio:1/1;background:#06060a;max-height:64vh}
+@media(min-width:760px){#cv{aspect-ratio:4/3;max-height:70vh}}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:8px;justify-content:center;margin-top:12px}
+.pad button{background:#1d1d22;border:1px solid var(--line);border-radius:14px;color:#fff;font-size:1.4rem;cursor:pointer}
+.pad button:active{background:#2a2a33}
+.pad .u{grid-column:2}
+.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.hud{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin:8px 0}
+</style></head><body>
+<div class="nav"><div class="wrap"><div class="logo">🌀 Mimo Maze3D</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
+<main class="wrap">
+<h1>متاهة 3D 🌀</h1>
+<p class="sub">متاهة جديدة كل مرة. اوصل للنجمة المضيئة بأسرع وقت — بالكيبورد أو بالأسهم تحت.</p>
+<div class="hud"><span>المستوى: <b id="lvl">1</b></span><span>الوقت: <b id="tm">0.0s</b></span><span>أحسن وقت: <b id="best">—</b></span></div>
+<div class="panel" style="padding:10px"><canvas id="cv"></canvas></div>
+<div class="pad">
+<button class="u" data-d="u">▲</button>
+<button class="l" data-d="l">◀</button>
+<button class="d" data-d="d">▼</button>
+<button class="r" data-d="r">▶</button>
+</div>
+<div class="tools"><button class="btn ghost" id="new">🔄 متاهة جديدة</button></div>
+<div class="msg" id="msg"></div>
+<div class="foot">Mimo Maze3D · المتاهة بتتولد عشوائي في المتصفح</div>
+</main>
+<script>
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+function fit(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0)}
+let N=9,grid=[],px=1,py=1,goal={x:1,y:1},lvl=1,t0=0,run=false,best=null,win=0;
+const $=id=>document.getElementById(id);
+function gen(n){
+ N=n;grid=[];
+ for(let y=0;y<N;y++){grid.push([]);for(let x=0;x<N;x++)grid[y].push(1)}
+ const st=[[1,1]];grid[1][1]=0;
+ while(st.length){
+  const [x,y]=st[st.length-1];
+  const dirs=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>0&&ny>0&&nx<N-1&&ny<N-1&&grid[ny][nx]===1});
+  if(!dirs.length){st.pop();continue}
+  const [dx,dy]=dirs[Math.floor(Math.random()*dirs.length)];
+  grid[y+dy/2][x+dx/2]=0;grid[y+dy][x+dx]=0;st.push([x+dx,y+dy]);
+ }
+ goal={x:N-2,y:N-2};grid[goal.y][goal.x]=0;
+ px=1;py=1;t0=performance.now();run=true;win=0;
+}
+function move(dx,dy){
+ if(!run)return;
+ const nx=px+dx,ny=py+dy;
+ if(nx<0||ny<0||nx>=N||ny>=N||grid[ny][nx]===1)return;
+ px=nx;py=ny;
+ if(px===goal.x&&py===goal.y){
+  run=false;win=performance.now();
+  const s=(win-t0)/1000;
+  if(best===null||s<best){best=s;$('best').textContent=best.toFixed(1)+'s'}
+  if(window.MimoSFX)window.MimoSFX.play('success');
+  $('msg').textContent='وصلت! 🎉';
+  setTimeout(()=>{lvl++;$('lvl').textContent=lvl;$('msg').textContent='';gen(Math.min(19,7+lvl*2))},700);
+ }
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k==='arrowup'||k==='w'){e.preventDefault();move(0,-1)}
+ if(k==='arrowdown'||k==='s'){e.preventDefault();move(0,1)}
+ if(k==='arrowleft'||k==='a'){e.preventDefault();move(-1,0)}
+ if(k==='arrowright'||k==='d'){e.preventDefault();move(1,0)}
+});
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const d=b.dataset.d;move(d==='u'?0:d==='d'?0:d==='l'?-1:1, d==='u'?-1:d==='d'?1:0)});
+let sx=0,sy=0;
+cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+cv.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)<24)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1,0);else move(0,dy>0?1:-1)});
+$('new').onclick=()=>{gen(Math.min(19,7+lvl*2));$('msg').textContent=''};
+function draw(t){
+ g.clearRect(0,0,W,H);
+ const cell=Math.min(W,H)/N,ox=(W-cell*N)/2,oy=(H-cell*N)/2;
+ g.fillStyle='#06060a';g.fillRect(0,0,W,H);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const vis=Math.hypot(x-px,y-py)<N*0.55;
+  if(!vis)continue;
+  const X=ox+x*cell,Y=oy+y*cell;
+  if(grid[y][x]===1){
+   const h=cell*0.42;
+   g.fillStyle='#241a2c';g.fillRect(X,Y-h,cell*.98,cell*.98+h*.5);
+   g.fillStyle='#3a2b47';g.fillRect(X,Y-h,cell*.98,cell*.3);
+   g.fillStyle='#120c18';g.fillRect(X,Y,cell*.98,cell*.98);
+  } else {
+   g.fillStyle='#0d0d13';g.fillRect(X,Y,cell*.98,cell*.98);
+  }
+ }
+ const gx=ox+goal.x*cell+cell/2,gy=oy+goal.y*cell+cell/2;
+ const pulse=1+Math.sin(t/300)*0.18;
+ const gr=g.createRadialGradient(gx,gy,0,gx,gy,cell*1.6*pulse);
+ gr.addColorStop(0,'rgba(255,209,102,.95)');gr.addColorStop(1,'rgba(255,209,102,0)');
+ g.fillStyle=gr;g.beginPath();g.arc(gx,gy,cell*1.6*pulse,0,7);g.fill();
+ const cx=ox+px*cell+cell/2,cy=oy+py*cell+cell/2;
+ const pg=g.createRadialGradient(cx,cy,0,cx,cy,cell*1.2);
+ pg.addColorStop(0,'rgba(255,71,87,.95)');pg.addColorStop(1,'rgba(255,71,87,0)');
+ g.fillStyle=pg;g.beginPath();g.arc(cx,cy,cell*1.2,0,7);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,cell*0.22,0,7);g.fill();
+ if(run)$('tm').textContent=((t-t0)/1000).toFixed(1)+'s';
+ requestAnimationFrame(draw);
+}
+new ResizeObserver(fit).observe(cv);fit();gen(9);requestAnimationFrame(draw);
+</script></body></html>
