@@ -1,0 +1,133 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo TypeRacer | سباق الكلمات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff4757;--ac2:#e11d2e;--bg:#0b0b0d;--card:#151518;--line:#26262b;--mut:#9aa0a6}
+body{background:radial-gradient(circle at 20% 0%,#1c0a0e,#0b0b0d 55%);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:#0b0b0dcc;border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;color:var(--ac)}
+.back{color:#cfd3d7;text-decoration:none;font-size:.85rem;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.2s}
+.back:hover{border-color:var(--ac);color:#fff}
+main{padding-bottom:40px}
+h1{font-size:clamp(1.25rem,5vw,1.9rem);margin:18px 0 4px}
+.sub{color:var(--mut);font-size:.88rem;margin-bottom:14px;line-height:1.7}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px #0006}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:#08080a;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:700;cursor:pointer;transition:.2s;font-size:.88rem;white-space:nowrap}
+.btn:hover{background:#ff5f6d}
+.btn.ghost{background:#1d1d22;border:1px solid var(--line);color:#e9e9e9}
+.btn:active{transform:scale(.96)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--mut)}
+input[type=range]{accent-color:var(--ac);width:120px}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.chip.on{border-color:#fff;transform:scale(1.1)}
+.msg{font-size:.82rem;color:#ffb4bb;min-height:18px;margin-top:6px}
+.foot{text-align:center;color:#5b5f66;font-size:.75rem;padding:18px 0}
+
+.hud{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;flex-wrap:wrap}
+.hud b{font-size:1.1rem}
+.field{position:relative;height:56vh;min-height:300px;background:radial-gradient(circle at 50% 0%,#1a0a10,#08080a 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.w{position:absolute;top:0;transform:translate(-50%,-50%);background:#1d1d22;border:1px solid #33333c;border-radius:999px;padding:6px 14px;font-weight:700;font-size:clamp(.85rem,3.6vw,1.05rem);white-space:nowrap;box-shadow:0 6px 16px #0008;transition:background .2s,border-color .2s}
+.w.hot{background:#3a1218;border-color:var(--ac);color:#fff}
+.w.gone{animation:gone .3s forwards}
+@keyframes gone{to{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#ff4757,#ffd166);opacity:.6}
+.inp{width:100%;margin-top:12px;background:#0e0e11;border:1px solid var(--line);border-radius:14px;color:#fff;font-family:inherit;font-size:1.1rem;font-weight:700;padding:14px;text-align:center}
+.inp:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #ff475722}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#08080ae6;backdrop-filter:blur(4px);text-align:center;padding:20px}
+.over h2{font-size:1.6rem}
+</style></head><body>
+<div class="nav"><div class="wrap"><div class="logo">⌨️ Mimo TypeRacer</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
+<main class="wrap">
+<h1>سباق الكلمات ⌨️</h1>
+<p class="sub">الكلمات بتنزل من فوق — اكتبها بسرعة قبل ما تلمس الأرض. كل ما تكتب أسرع، النزول يبقى أسرع.</p>
+<div class="hud">
+<span>النقط: <b id="score">0</b></span>
+<span>القلوب: <b id="lives">❤❤❤</b></span>
+<span>المستوى: <b id="lvl">1</b></span>
+</div>
+<div class="panel" style="padding:10px">
+<div class="field" id="field"><div class="floor"></div></div>
+<input class="inp" id="inp" placeholder="اكتب الكلمة هنا..." autocomplete="off" autocorrect="off" spellcheck="false" dir="rtl">
+</div>
+<div class="tools">
+<button class="btn" id="go">▶️ ابدأ</button>
+<button class="btn ghost" id="stop">⏹️ وقف</button>
+</div>
+<div class="msg" id="msg"></div>
+<div class="foot">Mimo TypeRacer · كلمات عربية عشوائية</div>
+</main>
+<script>
+const WORDS='ميمو شطرنج قهوة كتاب سماء نجمة بحر قلم بيت شمس ورد صوت لون حلم طريق صديق مدرسة موسيقى قمر ضحك سحابة تفاحة مفتاح نافذة ساعة كوباية'.split(' ');
+const field=$id=>document.getElementById($id);
+const $=id=>document.getElementById(id);
+let words=[],raf=0,run=false,score=0,lives=3,lvl=1,spawnT=0,lastT=0;
+const F=()=>$('field');
+function spawn(){
+ const el=document.createElement('div');el.className='w';
+ const txt=WORDS[Math.floor(Math.random()*WORDS.length)];
+ el.textContent=txt;
+ const w=F().clientWidth,h=F().clientHeight;
+ const x=40+Math.random()*Math.max(1,w-80);
+ el.style.left=x+'px';
+ const sp=(0.5+lvl*0.18)*(0.8+Math.random()*0.5); // px per ms*10
+ words.push({el,txt,y:-20,sp,w:el.offsetWidth});
+ F().appendChild(el);
+ if(window.MimoSFX)window.MimoSFX.play('tick');
+}
+function loop(t){
+ if(!run)return;
+ const dt=Math.min(50,t-lastT||16);lastT=t;
+ spawnT+=dt;
+ const gap=Math.max(420,1200-lvl*90);
+ if(spawnT>gap){spawnT=0;spawn()}
+ const H=F().clientHeight;
+ for(let i=words.length-1;i>=0;i--){
+  const o=words[i];o.y+=o.sp*dt*0.06;o.el.style.top=o.y+'px';
+  if(o.y>H-10){
+   o.el.remove();words.splice(i,1);lives--;
+   $('lives').textContent='❤'.repeat(Math.max(0,lives));
+   if(window.MimoSFX)window.MimoSFX.play('error');
+   if(lives<=0){end('خلاص، القلوب خلصت 💔');return}
+  }
+ }
+ raf=requestAnimationFrame(loop);
+}
+function end(msg){
+ run=false;cancelAnimationFrame(raf);
+ const d=document.createElement('div');d.className='over';
+ d.innerHTML='<h2>'+msg+'</h2><p>نقطك: <b>'+score+'</b></p>';
+ const b=document.createElement('button');b.className='btn';b.textContent='العب تاني';b.onclick=()=>{d.remove();start()};
+ d.appendChild(b);F().appendChild(d);
+ $('inp').disabled=true;
+}
+function start(){
+ words.forEach(o=>o.el.remove());words=[];
+ score=0;lives=3;lvl=1;spawnT=0;lastT=0;run=true;
+ $('score').textContent='0';$('lives').textContent='❤❤❤';$('lvl').textContent='1';
+ const ov=F().querySelector('.over');if(ov)ov.remove();
+ $('inp').disabled=false;$('inp').value='';$('inp').focus();
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+$('go').onclick=start;
+$('stop').onclick=()=>{if(run){run=false;cancelAnimationFrame(raf);end('وقفت اللعبة')}};
+$('inp').addEventListener('input',()=>{
+ const v=$('inp').value.trim();
+ words.forEach(o=>o.el.classList.toggle('hot',v.length>0&&o.txt.startsWith(v)));
+ const hit=words.find(o=>o.txt===v);
+ if(hit){
+  hit.el.classList.add('gone');const el=hit.el;
+  setTimeout(()=>el.remove(),300);
+  words=words.filter(o=>o!==hit);
+  score+=10+Math.max(0,Math.round(30-hit.y/10));
+  lvl=1+Math.floor(score/60);
+  $('score').textContent=score;$('lvl').textContent=lvl;
+  $('inp').value='';
+  if(window.MimoSFX)window.MimoSFX.play('success');
+ }
+});
+addEventListener('resize',()=>{const w=F().clientWidth;words.forEach(o=>{const x=parseFloat(o.el.style.left);if(x>w-40)o.el.style.left=(w-40)+'px'})});
+</script></body></html>
