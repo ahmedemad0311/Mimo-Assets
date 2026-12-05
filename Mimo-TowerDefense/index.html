@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Tower Defense | دفاع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff9f43;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a1a08,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.gwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:40px}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#0b0b12;touch-action:none}
+.hud{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 4px 10px;font-size:.8rem;color:#cfd3d7}
+.hud b{color:var(--ac)}
+.pad{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.pad button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:12px;width:64px;height:52px;font-size:1.2rem;cursor:pointer;font-family:inherit;user-select:none}
+.pad button:active{background:var(--ac)}
+.hint{font-size:.72rem;color:var(--mut);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Tower Defense</div></div></div>
+<div class="wrap">
+<h1>Mimo Tower Defense</h1>
+<p class="sub">لعبة دفاع كاملة: ٥ موجات أعداء بيمشوا على طريق، تلات أنواع أبراج بمدى وسرعة مختلفة، تطوير لكل برج لـ ٣ مستويات، وفلوس وأرواح.</p>
+
+<div class="gwrap">
+<div class="hud">
+<div>فلوس: <b id="money">120</b></div><div>أرواح: <b id="lives">20</b></div><div>الموجة: <b id="wave">0</b>/5</div><div>أبراج: <b id="tc">0</b></div>
+</div>
+<canvas id="c" width="720" height="480"></canvas>
+<div class="pad" id="shop">
+<button data-t="0" style="width:auto;padding:0 14px;font-size:.78rem">🔫 مدفع 40</button>
+<button data-t="1" style="width:auto;padding:0 14px;font-size:.78rem">❄️ تلج 60</button>
+<button data-t="2" style="width:auto;padding:0 14px;font-size:.78rem">💥 صاروخ 90</button>
+<button id="start" style="width:auto;padding:0 14px;font-size:.78rem">▶ ابدأ الموجة</button>
+</div>
+<p class="hint">اختار برج من فوق واضغط على خانة فاضية عشان تحطه. اضغط على برج موجود عشان تطوره. الأعداء بيمشوا على الطريق الرمادي.</p>
+</div>
+
+</div>
+<script>
+
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const $=function(s){return document.querySelector(s)};
+const CELL=60,COLS=12,ROWS=8,W=cv.width,H=cv.height;
+const WP=[[0,3],[4,3],[4,1],[8,1],[8,6],[11,6]];
+const TYPES=[
+ {n:'مدفع',c:'#4f8cff',cost:40,dmg:9,range:120,rate:34},
+ {n:'تلج',c:'#22d3ee',cost:60,dmg:5,range:140,rate:44,slow:true},
+ {n:'صاروخ',c:'#ff6b6b',cost:90,dmg:26,range:180,rate:60}
+];
+let money=120,lives=20,wave=0,sel=0,towers=[],enemies=[],bullets=[],spawnQ=[],spawnT=0,running=false,over=false,wonAll=false;
+const pathPts=[];
+WP.forEach(function(w){pathPts.push({x:w[0]*CELL+CELL/2,y:w[1]*CELL+CELL/2})});
+const pathCells={};
+for(let i=0;i<WP.length-1;i++){
+  const a=WP[i],b=WP[i+1];
+  const dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]);
+  let x=a[0],y=a[1];
+  pathCells[x+','+y]=1;
+  while(x!==b[0]||y!==b[1]){x+=dx;y+=dy;pathCells[x+','+y]=1}
+}
+function pathLen(){
+  let L=0;
+  for(let i=0;i<pathPts.length-1;i++)L+=Math.hypot(pathPts[i+1].x-pathPts[i].x,pathPts[i+1].y-pathPts[i].y);
+  return L;
+}
+const TOTAL=pathLen();
+function posAt(d){
+  let rem=d;
+  for(let i=0;i<pathPts.length-1;i++){
+    const a=pathPts[i],b=pathPts[i+1],seg=Math.hypot(b.x-a.x,b.y-a.y);
+    if(rem<=seg){const t=rem/seg;return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
+    rem-=seg;
+  }
+  const l=pathPts[pathPts.length-1];
+  return {x:l.x,y:l.y};
+}
+function startWave(){
+  if(running||wave>=5||over)return;
+  wave++;$('#wave').textContent=wave;
+  const n=4+wave*2;
+  spawnQ=[];
+  for(let i=0;i<n;i++)spawnQ.push({hp:30+wave*22,speed:0.7+wave*0.1});
+  spawnT=0;running=true;
+}
+function place(cx,cy){
+  if(pathCells[cx+','+cy])return;
+  if(towers.some(function(t){return t.cx===cx&&t.cy===cy}))return;
+  const ty=TYPES[sel];
+  if(money<ty.cost){flash('مش معاك فلوس كفاية');return}
+  money-=ty.cost;$('#money').textContent=money;
+  towers.push({cx:cx,cy:cy,x:cx*CELL+CELL/2,y:cy*CELL+CELL/2,type:sel,lvl:1,cd:0});
+  $('#tc').textContent=towers.length;
+}
+function upgrade(t){
+  const cost=Math.round(TYPES[t.type].cost*0.8*t.lvl);
+  if(t.lvl>=3){flash('البرج وصل لأقصى مستوى');return}
+  if(money<cost){flash('مش معاك فلوس كفاية');return}
+  money-=cost;$('#money').textContent=money;t.lvl++;
+}
+let flashMsg='',flashT=0;
+function flash(m){flashMsg=m;flashT=70}
+cv.addEventListener('click',function(e){
+  if(over||wonAll)return;
+  const r=cv.getBoundingClientRect();
+  const x=(e.clientX-r.left)*(W/r.width), y=(e.clientY-r.top)*(H/r.height);
+  const cx=Math.floor(x/CELL), cy=Math.floor(y/CELL);
+  const ex=towers.find(function(t){return t.cx===cx&&t.cy===cy});
+  if(ex)upgrade(ex);else place(cx,cy);
+});
+document.querySelectorAll('#shop button[data-t]').forEach(function(b){
+  b.onclick=function(){sel=+b.dataset.t;
+    document.querySelectorAll('#shop button[data-t]').forEach(function(x){x.style.borderColor='var(--line)'});
+    b.style.borderColor='var(--ac)';
+  };
+});
+$('#start').onclick=startWave;
+function update(){
+  if(flashT>0)flashT--;
+  if(running&&spawnQ.length){
+    spawnT--;
+    if(spawnT<=0){
+      const s=spawnQ.shift();
+      enemies.push({d:0,hp:s.hp,max:s.hp,speed:s.speed,slow:0});
+      spawnT=42;
+    }
+  }
+  if(running&&!spawnQ.length&&!enemies.length){
+    running=false;
+    if(wave>=5){wonAll=true}
+  }
+  enemies.forEach(function(en){
+    const sp=en.slow>0?en.speed*0.45:en.speed;
+    if(en.slow>0)en.slow--;
+    en.d+=sp;
+    if(en.d>=TOTAL){
+      en.dead=true;lives--;$('#lives').textContent=lives;
+      if(lives<=0)over=true;
+    }
+  });
+  enemies=enemies.filter(function(e){return !e.dead});
+  towers.forEach(function(t){
+    if(t.cd>0)t.cd--;
+    const ty=TYPES[t.type];
+    const range=ty.range+(t.lvl-1)*26, dmg=ty.dmg*(1+(t.lvl-1)*0.6);
+    if(t.cd>0)return;
+    let best=null,bd=1e9;
+    enemies.forEach(function(en){
+      const p=posAt(en.d), d=Math.hypot(p.x-t.x,p.y-t.y);
+      if(d<range&&d<bd){bd=d;best=en}
+    });
+    if(best){
+      const p=posAt(best.d);
+      bullets.push({x:t.x,y:t.y,tx:p.x,ty:p.y,target:best,dmg:dmg,slow:ty.slow,c:'#ffd93d'});
+      t.cd=ty.rate;
+    }
+  });
+  bullets.forEach(function(b){
+    if(!b.target||b.target.dead){b.dead=true;return}
+    const p=posAt(b.target.d);
+    b.tx=p.x;b.ty=p.y;
+    const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
+    if(d<8){
+      b.target.hp-=b.dmg;
+      if(b.slow)b.target.slow=70;
+      if(b.target.hp<=0){
+        b.target.dead=true;money+=12;$('#money').textContent=money;
+      }
+      b.dead=true;
+    }else{
+      b.x+=dx/d*7;b.y+=dy/d*7;
+    }
+  });
+  bullets=bullets.filter(function(b){return !b.dead});
+}
+function draw(){
+  g.fillStyle='#0b0b12';g.fillRect(0,0,W,H);
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+    const isP=pathCells[x+','+y];
+    g.fillStyle=isP?'#2a2a35':((x+y)%2?'#12121a':'#15151f');
+    g.fillRect(x*CELL,y*CELL,CELL,CELL);
+    g.strokeStyle='#1e1e28';g.strokeRect(x*CELL,y*CELL,CELL,CELL);
+  }
+  g.strokeStyle='#3a3a48';g.lineWidth=2;
+  g.beginPath();
+  pathPts.forEach(function(p,i){if(i===0)g.moveTo(p.x,p.y);else g.lineTo(p.x,p.y)});
+  g.stroke();
+  towers.forEach(function(t){
+    const ty=TYPES[t.type];
+    g.fillStyle='#1b1b24';g.beginPath();g.arc(t.x,t.y,22,0,7);g.fill();
+    g.strokeStyle=ty.c;g.lineWidth=3;g.beginPath();g.arc(t.x,t.y,20,0,7);g.stroke();
+    g.fillStyle=ty.c;g.beginPath();g.arc(t.x,t.y,11,0,7);g.fill();
+    g.fillStyle='#fff';g.font='bold 11px Cairo';g.textAlign='center';g.fillText(t.lvl,t.x,t.y+4);
+    g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;
+    g.beginPath();g.arc(t.x,t.y,ty.range+(t.lvl-1)*26,0,7);g.stroke();
+  });
+  enemies.forEach(function(en){
+    const p=posAt(en.d);
+    g.fillStyle=en.slow>0?'#22d3ee':'#ff6b6b';
+    g.beginPath();g.arc(p.x,p.y,12,0,7);g.fill();
+    g.fillStyle='#000';g.fillRect(p.x-8,p.y-18,16,4);
+    g.fillStyle='#4ade80';g.fillRect(p.x-8,p.y-18,16*Math.max(0,en.hp/en.max),4);
+  });
+  bullets.forEach(function(b){
+    g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,4,0,7);g.fill();
+  });
+  g.textAlign='left';g.font='bold 13px Cairo,sans-serif';g.fillStyle='#fff';
+  if(flashT>0){g.fillStyle='#ffd93d';g.fillText(flashMsg,14,H-14)}
+  if(over||wonAll){
+    g.fillStyle='rgba(0,0,0,.75)';g.fillRect(0,0,W,H);
+    g.textAlign='center';g.fillStyle='#fff';g.font='bold 28px Cairo,sans-serif';
+    g.fillText(over?'الأعداء عدّوا 😅':'صمدت كل الموجات 🎉',W/2,H/2-10);
+    g.font='15px Cairo,sans-serif';g.fillStyle='#a4b0be';
+    g.fillText('اضغط على الكانفس للعب من الأول',W/2,H/2+28);
+  }
+}
+cv.addEventListener('click',function(){
+  if(over||wonAll){over=false;wonAll=false;money=120;lives=20;wave=0;towers=[];enemies=[];bullets=[];spawnQ=[];running=false;
+    $('#money').textContent=120;$('#lives').textContent=20;$('#wave').textContent=0;$('#tc').textContent=0;}
+});
+function loop(){if(!over&&!wonAll)update();draw();requestAnimationFrame(loop)}
+loop();
+window.MimoTD={place:place,startWave:startWave,towers:function(){return towers},enemies:function(){return enemies},money:function(){return money},grid:{CELL:CELL,COLS:COLS,ROWS:ROWS,path:pathCells}};
+
+</script>
+</body>
+</html>
