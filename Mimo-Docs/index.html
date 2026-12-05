@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Docs | محرر مستندات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0b2230,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.app{display:grid;grid-template-columns:250px 1fr;gap:14px;margin-bottom:40px;align-items:start}
+@media(max-width:760px){.app{grid-template-columns:1fr}.app aside{order:2}}
+aside{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;position:sticky;top:66px}
+@media(max-width:760px){aside{position:static}}
+.ditem{padding:9px 10px;border-radius:10px;cursor:pointer;font-size:.78rem;display:flex;justify-content:space-between;gap:6px;border:1px solid transparent}
+.ditem:hover{background:var(--card2)}
+.ditem.on{background:#4f8cff22;border-color:#4f8cff55}
+.ditem small{color:var(--mut);font-size:.65rem}
+main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:520px}
+#bar{display:flex;gap:4px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:5px;margin-bottom:10px;background:var(--card2)}
+#bar button{background:none;border:0;color:#dfe3e7;cursor:pointer;padding:6px 9px;border-radius:7px;font-family:inherit;font-size:.8rem;font-weight:700}
+#bar button:hover{background:#ffffff14}
+#bar select{width:auto;padding:5px 7px;font-size:.72rem}
+#title{border:0;background:none;font-size:1rem;font-weight:900;padding:4px 2px;margin-bottom:8px;border-bottom:1px solid transparent}
+#title:focus{border-bottom-color:var(--ac)}
+#ed{min-height:380px;outline:none;font-size:.9rem;line-height:2;padding:6px 2px}
+#ed h1{font-size:1.3rem;margin:10px 0}
+#ed h2{font-size:1.1rem;margin:8px 0}
+#ed ul,#ed ol{padding-inline-start:24px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.foot span{font-size:.72rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Docs</div></div></div>
+<div class="wrap">
+<h1>Mimo Docs</h1>
+<p class="sub">محرر مستندات كامل: تنسيق نص وعناوين وقوائم وألوان، عدة مستندات في الشريط الجانبي، حفظ تلقائي، وتحميل المستند HTML أو TXT.</p>
+
+<div class="app">
+<aside>
+<button class="btn" id="new" style="width:100%;margin-bottom:8px">+ مستند جديد</button>
+<div id="list"></div>
+</aside>
+<main>
+<input id="title" placeholder="عنوان المستند">
+<div id="bar">
+<button data-cmd="bold" title="عريض"><b>B</b></button>
+<button data-cmd="italic" title="مائل"><i>I</i></button>
+<button data-cmd="underline" title="تحته خط"><u>U</u></button>
+<button data-block="h1">H1</button>
+<button data-block="h2">H2</button>
+<button data-block="p">نص</button>
+<button data-cmd="insertUnorderedList">• قائمة</button>
+<button data-cmd="insertOrderedList">1. قائمة</button>
+<button data-align="right">يمين</button>
+<button data-align="center">وسط</button>
+<button data-align="left">شمال</button>
+<button data-cmd="removeFormat" title="مسح التنسيق">✕</button>
+<select id="color"><option value="">لون</option><option value="#4f8cff">أزرق</option><option value="#4ade80">أخضر</option><option value="#ff6b6b">أحمر</option><option value="#ffd93d">أصفر</option><option value="#a855f7">بنفسجي</option></select>
+</div>
+<div id="ed" contenteditable="true"></div>
+<div class="foot"><span id="wc">0 كلمة</span>
+<div style="display:flex;gap:6px"><button class="btn g" id="exhtml">تحميل HTML</button><button class="btn g" id="extxt">تحميل TXT</button><button class="btn g" id="del">حذف</button></div></div>
+</main>
+</div>
+
+</div>
+<script>
+
+const KEY='mimo_docs_v1', $=function(s){return document.querySelector(s)};
+let docs=[];try{docs=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){docs=[]}
+let cur=docs.length?docs[0].id:null;
+function saveAll(){localStorage.setItem(KEY,JSON.stringify(docs))}
+function uid(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function newDoc(){
+  const d={id:uid(),title:'مستند بدون عنوان',html:'',ts:Date.now()};
+  docs.unshift(d);cur=d.id;saveAll();render();
+  $('#title').value='';$('#ed').innerHTML='';$('#title').focus();
+}
+function open(id){cur=id;render()}
+function curDoc(){return docs.find(function(d){return d.id===cur})}
+function render(){
+  const list=$('#list');list.innerHTML='';
+  if(!docs.length){list.innerHTML='<div style="color:var(--mut);font-size:.75rem;padding:8px">مفيش مستندات لسه</div>'}
+  docs.forEach(function(d){
+    const el=document.createElement('div');el.className='ditem'+(d.id===cur?' on':'');
+    const t=document.createElement('div');t.textContent=d.title||'بدون عنوان';
+    const s=document.createElement('small');s.textContent=new Date(d.ts).toLocaleDateString('ar-EG');
+    el.appendChild(t);el.appendChild(s);el.onclick=function(){open(d.id)};list.appendChild(el);
+  });
+  const d=curDoc();
+  $('#title').value=d?d.title:'';
+  $('#ed').innerHTML=d?d.html:'';
+  count();
+}
+function count(){
+  const txt=$('#ed').innerText.trim();
+  const w=txt?txt.split(/\s+/).length:0;
+  $('#wc').textContent=w+' كلمة · '+txt.length+' حرف';
+}
+let timer=null;
+function autosave(){
+  clearTimeout(timer);
+  timer=setTimeout(function(){
+    const d=curDoc();if(!d)return;
+    d.html=$('#ed').innerHTML;d.title=$('#title').value||'بدون عنوان';d.ts=Date.now();
+    saveAll();
+    const items=document.querySelectorAll('.ditem');
+    const i=docs.findIndex(function(x){return x.id===cur});
+    if(items[i]&&items[i].firstChild)items[i].firstChild.textContent=d.title;
+  },350);
+}
+$('#ed').addEventListener('input',function(){count();autosave()});
+$('#title').addEventListener('input',autosave);
+$('#ed').addEventListener('keyup',count);
+$('#bar').addEventListener('click',function(e){
+  const b=e.target.closest('button');if(!b)return;
+  $('#ed').focus();
+  if(b.dataset.cmd)document.execCommand(b.dataset.cmd,false,null);
+  else if(b.dataset.block)document.execCommand('formatBlock',false,b.dataset.block);
+  else if(b.dataset.align)document.execCommand('justify'+b.dataset.align.charAt(0).toUpperCase()+b.dataset.align.slice(1),false,null);
+  autosave();
+});
+$('#color').onchange=function(){if(this.value){$('#ed').focus();document.execCommand('foreColor',false,this.value);autosave()}};
+$('#new').onclick=newDoc;
+$('#del').onclick=function(){
+  if(!curDoc())return;
+  if(!confirm('تحذف المستند؟'))return;
+  docs=docs.filter(function(d){return d.id!==cur});cur=docs.length?docs[0].id:null;saveAll();render();
+};
+function dl(name,text,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:type}));
+  a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+$('#exhtml').onclick=function(){const d=curDoc();if(!d)return;dl((d.title||'doc')+'.html','<!doctype html><meta charset="utf-8"><title>'+d.title+'</title>'+d.html,'text/html')};
+$('#extxt').onclick=function(){const d=curDoc();if(!d)return;dl((d.title||'doc')+'.txt',$('#ed').innerText,'text/plain')};
+if(!docs.length)newDoc();else render();
+window.MimoDocs={docs:function(){return docs},newDoc:newDoc,open:open,count:count};
+
+</script>
+</body>
+</html>
