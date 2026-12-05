@@ -53,6 +53,16 @@ canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:pi
 #over h2{font-size:clamp(1.2rem,5vw,2rem)}
 #over p{color:#cfd3d7;font-size:.85rem;line-height:1.9}
 #best{font-size:.72rem;color:var(--mut)}
+#select{position:absolute;inset:0;background:radial-gradient(circle at 50% 10%,#160a0a,#07070a 70%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;z-index:55;text-align:center;overflow:auto}
+#select.on{display:flex}
+#select h2{font-size:clamp(1.05rem,4.4vw,1.6rem)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-width:720px;width:100%}
+.rc{background:#15151b;border:2px solid #26262b;border-radius:13px;padding:9px 7px;cursor:pointer;color:#fff;font-family:inherit;transition:.15s;text-align:center}
+.rc:hover{transform:translateY(-3px);border-color:#fff6}
+.rc .dot{width:26px;height:26px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 12px #fff3}
+.rc .rn{font-size:.74rem;font-weight:800;display:block;line-height:1.3}
+.rc .rz{font-size:.62rem;color:#9aa0a6;display:block;margin-top:3px;line-height:1.35}
+.rc .rw{font-size:.6rem;color:#f5c542;display:block}
 .mimo-sfx-t{bottom:12px!important;left:auto!important;right:12px!important;z-index:70!important}
 @media (max-width:820px){
  #touch{display:flex}
@@ -81,6 +91,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:pi
           <div class="bar en"><i id="enb"></i></div>
         </div>
         <div class="panel" style="text-align:center">💎 <span id="gemv">0</span>/3 · 🤖 <span id="killv">0</span>/5</div>
+        <div class="panel" id="rname" style="text-align:center;font-size:.66rem;color:#f5c542">تايلر نافارو · T-Rex Zord · Dino Saber</div>
       </div>
     </div>
     <div class="bottom">
@@ -98,6 +109,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:pi
     <div class="keys"><b>W A S D</b><b>الماوس للدوران</b><b>مسافة / كليك = اطلق</b><b>Shift = جري</b></div>
     <button class="btn" id="go">ابدأ المهمة ▶</button>
     <div id="best"></div>
+  </div>
+
+  <div id="select">
+    <h2>اختار الرينجر بتاعك</h2>
+    <p style="color:#9aa0a6;font-size:.76rem;max-width:560px;line-height:1.8">كل رينجر ليه زورد وسلاح وإحصائيات مختلفة. المهمة: حرّر الوادي من فيفيكس، اجمع جواهر الدينو، وواجه Iceage.</p>
+    <div id="rgrid"></div>
   </div>
 
   <div id="over">
@@ -155,6 +172,20 @@ function wallColor(t){
 }
 
 /* ---------- state ---------- */
+var ROSTER=[
+ {n:'تايلر نافارو',g:'Red Dino Ranger',c:'Red Ranger',col:'#ff3b3b',z:'T-Rex Zord',w:'Dino Saber',hp:100,sp:1.0,en:1.0},
+ {n:'شيلبي واتكينز',g:'Pink Dino Ranger',c:'Pink Ranger',col:'#ff7ac2',z:'Tricera Zord',w:'Dino Charger',hp:95,sp:1.12,en:1.08},
+ {n:'كودا',g:'Blue Dino Ranger',c:'Blue Ranger',col:'#4f8cff',z:'Stego Zord',w:'Dino Spike',hp:130,sp:0.86,en:1.0},
+ {n:'رايلي جريفين',g:'Green Dino Ranger',c:'Green Ranger',col:'#3ddc84',z:'Raptor Zord',w:'Drive Saber',hp:100,sp:1.08,en:1.0},
+ {n:'تشيس راندال',g:'Black Dino Ranger',c:'Black Ranger',col:'#b9c0c8',z:'Para Zord',w:'Dino Charger',hp:105,sp:1.1,en:1.0},
+ {n:'السير إيفان',g:'Gold Dino Ranger',c:'Gold Ranger',col:'#f5c542',z:'Ptera Zord',w:'Dino Saber',hp:110,sp:0.98,en:1.14},
+ {n:'الأمير فيليب',g:'Graphite Dino Ranger',c:'Graphite Ranger',col:'#8d99ae',z:'Pachy Zord',w:'Dino Spike',hp:122,sp:0.92,en:1.0},
+ {n:'كيندال مورجان',g:'Purple Dino Ranger',c:'Purple Ranger',col:'#a855f7',z:'Plesio Zord',w:'Dino Charger',hp:95,sp:1.05,en:1.2},
+ {n:'جيمس نافارو',g:'Aqua Dino Ranger',c:'Aqua Ranger',col:'#06b6d4',z:'Ankylo Zord',w:'Dino Saber',hp:106,sp:1.06,en:1.05},
+ {n:'زينوينج',g:'Silver Dino Ranger',c:'Silver Ranger',col:'#d7dde3',z:'Spino Zord',w:'Magna Beam',hp:100,sp:1.0,en:1.3}
+];
+var R=ROSTER[0], boss=null, bossSpawned=false, NAMEMODE='canon';
+var BOSSNAME={canon:'Iceage',orig:'Frost Beast'};
 var P={x:2.6,y:2.6,a:0.6,hp:100,en:100,run:false};
 var keys={};
 var gems=[],drones=[],shots=[],particles=[];
@@ -165,7 +196,8 @@ try{best=parseInt(localStorage.getItem('mimo_dino_best')||'0',10)||0}catch(e){}
 document.getElementById('best').textContent=best?('أفضل وقت: '+best+' ثانية'):'';
 
 function spawn(){
-  P={x:2.6,y:2.6,a:0.6,hp:100,en:100,run:false};
+  P={x:2.6,y:2.6,a:0.6,hp:R.hp,en:100,run:false};
+  boss=null;bossSpawned=false;
   gems=[[6.5,6.5],[12.5,15.5],[18.5,10.5]].map(function(g){return {x:g[0],y:g[1],got:false,t:Math.random()*6}});
   drones=[];
   var spots=[[8.5,8.5],[16.5,6.5],[5.5,16.5],[18.5,19.5],[11.5,18.5],[22.5,12.5],[9.5,3.5],[15.5,22.5]];
@@ -178,7 +210,8 @@ function spawn(){
 function objs(){return [
   {n:1,t:'دمّر 5 درونات فيفيكس',c:killed>=5,v:killed+'/5'},
   {n:2,t:'اجمع 3 جواهر دينو',c:collected>=3,v:collected+'/3'},
-  {n:3,t:'وصل لمركز القيادة',c:false,v:Math.round(Math.hypot(BASE.x-P.x,BASE.y-P.y))+' م'}
+  {n:3,t:'اقضي على '+BOSSNAME[NAMEMODE==='canon'?'canon':'orig'],c:!!(boss&&boss.hp<=0),v:boss?('HP '+boss.hp):'لسه مجاش'},
+  {n:4,t:'وصل لمركز القيادة',c:false,v:Math.round(Math.hypot(BASE.x-P.x,BASE.y-P.y))+' م'}
 ]}
 function drawObjs(){
   var d=document.getElementById('objs');d.innerHTML='';
@@ -283,6 +316,10 @@ function update(dt){
       if(!d.alive)continue;
       if(Math.hypot(d.x-sh.x,d.y-sh.y)<0.55){hitDrone(d);hit=true;break}
     }
+    if(!hit&&boss&&boss.alive&&Math.hypot(boss.x-sh.x,boss.y-sh.y)<0.85){
+      boss.hp--;hit=true;sfx('pop');
+      if(boss.hp<=0){boss.alive=false;toast(BOSSNAME[NAMEMODE==='canon'?'canon':'orig']+' اتدمر! ❄️💥');sfx('success');drawObjs()}
+    }
     if(hit||sh.life<=0)shots.splice(i,1);
   }
 
@@ -315,7 +352,24 @@ function update(dt){
   });
 
   // base
-  if(killed>=5&&collected>=3&&Math.hypot(P.x-BASE.x,P.y-BASE.y)<1.2&&!finished){
+  // boss spawn
+  if(!bossSpawned&&killed>=5&&collected>=3){
+    bossSpawned=true;
+    boss={x:BASE.x-3,y:BASE.y-3,hp:14,max:14,alive:true,cd:0,ph:0,spd:1.15};
+    toast('⚠️ '+BOSSNAME[NAMEMODE==='canon'?'canon':'orig']+' وصل! اقض عليه قبل ما توصل لمركز القيادة');
+    sfx('error');drawObjs();
+  }
+  if(boss&&boss.alive){
+    boss.ph+=dt*3;
+    var bd=Math.hypot(P.x-boss.x,P.y-boss.y);
+    var bang=Math.atan2(P.y-boss.y,P.x-boss.x);
+    var bnx=boss.x+Math.cos(bang)*boss.spd*dt, bny=boss.y+Math.sin(bang)*boss.spd*dt;
+    if(!isWall(bnx,boss.y))boss.x=bnx;
+    if(!isWall(boss.x,bny))boss.y=bny;
+    if(bd<1.5){boss.cd-=dt;if(boss.cd<=0){boss.cd=1.4;P.hp-=16;hurt();sfx('error')}}
+    if(boss.hp<=0){boss.alive=false;toast(BOSSNAME[NAMEMODE==='canon'?'canon':'orig']+' اتدمر! ❄️💥 ارجع لمركز القيادة');sfx('success');drawObjs()}
+  }
+  if(killed>=5&&collected>=3&&bossSpawned&&(!boss||!boss.alive)&&Math.hypot(P.x-BASE.x,P.y-BASE.y)<1.2&&!finished){
     win();
   }
 
@@ -397,6 +451,7 @@ function render(){
   var sprites=[];
   drones.forEach(function(d){if(d.alive)sprites.push({x:d.x,y:d.y,kind:'drone',o:d})});
   gems.forEach(function(g){if(!g.got)sprites.push({x:g.x,y:g.y,kind:'gem',o:g})});
+  if(boss&&boss.alive)sprites.push({x:boss.x,y:boss.y,kind:'boss',o:boss});
   sprites.push({x:BASE.x,y:BASE.y,kind:'base',o:{}});
   sprites.forEach(function(s){s.d=Math.hypot(s.x-P.x,s.y-P.y)});
   sprites.sort(function(a,b){return b.d-a.d});
@@ -435,6 +490,17 @@ function render(){
       ctx.beginPath();ctx.moveTo(0,-size*0.2);ctx.lineTo(size*0.15,0);ctx.lineTo(0,size*0.2);ctx.lineTo(-size*0.15,0);ctx.closePath();ctx.fill();
       ctx.strokeStyle='#eaf9ff';ctx.lineWidth=2;ctx.stroke();
       ctx.restore();
+    }else if(s.kind==='boss'){
+      var bb=Math.sin(s.o.ph)*size*0.03;
+      ctx.fillStyle='#7fd4ff';
+      ctx.beginPath();ctx.arc(sx,yb-size*0.62+bb,size*0.34,0,7);ctx.fill();
+      ctx.fillStyle='#0b2b3a';
+      ctx.beginPath();ctx.arc(sx-size*0.1,yb-size*0.66+bb,size*0.06,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(sx+size*0.1,yb-size*0.66+bb,size*0.06,0,7);ctx.fill();
+      ctx.fillStyle='#eaf9ff';
+      ctx.fillRect(sx-size*0.26,yb-size*0.3+bb,size*0.52,size*0.06);
+      ctx.fillStyle='#ff3b3b';
+      ctx.fillRect(sx-size*0.28,yb-size*0.95+bb,size*0.56*(s.o.hp/s.o.max),size*0.05);
     }else{
       ctx.fillStyle='#4f8cff';
       ctx.fillRect(sx-size*0.3,yb-size*0.9,size*0.6,size*0.6);
@@ -479,9 +545,28 @@ function drawMinimap(){
 }
 
 /* ---------- start ---------- */
-document.getElementById('go').onclick=function(){
+function buildSelect(){
+  var g=document.getElementById('rgrid');g.innerHTML='';
+  ROSTER.forEach(function(r,i){
+    var b=document.createElement('button');b.className='rc';
+    b.innerHTML='<span class="dot" style="background:'+r.col+'"></span><span class="rn">'+(NAMEMODE==='canon'?r.n:r.g)+'</span><span class="rz">'+r.c+'<br>'+r.z+'</span><span class="rw">'+r.w+'</span>';
+    b.onclick=function(){pick(i)};
+    g.appendChild(b);
+  });
+}
+function pick(i){
+  R=ROSTER[i];
+  document.getElementById('select').classList.remove('on');
   document.getElementById('start').style.display='none';
+  document.getElementById('rname').textContent=(NAMEMODE==='canon'?R.n:R.g)+' · '+R.z+' · '+R.w;
+  document.documentElement.style.setProperty('--ac',R.col);
   spawn();running=true;last=performance.now();sfx('confirm');
+  toast('يلا يا '+R.n+'! '+R.z+' جاهز');
+}
+buildSelect();
+document.getElementById('go').onclick=function(){
+  document.getElementById('select').classList.add('on');
+  sfx('tap');
 };
 document.getElementById('again').onclick=function(){
   document.getElementById('over').classList.remove('on');
@@ -489,7 +574,7 @@ document.getElementById('again').onclick=function(){
 };
 spawn();running=false;
 requestAnimationFrame(loop);
-window.MimoDino={player:P,state:function(){return {killed:killed,gems:collected,hp:P.hp,running:running,finished:finished}},fire:fire,droneCount:function(){return drones.filter(function(d){return d.alive}).length}};
+window.MimoDino={setNames:function(m){NAMEMODE=(m==='original')?'original':'canon';buildSelect();return NAMEMODE},player:P,state:function(){return {killed:killed,gems:collected,hp:P.hp,running:running,finished:finished}},fire:fire,droneCount:function(){return drones.filter(function(d){return d.alive}).length}};
 })();
 </script>
 </body>
