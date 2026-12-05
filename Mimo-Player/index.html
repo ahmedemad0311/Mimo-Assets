@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Player | مشغل فيديو وصوت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff6b6b;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a0d10,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.pl{display:grid;grid-template-columns:1fr 280px;gap:14px;margin-bottom:40px;align-items:start}
+@media(max-width:820px){.pl{grid-template-columns:1fr}}
+.stage{background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:contain}
+audio{width:100%;margin:10px 0}
+.ctrl{background:var(--card);border:1px solid var(--line);border-top:0;padding:10px 12px;display:grid;gap:8px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#seek{flex:1;min-width:120px;accent-color:var(--ac);height:6px;cursor:pointer}
+.tm{font-size:.72rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.ico-btn{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:9px;width:36px;height:34px;cursor:pointer;font-size:.9rem;display:grid;place-items:center}
+.ico-btn:hover{border-color:var(--ac)}
+#speed{width:auto;padding:6px 8px;font-size:.75rem}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:70vh;overflow:auto}
+.tr{padding:9px 10px;border-radius:10px;font-size:.78rem;cursor:pointer;display:flex;gap:8px;align-items:center;border:1px solid transparent}
+.tr:hover{background:var(--card2)}
+.tr.on{background:#4f8cff22;border-color:#4f8cff55}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:.78rem;margin-bottom:10px}
+.drop.over{border-color:var(--ac);color:#fff}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Player</div></div></div>
+<div class="wrap">
+<h1>Mimo Player</h1>
+<p class="sub">مشغل فيديو وصوت كامل: افتح ملفاتك بالسحب أو من الجهاز، قائمة تشغيل، تقديم وتأخير، سرعة، تكرار، كتم، شاشة كاملة، واختصارات كيبورد.</p>
+
+<div class="pl">
+<div>
+<div class="stage">
+<video id="v" playsinline></video>
+<audio id="a" class="hide"></audio>
+<div class="ctrl">
+<div class="bar"><input id="seek" type="range" min="0" max="100" value="0" step="0.1"><span class="tm" id="tm">0:00 / 0:00</span></div>
+<div class="bar">
+<button class="ico-btn" id="prev" title="السابق">⏮</button>
+<button class="ico-btn" id="play" title="تشغيل">▶</button>
+<button class="ico-btn" id="next" title="التالي">⏭</button>
+<button class="ico-btn" id="mute" title="كتم">🔊</button>
+<select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button class="ico-btn" id="loop" title="تكرار">🔁</button>
+<button class="ico-btn" id="fs" title="شاشة كاملة">⛶</button>
+</div>
+</div>
+</div>
+<p class="drop" id="drop">اسحب فيديو أو صوت هنا، أو اضغط «+ افتح ملفات» فوق</p>
+</div>
+<div class="list">
+<div style="display:flex;gap:6px;margin-bottom:8px">
+<label class="btn" style="flex:1;cursor:pointer;text-align:center">+ افتح ملفات<input type="file" id="files" accept="video/*,audio/*" multiple style="display:none"></label>
+<button class="btn g" id="clear">مسح</button>
+</div>
+<div id="tracks"><div style="color:var(--mut);font-size:.75rem;padding:8px">قائمة التشغيل فاضية</div></div>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let tracks=[], i=-1, urls=[];
+const v=$('#v'), a=$('#a');
+function fmt(t){if(!isFinite(t))return '0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
+function active(){return v.classList.contains('hide')?a:v}
+function render(){
+  const box=$('#tracks');box.innerHTML='';
+  if(!tracks.length){box.innerHTML='<div style="color:var(--mut);font-size:.75rem;padding:8px">قائمة التشغيل فاضية</div>';return}
+  tracks.forEach(function(t,k){
+    const d=document.createElement('div');d.className='tr'+(k===i?' on':'');
+    const ic=document.createElement('span');ic.textContent=t.type.indexOf('video')>-1?'🎬':'🎵';
+    const nm=document.createElement('span');nm.textContent=t.name;nm.style.overflow='hidden';nm.style.textOverflow='ellipsis';nm.style.whiteSpace='nowrap';
+    d.appendChild(ic);d.appendChild(nm);
+    d.onclick=function(){play(k)};box.appendChild(d);
+  });
+}
+function play(k){
+  if(k<0||k>=tracks.length)return;
+  i=k;const t=tracks[k];
+  const el=t.type.indexOf('video')>-1?v:a;
+  v.classList.toggle('hide',el!==v);a.classList.toggle('hide',el!==a);
+  el.src=t.url;el.play().catch(function(){});
+  $('#play').textContent='⏸';
+  render();
+}
+function toggle(){
+  const el=active();
+  if(!tracks.length)return;
+  if(el.paused){el.play();$('#play').textContent='⏸'}else{el.pause();$('#play').textContent='▶'}
+}
+function addFiles(list){
+  Array.prototype.slice.call(list).forEach(function(f){
+    const url=URL.createObjectURL(f);
+    urls.push(url);
+    tracks.push({name:f.name,type:f.type||'video/mp4',url:url});
+  });
+  render();
+  if(i<0&&tracks.length)play(0);
+}
+$('#files').onchange=function(e){addFiles(e.target.files);e.target.value=''};
+$('#play').onclick=toggle;
+$('#next').onclick=function(){if(tracks.length)play((i+1)%tracks.length)};
+$('#prev').onclick=function(){if(tracks.length)play((i-1+tracks.length)%tracks.length)};
+$('#mute').onclick=function(){const el=active();el.muted=!el.muted;$('#mute').textContent=el.muted?'🔇':'🔊'};
+$('#speed').onchange=function(){active().playbackRate=+this.value};
+$('#loop').onclick=function(){const el=active();el.loop=!el.loop;this.style.borderColor=el.loop?'var(--ac)':'var(--line)'};
+$('#fs').onclick=function(){const el=active();if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitEnterFullscreen)el.webkitEnterFullscreen()};
+$('#clear').onclick=function(){urls.forEach(function(u){URL.revokeObjectURL(u)});tracks=[];urls=[];i=-1;v.src='';a.src='';render()};
+['timeupdate','loadedmetadata'].forEach(function(ev){
+  [v,a].forEach(function(el){el.addEventListener(ev,function(){
+    if(el!==active())return;
+    const d=el.duration||0;
+    $('#seek').max=d||100;$('#seek').value=el.currentTime||0;
+    $('#tm').textContent=fmt(el.currentTime)+' / '+fmt(d);
+  })});
+});
+$('#seek').oninput=function(){active().currentTime=+this.value};
+[v,a].forEach(function(el){el.addEventListener('ended',function(){
+  if(el.loop)return;
+  if(i<tracks.length-1)play(i+1);else $('#play').textContent='▶';
+})});
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT')return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.code==='ArrowRight')active().currentTime+=5;
+  if(e.code==='ArrowLeft')active().currentTime-=5;
+  if(e.code==='ArrowUp'){active().volume=Math.min(1,active().volume+.1)}
+  if(e.code==='ArrowDown'){active().volume=Math.max(0,active().volume-.1)}
+});
+const drop=$('#drop');
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files)addFiles(e.dataTransfer.files)});
+window.MimoPlayer={tracks:function(){return tracks},add:addFiles,play:play,toggle:toggle,fmt:fmt};
+
+</script>
+</body>
+</html>
