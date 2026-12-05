@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Auth | تسجيل دخول وحسابات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0f1b33,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Auth</div></div></div>
+<div class="wrap">
+<h1>Mimo Auth</h1>
+<p class="sub">تسجيل دخول وحسابات كاملة: إنشاء حساب، تحقق من البيانات، قوة كلمة السر، سؤال أمان لاستعادتها، وجلسة بتفضل مفتوحة بعد ما تقفل الصفحة.</p>
+
+<div class="card fade" style="max-width:460px;margin:0 auto 40px">
+<div style="display:flex;gap:8px;margin-bottom:16px">
+<button class="btn g tab on" data-v="login" style="flex:1">تسجيل دخول</button>
+<button class="btn g tab" data-v="signup" style="flex:1">حساب جديد</button>
+</div>
+
+<form id="flogin" class="pane">
+<div style="display:grid;gap:10px">
+<input id="l_email" type="email" placeholder="الإيميل" autocomplete="username">
+<div style="position:relative"><input id="l_pass" type="password" placeholder="كلمة السر" autocomplete="current-password"><button type="button" class="eye" data-t="l_pass" style="position:absolute;left:8px;top:8px;background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem">👁</button></div>
+<button class="btn" type="submit">دخول</button>
+<button type="button" class="btn g" id="toforgot" style="background:none;border:0;color:var(--mut);font-size:.75rem">نسيت كلمة السر؟</button>
+</div>
+<div class="err" id="l_msg"></div>
+</form>
+
+<form id="fsignup" class="pane hide">
+<div style="display:grid;gap:10px">
+<input id="s_name" placeholder="الاسم">
+<input id="s_email" type="email" placeholder="الإيميل">
+<input id="s_pass" type="password" placeholder="كلمة السر">
+<div style="height:6px;background:var(--card2);border-radius:99px;overflow:hidden"><div id="strength" style="height:100%;width:0;background:#ff6b6b;transition:.3s"></div></div>
+<div id="shint" style="font-size:.7rem;color:var(--mut)">٨ حروف على الأقل، وحرف كبير ورقم</div>
+<input id="s_pass2" type="password" placeholder="تأكيد كلمة السر">
+<select id="s_q"><option value="pet">اسم أول حيوان عندك؟</option><option value="city">مدينة الميلاد؟</option><option value="school">اسم مدرستك؟</option><option value="nick">لقبك في البيت؟</option></select>
+<input id="s_a" placeholder="إجابة سؤال الأمان">
+<button class="btn" type="submit">إنشاء الحساب</button>
+</div>
+<div class="err" id="s_msg"></div>
+</form>
+
+<div id="forgot" class="pane hide">
+<div style="display:grid;gap:10px">
+<input id="f_email" type="email" placeholder="إيميل حسابك">
+<button class="btn g" type="button" id="f_find">دور على الحساب</button>
+<div id="f_step2" class="hide" style="display:grid;gap:10px">
+<div id="f_q" style="font-size:.8rem;color:var(--mut)"></div>
+<input id="f_a" placeholder="الإجابة">
+<input id="f_new" type="password" placeholder="كلمة سر جديدة">
+<button class="btn" type="button" id="f_reset">تغيير كلمة السر</button>
+</div>
+<button type="button" class="btn g" id="f_back" style="background:none;border:0;color:var(--mut);font-size:.75rem">رجوع</button>
+</div>
+<div class="err" id="f_msg"></div>
+</div>
+
+<div id="dash" class="pane hide">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div id="av" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#4f8cff,#a855f7);display:grid;place-items:center;font-weight:900;font-size:1.3rem"></div>
+<div><div id="d_name" style="font-weight:900"></div><div id="d_mail" style="font-size:.75rem;color:var(--mut)"></div></div>
+</div>
+<div style="display:grid;gap:8px;font-size:.78rem;color:var(--mut);margin-bottom:16px">
+<div>تاريخ الانضمام: <span id="d_join" style="color:#fff"></span></div>
+<div>عدد الحسابات على الجهاز: <span id="d_count" style="color:#fff"></span></div>
+<div>آخر دخول: <span id="d_last" style="color:#fff"></span></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn g" id="d_chpass">تغيير كلمة السر</button>
+<button class="btn g" id="d_del">حذف الحساب</button>
+<button class="btn" id="d_out">خروج</button>
+</div>
+<div id="d_msg" class="err" style="margin-top:10px"></div>
+</div>
+</div>
+
+</div>
+<script>
+
+const DB='mimo_auth_users', SESS='mimo_auth_session';
+const $=function(s){return document.querySelector(s)};
+const $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function hash(s){var h=5381,i;for(i=0;i<s.length;i++){h=((h<<5)+h)^s.charCodeAt(i);h=h>>>0}return h.toString(16)}
+function users(){try{return JSON.parse(localStorage.getItem(DB))||{}}catch(e){return {}}}
+function save(u){localStorage.setItem(DB,JSON.stringify(u))}
+function msg(el,t,ok){el.textContent=t;el.className='err'+(ok?' ok':'')}
+$$('.tab').forEach(function(t){t.onclick=function(){
+  $$('.tab').forEach(function(x){x.classList.remove('on');x.style.color=''});t.classList.add('on');t.style.color='#fff';
+  ['flogin','fsignup','forgot','dash'].forEach(function(p){$('#'+p).classList.add('hide')});
+  $('#'+(t.dataset.v==='login'?'flogin':'fsignup')).classList.remove('hide');
+}});
+$$('.eye').forEach(function(b){b.onclick=function(){var i=$('#'+b.dataset.t);i.type=i.type==='password'?'text':'password'}});
+$('#s_pass').oninput=function(){
+  var v=this.value,sc=0;
+  if(v.length>=8)sc++;if(/[A-Z]/.test(v))sc++;if(/[0-9]/.test(v))sc++;if(/[^A-Za-z0-9]/.test(v))sc++;
+  var bar=$('#strength'),cols=['#ff6b6b','#ff9f43','#ffd93d','#4ade80'];
+  bar.style.width=(sc*25)+'%';bar.style.background=cols[Math.max(0,sc-1)];
+  $('#shint').textContent=sc<=1?'ضعيفة':sc===2?'متوسطة':sc===3?'قوية':'قوية جدا';
+};
+$('#fsignup').onsubmit=function(e){
+  e.preventDefault();var m=$('#s_msg');
+  var name=$('#s_name').value.trim(),mail=$('#s_email').value.trim().toLowerCase(),
+      p=$('#s_pass').value,p2=$('#s_pass2').value,q=$('#s_q').value,a=$('#s_a').value.trim();
+  if(name.length<3)return msg(m,'الاسم قصير');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return msg(m,'الإيميل مش صح');
+  if(p.length<8||!/[A-Z]/.test(p)||!/[0-9]/.test(p))return msg(m,'كلمة السر لازم ٨ حروف + حرف كبير + رقم');
+  if(p!==p2)return msg(m,'كلمتين السر مش زي بعض');
+  if(!a)return msg(m,'اكتب إجابة سؤال الأمان');
+  var u=users();
+  if(u[mail])return msg(m,'الإيميل ده متسجل قبل كده');
+  u[mail]={name:name,mail:mail,pass:hash(p),q:q,a:hash(a.toLowerCase()),joined:Date.now(),last:Date.now()};
+  save(u);localStorage.setItem(SESS,mail);msg(m,'تم إنشاء الحساب ✓',true);
+  setTimeout(dashboard,600);
+};
+$('#flogin').onsubmit=function(e){
+  e.preventDefault();var m=$('#l_msg'),u=users();
+  var mail=$('#l_email').value.trim().toLowerCase(),p=$('#l_pass').value;
+  if(!u[mail])return msg(m,'مفيش حساب بالإيميل ده');
+  if(u[mail].pass!==hash(p))return msg(m,'كلمة السر غلط');
+  u[mail].last=Date.now();save(u);localStorage.setItem(SESS,mail);msg(m,'أهلا بيك تاني ✓',true);
+  setTimeout(dashboard,500);
+};
+$('#toforgot').onclick=function(){['flogin','fsignup','dash'].forEach(function(p){$('#'+p).classList.add('hide')});$('#forgot').classList.remove('hide')};
+$('#f_back').onclick=function(){['forgot','fsignup','dash'].forEach(function(p){$('#'+p).classList.add('hide')});$('#flogin').classList.remove('hide')};
+var fMail=null;
+var QS={pet:'اسم أول حيوان عندك؟',city:'مدينة الميلاد؟',school:'اسم مدرستك؟',nick:'لقبك في البيت؟'};
+$('#f_find').onclick=function(){
+  var m=$('#f_msg'),u=users(),mail=$('#f_email').value.trim().toLowerCase();
+  if(!u[mail])return msg(m,'مفيش حساب بالإيميل ده');
+  fMail=mail;$('#f_q').textContent='سؤال الأمان: '+QS[u[mail].q];$('#f_step2').classList.remove('hide');msg(m,'');
+};
+$('#f_reset').onclick=function(){
+  var m=$('#f_msg'),u=users(),us=u[fMail];
+  if(!us)return msg(m,'دور على الحساب الأول');
+  if(hash($('#f_a').value.trim().toLowerCase())!==us.a)return msg(m,'الإجابة غلط');
+  var np=$('#f_new').value;
+  if(np.length<8)return msg(m,'كلمة السر الجديدة قصيرة');
+  us.pass=hash(np);save(u);msg(m,'تم التغيير، سجل دخول ✓',true);
+  setTimeout(function(){['forgot'].forEach(function(p){$('#'+p).classList.add('hide')});$('#flogin').classList.remove('hide');$('#f_step2').classList.add('hide')},800);
+};
+function dashboard(){
+  var mail=localStorage.getItem(SESS),u=users();
+  if(!mail||!u[mail]){localStorage.removeItem(SESS);return}
+  var us=u[mail];
+  ['flogin','fsignup','forgot'].forEach(function(p){$('#'+p).classList.add('hide')});
+  $('#dash').classList.remove('hide');
+  $('#av').textContent=us.name.trim().charAt(0).toUpperCase();
+  $('#d_name').textContent=us.name;$('#d_mail').textContent=us.mail;
+  $('#d_join').textContent=new Date(us.joined).toLocaleDateString('ar-EG');
+  $('#d_last').textContent=new Date(us.last).toLocaleString('ar-EG');
+  $('#d_count').textContent=Object.keys(u).length;
+  $('#dash').classList.add('fade');
+}
+$('#d_out').onclick=function(){localStorage.removeItem(SESS);location.reload()};
+$('#d_chpass').onclick=function(){
+  var m=$('#d_msg'),u=users(),mail=localStorage.getItem(SESS),np=prompt('كلمة السر الجديدة (٨ حروف + رقم + حرف كبير)');
+  if(!np)return;
+  if(np.length<8||!/[A-Z]/.test(np)||!/[0-9]/.test(np))return msg(m,'كلمة السر ضعيفة');
+  u[mail].pass=hash(np);save(u);msg(m,'تم تغيير كلمة السر ✓',true);
+};
+$('#d_del').onclick=function(){
+  if(!confirm('تحذف الحساب نهائي؟'))return;
+  var u=users(),mail=localStorage.getItem(SESS);delete u[mail];save(u);localStorage.removeItem(SESS);location.reload();
+};
+window.MimoAuth={users:users,hash:hash,dashboard:dashboard,version:2};
+dashboard();
+
+</script>
+</body>
+</html>
