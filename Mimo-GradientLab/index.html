@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Gradient Lab | تدرجات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a855f7;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#1a0b2e,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.gl{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:900px){.gl{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.prev{height:260px;border-radius:14px;position:relative;overflow:hidden;transition:background .25s;display:grid;place-items:center}
+.prev span{font-family:Cairo;font-weight:900;color:#fff;font-size:1.1rem;text-shadow:0 2px 12px #0006;opacity:.85}
+.stops{display:grid;gap:6px;margin-bottom:10px}
+.stop{display:grid;grid-template-columns:38px 1fr 52px;gap:8px;align-items:center}
+.stop input[type=color]{width:38px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer}
+.stop input[type=range]{padding:0}
+.stop b{font-size:.7rem;color:var(--mut);text-align:center}
+.row{display:flex;gap:6px;margin-bottom:8px}
+.row button{flex:1;background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px;font-family:inherit;font-size:.72rem;cursor:pointer}
+.row button.on{border-color:var(--ac);background:#4f8cff22}
+.code{background:#0b0b12;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:.68rem;color:#a5f3fc;word-break:break-all;line-height:1.7;direction:ltr;text-align:left;max-height:110px;overflow:auto}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.presets b{height:26px;border-radius:8px;cursor:pointer;border:1px solid #ffffff22}
+.lbl{font-size:.7rem;color:var(--mut);margin:8px 0 4px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Gradient Lab</div></div></div>
+<div class="wrap">
+<h1>Mimo Gradient Lab</h1>
+<p class="sub">مولّد تدرجات لونية: خطي ودائري ومخروطي، لحد ٦ ألوان بمواقع قابلة للسحب، زاوية متغيرة، ٨ تدرجات جاهزة، نسخ كود CSS، وتحميل التدرج صورة PNG.</p>
+
+<div class="gl">
+<div class="card2">
+<div class="prev" id="prev"><span id="lab">linear-gradient</span></div>
+<div class="lbl">الكود</div>
+<div class="code" id="code"></div>
+<div class="row" style="margin-top:10px">
+<button id="copy">نسخ الـ CSS</button>
+<button id="png">تحميل صورة</button>
+</div>
+</div>
+<div class="card2">
+<div class="lbl">النوع</div>
+<div class="row" id="type"><button data-t="linear" class="on">خطي</button><button data-t="radial">دائري</button><button data-t="conic">مخروطي</button></div>
+<div class="lbl">الزاوية: <b id="av" style="color:#fff">135°</b></div>
+<input type="range" id="ang" min="0" max="360" value="135">
+<div class="lbl">الألوان</div>
+<div class="stops" id="stops"></div>
+<div class="row"><button id="add">+ لون</button><button id="del">− لون</button><button id="rand">عشوائي</button></div>
+<div class="lbl">جاهزة</div>
+<div class="presets" id="presets"></div>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let type='linear', ang=135, stops=[{c:'#ff4757',p:0},{c:'#4f8cff',p:100}];
+const PRESETS=[
+ ['#ff4757','#fbbf24'],['#22d3ee','#a855f7'],['#4ade80','#22d3ee'],
+ ['#0f172a','#4f8cff'],['#ec4899','#fbbf24'],['#111827','#6b7280'],
+ ['#f97316','#dc2626'],['#a855f7','#ec4899']
+];
+function css(){
+  const list=stops.map(function(s){return s.c+' '+s.p+'%'}).join(', ');
+  if(type==='linear')return 'linear-gradient('+ang+'deg, '+list+')';
+  if(type==='radial')return 'radial-gradient(circle at 50% 50%, '+list+')';
+  return 'conic-gradient(from '+ang+'deg, '+list+')';
+}
+function render(){
+  const g=css();
+  $('#prev').style.background=g;
+  $('#code').textContent='background: '+g+';';
+  $('#av').textContent=ang+'°';
+  const box=$('#stops');box.innerHTML='';
+  stops.forEach(function(s,i){
+    const d=document.createElement('div');
+    d.className='stop';
+    const c=document.createElement('input');c.type='color';c.value=s.c;
+    c.oninput=function(){stops[i].c=c.value;render()};
+    const r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=s.p;
+    r.oninput=function(){stops[i].p=+r.value;render()};
+    const b=document.createElement('b');b.textContent=s.p+'%';
+    d.appendChild(c);d.appendChild(r);d.appendChild(b);
+    box.appendChild(d);
+  });
+  $('#lab').textContent=type==='linear'?'linear':type==='radial'?'radial':'conic';
+}
+function buildPresets(){
+  const box=$('#presets');box.innerHTML='';
+  PRESETS.forEach(function(p){
+    const b=document.createElement('b');
+    b.style.background='linear-gradient(135deg,'+p.join(',')+')';
+    b.onclick=function(){
+      stops=p.map(function(c,i){return {c:c,p:Math.round(i*100/(p.length-1))}});
+      render();
+    };
+    box.appendChild(b);
+  });
+}
+$('#type').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  type=b.dataset.t;
+  document.querySelectorAll('#type button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');render();
+};
+$('#ang').oninput=function(){ang=+$('#ang').value;render()};
+$('#add').onclick=function(){
+  if(stops.length>=6)return;
+  stops.push({c:'#ffffff',p:50});
+  stops.sort(function(a,b){return a.p-b.p});
+  render();
+};
+$('#del').onclick=function(){if(stops.length>2){stops.pop();render()}};
+$('#rand').onclick=function(){
+  const n=2+Math.floor(Math.random()*3);
+  stops=[];
+  for(let i=0;i<n;i++){
+    stops.push({c:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),p:Math.round(i*100/(n-1))});
+  }
+  ang=Math.floor(Math.random()*360);$('#ang').value=ang;
+  render();
+};
+$('#copy').onclick=async function(){
+  try{await navigator.clipboard.writeText('background: '+css()+';');$('#copy').textContent='✓ اتنسخ';setTimeout(function(){$('#copy').textContent='نسخ الـ CSS'},1200)}catch(e){alert('النسخ مش متاح')}
+};
+$('#png').onclick=function(){
+  const c=document.createElement('canvas');c.width=1200;c.height=800;
+  const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,1200,800);
+  stops.forEach(function(s){gr.addColorStop(s.p/100,s.c)});
+  x.fillStyle=gr;x.fillRect(0,0,1200,800);
+  const a=document.createElement('a');
+  a.download='mimo-gradient.png';a.href=c.toDataURL('image/png');a.click();
+};
+buildPresets();render();
+window.MimoGradient={css:css,stops:function(){return stops.slice()},random:function(){$('#rand').click()}};
+
+</script>
+</body>
+</html>
