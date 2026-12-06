@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Password Vault | خزنة كلمات السر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4ade80;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#06180e,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.pv{display:grid;grid-template-columns:1fr 280px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:880px){.pv{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{margin:0}
+.item{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:6px;font-size:.78rem}
+.item .n{font-weight:700}
+.item .u{color:var(--mut);font-size:.68rem;word-break:break-all}
+.ico{background:transparent;border:1px solid var(--line);color:#cfd3d7;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:.7rem;font-family:inherit}
+.ico:hover{border-color:var(--ac);color:#fff}
+.lbl{font-size:.72rem;color:var(--mut);margin:8px 0 4px}
+.str{height:5px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:6px}
+.str i{display:block;height:100%;width:0;transition:.3s}
+.empty{color:var(--mut);font-size:.78rem;text-align:center;padding:18px 0}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Password Vault</div></div></div>
+<div class="wrap">
+<h1>Mimo Password Vault</h1>
+<p class="sub">خزنة كلمات سر في المتصفح بس: تشفير AES-GCM بمفتاح من PBKDF2 (١٢٠ ألف دورة)، كلمة سر رئيسية واحدة، إضافة ونسخ وحذف، ومولّد كلمات قوية.</p>
+
+<div class="pv">
+<div class="card2">
+<div id="lock" class="hide">
+<h3 style="font-size:.9rem;margin-bottom:8px">كلمة السر الرئيسية</h3>
+<p style="font-size:.72rem;color:var(--mut);line-height:1.8;margin-bottom:10px">كل حاجة بتتشفر AES-GCM بمفتاح مشتق من كلمة السر دي بـ PBKDF2. مفيش سيرفر، ومفيش حاجة بتتبعت.</p>
+<input type="password" id="mp" placeholder="كلمة السر الرئيسية" autocomplete="off">
+<div class="str"><i id="mps"></i></div>
+<div class="err" id="verr"></div>
+<div class="row" style="margin-top:8px">
+<button class="btn" id="unlock" style="flex:1">فتح الخزنة</button>
+<button class="btn g" id="reset" style="flex:1">خزنة جديدة</button>
+</div>
+</div>
+<div id="vault" class="hide">
+<div class="row" style="margin-bottom:8px"><b style="font-size:.85rem">الخزنة</b><span style="flex:1"></span><button class="ico" id="lockBtn">قفل</button></div>
+<div id="list"></div>
+</div>
+</div>
+<div class="card2">
+<div class="row" style="margin-bottom:8px"><b style="font-size:.85rem">إضافة</b><span style="flex:1"></span><button class="ico" id="gen">اقترح كلمة</button></div>
+<div class="lbl">الموقع / التطبيق</div><input id="f-site" placeholder="مثال: GitHub">
+<div class="lbl">اسم المستخدم</div><input id="f-user" placeholder="ahmed@...">
+<div class="lbl">كلمة السر</div><input id="f-pass" placeholder="اكتب أو اقترح">
+<div class="err" id="ferr"></div>
+<button class="btn" id="add" style="width:100%;margin-top:8px">أضف للخزنة</button>
+<p style="font-size:.68rem;color:var(--mut);line-height:1.8;margin-top:10px">النسخ بيستخدم الحافظة. البيانات محفوظة مشفرة في المتصفح بس.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_vault_blob';
+let key=null, items=[];
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))}
+function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function enc(s){return new TextEncoder().encode(s)}
+async function derive(pass,salt){
+  const base=await crypto.subtle.importKey('raw',enc(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function blob(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function strength(p){
+  let s=0;
+  if(p.length>=8)s+=30;
+  if(p.length>=14)s+=20;
+  if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s+=20;
+  if(/[0-9]/.test(p))s+=15;
+  if(/[^A-Za-z0-9]/.test(p))s+=15;
+  return Math.min(100,s);
+}
+async function unlock(){
+  const pass=$('#mp').value;
+  const b=blob();
+  if(!b){$('#verr').textContent='مفيش خزنة لسه، اضغط «خزنة جديدة»';return}
+  try{
+    const k=await derive(pass,unb64(b.salt));
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(b.iv)},k,unb64(b.data));
+    items=JSON.parse(new TextDecoder().decode(plain));
+    key=k;
+    $('#lock').classList.add('hide');$('#vault').classList.remove('hide');
+    $('#verr').textContent='';
+    render();
+  }catch(e){
+    $('#verr').textContent='كلمة السر غلط';
+  }
+}
+async function createVault(){
+  const pass=$('#mp').value;
+  if(strength(pass)<50){$('#verr').textContent='اختار كلمة سر أقوى (٨ حروف على الأقل)';return}
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  key=await derive(pass,salt);
+  items=[];
+  await save(salt);
+  $('#lock').classList.add('hide');$('#vault').classList.remove('hide');
+  $('#verr').textContent='';render();
+}
+async function save(salt){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,enc(JSON.stringify(items)));
+  const b=blob();
+  const saltB64=salt?b64(salt):b.salt;
+  localStorage.setItem(KEY,JSON.stringify({salt:saltB64,iv:b64(iv),data:b64(data)}));
+}
+function render(){
+  const l=$('#list');l.innerHTML='';
+  if(!items.length){l.innerHTML='<div class="empty">الخزنة فاضية. ضيف أول حساب من اليمين.</div>';return}
+  items.forEach(function(it,i){
+    const d=document.createElement('div');
+    d.className='item';
+    d.innerHTML='<div><div class="n"></div><div class="u"></div></div>';
+    d.querySelector('.n').textContent=it.site;
+    d.querySelector('.u').textContent=it.user||'—';
+    const show=document.createElement('button');show.className='ico';show.textContent='👁';
+    show.onclick=function(){show.textContent=show.textContent==='👁'?it.pass:'👁'};
+    const cp=document.createElement('button');cp.className='ico';cp.textContent='نسخ';
+    cp.onclick=async function(){
+      try{await navigator.clipboard.writeText(it.pass);cp.textContent='✓';setTimeout(function(){cp.textContent='نسخ'},1200)}catch(e){alert('النسخ مش متاح، افتح الكلمة وانسخها')}
+    };
+    const del=document.createElement('button');del.className='ico';del.textContent='✕';
+    del.onclick=async function(){
+      items.splice(i,1);await save();render();
+    };
+    d.appendChild(show);d.appendChild(cp);d.appendChild(del);
+    l.appendChild(d);
+  });
+}
+$('#unlock').onclick=unlock;
+$('#reset').onclick=createVault;
+$('#mp').oninput=function(){
+  const s=strength($('#mp').value);
+  const bar=$('#mps');bar.style.width=s+'%';
+  bar.style.background=s<40?'#ff4757':s<70?'#fbbf24':'#4ade80';
+};
+$('#mp').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+$('#gen').onclick=function(){
+  const chars='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*';
+  let p='';
+  const arr=crypto.getRandomValues(new Uint8Array(18));
+  for(let i=0;i<18;i++)p+=chars[arr[i]%chars.length];
+  $('#f-pass').value=p;
+};
+$('#add').onclick=async function(){
+  if(!key){$('#ferr').textContent='افتح الخزنة الأول';return}
+  const site=$('#f-site').value.trim(), user=$('#f-user').value.trim(), pass=$('#f-pass').value;
+  if(!site||!pass){$('#ferr').textContent='الموقع وكلمة السر مطلوبين';return}
+  items.push({site:site,user:user,pass:pass});
+  await save();
+  $('#f-site').value='';$('#f-user').value='';$('#f-pass').value='';$('#ferr').textContent='';
+  render();
+};
+$('#lockBtn').onclick=function(){
+  key=null;items=[];
+  $('#vault').classList.add('hide');$('#lock').classList.remove('hide');
+  $('#mp').value='';
+};
+if(blob()){$('#lock').classList.remove('hide');$('#vault').classList.add('hide')}
+else{$('#lock').classList.remove('hide');$('#vault').classList.add('hide');$('#verr').textContent='مفيش خزنة، اكتب كلمة سر قوية واضغط «خزنة جديدة»'}
+window.MimoVault={strength:strength,count:function(){return items.length},unlocked:function(){return !!key},generate:function(){return $('#gen').click()}};
+
+</script>
+</body>
+</html>
