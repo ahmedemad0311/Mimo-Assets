@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Particle Field | حقل جزيئات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#38bdf8;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#04141c,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.pf{display:grid;grid-template-columns:1fr 240px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:880px){.pf{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.cw{position:relative;width:100%;aspect-ratio:16/10;background:#05070d;border-radius:14px;overflow:hidden;touch-action:none;border:1px solid var(--line)}
+canvas{width:100%;height:100%;display:block}
+.lbl{font-size:.72rem;color:var(--mut);margin:8px 0 4px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
+.modes button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 4px;font-family:inherit;font-size:.72rem;cursor:pointer}
+.modes button.on{border-color:var(--ac);background:#4f8cff22}
+input[type=range]{padding:0}
+.stat{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut);margin-bottom:8px}
+.stat b{color:#fff}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Particle Field</div></div></div>
+<div class="wrap">
+<h1>Mimo Particle Field</h1>
+<p class="sub">حقل جزيئات تفاعلي على canvas: ٤ أنماط (شبكة، حرة، دوامة، جذب للماوس)، خطوط بتوصل الجزيئات القريبة، عدد وسرعة وألوان متغيرة، وزرار انفجار.</p>
+
+<div class="pf">
+<div class="card2">
+<div class="cw"><canvas id="c"></canvas></div>
+</div>
+<div class="card2">
+<div class="stat"><span>جزيئات: <b id="cn">140</b></span><span>روابط: <b id="lk">0</b></span></div>
+<div class="lbl">الشكل</div>
+<div class="modes" id="mode"><button data-m="const" class="on">شبكة</button><button data-m="free">حرة</button><button data-m="vortex">دوامة</button><button data-m="gravity">جذب</button></div>
+<div class="lbl">العدد</div>
+<input type="range" id="num" min="30" max="400" value="140">
+<div class="lbl">السرعة</div>
+<input type="range" id="spd" min="1" max="30" value="10">
+<div class="lbl">اللون</div>
+<div class="modes" id="col"><button data-c="0" class="on">سماوي</button><button data-c="1">متعدد</button><button data-c="2">ناري</button><button data-c="3">أبيض</button></div>
+<button class="btn g" id="burst" style="width:100%;margin-top:10px">انفجار</button>
+<p style="font-size:.68rem;color:var(--mut);line-height:1.8;margin-top:10px">حرّك الماوس أو صباعك جوه المشهد، والجزيئات بتتفاعل مع حركتك.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let ps=[], W=800, H=500, dpr=1, mode='const', n=140, speed=10, colorMode=0;
+let mx=-9999, my=-9999, t=0;
+const PALETTES=[['#22d3ee','#38bdf8'],['#ff4757','#fbbf24','#4f8cff','#a855f7','#22c55e'],['#ff4757','#f97316','#fbbf24'],['#ffffff','#cbd5e1']];
+function fit(){
+  const r=cv.getBoundingClientRect();
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function mk(){
+  const pal=PALETTES[colorMode];
+  const c=pal[Math.floor(Math.random()*pal.length)];
+  return {x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*1.6,vy:(Math.random()-0.5)*1.6,r:1.2+Math.random()*2,c:c,a:0.5+Math.random()*0.5,ph:Math.random()*6.28};
+}
+function build(){ps=[];for(let i=0;i<n;i++)ps.push(mk())}
+function step(){
+  t+=0.01;
+  const sp=speed/10;
+  ctx.fillStyle='rgba(5,7,13,0.28)';ctx.fillRect(0,0,W,H);
+  ps.forEach(function(p){
+    if(mode==='free'){
+      p.x+=p.vx*sp;p.y+=p.vy*sp;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+    }else if(mode==='const'){
+      p.ph+=0.02;
+      p.x+=Math.cos(p.ph)*0.5*sp+p.vx*0.2*sp;
+      p.y+=Math.sin(p.ph*1.3)*0.5*sp+p.vy*0.2*sp;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    }else if(mode==='vortex'){
+      const dx=p.x-W/2, dy=p.y-H/2;
+      const d=Math.hypot(dx,dy)||1;
+      p.x+=(-dy/d)*1.8*sp; p.y+=(dx/d)*1.8*sp;
+      p.x-=dx*0.002*sp; p.y-=dy*0.002*sp;
+    }else{
+      const dx=mx-p.x, dy=my-p.y;
+      const d2=dx*dx+dy*dy;
+      if(d2<90000&&d2>1){
+        const f=0.8/Math.sqrt(d2);
+        p.x+=dx*f*sp;p.y+=dy*f*sp;
+      }
+      p.x+=p.vx*0.3*sp;p.y+=p.vy*0.3*sp;
+      if(p.x<0)p.x=0;if(p.x>W)p.x=W;if(p.y<0)p.y=0;if(p.y>H)p.y=H;
+    }
+    p.x=Math.max(-20,Math.min(W+20,p.x));
+    p.y=Math.max(-20,Math.min(H+20,p.y));
+  });
+  let links=0;
+  if(mode==='const'||mode==='gravity'){
+    for(let i=0;i<ps.length;i++){
+      for(let j=i+1;j<ps.length;j++){
+        const a=ps[i],b=ps[j];
+        const dx=a.x-b.x, dy=a.y-b.y;
+        const d2=dx*dx+dy*dy;
+        if(d2<11000){
+          const al=(1-d2/11000)*0.35;
+          ctx.strokeStyle='rgba(120,200,255,'+al.toFixed(3)+')';
+          ctx.lineWidth=0.7;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+          links++;
+        }
+      }
+    }
+  }
+  ps.forEach(function(p){
+    ctx.globalAlpha=p.a;
+    ctx.fillStyle=p.c;
+    ctx.shadowColor=p.c;ctx.shadowBlur=8;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();
+  });
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+  $('#lk').textContent=links;
+  requestAnimationFrame(step);
+}
+function burst(){
+  const cx=W/2, cy=H/2;
+  ps.forEach(function(p){
+    const a=Math.random()*6.2832;
+    const s=3+Math.random()*7;
+    p.x=cx;p.y=cy;p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;
+    p.ph=Math.random()*6.28;
+  });
+}
+$('#mode').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  mode=b.dataset.m;
+  document.querySelectorAll('#mode button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+};
+$('#col').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  colorMode=+b.dataset.c;
+  document.querySelectorAll('#col button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  build();
+};
+$('#num').oninput=function(){
+  n=+$('#num').value;$('#cn').textContent=n;
+  if(ps.length<n){while(ps.length<n)ps.push(mk())}
+  else ps.length=n;
+};
+$('#spd').oninput=function(){speed=+$('#spd').value};
+$('#burst').onclick=burst;
+function setM(e){
+  const r=cv.getBoundingClientRect();
+  const p=e.touches?e.touches[0]:e;
+  mx=p.clientX-r.left;my=p.clientY-r.top;
+}
+cv.addEventListener('mousemove',setM);
+cv.addEventListener('touchmove',function(e){e.preventDefault();setM(e)},{passive:false});
+cv.addEventListener('mouseleave',function(){mx=-9999;my=-9999});
+window.addEventListener('resize',function(){fit();build()});
+fit();build();step();
+window.MimoParticles={count:function(){return ps.length},setMode:function(m){mode=m},burst:burst,particles:function(){return ps}};
+
+</script>
+</body>
+</html>
