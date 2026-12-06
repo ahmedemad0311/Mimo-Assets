@@ -35,12 +35,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 .tp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
 .hud{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font-size:.8rem;color:#cfd3d7;margin-bottom:12px}
 .hud b{color:var(--ac);font-size:1rem}
-#text{font-size:1.15rem;line-height:2.2;letter-spacing:.5px;user-select:none;direction:ltr;text-align:left;min-height:110px;font-family:monospace}
+#text{overflow-wrap:anywhere;font-size:1.15rem;line-height:2.2;letter-spacing:.5px;user-select:none;direction:ltr;text-align:left;min-height:110px;font-family:monospace}
 #text span{transition:.1s;border-radius:3px}
 #text span.ok{color:#4ade80}
 #text span.bad{color:#ff4757;background:#ff475722;text-decoration:underline}
 #text span.cur{background:#4f8cff33;box-shadow:inset 0 -2px 0 var(--ac)}
-#inp{opacity:0;position:absolute;pointer-events:none}
+#inp{opacity:0;position:absolute;top:0;left:0;width:1px;height:1px;padding:0;border:0;resize:none;pointer-events:none}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 select{width:auto;padding:8px 10px;font-size:.78rem}
 .res{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;font-size:.85rem;display:none}
