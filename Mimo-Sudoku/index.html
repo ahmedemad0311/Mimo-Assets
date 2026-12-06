@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Sudoku | سودوكو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#062028,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.sd{display:grid;grid-template-columns:1fr 240px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:800px){.sd{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.board{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:var(--line);border:2px solid #3a3a48;border-radius:12px;overflow:hidden;max-width:430px;margin:0 auto;aspect-ratio:1}
+.c{background:#14141b;display:grid;place-items:center;font-size:clamp(.85rem,3.6vw,1.25rem);font-weight:700;cursor:pointer;transition:.12s;user-select:none;color:#fff}
+.c.given{color:#9aa0a6;background:#101018;font-weight:900}
+.c.sel{background:#1e3a6b;box-shadow:inset 0 0 0 2px var(--ac)}
+.c.peer{background:#171a22}
+.c.same{background:#1d2b45}
+.c.bad{color:#ff6b6b!important}
+.c.br{border-right:1px solid #3a3a48}
+.c.bb{border-bottom:1px solid #3a3a48}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.pad button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px 0;font-family:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.pad button:hover{border-color:var(--ac)}
+.stat{display:flex;gap:12px;justify-content:space-between;font-size:.76rem;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
+.stat b{color:#fff}
+.diff{display:grid;gap:6px;margin-bottom:10px}
+.diff button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px;font-family:inherit;font-size:.76rem;cursor:pointer}
+.diff button.on{border-color:var(--ac);background:#4f8cff22}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Sudoku</div></div></div>
+<div class="wrap">
+<h1>Mimo Sudoku</h1>
+<p class="sub">سودوكو بلوحة كاملة، ثلاث صعوبات، توليد ألغاز عشوائية كل مرة، تمييز الصف والعمود والمربع، عدّاد وقت وغلطات، ومساعدة وتحقق.</p>
+
+<div class="sd">
+<div class="card2">
+<div class="stat"><span>الوقت: <b id="tm">00:00</b></span><span>الغلط: <b id="er">0</b></span><span>فاضي: <b id="lf">0</b></span></div>
+<div class="board" id="board"></div>
+<div class="pad" id="pad"></div>
+</div>
+<div class="card2">
+<h3 style="font-size:.8rem;color:var(--mut);margin-bottom:8px">الصعوبة</h3>
+<div class="diff" id="diff">
+<button data-r="38" class="on">سهل</button><button data-r="46">متوسط</button><button data-r="52">صعب</button>
+</div>
+<button class="btn g" id="hint" style="width:100%;margin-bottom:6px">مساعدة (خانة)</button>
+<button class="btn g" id="check" style="width:100%;margin-bottom:6px">تحقق</button>
+<button class="btn" id="new" style="width:100%">لعبة جديدة</button>
+<p style="font-size:.7rem;color:var(--mut);margin-top:12px;line-height:1.8">دوس على خانة وبعدين رقم، أو استخدم الكيبورد. Backspace بيمسح.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let sol=[], puz=[], cur=[], sel=-1, given=[], errs=0, t0=0, tick=null, done=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function solve(b){
+  for(let i=0;i<81;i++){
+    if(!b[i]){
+      const nums=shuffle([1,2,3,4,5,6,7,8,9]);
+      for(let k=0;k<9;k++){
+        const n=nums[k];
+        if(ok(b,i,n)){b[i]=n;if(solve(b))return true;b[i]=0}
+      }
+      return false;
+    }
+  }
+  return true;
+}
+function ok(b,i,n){
+  const r=Math.floor(i/9), c=i%9, br=Math.floor(r/3)*3, bc=Math.floor(c/3)*3;
+  for(let x=0;x<9;x++){
+    if(b[r*9+x]===n)return false;
+    if(b[x*9+c]===n)return false;
+    if(b[(br+Math.floor(x/3))*9+bc+(x%3)]===n)return false;
+  }
+  return true;
+}
+function gen(remove){
+  const b=new Array(81).fill(0);
+  solve(b);
+  sol=b.slice();
+  const p=b.slice();
+  const idx=shuffle(Array.from({length:81},function(_,i){return i}));
+  for(let i=0;i<remove;i++)p[idx[i]]=0;
+  return p;
+}
+function newGame(){
+  const remove=+document.querySelector('#diff .on').dataset.r;
+  puz=gen(remove);
+  cur=puz.slice();
+  given=puz.map(function(v){return v!==0});
+  sel=-1;errs=0;done=false;
+  $('#er').textContent=0;
+  clearInterval(tick);t0=Date.now();
+  tick=setInterval(function(){
+    const s=Math.floor((Date.now()-t0)/1000);
+    $('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },500);
+  render();
+}
+function render(){
+  const b=$('#board');b.innerHTML='';
+  for(let i=0;i<81;i++){
+    const d=document.createElement('div');
+    const r=Math.floor(i/9),c=i%9;
+    let cls='c';
+    if(given[i])cls+=' given';
+    if(c===2||c===5)cls+=' br';
+    if(r===2||r===5)cls+=' bb';
+    if(i===sel)cls+=' sel';
+    else if(sel>-1){
+      const sr=Math.floor(sel/9),sc=sel%9;
+      if(r===sr||c===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(c/3)===Math.floor(sc/3)))cls+=' peer';
+      if(cur[i]&&cur[i]===cur[sel])cls+=' same';
+    }
+    if(cur[i]&&!given[i]&&cur[i]!==sol[i])cls+=' bad';
+    d.className=cls;
+    d.textContent=cur[i]||'';
+    d.onclick=(function(idx){return function(){sel=idx;render()}})(i);
+    b.appendChild(d);
+  }
+  const left=cur.filter(function(v){return !v}).length;
+  $('#lf').textContent=left;
+  if(left===0&&!done)finish();
+}
+function finish(){
+  let good=true;
+  for(let i=0;i<81;i++)if(cur[i]!==sol[i])good=false;
+  if(good){
+    done=true;clearInterval(tick);
+    setTimeout(function(){alert('حليتها! 🎉 الوقت: '+$('#tm').textContent)},200);
+  }
+}
+function put(n){
+  if(sel<0||given[sel]||done)return;
+  cur[sel]=n;
+  if(n&&n!==sol[sel]){errs++;$('#er').textContent=errs}
+  render();
+  if(n){
+    const sr=Math.floor(sel/9),sc=sel%9;
+    for(let k=sc+1;k<9;k++){const j=sr*9+k;if(!cur[j]&&!given[j]){sel=j;render();return}}
+    for(let k=0;k<81;k++){if(!cur[k]&&!given[k]){sel=k;render();return}}
+    sel=-1;render();
+  }
+}
+const pad=$('#pad');
+for(let n=1;n<=9;n++){
+  const b=document.createElement('button');
+  b.textContent=n;b.onclick=(function(v){return function(){put(v)}})(n);
+  pad.appendChild(b);
+}
+const del=document.createElement('button');del.textContent='مسح';del.onclick=function(){put(0)};pad.appendChild(del);
+const er=document.createElement('button');er.textContent='✕';er.onclick=function(){sel=-1;render()};pad.appendChild(er);
+document.addEventListener('keydown',function(e){
+  if(e.key>='1'&&e.key<='9')put(+e.key);
+  else if(e.key==='Backspace'||e.key==='Delete')put(0);
+  else if(e.key==='ArrowRight'&&sel>=0){sel=(sel%9===8)?sel:sel+1;render()}
+  else if(e.key==='ArrowLeft'&&sel>=0){sel=(sel%9===0)?sel:sel-1;render()}
+  else if(e.key==='ArrowDown'&&sel>=0&&sel<72){sel+=9;render()}
+  else if(e.key==='ArrowUp'&&sel>=0&&sel>8){sel-=9;render()}
+});
+$('#hint').onclick=function(){
+  if(done)return;
+  for(let i=0;i<81;i++)if(cur[i]!==sol[i]){cur[i]=sol[i];given[i]=true;render();return}
+};
+$('#check').onclick=function(){
+  let bad=0;
+  for(let i=0;i<81;i++)if(cur[i]&&cur[i]!==sol[i])bad++;
+  alert(bad?('فيه '+bad+' رقم غلط'):(cur.filter(function(v){return !v}).length?'كل اللي حطيته صح لحد دلوقتي 👌':'كله صح!'));
+};
+$('#new').onclick=newGame;
+document.querySelectorAll('#diff button').forEach(function(x){
+  x.onclick=function(){
+    document.querySelectorAll('#diff button').forEach(function(y){y.classList.remove('on')});
+    x.classList.add('on');newGame();
+  };
+});
+newGame();
+window.MimoSudoku={newGame:newGame,put:put,grid:function(){return cur.slice()},solution:function(){return sol.slice()},select:function(i){sel=i;render()},errors:function(){return errs}};
+
+</script>
+</body>
+</html>
