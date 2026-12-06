@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Notes Pro | ملاحظات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ffd93d;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a2408,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:20px}
+.note{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);animation:up .3s both;cursor:pointer;min-height:130px}
+.note .t{font-weight:900;font-size:.85rem;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.note .b{font-size:.76rem;color:#dfe3e7;line-height:1.7;white-space:pre-wrap;overflow:hidden;max-height:88px}
+.note .tags{display:flex;gap:4px;flex-wrap:wrap}
+.note .tg{font-size:.6rem;background:#00000033;border-radius:99px;padding:2px 7px}
+.note .pin{background:none;border:0;cursor:pointer;font-size:.8rem;opacity:.7}
+.note .pin.on{opacity:1}
+.note .ft{font-size:.6rem;opacity:.6;margin-top:auto}
+#editor{position:fixed;inset:0;background:#000000dd;z-index:99;display:none;align-items:center;justify-content:center;padding:16px}
+#editor.on{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(560px,96vw);display:grid;gap:10px}
+.sheet textarea{min-height:180px;resize:vertical;line-height:1.8}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:flex;gap:6px}
+.sw i{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.sw i.on{border-color:#fff}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Notes Pro</div></div></div>
+<div class="wrap">
+<h1>Mimo Notes Pro</h1>
+<p class="sub">ملاحظات بألوان ووسوم: كل ملاحظة بطاقة بلون، تثبيت المهم فوق، بحث في العنوان والنص والوسوم، وفلترة بالوسم، وكل حاجة محفوظة.</p>
+
+<div class="bar">
+<button class="btn" id="new">+ ملاحظة جديدة</button>
+<input id="q" placeholder="دوّر في الملاحظات" style="max-width:240px">
+<select id="tagf" style="max-width:160px"><option value="">كل الوسوم</option></select>
+<span id="cnt" style="font-size:.72rem;color:var(--mut)"></span>
+</div>
+<div class="grid" id="grid"></div>
+<div id="editor"><div class="sheet">
+<input id="et" placeholder="العنوان">
+<textarea id="eb" placeholder="اكتب ملاحظتك..."></textarea>
+<input id="eg" placeholder="وسوم مفصولة بفاصلة (مثلا: شغل, أفكار)">
+<div class="sw" id="colors"></div>
+<div class="row" style="justify-content:space-between">
+<button class="btn g" id="del">حذف</button>
+<div class="row"><button class="btn g" id="cancel">إلغاء</button><button class="btn" id="savebtn">حفظ</button></div>
+</div>
+</div></div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_notespro_v1';
+const COLORS=['#1b2436','#1f2a1f','#2a1f2a','#2a2418','#1a2a2a','#241a1a'];
+let notes=[],editId=null,color=COLORS[0];
+try{notes=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(notes))}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(), tf=$('#tagf').value;
+  const grid=$('#grid');grid.innerHTML='';
+  let list=notes.slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||b.t-a.t});
+  if(q)list=list.filter(function(n){return (n.title+' '+n.body+' '+(n.tags||[]).join(' ')).toLowerCase().indexOf(q)>-1});
+  if(tf)list=list.filter(function(n){return (n.tags||[]).indexOf(tf)>-1});
+  if(!list.length)grid.innerHTML='<div style="color:var(--mut);font-size:.8rem;padding:10px">مفيش ملاحظات مطابقة</div>';
+  list.forEach(function(n){
+    const d=document.createElement('div');d.className='note';d.style.background=n.color||COLORS[0];
+    const t=document.createElement('div');t.className='t';
+    const ti=document.createElement('span');ti.textContent=n.title||'بدون عنوان';
+    const pin=document.createElement('button');pin.className='pin'+(n.pin?' on':'');pin.textContent=n.pin?'📌':'📍';
+    pin.onclick=function(e){e.stopPropagation();n.pin=!n.pin;save();render()};
+    t.appendChild(ti);t.appendChild(pin);
+    const b=document.createElement('div');b.className='b';b.textContent=n.body||'';
+    const tags=document.createElement('div');tags.className='tags';
+    (n.tags||[]).forEach(function(tg){const s=document.createElement('span');s.className='tg';s.textContent=tg;tags.appendChild(s)});
+    const ft=document.createElement('div');ft.className='ft';ft.textContent=new Date(n.t).toLocaleDateString('ar-EG');
+    d.appendChild(t);d.appendChild(b);d.appendChild(tags);d.appendChild(ft);
+    d.onclick=function(){openEditor(n.id)};
+    grid.appendChild(d);
+  });
+  $('#cnt').textContent=notes.length+' ملاحظة';
+  const tags={};
+  notes.forEach(function(n){(n.tags||[]).forEach(function(t){tags[t]=1})});
+  const sel=$('#tagf'), cur=sel.value;
+  sel.innerHTML='<option value="">كل الوسوم</option>';
+  Object.keys(tags).forEach(function(t){const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});
+  sel.value=cur;
+}
+function openEditor(id){
+  editId=id||null;
+  const n=id?notes.find(function(x){return x.id===id}):{title:'',body:'',tags:[],color:COLORS[0]};
+  $('#et').value=n.title||'';
+  $('#eb').value=n.body||'';
+  $('#eg').value=(n.tags||[]).join(', ');
+  color=n.color||COLORS[0];
+  paintColors();
+  $('#editor').classList.add('on');
+  setTimeout(function(){$('#et').focus()},60);
+}
+function paintColors(){
+  const box=$('#colors');box.innerHTML='';
+  COLORS.forEach(function(c){
+    const i=document.createElement('i');i.style.background=c;if(c===color)i.className='on';
+    i.onclick=function(){color=c;paintColors()};
+    box.appendChild(i);
+  });
+}
+function closeEditor(){$('#editor').classList.remove('on');editId=null}
+$('#new').onclick=function(){openEditor(null)};
+$('#cancel').onclick=closeEditor;
+$('#editor').onclick=function(e){if(e.target.id==='editor')closeEditor()};
+$('#savebtn').onclick=function(){
+  const title=$('#et').value.trim(), body=$('#eb').value.trim();
+  const tags=$('#eg').value.split(',').map(function(t){return t.trim()}).filter(Boolean);
+  if(!title&&!body)return closeEditor();
+  if(editId){
+    const n=notes.find(function(x){return x.id===editId});
+    n.title=title;n.body=body;n.tags=tags;n.color=color;n.t=Date.now();
+  }else{
+    notes.unshift({id:'n'+Date.now(),title:title,body:body,tags:tags,color:color,pin:false,t:Date.now()});
+  }
+  save();render();closeEditor();
+};
+$('#del').onclick=function(){
+  if(!editId)return closeEditor();
+  if(!confirm('تحذف الملاحظة؟'))return;
+  notes=notes.filter(function(n){return n.id!==editId});
+  save();render();closeEditor();
+};
+$('#q').oninput=render;
+$('#tagf').onchange=render;
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeEditor();
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('#savebtn').click();
+});
+render();
+window.MimoNotesPro={notes:function(){return notes},add:function(t,b,tags){notes.unshift({id:'n'+Date.now(),title:t,body:b,tags:tags||[],color:COLORS[0],pin:false,t:Date.now()});save();render()},render:render};
+
+</script>
+</body>
+</html>
