@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Calendar Pro | تقويم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0a1830,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.cal{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:880px){.cal{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.head h3{font-size:1rem}
+.nav{display:flex;gap:6px}
+.nav button{background:var(--card2);border:1px solid var(--line);color:#fff;width:34px;height:32px;border-radius:9px;cursor:pointer}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.week div{text-align:center;font-size:.68rem;color:var(--mut);padding:4px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:#101018;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.8rem;transition:.15s}
+.day:hover{border-color:var(--ac);transform:translateY(-2px)}
+.day.out{opacity:.3}
+.day.today{border-color:var(--ac);background:#4f8cff18}
+.day.sel{outline:2px solid var(--ac)}
+.dot{width:5px;height:5px;border-radius:50%;background:#ff4757}
+.dots{display:flex;gap:2px;height:6px}
+.ev{display:flex;gap:8px;align-items:center;padding:8px;border-radius:9px;font-size:.75rem;background:var(--card2);margin-bottom:6px}
+.ev i{width:6px;height:26px;border-radius:3px;display:block}
+.ev .t{font-weight:700}
+.ev .x{background:none;border:0;color:#ff6b6b;cursor:pointer;margin-inline-start:auto}
+.upc{font-size:.72rem;color:var(--mut);padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:6px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Calendar Pro</div></div></div>
+<div class="wrap">
+<h1>Mimo Calendar Pro</h1>
+<p class="sub">تقويم شهري كامل: تنقل بين الشهور، تحدد يوم وتضيف أحداث بوقت ولون، نقاط على الأيام اللي فيها أحداث، وقايمة بالأحداث الجاية.</p>
+
+<div class="cal">
+<div class="card2">
+<div class="head"><h3 id="mtitle"></h3>
+<div class="nav"><button id="prev">›</button><button id="today">اليوم</button><button id="next">‹</button></div></div>
+<div class="week"><div>سبت</div><div>حد</div><div>اثنين</div><div>تلات</div><div>أربع</div><div>خميس</div><div>جمعة</div></div>
+<div class="days" id="days"></div>
+</div>
+<div class="card2">
+<h3 style="font-size:.85rem;margin-bottom:8px" id="dtitle">اختار يوم</h3>
+<div id="daylist"></div>
+<div style="display:grid;gap:8px;margin-top:12px">
+<input id="et" placeholder="اسم الحدث">
+<input id="etime" type="time" value="12:00">
+<select id="ecolor"><option value="#ff4757">أحمر</option><option value="#4f8cff">أزرق</option><option value="#4ade80">أخضر</option><option value="#ffd93d">أصفر</option><option value="#a855f7">بنفسجي</option></select>
+<button class="btn" id="addev">إضافة الحدث</button>
+</div>
+<h3 style="font-size:.8rem;margin:16px 0 6px">الجاي</h3>
+<div id="upcoming"></div>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_calendar_v1';
+let events={};
+try{events=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let view=new Date(), sel=new Date();
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function save(){localStorage.setItem(KEY,JSON.stringify(events))}
+function render(){
+  $('#mtitle').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
+  const first=new Date(view.getFullYear(),view.getMonth(),1);
+  const start=new Date(first);
+  start.setDate(1-((first.getDay()+1)%7));
+  const box=$('#days');box.innerHTML='';
+  for(let i=0;i<42;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const el=document.createElement('div');el.className='day';
+    if(d.getMonth()!==view.getMonth())el.classList.add('out');
+    if(key(d)===key(new Date()))el.classList.add('today');
+    if(key(d)===key(sel))el.classList.add('sel');
+    const n=document.createElement('span');n.textContent=d.getDate();
+    el.appendChild(n);
+    const evs=events[key(d)]||[];
+    if(evs.length){
+      const dots=document.createElement('div');dots.className='dots';
+      evs.slice(0,3).forEach(function(e){
+        const dd=document.createElement('div');dd.className='dot';dd.style.background=e.color||'#ff4757';
+        dots.appendChild(dd);
+      });
+      el.appendChild(dots);
+    }
+    el.onclick=function(){sel=d;render();renderDay()};
+    box.appendChild(el);
+  }
+  renderDay();renderUpcoming();
+}
+function renderDay(){
+  $('#dtitle').textContent=sel.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  const box=$('#daylist');box.innerHTML='';
+  const evs=(events[key(sel)]||[]).slice().sort(function(a,b){return a.time<b.time?-1:1});
+  if(!evs.length){box.innerHTML='<div style="color:var(--mut);font-size:.75rem;padding:6px">مفيش أحداث اليوم ده</div>'}
+  evs.forEach(function(e,i){
+    const d=document.createElement('div');d.className='ev';
+    const bar=document.createElement('i');bar.style.background=e.color||'#ff4757';
+    const t=document.createElement('span');t.className='t';t.textContent=e.time||'';
+    const nm=document.createElement('span');nm.textContent=e.title;
+    const x=document.createElement('button');x.className='x';x.textContent='✕';
+    x.onclick=function(){
+      const k=key(sel);
+      events[k]=events[k].filter(function(o){return o.id!==e.id});
+      if(!events[k].length)delete events[k];
+      save();render();
+    };
+    d.appendChild(bar);d.appendChild(t);d.appendChild(nm);d.appendChild(x);
+    box.appendChild(d);
+  });
+}
+function renderUpcoming(){
+  const box=$('#upcoming');box.innerHTML='';
+  const now=new Date();
+  const list=[];
+  Object.keys(events).forEach(function(k){
+    const p=k.split('-').map(Number);
+    const d=new Date(p[0],p[1]-1,p[2]);
+    if(d>=new Date(now.getFullYear(),now.getMonth(),now.getDate())){
+      (events[k]||[]).forEach(function(e){list.push({d:d,e:e})});
+    }
+  });
+  list.sort(function(a,b){return a.d-b.d});
+  if(!list.length){box.innerHTML='<div style="color:var(--mut);font-size:.72rem">مفيش أحداث جاية</div>';return}
+  list.slice(0,6).forEach(function(it){
+    const d=document.createElement('div');d.className='upc';
+    const a=document.createElement('span');a.textContent=it.d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' · '+it.e.time;
+    const b=document.createElement('span');b.textContent=it.e.title;b.style.color='#fff';
+    d.appendChild(a);d.appendChild(b);
+    box.appendChild(d);
+  });
+}
+$('#prev').onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
+$('#next').onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+$('#today').onclick=function(){view=new Date();sel=new Date();render()};
+$('#addev').onclick=function(){
+  const t=$('#et').value.trim();
+  if(!t)return;
+  const k=key(sel);
+  events[k]=events[k]||[];
+  events[k].push({id:'e'+Date.now(),title:t,time:$('#etime').value,color:$('#ecolor').value});
+  $('#et').value='';
+  save();render();
+};
+$('#et').addEventListener('keydown',function(e){if(e.key==='Enter')$('#addev').click()});
+render();
+window.MimoCalendarPro={events:function(){return events},add:function(day,title,time){const k=day;events[k]=events[k]||[];events[k].push({id:'e'+Date.now(),title:title,time:time||'12:00',color:'#4f8cff'});save();render()},key:key,select:function(d){sel=d;render()}};
+
+</script>
+</body>
+</html>
