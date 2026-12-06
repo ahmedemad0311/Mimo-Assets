@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Calc Pro | حاسبة علمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a855f7;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#1a0b2e,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.calc{display:grid;grid-template-columns:1fr 260px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:780px){.calc{grid-template-columns:1fr}}
+.machine{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+#disp{background:#0f0f16;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;direction:ltr;margin-bottom:10px}
+#expr{font-size:.8rem;color:var(--mut);min-height:18px;word-break:break-all;font-family:monospace}
+#res{font-size:1.9rem;font-weight:900;min-height:44px;word-break:break-all;font-family:monospace}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.keys button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:13px 0;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:.12s}
+.keys button:hover{border-color:var(--ac);transform:translateY(-1px)}
+.keys button.op{background:#1b2436;color:#8fb8ff}
+.keys button.eq{background:var(--ac);border-color:var(--ac)}
+.keys button.fn{font-size:.72rem;color:#c9d3dd}
+.keys button.wide{grid-column:span 2}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;max-height:520px;overflow:auto}
+.hist h3{font-size:.78rem;color:var(--mut);margin-bottom:8px}
+.hitem{padding:8px;border-radius:9px;font-size:.78rem;cursor:pointer;border:1px solid transparent;direction:ltr;text-align:left;font-family:monospace}
+.hitem:hover{background:var(--card2);border-color:var(--line)}
+.hitem small{display:block;color:var(--mut);font-size:.7rem}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Calc Pro</div></div></div>
+<div class="wrap">
+<h1>Mimo Calc Pro</h1>
+<p class="sub">حاسبة علمية كاملة: sin وcos وtan وlog وln والجذر والأس والمضروب والنسبة، درجات أو راديان، ذاكرة M+، تاريخ عمليات بيتحفظ، وكيبورد.</p>
+
+<div class="calc">
+<div class="machine">
+<div id="disp"><div id="expr"></div><div id="res">0</div></div>
+<div class="keys" id="keys">
+<button class="fn" data-k="sin(">sin</button><button class="fn" data-k="cos(">cos</button><button class="fn" data-k="tan(">tan</button><button class="fn" data-k="log(">log</button><button class="fn" data-k="ln(">ln</button>
+<button class="fn" data-k="sqrt(">√</button><button class="fn" data-k="(">(</button><button class="fn" data-k=")">)</button><button class="fn" data-k="^">x^y</button><button class="fn" data-k="!">n!</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="/">÷</button><button class="fn" id="deg">DEG</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="*">×</button><button class="fn" data-k="%">%</button>
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="-">−</button><button class="fn" id="back">⌫</button>
+<button data-k="0">0</button><button data-k=".">.</button><button class="fn" data-k="pi">π</button><button class="op" data-k="+">+</button><button class="eq" id="eq">=</button>
+<button class="wide fn" id="clr">مسح الكل</button><button class="fn" data-k="e">e</button><button class="fn" id="mplus">M+</button><button class="fn" id="mr">MR</button>
+</div>
+</div>
+<div class="hist"><h3>آخر العمليات</h3><div id="hl"></div></div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let expr='', deg=true, mem=0, hist=[];
+try{hist=JSON.parse(localStorage.getItem('mimo_calc_hist'))||[]}catch(e){hist=[]}
+function render(){
+  $('#expr').textContent=expr||' ';
+}
+function fact(n){n=Math.round(n);if(n<0)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function evaluate(src){
+  let s=src.replace(/π/g,'pi').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+  s=s.replace(/(\d+(?:\.\d+)?)!/g,function(_,n){return 'F('+n+')'});
+  if(!/^[0-9+\-*/().,%^ a-zA-Z]*$/.test(s))return NaN;
+  s=s.replace(/\^/g,'**');
+  const body='const D='+(deg?'Math.PI/180':'1')+';'+
+    'const sin=x=>Math.sin(x*D),cos=x=>Math.cos(x*D),tan=x=>Math.tan(x*D);'+
+    'const log=x=>Math.log10(x),ln=x=>Math.log(x),sqrt=x=>Math.sqrt(x),pi=Math.PI,e=Math.E;'+
+    'const F=n=>{let r=1;for(let i=2;i<=Math.round(n);i++)r*=i;return r};'+
+    'return ('+s+');';
+  try{
+    const r=Function(body)();
+    if(typeof r!=='number'||!isFinite(r))return NaN;
+    return Math.round(r*1e10)/1e10;
+  }catch(err){return NaN}
+}
+function push(k){
+  if(k==='pi'){expr+='π';render();return}
+  expr+=k;render();
+}
+document.querySelectorAll('#keys button[data-k]').forEach(function(b){
+  b.onclick=function(){push(b.dataset.k)};
+});
+$('#clr').onclick=function(){expr='';$('#res').textContent='0';render()};
+$('#back').onclick=function(){expr=expr.slice(0,-1);render()};
+$('#deg').onclick=function(){deg=!deg;this.textContent=deg?'DEG':'RAD'};
+$('#mplus').onclick=function(){const v=evaluate(expr);if(!isNaN(v)){mem+=v;$('#mplus').textContent='M+ ('+ (Math.round(mem*100)/100) +')'}};
+$('#mr').onclick=function(){expr+=String(mem);render()};
+$('#eq').onclick=function(){
+  if(!expr.trim())return;
+  const v=evaluate(expr);
+  const out=isNaN(v)?'خطأ':'= '+v;
+  $('#res').textContent=isNaN(v)?'خطأ':String(v);
+  hist.unshift({e:expr,r:isNaN(v)?'خطأ':String(v),t:Date.now()});
+  hist=hist.slice(0,30);
+  localStorage.setItem('mimo_calc_hist',JSON.stringify(hist));
+  renderHist();
+  if(!isNaN(v))expr=String(v);
+};
+function renderHist(){
+  const box=$('#hl');box.innerHTML='';
+  if(!hist.length){box.innerHTML='<div style="color:var(--mut);font-size:.75rem">لسه مفيش عمليات</div>';return}
+  hist.forEach(function(h){
+    const d=document.createElement('div');d.className='hitem';
+    d.innerHTML=h.e+'<small>= '+h.r+'</small>';
+    d.onclick=function(){expr=h.r;render()};
+    box.appendChild(d);
+  });
+}
+document.addEventListener('keydown',function(e){
+  const k=e.key;
+  if(/^[0-9.]$/.test(k)){expr+=k;render()}
+  else if(['+','-','*','/','(',')','^','%'].indexOf(k)>-1){expr+=k;render()}
+  else if(k==='Enter'){$('#eq').click();e.preventDefault()}
+  else if(k==='Backspace'){expr=expr.slice(0,-1);render()}
+  else if(k==='Escape'){$('#clr').click()}
+});
+renderHist();render();
+window.MimoCalcPro={eval:evaluate,expr:function(){return expr},set:function(v){expr=v;render()},deg:function(){return deg}};
+
+</script>
+</body>
+</html>
