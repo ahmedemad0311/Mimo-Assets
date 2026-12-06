@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Breakout | كسّر الطوب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#04161c,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.bw{display:grid;grid-template-columns:1fr 230px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:820px){.bw{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.cv{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:3/4;background:#08080c;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+canvas{width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#08080ceb;padding:18px;z-index:4}
+.ov h2{font-size:1.3rem;margin-bottom:6px}
+.ov p{color:#9aa0a6;font-size:.8rem;margin-bottom:14px;line-height:1.7}
+.stat{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mut);margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.stat b{color:#fff;font-size:1rem;display:block}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Breakout</div></div></div>
+<div class="wrap">
+<h1>Mimo Breakout</h1>
+<p class="sub">لعبة كسر الطوب على canvas: ٩ أعمدة و٥ صفوف، المضرب بيتحرك بالماوس أو الإصبع أو الأسهم، الكورة بتتسارع كل مستوى، ونقاط وأفضل نتيجة محفوظة.</p>
+
+<div class="bw">
+<div class="card2">
+<div class="stat"><span>النقاط<b id="sc">0</b></span><span>المستوى<b id="lv">1</b></span><span>الحياة<b id="lf">3</b></span><span>أفضل<b id="bs">0</b></span></div>
+<div class="cv" id="cv"><canvas id="c"></canvas>
+<div class="ov" id="ov"><div><h2>Mimo Breakout</h2><p>حرك المضرب بالماوس أو بإصبعك.<br>اكسر كل الطوب.</p><button class="btn" id="start">ابدأ</button></div></div>
+</div>
+</div>
+<div class="card2">
+<button class="btn g" id="pause" style="width:100%;margin-bottom:8px">إيقاف مؤقت</button>
+<button class="btn" id="reset" style="width:100%">من الأول</button>
+<p style="font-size:.7rem;color:var(--mut);margin-top:12px;line-height:1.8">كل مستوى أسرع شوية. لو الكورة وقعت تخسر حياة، ولو خلصت الحياة تبدأ من جديد.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const cv=document.getElementById('c');
+const ctx=cv.getContext('2d');
+const W=560, H=746;
+cv.width=W;cv.height=H;
+const $=function(s){return document.querySelector(s)};
+let paddle={w:110,h:14,x:W/2-55,y:H-40,vx:0};
+let ball={x:W/2,y:H-70,r:8,vx:3.2,vy:-3.6};
+let bricks=[], level=1, score=0, lives=3, running=false, paused=false, raf=null, keys={};
+let best=0;
+try{best=+localStorage.getItem('mimo_breakout_best')||0}catch(e){}
+$('#bs').textContent=best;
+const COLS=9, ROWS=5, BW=54, BH=22, PAD=6, TOP=70;
+const COLORS=['#ef4444','#f59e0b','#22d3ee','#a855f7','#22c55e','#3b82f6'];
+function makeBricks(){
+  bricks=[];
+  const offX=(W-(COLS*(BW+PAD)-PAD))/2;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    bricks.push({x:offX+c*(BW+PAD),y:TOP+r*(BH+PAD),w:BW,h:BH,alive:true,color:COLORS[r%COLORS.length],pts:(ROWS-r)*10});
+  }
+}
+function resetBall(){
+  paddle.x=W/2-paddle.w/2;
+  ball.x=W/2;ball.y=H-70;
+  const sp=3.2+level*0.35;
+  ball.vx=(Math.random()<0.5?-1:1)*sp*0.8;
+  ball.vy=-sp;
+}
+function newGame(){
+  level=1;score=0;lives=3;makeBricks();resetBall();running=true;paused=false;
+  $('#ov').classList.add('hide');updateHud();loop();
+}
+function updateHud(){
+  $('#sc').textContent=score;$('#lv').textContent=level;$('#lf').textContent=lives;
+  if(score>best){best=score;try{localStorage.setItem('mimo_breakout_best',best)}catch(e){}}
+  $('#bs').textContent=best;
+}
+function loop(){
+  if(raf)cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(step);
+}
+function step(){
+  if(!running){return}
+  if(!paused){
+    physics();
+    draw();
+  }
+  raf=requestAnimationFrame(step);
+}
+function physics(){
+  ball.x+=ball.vx;ball.y+=ball.vy;
+  if(ball.x<ball.r){ball.x=ball.r;ball.vx=Math.abs(ball.vx)}
+  if(ball.x>W-ball.r){ball.x=W-ball.r;ball.vx=-Math.abs(ball.vx)}
+  if(ball.y<ball.r){ball.y=ball.r;ball.vy=Math.abs(ball.vy)}
+  if(paddle.vx){paddle.x+=paddle.vx;paddle.vx*=0.82}
+  if(keys.left)paddle.x-=8;
+  if(keys.right)paddle.x+=8;
+  paddle.x=Math.max(0,Math.min(W-paddle.w,paddle.x));
+  if(ball.y+ball.r>=paddle.y&&ball.y-ball.r<paddle.y+paddle.h&&ball.x>paddle.x-ball.r&&ball.x<paddle.x+paddle.w+ball.r&&ball.vy>0){
+    const hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+    const sp=Math.min(9,Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy)*1.02);
+    const ang=hit*Math.PI/3;
+    ball.vx=Math.sin(ang)*sp;
+    ball.vy=-Math.abs(Math.cos(ang)*sp);
+    ball.y=paddle.y-ball.r-0.5;
+  }
+  let alive=0;
+  bricks.forEach(function(b){
+    if(!b.alive)return;
+    alive++;
+    if(ball.x+b.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+b.r>b.y&&ball.y-ball.r<b.y+b.h){
+      b.alive=false;
+      score+=b.pts;
+      const cx=b.x+b.w/2, cy=b.y+b.h/2;
+      if(Math.abs(ball.x-cx)/(b.w/2)>Math.abs(ball.y-cy)/(b.h/2)){
+        ball.vx=-ball.vx;ball.x+=ball.vx*0.6;
+      }else{
+        ball.vy=-ball.vy;ball.y+=ball.vy*0.6;
+      }
+      updateHud();
+    }
+  });
+  if(!alive){
+    level++;makeBricks();resetBall();paused=true;
+    setTimeout(function(){paused=false},700);
+    updateHud();
+  }
+  if(ball.y-ball.r>H){
+    lives--;
+    updateHud();
+    if(lives<=0){gameOver()}
+    else{paused=true;resetBall();setTimeout(function(){paused=false},600)}
+  }
+}
+function gameOver(){
+  running=false;
+  const ov=$('#ov');
+  ov.classList.remove('hide');
+  ov.innerHTML='<div><h2>خلصت اللعب</h2><p>نقاطك '+score+' — وصلت مستوى '+level+'</p><button class="btn" id="again">العب تاني</button></div>';
+  document.getElementById('again').onclick=newGame;
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0d1220');g.addColorStop(1,'#08080c');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  bricks.forEach(function(b){
+    if(!b.alive)return;
+    ctx.fillStyle=b.color;
+    ctx.shadowColor=b.color;ctx.shadowBlur=12;
+    roundRect(b.x,b.y,b.w,b.h,5);
+    ctx.fill();
+    ctx.shadowBlur=0;
+  });
+  const pg=ctx.createLinearGradient(paddle.x,0,paddle.x+paddle.w,0);
+  pg.addColorStop(0,'#22d3ee');pg.addColorStop(1,'#a855f7');
+  ctx.fillStyle=pg;
+  ctx.shadowColor='#22d3ee';ctx.shadowBlur=16;
+  roundRect(paddle.x,paddle.y,paddle.w,paddle.h,7);
+  ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.beginPath();
+  ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+  ctx.fillStyle='#fff';
+  ctx.shadowColor='#fff';ctx.shadowBlur=18;
+  ctx.fill();
+  ctx.shadowBlur=0;
+}
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function pos(e){
+  const r=cv.getBoundingClientRect();
+  const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  return cx/r.width*W;
+}
+cv.addEventListener('mousemove',function(e){paddle.x=pos(e)-paddle.w/2});
+cv.addEventListener('touchmove',function(e){e.preventDefault();paddle.x=pos(e)-paddle.w/2},{passive:false});
+cv.addEventListener('touchstart',function(e){paddle.x=pos(e)-paddle.w/2},{passive:true});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')keys.left=true;
+  if(e.key==='ArrowRight')keys.right=true;
+  if(e.key===' '&&running){e.preventDefault();paused=!paused}
+});
+document.addEventListener('keyup',function(e){
+  if(e.key==='ArrowLeft')keys.left=false;
+  if(e.key==='ArrowRight')keys.right=false;
+});
+$('#start').onclick=newGame;
+$('#reset').onclick=newGame;
+$('#pause').onclick=function(){paused=!paused};
+makeBricks();resetBall();draw();
+window.MimoBreakout={newGame:newGame,score:function(){return score},bricks:function(){return bricks.filter(function(b){return b.alive}).length},ball:function(){return ball},level:function(){return level}};
+
+</script>
+</body>
+</html>
