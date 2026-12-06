@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Weather 3D | الجو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#38bdf8;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#07182c,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.wx{display:grid;grid-template-columns:1fr 260px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:900px){.wx{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.scene{position:relative;height:320px;border-radius:14px;overflow:hidden;background:linear-gradient(#0b1b3a,#1d3b6e);transition:background 1s}
+.sun{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(#fff6c2,#ffd166);box-shadow:0 0 60px 20px #ffd16666;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+.moon{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:radial-gradient(#fff,#cfd8e3);box-shadow:0 0 50px 14px #cfd8e355}
+.cloud{position:absolute;background:#ffffff22;border-radius:60px;filter:blur(1px);animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(460px)}}
+.city{position:absolute;bottom:0;left:0;right:0;height:150px}
+.b{position:absolute;bottom:0;background:linear-gradient(#26344f,#141c2c);border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 1px #ffffff10}
+.b i{position:absolute;width:4px;height:6px;background:#ffd16688;border-radius:1px}
+.ground{position:absolute;bottom:0;left:0;right:0;height:34px;background:linear-gradient(#0e1524,#070a12)}
+.rain{position:absolute;inset:0;pointer-events:none}
+.drop{position:absolute;width:2px;height:12px;background:#8ec5ffaa;border-radius:2px;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(340px)}}
+.snow{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;opacity:.85;animation:sfall linear infinite}
+@keyframes sfall{from{transform:translateY(-20px)}to{transform:translateY(340px)}}
+.big{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:900;line-height:1}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:.72rem;color:var(--mut);text-align:center}
+.meta b{display:block;color:#fff;font-size:.95rem;margin-top:2px}
+.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.fc div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:.65rem;color:var(--mut)}
+.fc b{display:block;color:#fff;font-size:.8rem;margin-top:3px}
+.citys{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+.citys button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 4px;font-family:inherit;font-size:.72rem;cursor:pointer}
+.citys button:hover{border-color:var(--ac)}
+.note{font-size:.68rem;color:var(--mut);line-height:1.8;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Weather 3D</div></div></div>
+<div class="wrap">
+<h1>Mimo Weather 3D</h1>
+<p class="sub">مشهد جو ثلاثي الأبعاد: مدينة ومباني بعمق، شمس وقمر حسب الوقت، غيوم بتتحرك، مطر وتلج جزيئات، والجو الحقيقي من Open-Meteo مع توقعات ٥ أيام ووضع تجريبي لو مفيش نت.</p>
+
+<div class="wx">
+<div class="card2">
+<div class="scene" id="scene">
+<div id="orb"></div>
+<div id="clouds"></div>
+<div class="rain" id="rain"></div>
+<div class="city" id="city"></div>
+<div class="ground"></div>
+</div>
+<div class="meta">
+<div>المدينة<b id="cn">القاهرة</b></div>
+<div>الريح<b id="wd">-</b></div>
+<div>الرطوبة<b id="hm">-</b></div>
+</div>
+<div class="fc" id="fc"></div>
+</div>
+<div class="card2">
+<div class="big" id="tmp">--°</div>
+<div id="cond" style="color:#cfd3d7;font-size:.85rem;margin-bottom:12px">بنجيب الجو...</div>
+<div class="citys" id="cities"></div>
+<button class="btn" id="geo" style="width:100%;margin-bottom:8px">جو مكاني الحالي</button>
+<button class="btn g" id="reload" style="width:100%">تحديث</button>
+<p class="note" id="note">بيانات الجو من Open-Meteo مباشرة. لو مفيش نت، الصفحة بتشغّل وضع تجريبي عشان تشوف المشهد.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const CITIES=[
+ {n:'القاهرة',lat:30.0444,lon:31.2357},{n:'الإسكندرية',lat:31.2001,lon:29.9187},
+ {n:'أسوان',lat:24.0889,lon:32.8998},{n:'الرياض',lat:24.7136,lon:46.6753},
+ {n:'دبي',lat:25.2048,lon:55.2708},{n:'إستانبول',lat:41.0082,lon:28.9784},
+ {n:'لندن',lat:51.5074,lon:-0.1278},{n:'باريس',lat:48.8566,lon:2.3522},
+ {n:'نيويورك',lat:40.7128,lon:-74.006},{n:'طوكيو',lat:35.6895,lon:139.6917}
+];
+const CODES={
+ 0:['صحو','clear'],1:['صحو غالباً','clear'],2:['غيوم متفرقة','cloudy'],3:['غيوم','cloudy'],
+ 45:['شبورة','cloudy'],48:['شبورة متجمدة','cloudy'],
+ 51:['رش خفيف','rain'],53:['رش','rain'],55:['رش غزير','rain'],
+ 61:['مطر خفيف','rain'],63:['مطر','rain'],65:['مطر غزير','rain'],
+ 66:['مطر متجمد','rain'],67:['مطر متجمد غزير','rain'],
+ 71:['تلج خفيف','snow'],73:['تلج','snow'],75:['تلج غزير','snow'],77:['حبيبات تلج','snow'],
+ 80:['زخات خفيفة','rain'],81:['زخات','rain'],82:['زخات قوية','rain'],
+ 85:['زخات تلج','snow'],86:['زخات تلج قوية','snow'],
+ 95:['رعد','storm'],96:['رعد وبرد','storm'],99:['رعد قوي وبرد','storm']
+};
+let cur={temp:24,code:0,wind:12,hum:55,daily:[]};
+function buildCity(){
+  const c=$('#city');c.innerHTML='';
+  let x=0;
+  while(x<100){
+    const w=6+Math.random()*10;
+    const h=30+Math.random()*90;
+    const b=document.createElement('div');
+    b.className='b';
+    b.style.left=x+'%';b.style.width=w+'%';b.style.height=h+'px';
+    b.style.opacity=(0.55+Math.random()*0.45);
+    for(let i=0;i<6;i++){
+      const win=document.createElement('i');
+      win.style.left=(8+Math.random()*70)+'%';
+      win.style.top=(8+Math.random()*70)+'%';
+      b.appendChild(win);
+    }
+    c.appendChild(b);
+    x+=w+1.4;
+  }
+}
+function buildClouds(n){
+  const box=$('#clouds');box.innerHTML='';
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    const w=60+Math.random()*90;
+    d.className='cloud';
+    d.style.width=w+'px';d.style.height=(w*0.42)+'px';
+    d.style.top=(10+Math.random()*100)+'px';
+    d.style.animationDuration=(16+Math.random()*22)+'s';
+    d.style.animationDelay=(-Math.random()*20)+'s';
+    box.appendChild(d);
+  }
+}
+function buildParticles(kind){
+  const box=$('#rain');box.innerHTML='';
+  if(kind==='rain'||kind==='storm'){
+    const n=kind==='storm'?120:70;
+    for(let i=0;i<n;i++){
+      const d=document.createElement('div');
+      d.className='drop';
+      d.style.left=(Math.random()*100)+'%';
+      d.style.animationDuration=(0.5+Math.random()*0.5)+'s';
+      d.style.animationDelay=(-Math.random()*2)+'s';
+      d.style.opacity=0.4+Math.random()*0.6;
+      box.appendChild(d);
+    }
+  }else if(kind==='snow'){
+    for(let i=0;i<60;i++){
+      const d=document.createElement('div');
+      d.className='snow';
+      d.style.left=(Math.random()*100)+'%';
+      d.style.animationDuration=(4+Math.random()*5)+'s';
+      d.style.animationDelay=(-Math.random()*6)+'s';
+      box.appendChild(d);
+    }
+  }
+}
+function scene(kind,isNight){
+  const s=$('#scene');
+  const g={
+    clear:isNight?'linear-gradient(#050b1e,#12203f)':'linear-gradient(#2b6fd6,#8ec5ff)',
+    cloudy:isNight?'linear-gradient(#0a1020,#1b2438)':'linear-gradient(#5d7ba6,#b8c6d8)',
+    rain:isNight?'linear-gradient(#060a14,#16202e)':'linear-gradient(#3d4f66,#7c8ea3)',
+    storm:isNight?'linear-gradient(#04060c,#10141f)':'linear-gradient(#2b303d,#565f73)',
+    snow:isNight?'linear-gradient(#0b1220,#1e2a3d)':'linear-gradient(#6b7c96,#cfd9e6)'
+  }[kind]||'linear-gradient(#0b1b3a,#1d3b6e)';
+  s.style.background=g;
+  $('#orb').innerHTML=isNight?'<div class="moon"></div>':'<div class="sun"></div>';
+  buildClouds(kind==='clear'?1:kind==='cloudy'?4:kind==='snow'?5:6);
+  buildParticles(kind==='clear'||kind==='cloudy'?'none':kind);
+}
+function render(){
+  const c=CODES[cur.code]||['جو','cloudy'];
+  const isNight=new Date().getHours()<6||new Date().getHours()>=19;
+  $('#tmp').textContent=Math.round(cur.temp)+'°';
+  $('#cond').textContent=c[0];
+  $('#wd').textContent=Math.round(cur.wind)+' كم/س';
+  $('#hm').textContent=Math.round(cur.hum)+'%';
+  scene(c[1],isNight);
+  const fc=$('#fc');fc.innerHTML='';
+  const days=['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'];
+  (cur.daily||[]).slice(0,5).forEach(function(d,i){
+    const el=document.createElement('div');
+    const dt=new Date(d.date);
+    el.innerHTML=(i===0?'النهارده':days[dt.getDay()])+'<b>'+Math.round(d.max)+'° / '+Math.round(d.min)+'°</b>';
+    fc.appendChild(el);
+  });
+}
+async function load(lat,lon,name){
+  $('#cn').textContent=name||'مكاني';
+  $('#cond').textContent='بنجيب الجو...';
+  try{
+    const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+      '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m'+
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto';
+    const r=await fetch(u);
+    if(!r.ok)throw new Error('http '+r.status);
+    const j=await r.json();
+    cur.temp=j.current.temperature_2m;
+    cur.code=j.current.weather_code;
+    cur.wind=j.current.wind_speed_10m;
+    cur.hum=j.current.relative_humidity_2m;
+    cur.daily=(j.daily.time||[]).map(function(t,i){
+      return {date:t,max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i]};
+    });
+    $('#note').textContent='بيانات حقيقية من Open-Meteo، آخر تحديث '+new Date().toLocaleTimeString('ar-EG');
+    render();
+  }catch(e){
+    cur={temp:24+Math.round(Math.random()*6),code:[0,1,2,3,61][Math.floor(Math.random()*5)],wind:10+Math.round(Math.random()*12),hum:50+Math.round(Math.random()*25),daily:[]};
+    const today=new Date();
+    for(let i=0;i<5;i++){
+      const d=new Date(today.getTime()+i*86400000);
+      cur.daily.push({date:d.toISOString().slice(0,10),max:22+Math.random()*8,min:12+Math.random()*7});
+    }
+    $('#note').textContent='مفيش اتصال بالإنترنت دلوقتي، فده وضع تجريبي تقديري.';
+    render();
+  }
+}
+function buildCities(){
+  const box=$('#cities');box.innerHTML='';
+  CITIES.forEach(function(c){
+    const b=document.createElement('button');
+    b.textContent=c.n;
+    b.onclick=function(){load(c.lat,c.lon,c.n)};
+    box.appendChild(b);
+  });
+}
+$('#geo').onclick=function(){
+  if(!navigator.geolocation){alert('جهازك مش بيدعم تحديد الموقع');return}
+  $('#cond').textContent='بنجيب مكانك...';
+  navigator.geolocation.getCurrentPosition(function(p){
+    load(p.coords.latitude,p.coords.longitude,'مكاني');
+  },function(){alert('مش قادر أوصل للموقع، اختار مدينة من القايمة')},{timeout:8000});
+};
+$('#reload').onclick=function(){load(CITIES[0].lat,CITIES[0].lon,CITIES[0].n)};
+buildCity();buildCities();load(CITIES[0].lat,CITIES[0].lon,CITIES[0].n);
+window.MimoWeather3D={load:load,state:function(){return cur},scene:scene,render:render};
+
+</script>
+</body>
+</html>
