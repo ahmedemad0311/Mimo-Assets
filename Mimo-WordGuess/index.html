@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Word Guess | خمّن الكلمة</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22c55e;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#08200f,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.g{display:grid;gap:6px;max-width:330px;margin:0 auto 16px}.rw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr}.t{aspect-ratio:1;border:2px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;text-transform:uppercase;transition:.3s}.t.f{border-color:#666}.t.c{background:#16a34a;border-color:#16a34a}.t.p{background:#ca8a04;border-color:#ca8a04}.t.a{background:#3a3a46;border-color:#3a3a46}.t.s{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.kbd{max-width:480px;margin:0 auto 12px;direction:ltr;display:grid;gap:6px}.kr{display:flex;gap:4px;justify-content:center}.kk{flex:1;max-width:44px;height:46px;border:0;border-radius:7px;background:#2a2a36;color:#fff;font-weight:700;cursor:pointer;font-size:.8rem}.kk.w{flex:1.6;max-width:70px}.kk.c{background:#16a34a}.kk.p{background:#ca8a04}.kk.a{background:#14141b;color:#666}#msg{text-align:center;min-height:28px;font-weight:700;margin-bottom:30px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Word Guess</div></div></div>
+<div class="wrap fade">
+<h1>خمّن الكلمة 🔤</h1>
+<p class="sub">عندك 6 محاولات تخمّن كلمة إنجليزي من 5 حروف. أخضر = مكان صح، أصفر = حرف موجود في مكان تاني، رمادي = مش موجود.</p>
+<div class="g" id="g"></div><div id="msg"></div><div class="kbd" id="kbd"></div><div style="text-align:center;margin-bottom:40px"><button class="btn" id="nw">كلمة جديدة</button></div>
+</div>
+<script>
+
+const W='about above actor adult after again agent angry apple arena arise aside audio badge baker beach beard begin black blade blame blank blast blind block blood board brain brave bread break brick brief bring broad brown build cabin candy carry catch chain chair chalk charm chase cheap check chest chief child clean clear climb clock close cloud coach coast color cover craft crane crash cream crowd crown daily dance death delta depth dream dress drink drive eagle early earth eight empty enjoy enter equal error event every exact faith false fancy fever field fight final flame flash floor fluid focus force frame fresh front fruit ghost giant glass globe grace grade grain grand grape grass great green group guard guess guest guide happy heart heavy honey horse hotel house human image index inner input jelly joint judge juice knife label large laser laugh layer learn leave light limit lunch magic major maker march match maybe media metal might minor model money month moral motor mount mouse mouth movie music night noble noise north novel nurse ocean offer olive onion orbit order other paint panel paper party peace pearl phone photo piano pilot pitch pizza place plain plane plant plate point power press price pride prize proof proud queen quick quiet radio raise range rapid ratio reach ready river robot rocky round royal rural salad scale scene score sense seven shade shape share sharp sheep shelf shell shift shine shirt shoot short sight silly since skill sleep slice small smart smile smoke snake solid sound south space spare speak speed spend spice split sport staff stage stamp stand start state steam steel stick stone store storm story sugar suite sunny super sweet swift table taste teach thank theme there thick thing think three throw tiger title today tooth topic total touch tough tower track trade train treat trend trial tribe truck trust truth twice uncle under union unity until upper urban usual valid value video virus visit vital voice waste watch water wheel white whole whose woman world worry worth would young youth zebra'.split(' ');
+let ans,row,col,grid,over,st={};const g=document.getElementById('g'),msg=document.getElementById('msg');
+const L=['qwertyuiop','asdfghjkl','>zxcvbnm<'];
+function build(){g.innerHTML='';grid=[];for(let r=0;r<6;r++){const d=document.createElement('div');d.className='rw';const a=[];for(let c=0;c<5;c++){const t=document.createElement('div');t.className='t';d.appendChild(t);a.push(t)}g.appendChild(d);grid.push(a)}
+const k=document.getElementById('kbd');k.innerHTML='';L.forEach(s=>{const d=document.createElement('div');d.className='kr';[...s].forEach(ch=>{const b=document.createElement('button');b.className='kk'+(ch=='>'||ch=='<'?' w':'');b.textContent=ch=='>'?'Enter':ch=='<'?'⌫':ch;b.dataset.k=ch;b.onclick=()=>key(ch=='>'?'Enter':ch=='<'?'Backspace':ch);d.appendChild(b)});k.appendChild(d)})}
+function nw(){ans=W[Math.random()*W.length|0];row=0;col=0;over=false;st={};msg.textContent='';build()}
+function key(k){if(over)return;if(k=='Enter'){if(col<5){msg.textContent='الكلمة ناقصة حروف';grid[row].forEach(t=>{t.classList.remove('s');void t.offsetWidth;t.classList.add('s')});return}
+const gs=grid[row].map(t=>t.textContent).join('');if(!W.includes(gs)){msg.textContent='الكلمة مش في القاموس';grid[row].forEach(t=>{t.classList.remove('s');void t.offsetWidth;t.classList.add('s')});try{MimoSFX.play('whoosh')}catch(e){}return}
+const res=Array(5).fill('a'),left={};for(let i=0;i<5;i++){if(gs[i]==ans[i])res[i]='c';else left[ans[i]]=(left[ans[i]]||0)+1}
+for(let i=0;i<5;i++)if(res[i]!='c'&&left[gs[i]]>0){res[i]='p';left[gs[i]]--}
+res.forEach((r,i)=>{setTimeout(()=>grid[row>5?5:row===undefined?0:row][i],0)});const rr=row;res.forEach((r,i)=>setTimeout(()=>{grid[rr][i].classList.add(r)},i*180));
+res.forEach((r,i)=>{const c=gs[i],o=st[c];if(o=='c'||(o=='p'&&r=='a'))return;st[c]=r});
+setTimeout(()=>{document.querySelectorAll('.kk').forEach(b=>{const s=st[b.dataset.k];if(s){b.classList.remove('c','p','a');b.classList.add(s)}})},900);
+msg.textContent='';if(gs==ans){over=true;setTimeout(()=>{msg.textContent='🎉 برافو! الكلمة: '+ans.toUpperCase();try{MimoSFX.play('coin')}catch(e){}},900)}else if(rr==5){over=true;setTimeout(()=>msg.textContent='خسرت. الكلمة كانت: '+ans.toUpperCase(),900)}else{row++;col=0}return}
+if(k=='Backspace'){if(col>0){col--;grid[row][col].textContent='';grid[row][col].classList.remove('f')}return}
+if(/^[a-z]$/i.test(k)&&col<5){grid[row][col].textContent=k;grid[row][col].classList.add('f');col++}}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;key(e.key)});
+document.getElementById('nw').onclick=nw;nw();
+window.MimoWordGuess={answer:()=>ans,key,newGame:nw};
+
+</script>
+</body>
+</html>
