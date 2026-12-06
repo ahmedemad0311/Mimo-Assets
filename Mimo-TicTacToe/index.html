@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Tic Tac Toe | X و O</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0a1830,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.tt{display:grid;grid-template-columns:1fr 260px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:780px){.tt{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:0 auto}
+.cell{aspect-ratio:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;font-size:2.6rem;font-weight:900;cursor:pointer;transition:.15s;user-select:none}
+.cell:hover:empty{border-color:var(--ac);transform:translateY(-3px)}
+.cell.x{color:#4f8cff;animation:pop .25s both}
+.cell.o{color:#ff4757;animation:pop .25s both}
+.cell.win{background:#4f8cff22;border-color:#4f8cff;box-shadow:0 0 20px #4f8cff44}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.stat{text-align:center;font-size:.9rem;margin:12px 0;min-height:26px;font-weight:700}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:.72rem;color:var(--mut)}
+.score b{display:block;font-size:1.1rem;color:#fff;margin-top:2px}
+.diff{display:grid;gap:6px}
+.diff button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px;font-family:inherit;font-size:.78rem;cursor:pointer}
+.diff button.on{border-color:var(--ac);background:#4f8cff22}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Tic Tac Toe</div></div></div>
+<div class="wrap">
+<h1>Mimo Tic Tac Toe</h1>
+<p class="sub">لعبة X و O ضد الكمبيوتر بتلات مستويات: عشوائي، متوسط بيهاجم ويدافع، وصعب بيلعب بأفضل حركة (مينيماكس). بتحسب فوزك وتعادلاتك وخسارتك.</p>
+
+<div class="tt">
+<div class="card2">
+<div class="board" id="board"></div>
+<div class="stat" id="stat">دورك انت (X)</div>
+<div class="score"><div>انت<b id="w">0</b></div><div>تعادل<b id="d">0</b></div><div>الكمبيوتر<b id="l">0</b></div></div>
+</div>
+<div class="card2">
+<h3 style="font-size:.8rem;color:var(--mut);margin-bottom:8px">الصعوبة</h3>
+<div class="diff" id="diff">
+<button data-d="0">سهل</button><button data-d="1" class="on">متوسط</button><button data-d="2">صعب</button>
+</div>
+<button class="btn" id="new" style="width:100%;margin-top:12px">لعبة جديدة</button>
+<p style="font-size:.7rem;color:var(--mut);margin-top:12px;line-height:1.8">في الصعب الكمبيوتر بيلعب بأفضل حركة ممكنة، فممكن تتعادل معاه بس صعب تكسبه.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let b=['','','','','','','','',''], human='X', cpu='O', over=false, diff=1;
+let w=0,d=0,l=0;
+try{const s=JSON.parse(localStorage.getItem('mimo_ttt')||'{}');w=s.w||0;d=s.d||0;l=s.l||0}catch(e){}
+const WINS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function render(){
+  const box=$('#board');box.innerHTML='';
+  b.forEach(function(v,i){
+    const c=document.createElement('div');
+    c.className='cell'+(v==='X'?' x':v==='O'?' o':'');
+    c.textContent=v;
+    c.onclick=function(){play(i)};
+    box.appendChild(c);
+  });
+  $('#w').textContent=w;$('#d').textContent=d;$('#l').textContent=l;
+}
+function winner(bd){
+  for(let i=0;i<WINS.length;i++){
+    const a=WINS[i][0],c=WINS[i][1],e=WINS[i][2];
+    if(bd[a]&&bd[a]===bd[c]&&bd[a]===bd[e])return {p:bd[a],line:WINS[i]};
+  }
+  return bd.indexOf('')===-1?{p:'draw'}:null;
+}
+function highlight(line){
+  const cells=document.querySelectorAll('.cell');
+  line.forEach(function(i){cells[i].classList.add('win')});
+}
+function play(i){
+  if(over||b[i])return;
+  b[i]=human;render();
+  let r=winner(b);
+  if(r)return end(r);
+  $('#stat').textContent='الكمبيوتر بيفكر...';
+  setTimeout(function(){
+    const m=cpuMove();
+    if(m>-1)b[m]=cpu;
+    render();
+    const r2=winner(b);
+    if(r2)return end(r2);
+    $('#stat').textContent='دورك انت (X)';
+  },260);
+}
+function end(r){
+  over=true;
+  if(r.p==='draw'){d++;$('#stat').textContent='تعادل 🤝'}
+  else if(r.p===human){w++;$('#stat').textContent='كسبت! 🎉';highlight(r.line)}
+  else{l++;$('#stat').textContent='الكمبيوتر كسب 😅';highlight(r.line)}
+  localStorage.setItem('mimo_ttt',JSON.stringify({w:w,d:d,l:l}));
+  $('#w').textContent=w;$('#d').textContent=d;$('#l').textContent=l;
+}
+function empty(bd){const out=[];bd.forEach(function(v,i){if(!v)out.push(i)});return out}
+function best(bd,player){
+  const r=winner(bd);
+  if(r){if(r.p===cpu)return {s:10};if(r.p===human)return {s:-10};return {s:0}}
+  const moves=empty(bd);
+  let bs=player===cpu?-99:99, bm=-1;
+  moves.forEach(function(m){
+    bd[m]=player;
+    const res=best(bd,player===cpu?human:cpu);
+    bd[m]='';
+    if(player===cpu){if(res.s>bs){bs=res.s;bm=m}}
+    else{if(res.s<bs){bs=res.s;bm=m}}
+  });
+  return {s:bs,m:bm};
+}
+function cpuMove(){
+  const moves=empty(b);
+  if(!moves.length)return -1;
+  if(diff===0)return moves[Math.floor(Math.random()*moves.length)];
+  if(diff===1){
+    if(Math.random()<0.55){
+      for(let i=0;i<WINS.length;i++){
+        const a=WINS[i][0],c=WINS[i][1],e=WINS[i][2];
+        const line=[b[a],b[c],b[e]];
+        const oCount=line.filter(function(x){return x===cpu}).length;
+        const eCount=line.filter(function(x){return !x}).length;
+        if(oCount===2&&eCount===1)return [a,c,e][line.indexOf('')];
+      }
+      for(let i=0;i<WINS.length;i++){
+        const a=WINS[i][0],c=WINS[i][1],e=WINS[i][2];
+        const line=[b[a],b[c],b[e]];
+        const hCount=line.filter(function(x){return x===human}).length;
+        const eCount=line.filter(function(x){return !x}).length;
+        if(hCount===2&&eCount===1)return [a,c,e][line.indexOf('')];
+      }
+    }
+    return moves[Math.floor(Math.random()*moves.length)];
+  }
+  return best(b.slice(),cpu).m;
+}
+$('#new').onclick=function(){b=['','','','','','','','',''];over=false;$('#stat').textContent='دورك انت (X)';render()};
+document.querySelectorAll('#diff button').forEach(function(x){
+  x.onclick=function(){
+    diff=+x.dataset.d;
+    document.querySelectorAll('#diff button').forEach(function(y){y.classList.remove('on')});
+    x.classList.add('on');
+    $('#new').click();
+  };
+});
+render();
+window.MimoTTT={board:function(){return b},play:play,newGame:function(){$('#new').click()},setDiff:function(d){diff=d},score:function(){return {w:w,d:d,l:l}}};
+
+</script>
+</body>
+</html>
