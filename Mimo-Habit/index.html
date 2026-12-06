@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Habit | متابعة عادات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ffd93d;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a2408,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.hb{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:860px){.hb{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.hab{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card2)}
+.hab .nm{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.hab .meta{font-size:.7rem;color:var(--mut);margin-top:4px}
+.days{display:flex;gap:6px;margin-top:10px;grid-column:1/-1}
+.day{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#0f0f16;cursor:pointer;font-size:.62rem;color:var(--mut);display:grid;place-items:center;transition:.15s}
+.day.on{background:#4ade80;border-color:#4ade80;color:#06240f;font-weight:900}
+.day:hover{border-color:#4ade80}
+.del{background:none;border:0;color:#ff6b6b;cursor:pointer;font-size:1rem}
+.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:8px}
+.hc{aspect-ratio:1;border-radius:3px;background:#16161f}
+.hc.on{background:#4ade80}
+.hc.mid{background:#2b6b45}
+.streak{font-size:.75rem;color:var(--mut)}
+.streak b{color:#4ade80}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Habit</div></div></div>
+<div class="wrap">
+<h1>Mimo Habit</h1>
+<p class="sub">متابعة عاداتك: تضيف عاداتك، تعلم كل يوم، تشوف سلسلة الأيام المتواصلة، نسبة الأسبوع، وخريطة حرارية لآخر ٣٠ يوم.</p>
+
+<div class="hb">
+<div class="card2">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<h3 style="font-size:.9rem">عادتك</h3>
+<span class="streak" id="sum"></span>
+</div>
+<div id="list"></div>
+<div style="margin-top:14px">
+<h3 style="font-size:.78rem;color:var(--mut);margin-bottom:8px">آخر ٣٠ يوم</h3>
+<div class="heat" id="heat"></div>
+</div>
+</div>
+<div class="card2">
+<h3 style="font-size:.85rem;margin-bottom:10px">عادة جديدة</h3>
+<div style="display:grid;gap:8px">
+<input id="nm" placeholder="مثلا: أقرا ٢٠ دقيقة">
+<input id="ic" placeholder="إيموجي (اختياري)" maxlength="2" style="text-align:center">
+<button class="btn" id="add">إضافة عادة</button>
+</div>
+<p style="font-size:.7rem;color:var(--mut);margin-top:10px;line-height:1.8">اضغط على اليوم عشان تعلمه. الشريط بيمثل الأسبوع الحالي، والتقدم بيتحسب من أول الأسبوع.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_habits_v1';
+let habits=[];
+try{habits=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const DAYS=['سبت','حد','اثنين','تلات','أربع','خميس','جمعة'];
+function save(){localStorage.setItem(KEY,JSON.stringify(habits))}
+function todayKey(d){const x=d||new Date();return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()}
+function weekStart(){
+  const d=new Date();
+  const day=d.getDay();
+  const diff=(day+1)%7;
+  const s=new Date(d);s.setDate(d.getDate()-diff);s.setHours(0,0,0,0);
+  return s;
+}
+function render(){
+  const box=$('#list');box.innerHTML='';
+  if(!habits.length){box.innerHTML='<div style="color:var(--mut);font-size:.78rem;padding:8px">مفيش عادات لسه، ضيف واحدة من اليمين.</div>'}
+  const ws=weekStart();
+  let totalDone=0,totalPossible=0;
+  habits.forEach(function(h){
+    const el=document.createElement('div');el.className='hab';
+    const left=document.createElement('div');
+    const nm=document.createElement('div');nm.className='nm';
+    nm.textContent=(h.ic?h.ic+' ':'')+h.n;
+    const done=(h.days||[]).length;
+    let streak=0;
+    for(let i=0;i<400;i++){
+      const d=new Date();d.setDate(d.getDate()-i);
+      if((h.days||[]).indexOf(todayKey(d))>-1)streak++;
+      else if(i>0)break;
+    }
+    const meta=document.createElement('div');meta.className='meta';
+    meta.textContent='سلسلة: '+streak+' يوم · إجمالي: '+done+' يوم';
+    left.appendChild(nm);left.appendChild(meta);
+    const del=document.createElement('button');del.className='del';del.textContent='✕';
+    del.onclick=function(){
+      if(!confirm('تحذف العادة؟'))return;
+      habits=habits.filter(function(x){return x.id!==h.id});save();render();
+    };
+    const days=document.createElement('div');days.className='days';
+    for(let i=0;i<7;i++){
+      const d=new Date(ws);d.setDate(ws.getDate()+i);
+      const b=document.createElement('button');b.className='day';
+      b.textContent=DAYS[i].slice(0,3);
+      const key=todayKey(d);
+      if((h.days||[]).indexOf(key)>-1)b.classList.add('on');
+      if(key===todayKey())b.style.borderColor='#4f8cff';
+      b.onclick=function(){
+        h.days=h.days||[];
+        const ix=h.days.indexOf(key);
+        if(ix>-1)h.days.splice(ix,1);else h.days.push(key);
+        save();render();
+      };
+      days.appendChild(b);
+      totalPossible++;
+      if((h.days||[]).indexOf(key)>-1)totalDone++;
+    }
+    el.appendChild(left);el.appendChild(del);el.appendChild(days);
+    box.appendChild(el);
+  });
+  $('#sum').innerHTML='الأسبوع ده: <b>'+totalDone+'</b> من '+totalPossible;
+  const heat=$('#heat');heat.innerHTML='';
+  const all={};
+  habits.forEach(function(h){(h.days||[]).forEach(function(d){all[d]=(all[d]||0)+1})});
+  const max=Math.max(1,habits.length);
+  for(let i=29;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const c=all[todayKey(d)]||0;
+    const el=document.createElement('div');
+    el.className='hc'+(c?' '+(c>=max?'on':'mid'):'');
+    el.title=todayKey(d)+' · '+c;
+    heat.appendChild(el);
+  }
+}
+$('#add').onclick=function(){
+  const n=$('#nm').value.trim();
+  if(!n)return;
+  habits.push({id:'h'+Date.now(),n:n,ic:$('#ic').value.trim(),days:[]});
+  $('#nm').value='';$('#ic').value='';
+  save();render();
+};
+$('#nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('#add').click()});
+render();
+window.MimoHabits={list:function(){return habits},add:function(n){habits.push({id:'h'+Date.now(),n:n,ic:'',days:[]});save();render()},weekStart:weekStart};
+
+</script>
+</body>
+</html>
