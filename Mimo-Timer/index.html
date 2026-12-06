@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Timer | مؤقت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff9f43;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a1a08,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.tm{display:grid;grid-template-columns:1fr 280px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:820px){.tm{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ringwrap{display:grid;place-items:center;position:relative}
+canvas{max-width:100%}
+.digits{position:absolute;text-align:center}
+.digits .t{font-size:2.6rem;font-weight:900;direction:ltr;font-variant-numeric:tabular-nums}
+.digits .l{font-size:.7rem;color:var(--mut);margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.presets button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px 4px;cursor:pointer;font-family:inherit;font-size:.75rem}
+.presets button:hover{border-color:var(--ac)}
+.custom{display:flex;gap:6px;margin-top:10px}
+.custom input{text-align:center}
+.done{animation:up .4s both;color:#4ade80;font-weight:900;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Timer</div></div></div>
+<div class="wrap">
+<h1>Mimo Timer</h1>
+<p class="sub">مؤقت تنازلي بحلقة تقدم: مدد جاهزة أو مدة مخصصة، إيقاف وكمّل، صوت تنبيه لما يخلص، والوقت بيظهر في عنوان التاب.</p>
+
+<div class="tm">
+<div class="card2">
+<div class="ringwrap">
+<canvas id="c" width="300" height="300"></canvas>
+<div class="digits"><div class="t" id="t">25:00</div><div class="l" id="l">جاهز</div></div>
+</div>
+<div class="row">
+<button class="btn" id="start">ابدأ</button>
+<button class="btn g" id="pause">إيقاف</button>
+<button class="btn g" id="reset">تصفير</button>
+</div>
+<div id="doneMsg"></div>
+</div>
+<div class="card2">
+<h3 style="font-size:.8rem;color:var(--mut);margin-bottom:8px">مدد جاهزة</h3>
+<div class="presets">
+<button data-m="1">دقيقة</button><button data-m="3">٣ دقايق</button><button data-m="5">٥ دقايق</button>
+<button data-m="10">١٠ دقايق</button><button data-m="15">١٥ دقيقة</button><button data-m="25">٢٥ دقيقة</button>
+</div>
+<h3 style="font-size:.8rem;color:var(--mut);margin:14px 0 8px">مدة مخصصة</h3>
+<div class="custom">
+<input id="mm" type="number" min="0" max="99" placeholder="دقايق">
+<input id="ss" type="number" min="0" max="59" placeholder="ثواني">
+<button class="btn g" id="set">ظبط</button>
+</div>
+<p style="font-size:.7rem;color:var(--mut);margin-top:12px;line-height:1.8">لما الوقت يخلص بيطلع صوت تنبيه، والعنوان بيتحدث وانت فاتح التاب.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const cv=$('#c'), g=cv.getContext('2d');
+let total=25*60, left=25*60, running=false, int=null, ac=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function draw(){
+  const W=cv.width,R=W/2;
+  g.clearRect(0,0,W,W);
+  g.fillStyle='#0f0f16';g.beginPath();g.arc(R,R,R-6,0,7);g.fill();
+  g.strokeStyle='#22222e';g.lineWidth=14;g.beginPath();g.arc(R,R,R-16,0,7);g.stroke();
+  const pct=total?left/total:0;
+  g.strokeStyle=left<=10?'#ff4757':'#4f8cff';
+  g.lineWidth=14;g.lineCap='round';
+  g.beginPath();g.arc(R,R,R-16,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);g.stroke();
+  g.fillStyle='#fff';g.font='bold 13px Cairo,sans-serif';g.textAlign='center';
+  g.fillText(Math.round((1-pct)*100)+'%',R,R+R*0.62);
+}
+function render(){
+  $('#t').textContent=fmt(left);
+  $('#l').textContent=running?'شغال':(left===total?'جاهز':'متوقف');
+  document.title=fmt(left)+' · Mimo Timer';
+  draw();
+}
+function beep(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    let t=ac.currentTime;
+    for(let i=0;i<3;i++){
+      const o=ac.createOscillator(), gn=ac.createGain();
+      o.type='sine';o.frequency.value=880;
+      gn.gain.setValueAtTime(0.001,t+i*0.35);
+      gn.gain.exponentialRampToValueAtTime(0.25,t+i*0.35+0.03);
+      gn.gain.exponentialRampToValueAtTime(0.001,t+i*0.35+0.3);
+      o.connect(gn);gn.connect(ac.destination);
+      o.start(t+i*0.35);o.stop(t+i*0.35+0.32);
+    }
+  }catch(e){}
+}
+function tick(){
+  left--;
+  if(left<=0){
+    left=0;running=false;clearInterval(int);
+    beep();
+    $('#doneMsg').innerHTML='<div class="done">خلص الوقت ⏰</div>';
+    document.title='خلص الوقت · Mimo Timer';
+  }
+  render();
+}
+$('#start').onclick=function(){
+  if(running)return;
+  if(left<=0)left=total;
+  running=true;$('#doneMsg').innerHTML='';
+  clearInterval(int);int=setInterval(tick,1000);render();
+};
+$('#pause').onclick=function(){running=false;clearInterval(int);render()};
+$('#reset').onclick=function(){running=false;clearInterval(int);left=total;$('#doneMsg').innerHTML='';render()};
+document.querySelectorAll('.presets button').forEach(function(b){
+  b.onclick=function(){
+    total=+b.dataset.m*60;left=total;running=false;clearInterval(int);
+    $('#doneMsg').innerHTML='';render();
+  };
+});
+$('#set').onclick=function(){
+  const m=+($('#mm').value||0), s=+($('#ss').value||0);
+  if(!m&&!s)return;
+  total=m*60+s;left=total;running=false;clearInterval(int);
+  $('#doneMsg').innerHTML='';render();
+};
+render();
+window.MimoTimer={start:function(){$('#start').click()},left:function(){return left},total:function(){return total},set:function(m){total=m*60;left=total;render()},fmt:fmt};
+
+</script>
+</body>
+</html>
