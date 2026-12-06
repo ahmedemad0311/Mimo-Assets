@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Cards | كروت مذاكرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a855f7;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#1a0b2e,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.cd{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:860px){.cd{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.study{display:flex;flex-direction:column;gap:12px;align-items:center}
+.flip{perspective:1000px;width:100%;max-width:520px;height:230px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card2);border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:20px;text-align:center;font-size:1.15rem;font-weight:700;line-height:1.8}
+.face.back{transform:rotateY(180deg);background:#12233a;color:#dbeafe;font-weight:400;font-size:1rem}
+.prog{width:100%;max-width:520px;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac);width:0;transition:.3s}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.deck{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;font-size:.8rem;cursor:pointer;border:1px solid transparent}
+.deck:hover{background:var(--card2)}
+.deck.on{background:#4f8cff22;border-color:#4f8cff55}
+.mini{font-size:.65rem;color:var(--mut)}
+.pair{display:flex;gap:8px;font-size:.75rem;padding:7px 8px;border-bottom:1px solid var(--line)}
+.pair b{color:#fff;min-width:90px}
+.pair span{color:var(--mut);flex:1}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Cards</div></div></div>
+<div class="wrap">
+<h1>Mimo Cards</h1>
+<p class="sub">كروت مذاكرة بقلب 3D: مجموعات كروت، وش وضهر، خلط عشوائي، «عرفتها» أو «راجعها»، وشريط تقدم وإحصائيات.</p>
+
+<div class="cd">
+<div class="card2">
+<div class="study">
+<div class="prog"><i id="prog"></i></div>
+<div class="flip" id="flip"><div class="inner">
+<div class="face" id="front">اضغط «ابدأ المذاكرة»</div>
+<div class="face back" id="back"></div>
+</div></div>
+<div class="row">
+<button class="btn" id="start">ابدأ المذاكرة</button>
+<button class="btn g" id="again">راجعها</button>
+<button class="btn g" id="known">عرفتها ✓</button>
+</div>
+<div style="font-size:.75rem;color:var(--mut)" id="stat">الكروت: 0 · عرفتها: 0</div>
+</div>
+</div>
+<div class="card2">
+<h3 style="font-size:.85rem;margin-bottom:10px">المجموعات</h3>
+<div id="decks"></div>
+<div style="display:grid;gap:8px;margin-top:12px">
+<input id="dname" placeholder="اسم مجموعة جديدة">
+<button class="btn g" id="adddeck">إضافة مجموعة</button>
+</div>
+<h3 style="font-size:.85rem;margin:14px 0 8px">كارت جديد</h3>
+<div style="display:grid;gap:8px">
+<input id="cf" placeholder="السؤال / الوش">
+<input id="cb" placeholder="الإجابة / الضهر">
+<button class="btn" id="addcard">إضافة كارت</button>
+</div>
+<div id="pairs" style="margin-top:12px;max-height:220px;overflow:auto"></div>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_cards_v1';
+let decks=[],cur=null,queue=[],qi=0,known=0,flipped=false;
+try{decks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+if(!decks.length){
+  decks=[{id:'d1',name:'إنجليزي أساسي',cards:[
+    {f:'hello',b:'أهلا'},{f:'thank you',b:'شكرا'},{f:'good morning',b:'صباح الخير'},
+    {f:'how are you?',b:'إزيك؟'},{f:'see you later',b:'أشوفك بعدين'},{f:'I am learning',b:'أنا بتعلم'}
+  ]},{id:'d2',name:'برمجة',cards:[
+    {f:'variable',b:'متغير: مكان بيخزن قيمة'},{f:'function',b:'دالة: كود بيتنفذ لما تنادي عليه'},
+    {f:'loop',b:'لوب: تكرار كود عدد مرات'},{f:'array',b:'مصفوفة: لستة من القيم'}
+  ]}];
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(decks))}
+function renderDecks(){
+  const box=$('#decks');box.innerHTML='';
+  decks.forEach(function(d){
+    const el=document.createElement('div');el.className='deck'+(cur&&cur.id===d.id?' on':'');
+    const l=document.createElement('div');l.textContent=d.name;
+    const r=document.createElement('span');r.className='mini';r.textContent=d.cards.length+' كارت';
+    el.appendChild(l);el.appendChild(r);
+    el.onclick=function(){cur=d;queue=[];qi=0;known=0;flipped=false;renderDecks();renderPairs();resetCard()};
+    box.appendChild(el);
+  });
+}
+function renderPairs(){
+  const box=$('#pairs');box.innerHTML='';
+  if(!cur)return;
+  cur.cards.forEach(function(c){
+    const d=document.createElement('div');d.className='pair';
+    const f=document.createElement('b');f.textContent=c.f;
+    const b=document.createElement('span');b.textContent=c.b;
+    d.appendChild(f);d.appendChild(b);
+    box.appendChild(d);
+  });
+}
+function resetCard(){
+  $('#flip').classList.remove('on');flipped=false;
+  $('#front').textContent='اضغط «ابدأ المذاكرة»';
+  $('#back').textContent='';
+  updateStat();
+}
+function updateStat(){
+  $('#stat').textContent='الكروت: '+(cur?cur.cards.length:0)+' · عرفتها: '+known+' · الباقي: '+Math.max(0,queue.length-qi);
+  const total=queue.length||1;
+  $('#prog').style.width=Math.round(qi/total*100)+'%';
+}
+function show(){
+  if(qi>=queue.length){
+    $('#front').textContent='خلصت المجموعة 🎉';
+    $('#back').textContent='عرفت '+known+' من '+queue.length;
+    updateStat();return;
+  }
+  $('#front').textContent=queue[qi].f;
+  $('#back').textContent=queue[qi].b;
+  $('#flip').classList.remove('on');flipped=false;
+  updateStat();
+}
+$('#flip').onclick=function(){this.classList.toggle('on');flipped=!flipped};
+$('#start').onclick=function(){
+  if(!cur||!cur.cards.length)return;
+  queue=cur.cards.slice().sort(function(){return Math.random()-.5});
+  qi=0;known=0;show();
+};
+$('#known').onclick=function(){
+  if(!queue.length||qi>=queue.length)return;
+  known++;qi++;show();
+};
+$('#again').onclick=function(){
+  if(!queue.length||qi>=queue.length)return;
+  queue.push(queue[qi]);qi++;show();
+};
+$('#adddeck').onclick=function(){
+  const n=$('#dname').value.trim();if(!n)return;
+  const d={id:'d'+Date.now(),name:n,cards:[]};
+  decks.push(d);cur=d;save();$('#dname').value='';renderDecks();renderPairs();resetCard();
+};
+$('#addcard').onclick=function(){
+  const f=$('#cf').value.trim(), b=$('#cb').value.trim();
+  if(!f||!b||!cur)return;
+  cur.cards.push({f:f,b:b});save();
+  $('#cf').value='';$('#cb').value='';
+  renderDecks();renderPairs();updateStat();
+};
+cur=decks[0];renderDecks();renderPairs();resetCard();
+window.MimoCards={decks:function(){return decks},current:function(){return cur},start:function(){$('#start').click()},known:function(){return known}};
+
+</script>
+</body>
+</html>
