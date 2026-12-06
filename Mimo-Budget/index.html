@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Budget | مصاريف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4ade80;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0b2a1c,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.bg{display:grid;grid-template-columns:1fr 320px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:860px){.bg{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tot{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tot b{display:block;font-size:1.1rem;margin-top:4px}
+.tot small{color:var(--mut);font-size:.68rem}
+#chart{width:100%;height:170px;display:block}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;font-size:.8rem;border:1px solid transparent}
+.item:hover{background:var(--card2);border-color:var(--line)}
+.item .l{display:flex;gap:8px;align-items:center}
+.item .x{background:none;border:0;color:#ff6b6b;cursor:pointer;font-size:.9rem}
+.inc{color:#4ade80}.exp{color:#ff6b6b}
+#list{max-height:420px;overflow:auto;display:grid;gap:4px}
+.limitbar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:6px}
+.limitbar i{display:block;height:100%;background:#4ade80;transition:.3s}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Budget</div></div></div>
+<div class="wrap">
+<h1>Mimo Budget</h1>
+<p class="sub">متابعة مصاريفك: تسجل دخل ومصروف بأقسام، تشوف الإجمالي والفاضل، رسمة بالأقسام، وحد شهري بيحذرك لما تقرب توصله.</p>
+
+<div class="bg">
+<div class="card2">
+<div class="totals">
+<div class="tot"><small>الدخل</small><b class="inc" id="tinc">0</b></div>
+<div class="tot"><small>المصروف</small><b class="exp" id="texp">0</b></div>
+<div class="tot"><small>الفاضل</small><b id="tbal">0</b></div>
+</div>
+<canvas id="chart" width="600" height="170"></canvas>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.75rem;color:var(--mut)">
+<span>حد المصروف الشهري: <b id="limtxt" style="color:#fff">0</b></span>
+<button class="btn g" id="setlim" style="padding:5px 10px;font-size:.7rem">تعديل</button>
+</div>
+<div class="limitbar"><i id="limfill" style="width:0%"></i></div>
+<h3 style="font-size:.8rem;margin:14px 0 8px">آخر الحركات</h3>
+<div id="list"></div>
+</div>
+<div class="card2">
+<h3 style="font-size:.85rem;margin-bottom:10px">أضف حركة</h3>
+<div style="display:grid;gap:8px">
+<select id="type"><option value="exp">مصروف</option><option value="inc">دخل</option></select>
+<input id="amt" type="number" inputmode="decimal" placeholder="المبلغ بالجنيه">
+<select id="cat">
+<option>أكل</option><option>مواصلات</option><option>فواتير</option><option>تسوق</option><option>ترفيه</option><option>دراسة</option><option>صحة</option><option>تاني</option>
+</select>
+<input id="note" placeholder="ملاحظة (اختياري)">
+<button class="btn" id="add">إضافة</button>
+<button class="btn g" id="clr">مسح كل الحركات</button>
+</div>
+<p style="font-size:.7rem;color:var(--mut);margin-top:10px;line-height:1.8">كل حاجة بتتحفظ على جهازك. الأرقام بالجنيه المصري.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const KEY='mimo_budget_v1';
+let items=[],limit=0;
+try{const d=JSON.parse(localStorage.getItem(KEY))||{};items=d.items||[];limit=d.limit||0}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify({items:items,limit:limit}))}
+const COLORS=['#4f8cff','#22d3ee','#4ade80','#ffd93d','#ff9f43','#ff6b6b','#a855f7','#94a3b8'];
+function money(n){return Math.round(n).toLocaleString('ar-EG')}
+function render(){
+  const inc=items.filter(function(i){return i.type==='inc'}).reduce(function(a,b){return a+b.amt},0);
+  const exp=items.filter(function(i){return i.type==='exp'}).reduce(function(a,b){return a+b.amt},0);
+  $('#tinc').textContent=money(inc);
+  $('#texp').textContent=money(exp);
+  const bal=inc-exp;
+  $('#tbal').textContent=money(bal);
+  $('#tbal').style.color=bal>=0?'#4ade80':'#ff6b6b';
+  $('#limtxt').textContent=limit?money(limit)+' ج':'مش محدد';
+  const pct=limit?Math.min(100,exp/limit*100):0;
+  const fill=$('#limfill');
+  fill.style.width=pct+'%';
+  fill.style.background=pct>100?'#ff6b6b':pct>80?'#ffd93d':'#4ade80';
+  const box=$('#list');box.innerHTML='';
+  if(!items.length){box.innerHTML='<div style="color:var(--mut);font-size:.75rem;padding:6px">مفيش حركات لسه</div>'}
+  items.slice(0,60).forEach(function(it){
+    const d=document.createElement('div');d.className='item';
+    const l=document.createElement('div');l.className='l';
+    const a=document.createElement('span');a.className=it.type==='inc'?'inc':'exp';a.textContent=(it.type==='inc'?'+':'−')+money(it.amt);
+    const n=document.createElement('span');n.textContent=it.cat+(it.note?' · '+it.note:'');
+    l.appendChild(a);l.appendChild(n);
+    const x=document.createElement('button');x.className='x';x.textContent='✕';
+    x.onclick=function(){items=items.filter(function(o){return o.id!==it.id});save();render()};
+    d.appendChild(l);d.appendChild(x);
+    box.appendChild(d);
+  });
+  chart();
+}
+function chart(){
+  const cv=$('#chart'), g=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  g.clearRect(0,0,W,H);
+  const byCat={};
+  items.filter(function(i){return i.type==='exp'}).forEach(function(i){byCat[i.cat]=(byCat[i.cat]||0)+i.amt});
+  const keys=Object.keys(byCat);
+  if(!keys.length){
+    g.fillStyle='#4a4a55';g.font='13px Cairo,sans-serif';g.textAlign='center';
+    g.fillText('ضيف مصاريف عشان تشوف الرسمة',W/2,H/2);return;
+  }
+  const max=Math.max.apply(null,keys.map(function(k){return byCat[k]}));
+  const bw=W/keys.length;
+  keys.forEach(function(k,i){
+    const h=(byCat[k]/max)*(H-46);
+    const x=i*bw+bw*0.18, w=bw*0.64;
+    const grd=g.createLinearGradient(0,H-30-h,0,H-30);
+    grd.addColorStop(0,COLORS[i%COLORS.length]);grd.addColorStop(1,COLORS[i%COLORS.length]+'55');
+    g.fillStyle=grd;
+    g.beginPath();
+    const r=6;
+    g.moveTo(x,H-30);g.lineTo(x,H-30-h+r);g.quadraticCurveTo(x,H-30-h,x+r,H-30-h);
+    g.lineTo(x+w-r,H-30-h);g.quadraticCurveTo(x+w,H-30-h,x+w,H-30-h+r);
+    g.lineTo(x+w,H-30);g.closePath();g.fill();
+    g.fillStyle='#cfd3d7';g.font='10px Cairo,sans-serif';g.textAlign='center';
+    g.fillText(k,x+w/2,H-12);
+    g.fillStyle='#fff';g.font='bold 10px Cairo,sans-serif';
+    g.fillText(money(byCat[k]),x+w/2,H-36-h);
+  });
+}
+$('#add').onclick=function(){
+  const amt=parseFloat($('#amt').value);
+  if(!amt||amt<=0)return;
+  items.unshift({id:'b'+Date.now(),type:$('#type').value,amt:amt,cat:$('#cat').value,note:$('#note').value.trim(),t:Date.now()});
+  $('#amt').value='';$('#note').value='';
+  save();render();
+};
+$('#amt').addEventListener('keydown',function(e){if(e.key==='Enter')$('#add').click()});
+$('#setlim').onclick=function(){
+  const v=prompt('حد المصروف الشهري بالجنيه',limit||'');
+  if(v===null)return;
+  limit=parseFloat(v)||0;save();render();
+};
+$('#clr').onclick=function(){
+  if(!confirm('تمسح كل الحركات؟'))return;
+  items=[];save();render();
+};
+render();
+window.MimoBudget={items:function(){return items},add:function(t,a,c){items.unshift({id:'b'+Date.now(),type:t,amt:a,cat:c,note:'',t:Date.now()});save();render()},total:function(){return items.reduce(function(s,i){return s+(i.type==='inc'?i.amt:-i.amt)},0)}};
+
+</script>
+</body>
+</html>
