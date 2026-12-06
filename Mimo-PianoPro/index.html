@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Piano Pro | بيانو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0a1226,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.pp{display:grid;grid-template-columns:1fr 250px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:860px){.pp{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kb{position:relative;display:flex;height:200px;user-select:none;border-radius:0 0 10px 10px;overflow:hidden;background:#0b0b10}
+.wk{flex:1;background:linear-gradient(#f7f7fa,#d6d6de);border-right:1px solid #9aa0a6;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:.6rem;color:#555;cursor:pointer;transition:background .08s}
+.wk:last-child{border-right:0}
+.wk.on{background:linear-gradient(#8ec5ff,#4f8cff);color:#fff}
+.bk{position:absolute;top:0;width:4.6%;height:60%;background:linear-gradient(#2a2a35,#101018);border-radius:0 0 4px 4px;z-index:2;cursor:pointer;box-shadow:0 3px 6px #0008}
+.bk.on{background:linear-gradient(#4f8cff,#1e3a6b)}
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.ctl button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px;font-family:inherit;font-size:.75rem;cursor:pointer}
+.ctl button.on{border-color:var(--ac);background:#4f8cff22}
+.wave{display:grid;gap:6px;margin-bottom:10px}
+.wave button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px;font-family:inherit;font-size:.74rem;cursor:pointer}
+.wave button.on{border-color:var(--ac);background:#4f8cff22}
+.hint{font-size:.7rem;color:var(--mut);line-height:1.9;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Piano Pro</div></div></div>
+<div class="wrap">
+<h1>Mimo Piano Pro</h1>
+<p class="sub">بيانو على Web Audio من غير أي ملفات صوت: ١٣ مفتاح بأسودهم، أربع أشكال موجة، تغيير اوكتاف، تسجيل وتشغيل اللي عزفته، مترونوم، وتلات ألحان جاهزة.</p>
+
+<div class="pp">
+<div class="card2">
+<div class="kb" id="kb"></div>
+<div class="ctl" style="margin-top:12px">
+<button id="rec">● تسجيل</button>
+<button id="play">▶ تشغيل التسجيل</button>
+<button id="met">♪ مترونوم</button>
+<button id="oct">اوكتاف: ٤</button>
+</div>
+<div class="hint">الكيبورد: A W S E D F T G Y H U J K. التسجيل بيحفظ النوتات بتوقيتها وبيتشغل زي ما عزفتها.</div>
+</div>
+<div class="card2">
+<h3 style="font-size:.8rem;color:var(--mut);margin-bottom:8px">نوع الصوت</h3>
+<div class="wave" id="wave">
+<button data-w="sine" class="on">Sine ناعم</button>
+<button data-w="triangle">Triangle</button>
+<button data-w="square">Square</button>
+<button data-w="sawtooth">Sawtooth</button>
+</div>
+<h3 style="font-size:.8rem;color:var(--mut);margin-bottom:8px">أغاني جاهزة</h3>
+<div class="wave" id="songs">
+<button data-s="0">مقطوعة حزينة</button>
+<button data-s="1">سلّم صاعد</button>
+<button data-s="2">لحن سريع</button>
+</div>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let actx=null, wave='sine', oct=4, rec=false, recStart=0, notes=[], playing=false, met=false, metT=null, metroOn=false;
+const KEYS=['a','w','s','e','d','f','t','g','y','h','u','j','k'];
+const SEMI=[0,1,2,3,4,5,6,7,8,9,10,11,12];
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B','C'];
+function ac(){
+  if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended')actx.resume();
+  return actx;
+}
+function freq(semi){return 440*Math.pow(2,(semi-9)/12)}
+function note(semi,when,dur){
+  const a=ac();
+  const o=a.createOscillator(), g=a.createGain();
+  o.type=wave;
+  o.frequency.value=freq(semi);
+  const t0=when||a.currentTime;
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(0.28,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+(dur||0.9));
+  o.connect(g);g.connect(a.destination);
+  o.start(t0);o.stop(t0+(dur||0.9)+0.05);
+}
+function buildKeyboard(){
+  const kb=$('#kb');kb.innerHTML='';
+  const base=oct*12;
+  for(let i=0;i<13;i++){
+    const d=document.createElement('div');
+    d.className='wk';d.dataset.semi=base+i;
+    d.textContent=NAMES[i]+oct;
+    d.onpointerdown=function(e){e.preventDefault();press(base+i,d)};
+    kb.appendChild(d);
+  }
+  const blackPos=[1,3,6,8,10];
+  blackPos.forEach(function(i){
+    const d=document.createElement('div');
+    d.className='bk';d.dataset.semi=base+i;
+    d.style.left=((i+0.72)*(100/13))+'%';
+    d.onpointerdown=function(e){e.preventDefault();press(base+i,d)};
+    kb.appendChild(d);
+  });
+}
+function press(semi,el){
+  note(semi);
+  if(rec){notes.push({s:semi,t:Date.now()-recStart})}
+  if(el){el.classList.add('on');setTimeout(function(){el.classList.remove('on')},160)}
+}
+document.addEventListener('keydown',function(e){
+  if(e.repeat)return;
+  const i=KEYS.indexOf(e.key.toLowerCase());
+  if(i>-1){
+    e.preventDefault();
+    const el=document.querySelectorAll('.wk')[i];
+    press(oct*12+SEMI[i],el);
+  }
+});
+$('#wave').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#wave button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');wave=b.dataset.w;
+};
+$('#rec').onclick=function(){
+  rec=!rec;
+  $('#rec').classList.toggle('on',rec);
+  if(rec){notes=[];recStart=Date.now();$('#rec').textContent='■ وقف التسجيل'}
+  else $('#rec').textContent='● تسجيل';
+};
+$('#play').onclick=function(){
+  if(!notes.length)return;
+  if(playing)return;
+  playing=true;
+  const start=Date.now();
+  notes.forEach(function(n){
+    setTimeout(function(){note(n.s,undefined,0.85)},n.t);
+  });
+  const last=notes[notes.length-1].t+900;
+  setTimeout(function(){playing=false},last);
+};
+$('#oct').onclick=function(){
+  oct=oct>=6?2:oct+1;
+  $('#oct').textContent='اوكتاف: '+oct;
+  buildKeyboard();
+};
+$('#met').onclick=function(){
+  metroOn=!metroOn;
+  $('#met').classList.toggle('on',metroOn);
+  if(metT){clearInterval(metT);metT=null}
+  if(metroOn){
+    const click=function(){
+      const a=ac();
+      const o=a.createOscillator(),g=a.createGain();
+      o.type='square';o.frequency.value=1100;
+      g.gain.setValueAtTime(0.12,a.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.05);
+      o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.06);
+    };
+    click();metT=setInterval(click,600);
+  }
+};
+const SONGS=[
+  [0,3,7,10,12,10,7,3,0,-2,3,7,3,0],
+  [0,2,4,5,7,9,11,12,11,9,7,5,4,2],
+  [12,11,9,7,9,11,12,14,12,11,9,7,5,4,2,0]
+];
+$('#songs').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  const seq=SONGS[+b.dataset.s];
+  const base=oct*12;
+  seq.forEach(function(s,i){
+    setTimeout(function(){note(base+s,undefined,0.6)},i*190);
+  });
+};
+buildKeyboard();
+window.MimoPianoPro={note:note,press:press,setWave:function(w){wave=w},notes:function(){return notes},octave:function(){return oct}};
+
+</script>
+</body>
+</html>
