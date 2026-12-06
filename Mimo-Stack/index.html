@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Stack | برج القطع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0b1024,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.st{display:grid;grid-template-columns:1fr 240px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:860px){.st{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut);margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.stat b{color:#fff;display:block;font-size:1.05rem}
+.cv{position:relative;width:100%;aspect-ratio:3/4;max-width:430px;margin:0 auto;background:linear-gradient(#0b1024,#05070f);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:manipulation;cursor:pointer}
+canvas{width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#05070feb;padding:18px;z-index:4}
+.ov h2{font-size:1.15rem;margin-bottom:6px}
+.ov p{color:#9aa0a6;font-size:.78rem;margin-bottom:14px;line-height:1.8}
+.note{font-size:.68rem;color:var(--mut);line-height:1.9;margin-top:12px}
+.perf{position:absolute;top:14px;left:0;right:0;text-align:center;font-weight:900;color:#4ade80;font-size:1rem;opacity:0;transition:.2s;pointer-events:none}
+.perf.on{opacity:1;transform:translateY(-6px)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Stack</div></div></div>
+<div class="wrap">
+<h1>Mimo Stack</h1>
+<p class="sub">لعبة برج: القطع بتتحرك يمين وشمال وانت بتنزلها فوق بعض، وكل قطعة برة اللي تحتها بتتكسر. أنيميشن ثلاثي الأبعاد، سرعة بتزيد، وبيرفكت كومبو.</p>
+
+<div class="st">
+<div class="card2">
+<div class="stat"><span>الطول<b id="sc">0</b></span><span>أفضل<b id="bs">0</b></span><span>بيرفكت<b id="cb">0</b></span></div>
+<div class="cv" id="cv"><canvas id="c"></canvas>
+<div class="perf" id="perf">بيرفكت!</div>
+<div class="ov" id="ov"><div><h2>Mimo Stack</h2><p>دوس في أي مكان (أو مسافة) عشان تنزّل القطعة.<br>لو خرجت برة القطعة اللي تحتها هتقع وتخسر.</p><button class="btn" id="start">ابدأ</button></div></div>
+</div>
+</div>
+<div class="card2">
+<h3 style="font-size:.82rem;margin-bottom:8px">إزاي تلعب</h3>
+<p class="note">القطعة بتتحرك يمين وشمال، وكل مرة بتتحرك في اتجاه تاني. كل ما توصل لبرج أطول السرعة تزيد. لو حطيت القطعة فوق اللي تحتها بالظبط تاخد «بيرفكت» والقطعة تفضل بنفس الحجم.</p>
+<button class="btn g" id="again" style="width:100%;margin-top:12px">من جديد</button>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1;
+function fit(){
+  const r=cv.getBoundingClientRect();
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw();
+}
+const BH=16, SIZE=200;
+let blocks=[],cur=null,score=0,best=0,perf=0,over=false,running=false,camY=0,flash=0;
+try{best=+localStorage.getItem('mimo_stack_best')||0}catch(e){}
+function snd(n){if(window.MimoSFX)MimoSFX.play(n)}
+function newBlock(){
+  const top=blocks[blocks.length-1];
+  const axis=(blocks.length%2)?'x':'z';
+  const span=(axis==='x'?top.w:top.d);
+  const speed=1.05+Math.min(2.2,score*0.06);
+  const dir=Math.random()<0.5?1:-1;
+  cur={axis:axis,x:top.x+(axis==='x'?-1:0)*0,z:top.z+(axis==='z'?-1:0)*0,w:top.w,d:top.d,
+       t:0,pos:-span/2-90,span:span,speed:speed,dir:dir,base:0};
+  cur.base=(axis==='x'?top.x:top.z);
+}
+function start(){
+  blocks=[{x:0,z:0,w:SIZE,d:SIZE}];
+  score=0;perf=0;over=false;running=true;camY=0;
+  $('#ov').classList.add('hide');
+  $('#sc').textContent=0;$('#cb').textContent=0;
+  newBlock();
+  if(!raf)loop();
+}
+let raf=null,last=0;
+function loop(t){
+  raf=requestAnimationFrame(loop);
+  const dt=Math.min(48,(t-last)||16);last=t;
+  if(!running)return;
+  if(cur){
+    cur.t+=dt;
+    cur.pos+=cur.dir*cur.speed*(dt/16)*(cur.span/2);
+    const lim=cur.span/2+90;
+    if(cur.pos>lim){cur.pos=lim;cur.dir=-1}
+    if(cur.pos<-lim){cur.pos=-lim;cur.dir=1}
+  }
+  if(flash>0)flash-=dt;
+  draw();
+}
+function draw(){
+  if(!W)return;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0b1024');g.addColorStop(1,'#05070f');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const s=Math.min(W*0.9,380)/260;
+  const cx=W/2, baseY=H*0.74;
+  camY=Math.max(0,(blocks.length-7)*BH);
+  for(let i=0;i<blocks.length;i++){
+    const b=blocks[i];
+    const y=baseY-i*BH+camY;
+    if(y>H+40)continue;
+    drawBlock(b.x,b.z,b.w,b.d,y,s,cx,i);
+  }
+  if(cur){
+    const b={x:cur.base+(cur.axis==='x'?cur.pos:0),z:cur.base+(cur.axis==='z'?cur.pos:0),w:cur.w,d:cur.d};
+    const y=baseY-blocks.length*BH+camY;
+    drawBlock(b.x,b.z,b.w,b.d,y,s,cx,blocks.length,true);
+  }
+}
+function shade(i,extra){
+  const hues=['#4f8cff','#22d3ee','#a855f7','#f472b6','#4ade80','#fbbf24'];
+  return hues[i%hues.length];
+}
+function drawBlock(x,z,w,d,y,s,cx,idx,ghost){
+  const bw=w*s, bd=d*s;
+  const px=cx+x*s-bw/2;
+  const dz=bd*0.42;
+  const col=shade(idx);
+  ctx.save();
+  if(ghost){ctx.shadowColor=col;ctx.shadowBlur=18}
+  ctx.fillStyle=col;
+  ctx.fillRect(px,y,bw,BH);
+  ctx.fillStyle='rgba(255,255,255,.22)';
+  ctx.beginPath();
+  ctx.moveTo(px,y);ctx.lineTo(px+bw,y);
+  ctx.lineTo(px+bw+dz*0.5,y-dz*0.55);ctx.lineTo(px+dz*0.5,y-dz*0.55);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,.28)';
+  ctx.beginPath();
+  ctx.moveTo(px+bw,y);ctx.lineTo(px+bw+dz*0.5,y-dz*0.55);
+  ctx.lineTo(px+bw+dz*0.5,y-dz*0.55+BH);ctx.lineTo(px+bw,y+BH);
+  ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+function drop(){
+  if(!running||over||!cur)return;
+  const top=blocks[blocks.length-1];
+  let nx=top.x,nz=top.z,nw=top.w,nd=top.d;
+  const isX=cur.axis==='x';
+  const cpos=cur.base+cur.pos;
+  const cSize=isX?cur.w:cur.d;
+  const tStart=isX?top.x:top.z;
+  const tSize=isX?top.w:top.d;
+  const l=Math.max(tStart,cpos-cSize/2);
+  const r=Math.min(tStart+tSize,cpos+cSize/2);
+  const ov=r-l;
+  if(ov<=4){
+    snd('error');
+    over=true;running=false;
+    const o=$('#ov');o.classList.remove('hide');
+    o.innerHTML='<div><h2>وقعت!</h2><p>طول البرج: '+score+' قطعة</p><button class="btn" id="again2">جرّب تاني</button></div>';
+    document.getElementById('again2').onclick=start;
+    return;
+  }
+  const perfect=Math.abs(cpos-(tStart+tSize/2))<6;
+  if(isX){nx=l;nw=perfect?tSize:ov}
+  else{nz=l;nd=perfect?tSize:ov}
+  blocks.push({x:nx,z:nz,w:nw,d:nd});
+  score++;
+  if(perfect){
+    perf++;
+    $('#cb').textContent=perf;
+    $('#perf').classList.add('on');
+    flash=600;
+    setTimeout(function(){$('#perf').classList.remove('on')},520);
+    snd('coin');
+  }else{
+    snd('pop');
+  }
+  $('#sc').textContent=score;
+  if(score>best){best=score;try{localStorage.setItem('mimo_stack_best',best)}catch(e){}}
+  $('#bs').textContent=best;
+  newBlock();
+}
+function tap(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  if(!running){start();return}
+  drop();
+}
+$('#start').onclick=start;
+$('#again').onclick=start;
+const box=$('#cv');
+box.addEventListener('pointerdown',tap);
+document.addEventListener('keydown',function(e){
+  if(e.key===' '||e.key==='ArrowDown'||e.key==='Enter'){e.preventDefault();tap()}
+});
+window.addEventListener('resize',fit);
+$('#bs').textContent=best;
+blocks=[{x:0,z:0,w:SIZE,d:SIZE}];
+fit();
+raf=requestAnimationFrame(loop);
+window.MimoStack={start:start,drop:drop,score:function(){return score},height:function(){return blocks.length},running:function(){return running}};
+
+</script>
+</body>
+</html>
