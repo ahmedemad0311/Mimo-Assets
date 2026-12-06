@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Solitaire | سوليتير</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4ade80;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#06180e,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.sl{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:880px){.sl{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.top{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;flex-wrap:wrap}
+.pile{width:56px;height:78px;border-radius:8px;border:1px dashed #3a3a48;position:relative;flex:0 0 auto}
+.pile.f{border-style:solid;border-color:#2a2a35}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;min-height:300px}
+.col{position:relative;min-height:90px}
+.card{position:absolute;width:100%;height:78px;border-radius:8px;border:1px solid #ffffff22;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;cursor:pointer;transition:transform .12s,box-shadow .12s;user-select:none}
+.card.up{background:linear-gradient(160deg,#f8fafc,#e2e8f0);color:#0f172a;box-shadow:0 2px 6px #0006}
+.card.up.red{color:#dc2626}
+.card.down{background:linear-gradient(160deg,#1e293b,#0f172a);border-color:#334155}
+.card.down:after{content:'';width:26px;height:34px;border-radius:4px;background:repeating-linear-gradient(45deg,#1e3a8a,#1e3a8a 4px,#312e81 4px,#312e81 8px)}
+.card.sel{transform:translateY(-8px);box-shadow:0 0 0 2px var(--ac),0 6px 14px #0008}
+.card .s{font-size:.75rem;line-height:1}
+.emp{position:absolute;inset:0;border-radius:8px;border:1px dashed #2f2f3c;display:grid;place-items:center;color:#3a3a48;font-size:.7rem}
+.stat{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut);margin-bottom:8px}
+.stat b{color:#fff}
+.btnrow{display:grid;gap:6px}
+.btnrow button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px;font-family:inherit;font-size:.74rem;cursor:pointer}
+.btnrow button:hover{border-color:var(--ac)}
+.win{color:#4ade80;font-size:.8rem;font-weight:700;min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Solitaire</div></div></div>
+<div class="wrap">
+<h1>Mimo Solitaire</h1>
+<p class="sub">سوليتير كلونداي كامل: ٧ أعمدة و٤ أساسات وكومة، اختيار ونقل بالدوس، دبل كليك يودي الكارت على الأساسة، تراجع، وزرار حركة ممكنة لما تقف.</p>
+
+<div class="sl">
+<div class="card2">
+<div class="stat"><span>حركات: <b id="mv">0</b></span><span>الوقت: <b id="tm">00:00</b></span><span>الأساسات: <b id="fd">0</b>/4</span></div>
+<div class="top">
+<div class="pile" id="stock"></div>
+<div class="pile" id="waste"></div>
+<div style="flex:1"></div>
+<div class="pile f" id="f0"></div>
+<div class="pile f" id="f1"></div>
+<div class="pile f" id="f2"></div>
+<div class="pile f" id="f3"></div>
+</div>
+<div class="board" id="board"></div>
+<div class="win" id="win"></div>
+</div>
+<div class="card2">
+<div class="btnrow">
+<button id="new">لعبة جديدة</button>
+<button id="undo">↶ تراجع</button>
+<button id="hint">💡 حركة ممكنة</button>
+</div>
+<p style="font-size:.68rem;color:var(--mut);line-height:1.9;margin-top:12px">دوس على كارت في الأرض أو الأساسة عشان تختاره، وبعدها دوس على المكان اللي عايز تنقله. دبل كليك بيوديه على الأساسة على طول. الكومة اللي فوق بتفتح كارت جديد.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const SUITS=['♠','♥','♦','♣'];
+const RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let stock=[],waste=[],found=[[],[],[],[]],tab=[[],[],[],[],[],[],[]],sel=null,moves=0,t0=0,timer=null,hist=[];
+function isRed(c){return c.s===1||c.s===2}
+function snapshot(){
+  hist.push(JSON.stringify({stock:stock,waste:waste,found:found,tab:tab,moves:moves}));
+  if(hist.length>40)hist.shift();
+}
+function newGame(){
+  const deck=[];
+  for(let s=0;s<4;s++)for(let r=1;r<=13;r++)deck.push({s:s,r:r,up:false});
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t}
+  tab=[[],[],[],[],[],[],[]];
+  for(let c=0;c<7;c++)for(let r=0;r<=c;r++){
+    const card=deck.pop();
+    card.up=(r===c);
+    tab[c].push(card);
+  }
+  stock=deck.map(function(c){c.up=false;return c});
+  waste=[];found=[[],[],[],[]];sel=null;moves=0;hist=[];
+  clearInterval(timer);t0=Date.now();
+  timer=setInterval(function(){
+    const s=Math.floor((Date.now()-t0)/1000);
+    $('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },500);
+  $('#win').textContent='';
+  render();
+}
+function cardEl(c,top,idx,from){
+  const d=document.createElement('div');
+  d.className='card '+(c.up?'up':'down')+(c.up&&isRed(c)?' red':'');
+  if(c.up)d.innerHTML='<div class="s">'+SUITS[c.s]+'</div>'+RANKS[c.r];
+  if(top)d.style.top=idx+'px';
+  if(c.up&&sel&&sel.from===from&&sel.idx===idx&&sel.pile===from)d.classList.add('sel');
+  return d;
+}
+function render(){
+  // stock
+  const st=$('#stock');st.innerHTML='';
+  if(stock.length){
+    const d=document.createElement('div');
+    d.className='card down';d.style.top='0';
+    d.onclick=draw;
+    st.appendChild(d);
+    const n=document.createElement('div');
+    n.style.cssText='position:absolute;bottom:2px;right:4px;font-size:.62rem;color:#9aa0a6';
+    n.textContent=stock.length;st.appendChild(n);
+  }else{
+    const e=document.createElement('div');e.className='emp';e.textContent='↻';e.onclick=draw;st.appendChild(e);
+  }
+  // waste
+  const w=$('#waste');w.innerHTML='';
+  if(waste.length){
+    const c=waste[waste.length-1];
+    const d=cardEl(c,false,0,'waste');
+    d.style.top='0';
+    if(sel&&sel.from==='waste')d.classList.add('sel');
+    d.onclick=function(){select('waste',waste.length-1)};
+    d.ondblclick=function(){autoToFoundation('waste',waste.length-1)};
+    w.appendChild(d);
+  }else{const e=document.createElement('div');e.className='emp';w.appendChild(e)}
+  // foundations
+  for(let i=0;i<4;i++){
+    const f=$('#f'+i);f.innerHTML='';
+    if(found[i].length){
+      const c=found[i][found[i].length-1];
+      const d=cardEl(c,false,0,'f'+i);
+      d.style.top='0';
+      d.onclick=function(){drop('f'+i)};
+      f.appendChild(d);
+    }else{
+      const e=document.createElement('div');e.className='emp';e.textContent=SUITS[i];
+      e.onclick=function(){drop('f'+i)};
+      f.appendChild(e);
+    }
+  }
+  // tableau
+  const b=$('#board');b.innerHTML='';
+  for(let c=0;c<7;c++){
+    const col=document.createElement('div');
+    col.className='col';
+    col.onclick=(function(ci){return function(e){if(e.target===col)drop('t'+ci)}})(c);
+    if(!tab[c].length){
+      const e=document.createElement('div');e.className='emp';e.textContent='K';col.appendChild(e);
+    }
+    let top=0;
+    tab[c].forEach(function(card,i){
+      const d=cardEl(card,true,top,'t'+c);
+      d.style.top=top+'px';
+      if(card.up&&sel&&sel.from==='t'+c&&i>=sel.idx)d.classList.add('sel');
+      d.onclick=(function(ci,ii){return function(ev){
+        ev.stopPropagation();
+        if(card.up)select('t'+ci,ii);else drop('t'+ci);
+      }})(c,i);
+      d.ondblclick=(function(ci,ii){return function(ev){ev.stopPropagation();if(card.up)autoToFoundation('t'+ci,ii)}})(c,i);
+      col.appendChild(d);
+      top+=card.up?26:12;
+    });
+    col.style.minHeight=(top+90)+'px';
+    b.appendChild(col);
+  }
+  $('#mv').textContent=moves;
+  $('#fd').textContent=found.filter(function(f){return f.length===13}).length;
+  if(found.every(function(f){return f.length===13})){
+    clearInterval(timer);
+    $('#win').textContent='كسبت! 🎉 '+moves+' حركة في '+$('#tm').textContent;
+  }
+}
+function draw(){
+  snapshot();
+  if(!stock.length){
+    if(!waste.length)return;
+    stock=waste.reverse().map(function(c){c.up=false;return c});
+    waste=[];
+  }else{
+    const c=stock.pop();
+    c.up=true;waste.push(c);
+  }
+  sel=null;render();
+}
+function select(from,idx){
+  if(sel&&sel.from===from&&sel.idx===idx){sel=null;render();return}
+  if(sel){drop(from==='waste'?'w':from,idx);return}
+  sel={from:from,idx:idx};
+  render();
+}
+function canPlaceTab(card,col){
+  if(!tab[col].length)return card.r===13;
+  const top=tab[col][tab[col].length-1];
+  return top.up&&isRed(top)!==isRed(card)&&top.r===card.r+1;
+}
+function canPlaceFound(card,fi){
+  if(found[fi].length===0)return card.r===1&&card.s===fi;
+  const top=found[fi][found[fi].length-1];
+  return card.s===fi&&card.r===top.r+1;
+}
+function drop(target,idx2){
+  if(!sel){return}
+  const from=sel.from;
+  let cards=[],rest=null,srcArr=null;
+  if(from==='waste'){
+    cards=[waste[waste.length-1]];
+  }else if(from[0]==='t'){
+    const ci=+from.slice(1);
+    cards=tab[ci].slice(sel.idx);
+    srcArr=ci;
+  }else return;
+  const head=cards[0];
+  let ok=false;
+  if(target[0]==='t'){
+    const ti=+target.slice(1);
+    ok=canPlaceTab(head,ti);
+    if(ok){
+      snapshot();
+      if(from==='waste')waste.pop();
+      else{
+        tab[srcArr]=tab[srcArr].slice(0,sel.idx);
+        if(tab[srcArr].length&&!tab[srcArr][tab[srcArr].length-1].up){
+          tab[srcArr][tab[srcArr].length-1].up=true;
+        }
+      }
+      cards.forEach(function(c){c.up=true;tab[ti].push(c)});
+      moves++;
+    }
+  }else if(target[0]==='f'){
+    const fi=+target.slice(1);
+    if(cards.length===1&&canPlaceFound(head,fi)){
+      snapshot();
+      ok=true;
+      if(from==='waste')waste.pop();
+      else{
+        tab[srcArr].pop();
+        if(tab[srcArr].length&&!tab[srcArr][tab[srcArr].length-1].up)tab[srcArr][tab[srcArr].length-1].up=true;
+      }
+      found[fi].push(head);
+      moves++;
+    }
+  }else if(target==='w'){
+    if(from[0]==='t'){
+      const ci=+from.slice(1);
+      if(tab[ci].length-1===sel.idx){
+        snapshot();
+        const c=tab[ci].pop();
+        if(tab[ci].length&&!tab[ci][tab[ci].length-1].up)tab[ci][tab[ci].length-1].up=true;
+        c.up=true;waste.push(c);moves++;ok=true;
+      }
+    }
+  }
+  sel=null;
+  render();
+  if(!ok&&from[0]==='t'){}
+}
+function autoToFoundation(from,idx){
+  let card=null,src=null;
+  if(from==='waste'){card=waste[waste.length-1];src='waste'}
+  else{
+    const ci=+from.slice(1);
+    if(idx!==tab[ci].length-1)return;
+    card=tab[ci][tab[ci].length-1];src='t'+ci;
+  }
+  if(!card)return;
+  for(let fi=0;fi<4;fi++){
+    if(canPlaceFound(card,fi)){
+      snapshot();
+      if(src==='waste')waste.pop();
+      else{
+        const ci=+src.slice(1);
+        tab[ci].pop();
+        if(tab[ci].length&&!tab[ci][tab[ci].length-1].up)tab[ci][tab[ci].length-1].up=true;
+      }
+      found[fi].push(card);moves++;
+      sel=null;render();
+      return;
+    }
+  }
+}
+$('#stock').onclick=function(e){if(e.target.closest('.emp'))draw()};
+$('#new').onclick=newGame;
+$('#undo').onclick=function(){
+  if(!hist.length)return;
+  const s=JSON.parse(hist.pop());
+  stock=s.stock;waste=s.waste;found=s.found;tab=s.tab;moves=s.moves;sel=null;
+  render();
+};
+$('#hint').onclick=function(){
+  for(let c=0;c<7;c++){
+    const col=tab[c];
+    for(let i=0;i<col.length;i++){
+      if(!col[i].up)continue;
+      if(i===col.length-1){
+        for(let fi=0;fi<4;fi++){
+          if(canPlaceFound(col[i],fi)){
+            sel={from:'t'+c,idx:i};render();
+            $('#win').textContent='الحركة: كارت '+RANKS[col[i].r]+' على الأساسة '+(fi+1);
+            return;
+          }
+        }
+      }
+    }
+  }
+  for(let c=0;c<7;c++){
+    const col=tab[c];
+    if(!col.length)continue;
+    for(let i=0;i<col.length;i++){
+      if(!col[i].up)continue;
+      for(let t=0;t<7;t++){
+        if(t===c)continue;
+        if(canPlaceTab(col[i],t)){
+          sel={from:'t'+c,idx:i};render();
+          $('#win').textContent='الحركة: '+RANKS[col[i].r]+' من العمود '+(c+1)+' للعمود '+(t+1);
+          return;
+        }
+      }
+    }
+  }
+  if(waste.length){
+    sel={from:'waste',idx:waste.length-1};render();
+    $('#win').textContent='الحركة: الكارت اللي في المكشوف';
+    return;
+  }
+  $('#win').textContent='مفيش حركة واضحة، جرّب تسحب من الكومة';
+};
+newGame();
+window.MimoSolitaire={newGame:newGame,draw:draw,moves:function(){return moves},found:function(){return found.map(function(f){return f.length})},state:function(){return {stock:stock.length,waste:waste.length,tab:tab.map(function(t){return t.length})}}};
+
+</script>
+</body>
+</html>
