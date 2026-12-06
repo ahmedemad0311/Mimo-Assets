@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Word Search | كلمات مبعثرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#fbbf24;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#231a05,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.ws{display:grid;grid-template-columns:1fr 250px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:880px){.ws{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.grid{display:grid;gap:3px;touch-action:none;user-select:none;max-width:520px;margin:0 auto}
+.cell{aspect-ratio:1;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);border-radius:6px;font-size:clamp(.6rem,2.6vw,.95rem);font-weight:700;cursor:pointer;transition:.08s;color:#e5e7eb}
+.cell.sel{background:#1e3a6b;border-color:var(--ac)}
+.cell.found{background:#14532d;border-color:#4ade80;color:#bbf7d0}
+.words{display:grid;gap:5px}
+.words div{font-size:.76rem;color:#cfd3d7;padding:4px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);direction:ltr;text-align:center}
+.words div.on{color:#4ade80;border-color:#4ade80;text-decoration:line-through;opacity:.65}
+.stat{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut);margin-bottom:10px}
+.stat b{color:#fff}
+.diff{display:grid;gap:6px;margin-bottom:10px}
+.diff button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px;font-family:inherit;font-size:.74rem;cursor:pointer}
+.diff button.on{border-color:var(--ac);background:#4f8cff22}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Word Search</div></div></div>
+<div class="wrap">
+<h1>Mimo Word Search</h1>
+<p class="sub">كلمات مبعثرة بثلاث أحجام (٨×٨ و١٠×١٠ و١٢×١٢): اسحب على الحروف أفقياً أو رأسياً أو بالقطر، الكلمات بتتعلّم أخضر، وعدّاد وقت للعبة.</p>
+
+<div class="ws">
+<div class="card2">
+<div class="stat"><span>لقيت: <b id="fd">0</b>/<b id="tt">0</b></span><span>الوقت: <b id="tm">00:00</b></span></div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="card2">
+<h3 style="font-size:.78rem;color:var(--mut);margin-bottom:8px">الكلمات</h3>
+<div class="words" id="words"></div>
+<h3 style="font-size:.78rem;color:var(--mut);margin:14px 0 8px">الصعوبة</h3>
+<div class="diff" id="diff"><button data-n="8" class="on">٨×٨ سهل</button><button data-n="10">١٠×١٠ متوسط</button><button data-n="12">١٢×١٢ صعب</button></div>
+<button class="btn" id="new" style="width:100%">لعبة جديدة</button>
+<p style="font-size:.68rem;color:var(--mut);line-height:1.8;margin-top:10px">اسحب من أول حرف لآخر حرف، أفقياً أو رأسياً أو بالقطر. الكلمة بتتعلّم أخضر لما تلاقيها.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const SETS={
+ 8:['MIMO','CODE','GAME','FAST','WEB','CLICK','PIXEL','SOUND','LIGHT','PLAY'],
+ 10:['MIMO','PYTHON','CANVAS','PIXEL','ANIMATE','GALAXY','ROCKET','PUZZLE','SIGNAL','VECTOR','MATRIX','SCREEN'],
+ 12:['MIMO','ALGORITHM','CANVAS','ANIMATION','GALAXY','ROCKET','PUZZLE','SIGNAL','VECTOR','MATRIX','INTERFACE','PROGRAM','BROWSER','DESIGN']
+};
+let N=8, grid=[], words=[], found=[], sel=[], dragging=false, t0=0, timer=null, total=0;
+function randLetter(){return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random()*26)]}
+function place(list){
+  grid=Array.from({length:N},function(){return new Array(N).fill('')});
+  words=[];
+  list.forEach(function(w){
+    for(let tries=0;tries<120;tries++){
+      const dirs=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+      const d=dirs[Math.floor(Math.random()*dirs.length)];
+      const r=Math.floor(Math.random()*N), c=Math.floor(Math.random()*N);
+      const er=r+d[0]*(w.length-1), ec=c+d[1]*(w.length-1);
+      if(er<0||er>=N||ec<0||ec>=N)continue;
+      let ok=true;
+      for(let i=0;i<w.length;i++){
+        const ch=grid[r+d[0]*i][c+d[1]*i];
+        if(ch&&ch!==w[i]){ok=false;break}
+      }
+      if(!ok)continue;
+      for(let i=0;i<w.length;i++)grid[r+d[0]*i][c+d[1]*i]=w[i];
+      words.push({w:w,r:r,c:c,dr:d[0],dc:d[1],done:false});
+      return;
+    }
+  });
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c])grid[r][c]=randLetter();
+  total=words.length;found=[];
+}
+function render(){
+  const g=$('#grid');
+  g.style.gridTemplateColumns='repeat('+N+',1fr)';
+  g.innerHTML='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const d=document.createElement('div');
+    d.className='cell';
+    d.dataset.r=r;d.dataset.c=c;
+    d.textContent=grid[r][c];
+    g.appendChild(d);
+  }
+  const box=$('#words');box.innerHTML='';
+  words.forEach(function(o,i){
+    const d=document.createElement('div');
+    d.textContent=o.w;
+    if(o.done)d.className='on';
+    box.appendChild(d);
+  });
+  $('#tt').textContent=total;
+  $('#fd').textContent=words.filter(function(o){return o.done}).length;
+  paint();
+}
+function paint(){
+  document.querySelectorAll('.cell').forEach(function(el){
+    el.classList.remove('sel','found');
+    const r=+el.dataset.r, c=+el.dataset.c;
+    sel.forEach(function(p){if(p.r===r&&p.c===c)el.classList.add('sel')});
+    words.forEach(function(o){
+      if(!o.done)return;
+      for(let i=0;i<o.w.length;i++){
+        if(o.r+o.dr*i===r&&o.c+o.dc*i===c)el.classList.add('found');
+      }
+    });
+  });
+}
+function line(a,b){
+  const dr=Math.sign(b.r-a.r), dc=Math.sign(b.c-a.c);
+  const len=Math.max(Math.abs(b.r-a.r),Math.abs(b.c-a.c));
+  if(dr!==0&&dc!==0&&Math.abs(b.r-a.r)!==Math.abs(b.c-a.c))return null;
+  const out=[];
+  for(let i=0;i<=len;i++)out.push({r:a.r+dr*i,c:a.c+dc*i});
+  return out;
+}
+function trySelect(a,b){
+  const path=line(a,b);
+  if(!path)return false;
+  const str=path.map(function(p){return grid[p.r][p.c]}).join('');
+  const rev=str.split('').reverse().join('');
+  const hit=words.find(function(o){return !o.done&&(o.w===str||o.w===rev)});
+  if(hit){
+    hit.done=true;
+    found.push(hit.w);
+    render();
+    if(words.every(function(o){return o.done}))win();
+    return true;
+  }
+  return false;
+}
+function cellAt(e){
+  const p=e.touches?e.touches[0]:e;
+  const el=document.elementFromPoint(p.clientX,p.clientY);
+  if(!el||!el.classList.contains('cell'))return null;
+  return {r:+el.dataset.r,c:+el.dataset.c};
+}
+const g=$('#grid');
+g.addEventListener('mousedown',function(e){
+  const p=cellAt(e);if(!p)return;
+  dragging=true;sel=[p];paint();
+});
+g.addEventListener('mousemove',function(e){
+  if(!dragging)return;
+  const p=cellAt(e);if(!p)return;
+  if(sel.length&&sel[sel.length-1].r===p.r&&sel[sel.length-1].c===p.c)return;
+  sel=[sel[0],p];paint();
+});
+window.addEventListener('mouseup',function(){
+  if(!dragging)return;
+  dragging=false;
+  if(sel.length===2){trySelect(sel[0],sel[1])}
+  sel=[];paint();
+});
+g.addEventListener('touchstart',function(e){e.preventDefault();const p=cellAt(e);if(!p)return;dragging=true;sel=[p];paint()},{passive:false});
+g.addEventListener('touchmove',function(e){e.preventDefault();if(!dragging)return;const p=cellAt(e);if(!p)return;if(sel.length&&sel[sel.length-1].r===p.r&&sel[sel.length-1].c===p.c)return;sel=[sel[0],p];paint()},{passive:false});
+g.addEventListener('touchend',function(e){e.preventDefault();if(!dragging)return;dragging=false;if(sel.length===2)trySelect(sel[0],sel[1]);sel=[];paint()},{passive:false});
+function win(){
+  clearInterval(timer);
+  setTimeout(function(){alert('خلصت كل الكلمات! 🎉 الوقت: '+$('#tm').textContent)},200);
+}
+function newGame(){
+  const list=SETS[N].slice().sort(function(){return Math.random()-.5}).slice(0,N===8?6:N===10?8:9);
+  place(list);
+  clearInterval(timer);t0=Date.now();
+  timer=setInterval(function(){
+    const s=Math.floor((Date.now()-t0)/1000);
+    $('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },500);
+  render();
+}
+$('#diff').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  N=+b.dataset.n;
+  document.querySelectorAll('#diff button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  newGame();
+};
+$('#new').onclick=newGame;
+newGame();
+window.MimoWordSearch={newGame:newGame,grid:function(){return grid},words:function(){return words.map(function(o){return o.w})},found:function(){return found.slice()},select:trySelect};
+
+</script>
+</body>
+</html>
