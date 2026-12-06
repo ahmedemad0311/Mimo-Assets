@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Maps | خريطة ومسافات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0a1830,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:860px){.mapwrap{grid-template-columns:1fr}}
+.stage{position:relative;background:#0a1018;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px}
+.panel h3{font-size:.75rem;color:var(--mut)}
+.city{display:flex;justify-content:space-between;padding:8px 10px;border-radius:9px;font-size:.78rem;cursor:pointer;border:1px solid transparent}
+.city:hover{background:var(--card2)}
+.city.on{background:#4f8cff22;border-color:#4f8cff55}
+.res{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.8rem;line-height:1.9}
+.res b{color:var(--ac)}
+.zoom{position:absolute;bottom:10px;left:10px;display:flex;gap:6px}
+.zoom button{background:#000000aa;border:1px solid #ffffff22;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Maps</div></div></div>
+<div class="wrap">
+<h1>Mimo Maps</h1>
+<p class="sub">خريطة مصر تفاعلية: ٣٢ مدينة، تكبير وسحب، بحث، وتحدد مدينتين فيحسبلك المسافة بينهم بالكيلومتر ووقت السواقة التقريبي.</p>
+
+<div class="mapwrap">
+<div class="stage"><canvas id="c" width="900" height="560"></canvas>
+<div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zres">⟳</button></div>
+</div>
+<div class="panel">
+<h3>دوّر على مدينة</h3>
+<input id="q" placeholder="اكتب اسم المدينة">
+<div id="list" style="max-height:300px;overflow:auto"></div>
+<div class="res" id="res">اضغط على مدينة في الخريطة أو من القايمة عشان تحدد نقطة البداية، وبعدها مدينة تانية للنهاية.</div>
+<button class="btn g" id="clear">مسح الاختيار</button>
+</div>
+</div>
+
+</div>
+<script>
+
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const $=function(s){return document.querySelector(s)};
+const CITIES=[
+ {n:'القاهرة',lon:31.24,lat:30.04},{n:'الجيزة',lon:31.21,lat:30.01},{n:'الإسكندرية',lon:29.92,lat:31.20},
+ {n:'بورسعيد',lon:32.30,lat:31.26},{n:'السويس',lon:32.55,lat:29.97},{n:'الإسماعيلية',lon:32.27,lat:30.60},
+ {n:'دمياط',lon:31.81,lat:31.42},{n:'المنصورة',lon:31.38,lat:31.04},{n:'طنطا',lon:30.95,lat:30.79},
+ {n:'الزقازيق',lon:31.50,lat:30.59},{n:'بنها',lon:31.18,lat:30.46},{n:'شبين الكوم',lon:30.94,lat:30.55},
+ {n:'كفر الشيخ',lon:30.94,lat:31.11},{n:'دمنهور',lon:30.47,lat:31.03},{n:'مرسى مطروح',lon:27.24,lat:31.35},
+ {n:'الفيوم',lon:30.84,lat:29.31},{n:'بني سويف',lon:31.09,lat:29.07},{n:'المنيا',lon:30.75,lat:28.10},
+ {n:'أسيوط',lon:31.18,lat:27.18},{n:'سوهاج',lon:31.69,lat:26.56},{n:'قنا',lon:32.72,lat:26.16},
+ {n:'الأقصر',lon:32.64,lat:25.69},{n:'أسوان',lon:32.90,lat:24.09},{n:'الغردقة',lon:33.81,lat:27.25},
+ {n:'شرم الشيخ',lon:34.33,lat:27.91},{n:'سانت كاترين',lon:33.95,lat:28.51},{n:'مرسى علم',lon:34.90,lat:25.07},
+ {n:'الخارجة',lon:30.55,lat:25.44},{n:'الداخلة',lon:28.95,lat:25.51},{n:'سيوة',lon:25.52,lat:29.20},
+ {n:'طابا',lon:34.90,lat:29.49},{n:'العريش',lon:33.80,lat:31.13}
+];
+const NILE=[[32.90,24.09],[32.72,26.16],[31.69,26.56],[31.18,27.18],[30.75,28.10],[31.09,29.07],[30.84,29.31],[31.24,30.04],[31.18,30.46],[31.38,31.04],[31.03,31.36],[30.47,31.03],[30.00,31.30]];
+const BB={lon0:24.5,lon1:36.2,lat0:21.8,lat1:31.9};
+let sc=1,ox=0,oy=0,A=null,Bp=null,dragging=false,last=null,anim=0;
+function toXY(lon,lat){
+  const x=(lon-BB.lon0)/(BB.lon1-BB.lon0)*cv.width;
+  const y=(BB.lat1-lat)/(BB.lat1-BB.lat0)*cv.height;
+  return {x:x*sc+ox,y:y*sc+oy};
+}
+function dist(a,b){
+  const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lon-a.lon)*Math.PI/180;
+  const la1=a.lat*Math.PI/180,la2=b.lat*Math.PI/180;
+  const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function draw(){
+  g.fillStyle='#0a1018';g.fillRect(0,0,cv.width,cv.height);
+  g.strokeStyle='#16202e';g.lineWidth=1;
+  for(let i=0;i<=10;i++){
+    const x=i/10*cv.width*sc+ox, y=i/10*cv.height*sc+oy;
+    g.beginPath();g.moveTo(x,0);g.lineTo(x,cv.height);g.stroke();
+    g.beginPath();g.moveTo(0,y);g.lineTo(cv.width,y);g.stroke();
+  }
+  g.strokeStyle='#1d4ed8';g.lineWidth=Math.max(2,3*sc);g.globalAlpha=.55;
+  g.beginPath();
+  NILE.forEach(function(p,i){const q=toXY(p[0],p[1]);if(i===0)g.moveTo(q.x,q.y);else g.lineTo(q.x,q.y)});
+  g.stroke();g.globalAlpha=1;
+  if(A&&Bp){
+    const a=toXY(A.lon,A.lat), b=toXY(Bp.lon,Bp.lat);
+    g.strokeStyle='#ff4757';g.lineWidth=2;g.setLineDash([8,6]);g.lineDashOffset=-anim;
+    g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);
+  }
+  CITIES.forEach(function(c){
+    const p=toXY(c.lon,c.lat);
+    const sel=(A&&A.n===c.n)||(Bp&&Bp.n===c.n);
+    g.fillStyle=sel?'#ff4757':'#4f8cff';
+    g.beginPath();g.arc(p.x,p.y,sel?6:4,0,7);g.fill();
+    if(sel){g.strokeStyle='#ffffff55';g.beginPath();g.arc(p.x,p.y,11,0,7);g.stroke()}
+    g.fillStyle='#c9d3dd';g.font='11px Cairo,sans-serif';g.textAlign='right';
+    g.fillText(c.n,p.x-8,p.y+4);
+  });
+  anim=(anim+0.6)%14;
+}
+function pick(c){
+  if(!A||(A&&Bp)){A=c;Bp=null}
+  else Bp=c;
+  show();draw();
+}
+function show(){
+  const r=$('#res');
+  if(A&&Bp){
+    const d=dist(A,Bp);
+    r.innerHTML='من <b>'+A.n+'</b> إلى <b>'+Bp.n+'</b><br>المسافة على الخط المستقيم: <b>'+Math.round(d)+' كم</b><br>بالعربية تقريبًا: '+Math.round(d/85)+' ساعة سواقة تقريبية';
+  }else if(A){
+    r.innerHTML='البداية: <b>'+A.n+'</b><br>اختار مدينة تانية للنهاية.';
+  }else{
+    r.textContent='اضغط على مدينة في الخريطة أو من القايمة عشان تحدد نقطة البداية، وبعدها مدينة تانية للنهاية.';
+  }
+  document.querySelectorAll('.city').forEach(function(el){el.classList.toggle('on',(A&&A.n===el.dataset.n)||(Bp&&Bp.n===el.dataset.n))});
+}
+function renderList(){
+  const q=$('#q').value.trim(), box=$('#list');
+  box.innerHTML='';
+  CITIES.filter(function(c){return !q||c.n.indexOf(q)>-1}).forEach(function(c){
+    const d=document.createElement('div');d.className='city';d.dataset.n=c.n;
+    const n=document.createElement('span');n.textContent=c.n;
+    const co=document.createElement('span');co.style.color='var(--mut)';co.style.fontSize='.68rem';co.textContent=c.lat.toFixed(1)+','+c.lon.toFixed(1);
+    d.appendChild(n);d.appendChild(co);
+    d.onclick=function(){pick(c)};
+    box.appendChild(d);
+  });
+  show();
+}
+cv.addEventListener('pointerdown',function(e){dragging=true;last={x:e.clientX,y:e.clientY};cv.classList.add('drag')});
+cv.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  ox+=(e.clientX-last.x);oy+=(e.clientY-last.y);last={x:e.clientX,y:e.clientY};draw();
+});
+['pointerup','pointerleave'].forEach(function(ev){cv.addEventListener(ev,function(){dragging=false;cv.classList.remove('drag')})});
+cv.addEventListener('click',function(e){
+  const r=cv.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(cv.width/r.width), my=(e.clientY-r.top)*(cv.height/r.height);
+  let best=null,bd=1e9;
+  CITIES.forEach(function(c){
+    const p=toXY(c.lon,c.lat), d=Math.hypot(p.x-mx,p.y-my);
+    if(d<bd){bd=d;best=c}
+  });
+  if(best&&bd<26)pick(best);
+});
+cv.addEventListener('wheel',function(e){
+  e.preventDefault();
+  const r=cv.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(cv.width/r.width), my=(e.clientY-r.top)*(cv.height/r.height);
+  const f=e.deltaY<0?1.15:1/1.15;
+  sc=Math.max(1,Math.min(5,sc*f));
+  ox=mx-(mx-ox)*f;oy=my-(my-oy)*f;
+  draw();
+},{passive:false});
+$('#zin').onclick=function(){sc=Math.min(5,sc*1.25);draw()};
+$('#zout').onclick=function(){sc=Math.max(1,sc/1.25);if(sc===1){ox=0;oy=0}draw()};
+$('#zres').onclick=function(){sc=1;ox=0;oy=0;draw()};
+$('#clear').onclick=function(){A=null;Bp=null;show();draw()};
+$('#q').oninput=renderList;
+renderList();
+setInterval(draw,60);
+window.MimoMaps={cities:CITIES,dist:dist,pick:pick,from:function(){return A},to:function(){return Bp}};
+
+</script>
+</body>
+</html>
