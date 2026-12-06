@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Typing | تدريب كتابة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#08222b,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.tp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.hud{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font-size:.8rem;color:#cfd3d7;margin-bottom:12px}
+.hud b{color:var(--ac);font-size:1rem}
+#text{font-size:1.15rem;line-height:2.2;letter-spacing:.5px;user-select:none;direction:ltr;text-align:left;min-height:110px;font-family:monospace}
+#text span{transition:.1s;border-radius:3px}
+#text span.ok{color:#4ade80}
+#text span.bad{color:#ff4757;background:#ff475722;text-decoration:underline}
+#text span.cur{background:#4f8cff33;box-shadow:inset 0 -2px 0 var(--ac)}
+#inp{opacity:0;position:absolute;pointer-events:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+select{width:auto;padding:8px 10px;font-size:.78rem}
+.res{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;font-size:.85rem;display:none}
+.res.on{display:block}
+.big{font-size:1.6rem;font-weight:900;color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Typing</div></div></div>
+<div class="wrap">
+<h1>Mimo Typing</h1>
+<p class="sub">تدريب كتابة بالعربي والإنجليزي: جمل عشوائية، تلوين حرف حرف، سرعة بالكلمة في الدقيقة، دقة وأخطاء، ومود ٣٠ أو ٦٠ ثانية.</p>
+
+<div class="tp">
+<div class="hud">
+<div>السرعة: <b id="wpm">0</b> كلمة/د</div><div>الدقة: <b id="acc">100</b>%</div><div>الوقت: <b id="time">60</b>ث</div><div>الأخطاء: <b id="err">0</b></div>
+</div>
+<div id="text"></div>
+<textarea id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+<div class="btns">
+<select id="mode"><option value="60">٦٠ ثانية</option><option value="30">٣٠ ثانية</option><option value="text">الجملة كاملة</option></select>
+<select id="lang"><option value="en">إنجليزي</option><option value="ar">عربي</option></select>
+<button class="btn" id="start">ابدأ</button>
+<button class="btn g" id="reset">جملة جديدة</button>
+</div>
+<div class="res" id="res"></div>
+<p style="font-size:.7rem;color:var(--mut);margin-top:10px">اضغط على النص أو «ابدأ» وبعدها اكتب على الكيبورد. الحروف الغلط بتتحدد بالأحمر.</p>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const EN=['the quick brown fox jumps over the lazy dog','practice makes progress not perfection','a good developer reads code more than writes it','small steps every day build big results','the best time to start was yesterday the next best is now','simplicity is the soul of efficiency','write code for humans first computers second','learning never exhausts the mind it only sharpens it'];
+const AR=['البرمجة بتتعلم بالممارسة مش بالمشاهدة','كل يوم خطوة صغيرة بتوصل لنتيجة كبيرة','الكود النضيف أسهل في التعديل بعد شهر','التركيز أهم من عدد الساعات','جرب تصلح الغلطة بنفسك قبل ما تسأل','التعلم مستمر ومبيخلصش','اقرا الكود بتاعك تاني قبل ما تزعل منه','البساطة في الحل أحسن من التعقيد'];
+let text='', idx=0, errors=0, started=false, timer=null, left=60, mode='60', typedChars=0;
+function pick(){
+  const arr=$('#lang').value==='ar'?AR:EN;
+  text=arr[Math.floor(Math.random()*arr.length)];
+  renderText();
+}
+function renderText(){
+  const box=$('#text');box.innerHTML='';
+  text.split('').forEach(function(ch,i){
+    const s=document.createElement('span');s.textContent=ch;s.dataset.i=i;
+    if(i===idx)s.className='cur';
+    box.appendChild(s);
+  });
+}
+function colorize(){
+  const spans=$('#text').children;
+  for(let i=0;i<spans.length;i++){
+    spans[i].className='';
+    if(i<idx)spans[i].className=spans[i].dataset.ok==='1'?'ok':'bad';
+    if(i===idx)spans[i].className='cur';
+  }
+}
+function updateHud(){
+  $('#err').textContent=errors;
+  $('#acc').textContent=typedChars?Math.round((typedChars-errors)/typedChars*100):100;
+  const mins=(mode==='text'?Math.max(1,(60-left))/60:Math.max(0.05,(+(mode)-left))/60);
+  $('#wpm').textContent=Math.round((idx/5)/Math.max(0.05,mins));
+  $('#time').textContent=left;
+}
+function start(){
+  pick();
+  idx=0;errors=0;typedChars=0;started=true;
+  left=mode==='text'?60:+mode;
+  $('#res').classList.remove('on');
+  clearInterval(timer);
+  timer=setInterval(function(){
+    if(!started)return;
+    left--;
+    if(left<=0)finish();
+    updateHud();
+  },1000);
+  $('#inp').value='';
+  $('#inp').focus();
+  renderText();updateHud();
+}
+function finish(){
+  started=false;clearInterval(timer);
+  const mins=(mode==='text'?60:+mode)/60;
+  const wpm=Math.round((idx/5)/mins);
+  const acc=typedChars?Math.round((typedChars-errors)/typedChars*100):100;
+  const r=$('#res');
+  r.classList.add('on');
+  r.innerHTML='<div class="big">'+wpm+' كلمة/دقيقة</div>الدقة: '+acc+'% · الأخطاء: '+errors+' · الحروف المكتوبة: '+idx+'<br><span style="color:var(--mut);font-size:.75rem">اضغط «ابدأ» تحاول تاني أو غيّر الجملة.</span>';
+  try{
+    const b=JSON.parse(localStorage.getItem('mimo_typing_best')||'{}');
+    if(!b[mode]||wpm>b[mode]){b[mode]=wpm;localStorage.setItem('mimo_typing_best',JSON.stringify(b))}
+  }catch(e){}
+}
+$('#inp').addEventListener('input',function(e){
+  if(!started)return;
+  const v=this.value;
+  const ch=v[v.length-1];
+  if(v.length===0)return;
+  typedChars++;
+  const target=text[idx];
+  if(ch===target){$('#text').children[idx].dataset.ok='1';idx++}
+  else{errors++;$('#text').children[idx].dataset.ok='0';idx++}
+  colorize();updateHud();
+  this.value='';
+  if(idx>=text.length)finish();
+});
+$('#start').onclick=function(){mode=$('#mode').value;start()};
+$('#reset').onclick=function(){pick();idx=0;errors=0;typedChars=0;updateHud()};
+$('#mode').onchange=function(){mode=this.value;left=+mode;updateHud()};
+$('#lang').onchange=function(){pick();idx=0;errors=0;typedChars=0;updateHud()};
+$('#text').onclick=function(){$('#inp').focus()};
+pick();updateHud();
+window.MimoTyping={start:start,finish:finish,text:function(){return text},idx:function(){return idx}};
+
+</script>
+</body>
+</html>
