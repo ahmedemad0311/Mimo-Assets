@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Drum Machine | درمز</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#fbbf24;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#231a05,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.dm{display:grid;grid-template-columns:1fr 230px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:900px){.dm{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;overflow-x:auto}
+.seq{display:grid;grid-template-columns:74px repeat(16,1fr);gap:4px;min-width:560px}
+.tr{font-size:.7rem;color:#cfd3d7;display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.tr i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.st{aspect-ratio:1;background:var(--card2);border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:.08s}
+.st.on{background:var(--ac);border-color:var(--ac);box-shadow:0 0 10px #4f8cff66}
+.st.cur{outline:2px solid #fff8}
+.hdr{font-size:.55rem;color:var(--mut);text-align:center}
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.ctl button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px;font-family:inherit;font-size:.75rem;cursor:pointer}
+.ctl button.on{border-color:var(--ac);background:#4f8cff22}
+.bpm{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bpm input[type=range]{flex:1}
+.bpm b{font-size:1.1rem;min-width:44px;text-align:center}
+.pr{display:grid;gap:6px}
+.pr button{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px;font-family:inherit;font-size:.73rem;cursor:pointer}
+.pr button:hover{border-color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Drum Machine</div></div></div>
+<div class="wrap">
+<h1>Mimo Drum Machine</h1>
+<p class="sub">درم ماكينة ١٦ خطوة بـ ٨ أصوات متولّدة بالكامل من Web Audio (كيك، سنير، هات، كلاب، توم، ريم، كراش): سرعة من ٦٠ لـ ١٨٠، أربع أنماط جاهزة، نمط عشوائي، وحفظ للنمط.</p>
+
+<div class="dm">
+<div class="card2">
+<div class="seq" id="seq"></div>
+<div class="ctl">
+<button id="play">▶ شغّل</button>
+<button id="clear">مسح الكل</button>
+<button id="rand">عشوائي</button>
+<button id="save">احفظ النمط</button>
+</div>
+</div>
+<div class="card2">
+<div class="bpm"><span style="font-size:.75rem;color:var(--mut)">السرعة</span><input type="range" id="bpm" min="60" max="180" value="110"><b id="bpmv">110</b></div>
+<h3 style="font-size:.78rem;color:var(--mut);margin:10px 0 6px">أنماط جاهزة</h3>
+<div class="pr" id="pr">
+<button data-p="0">روك أساسي</button>
+<button data-p="1">هيب هوب</button>
+<button data-p="2">هاوس</button>
+<button data-p="3">ريجي</button>
+</div>
+<p style="font-size:.7rem;color:var(--mut);margin-top:12px;line-height:1.9">دوس على أي مربع تشغله أو تقفله. كل صوت متولّد بـ Web Audio، مفيش ملفات.</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const TRACKS=[
+ {n:'Kick',c:'#4f8cff',f:'kick'},
+ {n:'Snare',c:'#ff4757',f:'snare'},
+ {n:'Hat مقفول',c:'#fbbf24',f:'hat'},
+ {n:'Hat مفتوح',c:'#f59e0b',f:'ohat'},
+ {n:'Clap',c:'#a855f7',f:'clap'},
+ {n:'Tom',c:'#22d3ee',f:'tom'},
+ {n:'Rim',c:'#4ade80',f:'rim'},
+ {n:'Crash',c:'#e5e7eb',f:'crash'}
+];
+const STEPS=16;
+let grid=TRACKS.map(function(){return new Array(STEPS).fill(0)});
+let playing=false, cur=0, timer=null, bpm=110, actx=null;
+function ac(){
+  if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended')actx.resume();
+  return actx;
+}
+function noise(dur){
+  const a=ac();
+  const n=a.sampleRate*dur;
+  const buf=a.createBuffer(1,n,a.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=a.createBufferSource();s.buffer=buf;return s;
+}
+function env(g,t0,peak,decay){
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(peak,t0+0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+decay);
+}
+function playDrum(kind){
+  const a=ac(),t0=a.currentTime;
+  if(kind==='kick'){
+    const o=a.createOscillator(),g=a.createGain();
+    o.type='sine';o.frequency.setValueAtTime(150,t0);
+    o.frequency.exponentialRampToValueAtTime(46,t0+0.13);
+    env(g,t0,0.9,0.28);
+    o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+0.32);
+  }else if(kind==='snare'){
+    const s=noise(0.2),g=a.createGain(),f=a.createBiquadFilter();
+    f.type='highpass';f.frequency.value=1400;
+    env(g,t0,0.5,0.18);
+    s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);
+    const o=a.createOscillator(),g2=a.createGain();
+    o.type='triangle';o.frequency.value=190;env(g2,t0,0.25,0.1);
+    o.connect(g2);g2.connect(a.destination);o.start(t0);o.stop(t0+0.14);
+  }else if(kind==='hat'||kind==='ohat'){
+    const dur=kind==='hat'?0.05:0.24;
+    const s=noise(dur),g=a.createGain(),f=a.createBiquadFilter();
+    f.type='highpass';f.frequency.value=7000;
+    env(g,t0,0.22,dur);
+    s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);
+  }else if(kind==='clap'){
+    const s=noise(0.16),g=a.createGain(),f=a.createBiquadFilter();
+    f.type='bandpass';f.frequency.value=1600;f.Q.value=1.2;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(0.5,t0+0.005);
+    g.gain.exponentialRampToValueAtTime(0.08,t0+0.03);
+    g.gain.exponentialRampToValueAtTime(0.4,t0+0.045);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+0.15);
+    s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);
+  }else if(kind==='tom'){
+    const o=a.createOscillator(),g=a.createGain();
+    o.type='sine';o.frequency.setValueAtTime(220,t0);
+    o.frequency.exponentialRampToValueAtTime(110,t0+0.18);
+    env(g,t0,0.5,0.22);
+    o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+0.25);
+  }else if(kind==='rim'){
+    const o=a.createOscillator(),g=a.createGain();
+    o.type='square';o.frequency.value=800;env(g,t0,0.22,0.05);
+    o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+0.07);
+  }else if(kind==='crash'){
+    const s=noise(0.6),g=a.createGain(),f=a.createBiquadFilter();
+    f.type='highpass';f.frequency.value=4000;
+    env(g,t0,0.3,0.55);
+    s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);
+  }
+}
+function build(){
+  const box=$('#seq');box.innerHTML='';
+  for(let i=0;i<STEPS;i++){
+    const h=document.createElement('div');
+    h.className='hdr';h.textContent=i%4===0?(i/4+1):'·';
+    box.appendChild(h);
+  }
+  TRACKS.forEach(function(t,ri){
+    const lab=document.createElement('div');
+    lab.className='tr';
+    lab.innerHTML='<i style="background:'+t.c+'"></i>'+t.n;
+    lab.onclick=function(){playDrum(t.f)};
+    box.appendChild(lab);
+    for(let s=0;s<STEPS;s++){
+      const c=document.createElement('div');
+      c.className='st'+(grid[ri][s]?' on':'');
+      c.dataset.r=ri;c.dataset.s=s;
+      c.onclick=function(){
+        grid[ri][s]=grid[ri][s]?0:1;
+        c.classList.toggle('on',!!grid[ri][s]);
+        if(grid[ri][s])playDrum(t.f);
+      };
+      box.appendChild(c);
+    }
+  });
+}
+function mark(step){
+  document.querySelectorAll('.st').forEach(function(el){
+    el.classList.toggle('cur',+el.dataset.s===step);
+  });
+}
+function tick(){
+  TRACKS.forEach(function(t,ri){if(grid[ri][cur])playDrum(t.f)});
+  mark(cur);
+  cur=(cur+1)%STEPS;
+}
+function start(){
+  if(playing)return;
+  playing=true;$('#play').textContent='■ وقف';$('#play').classList.add('on');
+  ac();cur=0;tick();
+  const ms=60000/bpm/4;
+  timer=setInterval(tick,ms);
+}
+function stop(){
+  playing=false;$('#play').textContent='▶ شغّل';$('#play').classList.remove('on');
+  clearInterval(timer);timer=null;
+  document.querySelectorAll('.st').forEach(function(el){el.classList.remove('cur')});
+}
+$('#play').onclick=function(){playing?stop():start()};
+$('#bpm').oninput=function(){
+  bpm=+$('#bpm').value;$('#bpmv').textContent=bpm;
+  if(playing){clearInterval(timer);timer=setInterval(tick,60000/bpm/4)}
+};
+$('#clear').onclick=function(){grid=TRACKS.map(function(){return new Array(STEPS).fill(0)});build()};
+$('#rand').onclick=function(){
+  grid=TRACKS.map(function(t,ri){
+    return Array.from({length:STEPS},function(_,s){
+      if(ri===0)return s%4===0?1:0;
+      if(ri===1)return s===4||s===12?1:0;
+      return Math.random()<(ri<4?0.22:0.1)?1:0;
+    });
+  });
+  build();
+};
+$('#save').onclick=function(){
+  try{localStorage.setItem('mimo_drum_grid',JSON.stringify(grid));alert('اتحفظ ✅')}catch(e){}
+};
+const PRESETS=[
+ [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+ [[1,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,0,1,0,1,1,1,0,1,0,1,0,1,1,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,1,0,0,1,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+ [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+ [[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],[0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]
+];
+$('#pr').onclick=function(e){
+  const b=e.target.closest('button');if(!b)return;
+  grid=PRESETS[+b.dataset.p].map(function(r){return r.slice()});
+  build();
+  if(!playing)start();
+};
+try{
+  const saved=JSON.parse(localStorage.getItem('mimo_drum_grid')||'null');
+  if(saved&&saved.length===TRACKS.length)grid=saved;
+}catch(e){}
+build();
+window.MimoDrums={start:start,stop:stop,play:playDrum,grid:function(){return grid},setBpm:function(v){bpm=v},isPlaying:function(){return playing}};
+
+</script>
+</body>
+</html>
