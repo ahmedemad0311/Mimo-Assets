@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Countdown | عدّاد مناسبات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#f472b6;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a0a1e,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.cd{display:grid;grid-template-columns:1fr 290px;gap:12px;margin-bottom:40px;align-items:start}
+@media(max-width:900px){.cd{grid-template-columns:1fr}}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ev{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;position:relative;overflow:hidden}
+.ev h3{font-size:.88rem;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ev .x{position:absolute;top:8px;left:8px;background:transparent;border:1px solid var(--line);color:#9aa0a6;border-radius:8px;padding:2px 7px;cursor:pointer;font-size:.7rem}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.dg div{background:#0e0e15;border:1px solid var(--line);border-radius:10px;padding:8px 2px}
+.dg b{display:block;font-size:1.15rem;font-weight:900;color:var(--ac);font-variant-numeric:tabular-nums}
+.dg span{font-size:.6rem;color:var(--mut)}
+.ev.done .dg b{color:#4ade80}
+.ev .when{font-size:.65rem;color:var(--mut);margin-top:8px;text-align:center}
+.empty{color:var(--mut);font-size:.78rem;text-align:center;padding:20px 0}
+.lbl{font-size:.72rem;color:var(--mut);margin:8px 0 4px}
+.err{color:#ff6b6b;font-size:.72rem;min-height:16px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Countdown</div></div></div>
+<div class="wrap">
+<h1>Mimo Countdown</h1>
+<p class="sub">عدّاد تنازلي لأي مناسبة: اسم وتاريخ ووقت، أربع خانات أيام وساعات ودقايق وثواني بتتحدث كل ثانية، ترتيب تلقائي بالأقرب، وتحذير لما الوقت يوصل.</p>
+
+<div class="cd">
+<div class="card2">
+<div id="list"></div>
+</div>
+<div class="card2">
+<b style="font-size:.85rem">عدّاد جديد</b>
+<div class="lbl">اسم المناسبة</div><input id="nm" placeholder="مثال: عيد ميلادي">
+<div class="lbl">التاريخ والوقت</div><input id="dt" type="datetime-local">
+<div class="err" id="er"></div>
+<button class="btn" id="add" style="width:100%;margin-top:8px">أضف</button>
+<div class="lbl">أفكار سريعة</div>
+<div style="display:grid;gap:6px">
+<button class="btn g" id="q1" style="font-size:.72rem">آخر السنة</button>
+<button class="btn g" id="q2" style="font-size:.72rem">بكرة بنفس الوقت</button>
+</div>
+<p style="font-size:.68rem;color:var(--mut);line-height:1.8;margin-top:10px">العدّاد بيفضل شغال وبيتحفظ في المتصفح، ولما المناسبة توصل بيقولك «الوقت جه».</p>
+</div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+let events=[];
+try{events=JSON.parse(localStorage.getItem('mimo_countdown')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('mimo_countdown',JSON.stringify(events))}catch(e){}}
+function pad(n){return String(n).padStart(2,'0')}
+function render(){
+  const l=$('#list');l.innerHTML='';
+  if(!events.length){l.innerHTML='<div class="empty">مفيش عدادات. ضيف أول مناسبة من الشمال.</div>';return}
+  events.sort(function(a,b){return a.t-b.t});
+  events.forEach(function(e,i){
+    const d=document.createElement('div');
+    d.className='ev';
+    d.innerHTML='<h3>'+e.n+'</h3><div class="dg"><div><b data-k="d">0</b><span>يوم</span></div><div><b data-k="h">0</b><span>ساعة</span></div><div><b data-k="m">0</b><span>دقيقة</span></div><div><b data-k="s">0</b><span>ثانية</span></div></div><div class="when"></div>';
+    const x=document.createElement('button');x.className='x';x.textContent='✕';
+    x.onclick=function(){events.splice(i,1);save();render()};
+    d.appendChild(x);
+    d.dataset.t=e.t;
+    d.querySelector('.when').textContent=new Date(e.t).toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
+    l.appendChild(d);
+  });
+  tick();
+}
+function tick(){
+  document.querySelectorAll('.ev').forEach(function(el){
+    const t=+el.dataset.t;
+    let diff=Math.floor((t-Date.now())/1000);
+    const done=diff<=0;
+    el.classList.toggle('done',done);
+    if(done)diff=0;
+    const d=Math.floor(diff/86400);
+    const h=Math.floor(diff%86400/3600);
+    const m=Math.floor(diff%3600/60);
+    const s=diff%60;
+    el.querySelector('[data-k=d]').textContent=d;
+    el.querySelector('[data-k=h]').textContent=pad(h);
+    el.querySelector('[data-k=m]').textContent=pad(m);
+    el.querySelector('[data-k=s]').textContent=pad(s);
+    if(done){
+      const w=el.querySelector('.when');
+      if(!w.textContent.startsWith('الوقت جه'))w.textContent='الوقت جه 🎉';
+    }
+  });
+}
+setInterval(tick,1000);
+$('#add').onclick=function(){
+  const n=$('#nm').value.trim(), v=$('#dt').value;
+  if(!n||!v){$('#er').textContent='اكتب الاسم والتاريخ';return}
+  const t=new Date(v).getTime();
+  if(isNaN(t)){$('#er').textContent='التاريخ مش صح';return}
+  events.push({n:n,t:t});
+  save();$('#nm').value='';$('#dt').value='';$('#er').textContent='';
+  render();
+};
+$('#q1').onclick=function(){
+  const y=new Date().getFullYear()+1;
+  const d=new Date(y+'-01-01T00:00:00');
+  $('#nm').value='آخر السنة';$('#dt').value=d.toISOString().slice(0,16);
+};
+$('#q2').onclick=function(){
+  const d=new Date(Date.now()+86400000);
+  $('#nm').value='بكرة';$('#dt').value=d.toISOString().slice(0,16);
+};
+render();
+window.MimoCountdown={add:function(n,t){events.push({n:n,t:t});save();render()},events:function(){return events.slice()},tick:tick};
+
+</script>
+</body>
+</html>
