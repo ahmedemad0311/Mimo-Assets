@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Quiz Pro | مسابقات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#08222b,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.qz{max-width:720px;margin:0 auto 40px}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:.8rem;color:#cfd3d7}
+.top b{color:var(--ac)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:.3s}
+#q{font-size:1.05rem;font-weight:700;line-height:1.9;margin-bottom:16px;min-height:56px}
+.opts{display:grid;gap:8px}
+.opt{background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px 14px;text-align:right;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--ac);transform:translateX(-3px)}
+.opt.right{background:#14532d;border-color:#4ade80}
+.opt.wrong{background:#4c1010;border-color:#ff4757}
+.opt:disabled{cursor:default;transform:none}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.78rem;color:var(--mut)}
+#timer{font-weight:900;color:var(--ac)}
+.res{text-align:center;padding:20px}
+.res .big{font-size:2rem;font-weight:900;color:var(--ac)}
+.rev{text-align:right;font-size:.78rem;margin-top:14px;display:grid;gap:6px;max-height:260px;overflow:auto}
+.rev div{padding:8px;border-radius:8px;background:var(--card2)}
+.rev .ok{color:#4ade80}.rev .no{color:#ff4757}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Quiz Pro</div></div></div>
+<div class="wrap">
+<h1>Mimo Quiz Pro</h1>
+<p class="sub">مسابقة بعشر أسئلة عشوائية من ٢٦ سؤال في البرمجة والجغرافيا والعلوم والرياضة، ١٥ ثانية للسؤال، شرح الإجابات في الآخر، وأفضل نتيجة بتتحفظ.</p>
+
+<div class="qz">
+<div class="card2" id="app"></div>
+</div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const BANK=[
+ {c:'برمجة',q:'إيه اللي بيعمل الـ CSS في الصفحة؟',o:['الشكل والتنسيق','قاعدة البيانات','السيرفر','الشبكة'],a:0},
+ {c:'برمجة',q:'في JavaScript، إيه ناتج 2 + "2"؟',o:['4','"22"','خطأ','NaN'],a:1},
+ {c:'برمجة',q:'إيه وظيفة localStorage؟',o:['يحفظ بيانات في المتصفح','يبعت إيميل','يشغل سيرفر','يعمل صورة'],a:0},
+ {c:'برمجة',q:'HTML اختصار لإيه؟',o:['HyperText Markup Language','Home Tool Markup Language','High Tech Modern Link','Hyper Transfer Text Mode'],a:0},
+ {c:'برمجة',q:'أي واحد مش لغة برمجة؟',o:['Python','Java','HTML','C++'],a:2},
+ {c:'برمجة',q:'إيه اللي بيعمل git commit؟',o:['يحفظ نسخة من التعديلات','يمسح الملفات','يرفع على الإنترنت','يشغل الكود'],a:0},
+ {c:'جغرافيا',q:'أطول نهر في العالم؟',o:['النيل','الأمازون','المسيسيبي','اليانغتسي'],a:0},
+ {c:'جغرافيا',q:'عاصمة اليابان؟',o:['أوساكا','طوكيو','كيوتو','سيول'],a:1},
+ {c:'جغرافيا',q:'إيه أكبر صحراء ساخنة في العالم؟',o:['الصحراء الكبرى','الربع الخالي','غوبي','كالاتشاري'],a:0},
+ {c:'جغرافيا',q:'مصر بترتبط بقارة واحدة بس؟',o:['آسيا','أفريقيا','أوروبا','أفريقيا وآسيا'],a:3},
+ {c:'جغرافيا',q:'أعلى قمة في العالم؟',o:['كليمنجارو','إيفرست','K2','مونت بلان'],a:1},
+ {c:'علوم',q:'إيه الغاز اللي بنتنفسه للعيش؟',o:['النيتروجين','الأكسجين','ثاني أكسيد الكربون','الهيدروجين'],a:1},
+ {c:'علوم',q:'كوكب أحمر اللون؟',o:['الزهرة','المريخ','المشتري','عطارد'],a:1},
+ {c:'علوم',q:'سرعة الضوء تقريبا كام؟',o:['300 ألف كم/ث','30 ألف كم/ث','3 مليون كم/ث','300 كم/ث'],a:0},
+ {c:'علوم',q:'إيه اللي بيدور حوالين الأرض؟',o:['الشمس','القمر','المريخ','المشتري'],a:1},
+ {c:'علوم',q:'رمز العنصر الكيميائي للحديد؟',o:['Fe','Ir','In','Hd'],a:0},
+ {c:'رياضة',q:'كام لاعب في فريق كورة قدم في الملعب؟',o:['10','11','12','9'],a:1},
+ {c:'رياضة',q:'كل كام سنة بتتعمل كأس العالم؟',o:['سنتين','٣ سنين','٤ سنين','٥ سنين'],a:2},
+ {c:'رياضة',q:'مصر كسبت كأس الأمم الأفريقية كام مرة؟',o:['5','6','7','8'],a:2},
+ {c:'رياضة',q:'في التنس، إيه اسم النقطة صفر؟',o:['Love','Nil','Zero','Ace'],a:0},
+ {c:'عام',q:'كام ساعة في اليوم؟',o:['12','20','24','36'],a:2},
+ {c:'عام',q:'إيه أكبر محيط في العالم؟',o:['الأطلنطي','الهندي','الهادي','المتجمد'],a:2},
+ {c:'عام',q:'إيه عملة مصر؟',o:['الريال','الجنيه','الدرهم','الدينار'],a:1},
+ {c:'عام',q:'الشهور اللي فيها ٢٨ أو ٢٩ يوم؟',o:['فبراير','يناير','مارس','أبريل'],a:0},
+ {c:'عام',q:'إيه عاصمة مصر؟',o:['الإسكندرية','القاهرة','الجيزة','المنصورة'],a:1},
+ {c:'عام',q:'إيه عدد أيام السنة الميلادية العادية؟',o:['360','365','366','354'],a:1}
+];
+let round=[],qi=0,score=0,answered=false,tmr=null,left=15,review=[],best=0;
+try{best=+(localStorage.getItem('mimo_quizpro_best')||0)}catch(e){}
+function shuffle(a){return a.slice().sort(function(){return Math.random()-.5})}
+function start(){
+  round=shuffle(BANK).slice(0,10);
+  qi=0;score=0;review=[];
+  showQ();
+}
+function showQ(){
+  clearInterval(tmr);
+  answered=false;
+  if(qi>=round.length)return finish();
+  const q=round[qi];
+  left=15;
+  const app=$('#app');
+  app.innerHTML='';
+  const top=document.createElement('div');top.className='top';
+  top.innerHTML='<span>سؤال <b>'+(qi+1)+'</b> من '+round.length+'</span><span>'+q.c+'</span><span>النقاط: <b>'+score+'</b></span><span id="timer">15</span>';
+  const bar=document.createElement('div');bar.className='bar';
+  const fill=document.createElement('i');fill.style.width=(qi/round.length*100)+'%';bar.appendChild(fill);
+  const qEl=document.createElement('div');qEl.id='q';qEl.textContent=q.q;
+  const opts=document.createElement('div');opts.className='opts';
+  q.o.forEach(function(txt,i){
+    const b=document.createElement('button');b.className='opt';b.textContent=txt;
+    b.onclick=function(){answer(i,b)};
+    opts.appendChild(b);
+  });
+  app.appendChild(top);app.appendChild(bar);app.appendChild(qEl);app.appendChild(opts);
+  tmr=setInterval(function(){
+    left--;
+    const el=$('#timer');if(el)el.textContent=left;
+    if(left<=0)answer(-1,null);
+  },1000);
+}
+function answer(i,btn){
+  if(answered)return;
+  answered=true;clearInterval(tmr);
+  const q=round[qi];
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach(function(b,k){
+    b.disabled=true;
+    if(k===q.a)b.classList.add('right');
+    if(k===i&&i!==q.a)b.classList.add('wrong');
+  });
+  const ok=i===q.a;
+  if(ok)score++;
+  review.push({q:q.q,ok:ok,correct:q.o[q.a]});
+  setTimeout(function(){qi++;showQ()},900);
+}
+function finish(){
+  clearInterval(tmr);
+  if(score>best){best=score;try{localStorage.setItem('mimo_quizpro_best',String(best))}catch(e){}}
+  const app=$('#app');
+  app.innerHTML='';
+  const d=document.createElement('div');d.className='res';
+  const pct=Math.round(score/round.length*100);
+  d.innerHTML='<div class="big">'+score+' / '+round.length+'</div><div style="color:var(--mut);margin:6px 0 14px">'+pct+'% · أفضل نتيجة: '+best+'</div>';
+  const again=document.createElement('button');again.className='btn';again.textContent='جولة جديدة';
+  again.onclick=start;
+  d.appendChild(again);
+  const rev=document.createElement('div');rev.className='rev';
+  review.forEach(function(r){
+    const x=document.createElement('div');
+    x.innerHTML='<span class="'+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✕')+'</span> '+r.q+' <br><span style="color:var(--mut);font-size:.72rem">الصح: '+r.correct+'</span>';
+    rev.appendChild(x);
+  });
+  app.appendChild(d);app.appendChild(rev);
+}
+start();
+window.MimoQuizPro={start:start,score:function(){return score},bank:BANK.length,answer:answer};
+
+</script>
+</body>
+</html>
