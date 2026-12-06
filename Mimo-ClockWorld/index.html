@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Clock World | ساعات العالم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#4f8cff;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#0a1830,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
+.ok{color:#4ade80}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+</style>
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:40px}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;animation:up .35s both}
+.cl canvas{border-radius:50%;background:#0f0f16;flex:0 0 74px}
+.cl .info{flex:1;min-width:0}
+.cl .nm{font-weight:700;font-size:.85rem;display:flex;gap:6px;align-items:center}
+.cl .tm{font-size:1.25rem;font-weight:900;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.cl .dt{font-size:.66rem;color:var(--mut);margin-top:2px}
+.cl .df{font-size:.62rem;color:var(--ac);margin-top:3px}
+.cl .rm{background:none;border:0;color:#ff6b6b;cursor:pointer;font-size:.8rem}
+.badge{font-size:.6rem;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 6px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Clock World</div></div></div>
+<div class="wrap">
+<h1>Mimo Clock World</h1>
+<p class="sub">ساعات العالم: ٢٠ مدينة، ساعة تحليلية بتتحرك كل ثانية، التوقيت والفرق عن توقيتك، وتقدر تضيف وتشيل أي مدينة.</p>
+
+<div class="bar">
+<select id="add" style="max-width:260px"><option value="">+ ضيف مدينة</option></select>
+<span style="font-size:.72rem;color:var(--mut)">الوقت بيتحدث كل ثانية حسب توقيت كل مدينة.</span>
+</div>
+<div class="grid" id="grid"></div>
+
+</div>
+<script>
+
+const $=function(s){return document.querySelector(s)};
+const ALL=[
+ ['القاهرة','Africa/Cairo'],['الرياض','Asia/Riyadh'],['دبي','Asia/Dubai'],['مكة','Asia/Mecca'],
+ ['لندن','Europe/London'],['باريس','Europe/Paris'],['برلين','Europe/Berlin'],['إستنبول','Europe/Istanbul'],
+ ['موسكو','Europe/Moscow'],['نيويورك','America/New_York'],['لوس أنجلوس','America/Los_Angeles'],['شيكاغو','America/Chicago'],
+ ['ساو باولو','America/Sao_Paulo'],['طوكيو','Asia/Tokyo'],['بكين','Asia/Shanghai'],['سنغافورة','Asia/Singapore'],
+ ['دلهي','Asia/Kolkata'],['سيدني','Australia/Sydney'],['تورنتو','America/Toronto'],['دبلن','Europe/Dublin']
+];
+const KEY='mimo_clock_cities';
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+if(!saved.length)saved=['Africa/Cairo','Asia/Riyadh','Europe/London','America/New_York','Asia/Tokyo','Australia/Sydney'];
+function nameOf(tz){const f=ALL.find(function(a){return a[1]===tz});return f?f[0]:tz.split('/').pop()}
+function save(){localStorage.setItem(KEY,JSON.stringify(saved))}
+function timeIn(tz){
+  const d=new Date();
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  const parts=fmt.formatToParts(d);
+  const get=function(t){return +(parts.find(function(p){return p.type===t}).value)};
+  return {h:get('hour')%24,m:get('minute'),s:get('second')};
+}
+function dateIn(tz){
+  return new Intl.DateTimeFormat('ar-EG',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}).format(new Date());
+}
+function diffFromLocal(tz){
+  const t=timeIn(tz), l=timeIn(Intl.DateTimeFormat().resolvedOptions().timeZone||'Africa/Cairo');
+  let d=(t.h-l.h)*60+(t.m-l.m);
+  if(d>720)d-=1440;if(d<-720)d+=1440;
+  if(d===0)return 'نفس توقيتك';
+  const sign=d>0?'+':'−', ad=Math.abs(d);
+  return sign+Math.floor(ad/60)+(ad%60?':'+String(ad%60).padStart(2,'0'):'')+' ساعة';
+}
+function drawClock(cv,h,m,s){
+  const g=cv.getContext('2d'), W=cv.width, R=W/2;
+  g.clearRect(0,0,W,W);
+  g.fillStyle='#0f0f16';g.beginPath();g.arc(R,R,R-1,0,7);g.fill();
+  g.strokeStyle='#262630';g.lineWidth=2;g.beginPath();g.arc(R,R,R-3,0,7);g.stroke();
+  for(let i=0;i<12;i++){
+    const a=i/12*Math.PI*2;
+    g.strokeStyle=i%3===0?'#4f8cff':'#3a3a48';g.lineWidth=i%3===0?2.5:1.5;
+    g.beginPath();
+    g.moveTo(R+Math.sin(a)*(R-8),R-Math.cos(a)*(R-8));
+    g.lineTo(R+Math.sin(a)*(R-13),R-Math.cos(a)*(R-13));
+    g.stroke();
+  }
+  function hand(angle,len,width,col){
+    g.strokeStyle=col;g.lineWidth=width;g.lineCap='round';
+    g.beginPath();g.moveTo(R,R);g.lineTo(R+Math.sin(angle)*len,R-Math.cos(angle)*len);g.stroke();
+  }
+  hand((h%12+m/60)/12*Math.PI*2,R*0.5,3,'#fff');
+  hand((m+s/60)/60*Math.PI*2,R*0.72,2.4,'#dfe3e7');
+  hand(s/60*Math.PI*2,R*0.8,1.4,'#ff4757');
+  g.fillStyle='#4f8cff';g.beginPath();g.arc(R,R,2.5,0,7);g.fill();
+}
+function render(){
+  const grid=$('#grid');grid.innerHTML='';
+  saved.forEach(function(tz){
+    const card=document.createElement('div');card.className='cl';
+    const cv=document.createElement('canvas');cv.width=74;cv.height=74;cv.dataset.tz=tz;
+    const info=document.createElement('div');info.className='info';
+    const nm=document.createElement('div');nm.className='nm';
+    nm.textContent=nameOf(tz);
+    const tm=document.createElement('div');tm.className='tm';tm.dataset.tz=tz;
+    const dt=document.createElement('div');dt.className='dt';dt.textContent=dateIn(tz);
+    const df=document.createElement('div');df.className='df';df.textContent=diffFromLocal(tz);
+    const rm=document.createElement('button');rm.className='rm';rm.textContent='✕';
+    rm.onclick=function(){saved=saved.filter(function(x){return x!==tz});save();render()};
+    info.appendChild(nm);info.appendChild(tm);info.appendChild(dt);info.appendChild(df);
+    card.appendChild(cv);card.appendChild(info);card.appendChild(rm);
+    grid.appendChild(card);
+  });
+  tick();
+}
+function tick(){
+  document.querySelectorAll('canvas[data-tz]').forEach(function(cv){
+    const t=timeIn(cv.dataset.tz);
+    drawClock(cv,t.h,t.m,t.s);
+  });
+  document.querySelectorAll('.tm[data-tz]').forEach(function(el){
+    const t=timeIn(el.dataset.tz);
+    el.textContent=String(t.h).padStart(2,'0')+':'+String(t.m).padStart(2,'0')+':'+String(t.s).padStart(2,'0');
+  });
+}
+const sel=$('#add');
+ALL.forEach(function(a){
+  if(saved.indexOf(a[1])>-1)return;
+  const o=document.createElement('option');o.value=a[1];o.textContent=a[0];sel.appendChild(o);
+});
+sel.onchange=function(){
+  if(!this.value)return;
+  saved.push(this.value);save();this.value='';render();
+  // rebuild options
+  while(sel.options.length>1)sel.remove(1);
+  ALL.forEach(function(a){
+    if(saved.indexOf(a[1])>-1)return;
+    const o=document.createElement('option');o.value=a[1];o.textContent=a[0];sel.appendChild(o);
+  });
+};
+render();
+setInterval(tick,1000);
+window.MimoClockWorld={cities:function(){return saved},timeIn:timeIn,add:function(tz){saved.push(tz);save();render()}};
+
+</script>
+</body>
+</html>
