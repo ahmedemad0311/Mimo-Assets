@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Reaction | اختبار رد الفعل</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ef4444;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a0a0a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+#pad{height:min(50vh,340px);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.3rem;font-weight:900;cursor:pointer;user-select:none;transition:background .2s;background:#3b1c1c;border:2px solid var(--line);padding:10px;touch-action:manipulation}#pad.w{background:#b91c1c}#pad.g{background:#16a34a}.s{display:flex;gap:10px;margin:12px 0 40px;flex-wrap:wrap}.s div{flex:1;min-width:120px;text-align:center}.s b{display:block;font-size:1.3rem;color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Reaction</div></div></div>
+<div class="wrap fade">
+<h1>اختبار رد الفعل ⚡</h1>
+<p class="sub">استنى لحد ما اللون يبقى أخضر ودوس بأسرع ما تقدر. لو دوست بدري هتتحسب غلطة. بنسجل أحسن وقت ومتوسط آخر 5 محاولات.</p>
+<div id="pad">دوس عشان تبدأ</div><div class="s card"><div>آخر نتيجة<b id="la">-</b></div><div>أحسن وقت<b id="be">-</b></div><div>متوسط آخر 5<b id="av">-</b></div></div>
+</div>
+<script>
+
+const pad=document.getElementById('pad');let state=0,t0,to,hist=[],best=+localStorage.getItem('mimo_react_best')||0;
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function show(){document.getElementById('be').textContent=best?best+' ms':'-';const l=hist.slice(-5);document.getElementById('av').textContent=l.length?Math.round(l.reduce((a,b)=>a+b)/l.length)+' ms':'-'}show();
+function go(){if(state==0){state=1;pad.className='w';pad.textContent='استنى...';to=setTimeout(()=>{state=2;pad.className='g';pad.textContent='دوس دلوقتي!';t0=performance.now()},1200+Math.random()*3000)}
+else if(state==1){clearTimeout(to);state=0;pad.className='';pad.textContent='بدري! دوس عشان تحاول تاني';sfx('whoosh')}
+else if(state==2){const t=Math.round(performance.now()-t0);state=0;pad.className='';pad.textContent=t+' ms — دوس للمحاولة التالية';hist.push(t);document.getElementById('la').textContent=t+' ms';if(!best||t<best){best=t;localStorage.setItem('mimo_react_best',t);sfx('coin')}else sfx('tap');show()}}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();go()});
+window.MimoReaction={go,state:()=>state};
+
+</script>
+</body>
+</html>
