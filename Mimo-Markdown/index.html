@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Markdown | محرر ماركداون</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#38bdf8;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#081d2a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px}@media(max-width:720px){.ed{grid-template-columns:1fr}}textarea{font-family:ui-monospace,Consolas,monospace;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font-size:.85rem;width:100%;min-height:340px;outline:none;resize:vertical;direction:ltr}#pv{min-height:340px;line-height:1.9;font-size:.9rem;overflow-wrap:anywhere}#pv h1,#pv h2,#pv h3{margin:10px 0 6px;color:var(--ac)}#pv code{background:#000;padding:2px 6px;border-radius:6px;font-family:ui-monospace,monospace;direction:ltr;display:inline-block}#pv pre{background:#000;padding:10px;border-radius:10px;overflow:auto;direction:ltr;margin:8px 0}#pv blockquote{border-right:3px solid var(--ac);padding-right:10px;color:var(--mut);margin:8px 0}#pv a{color:var(--ac)}#pv ul,#pv ol{padding-right:22px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Markdown</div></div></div>
+<div class="wrap fade">
+<h1>محرر Markdown ✍️</h1>
+<p class="sub">اكتب بصيغة Markdown على اليمين وشوف المعاينة الحية على الشمال: عناوين، خط عريض ومائل، قوايم، روابط، كود، واقتباسات. وبيتحفظ نصك تلقائيًا.</p>
+<div class="ed"><textarea id="in" spellcheck="false"></textarea><div class="card" id="pv"></div></div>
+</div>
+<script>
+
+const inp=document.getElementById('in'),pv=document.getElementById('pv');
+const def='# أهلا بيك في Mimo Markdown\n\nاكتب **عريض** و *مائل* و `كود`.\n\n## قايمة\n- عنصر أول\n- عنصر تاني\n\n1. خطوة\n2. خطوة تانية\n\n> اقتباس حلو\n\n```\nconsole.log("Mimo")\n```\n\n[موقعي](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/)';
+inp.value=localStorage.getItem('mimo_md')||def;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inl(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+function md(t){const L=t.split('\n');let o='',i=0;while(i<L.length){const l=L[i];
+if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;o+='<pre>'+esc(c.join('\n'))+'</pre>';continue}
+let m;if(m=l.match(/^(#{1,3}) (.*)/)){o+='<h'+m[1].length+'>'+inl(m[2])+'</h'+m[1].length+'>';i++;continue}
+if(/^> /.test(l)){o+='<blockquote>'+inl(l.slice(2))+'</blockquote>';i++;continue}
+if(/^[-*] /.test(l)){o+='<ul>';while(i<L.length&&/^[-*] /.test(L[i]))o+='<li>'+inl(L[i++].slice(2))+'</li>';o+='</ul>';continue}
+if(/^\d+\. /.test(l)){o+='<ol>';while(i<L.length&&/^\d+\. /.test(L[i]))o+='<li>'+inl(L[i++].replace(/^\d+\. /,''))+'</li>';o+='</ol>';continue}
+if(l.trim()){o+='<p>'+inl(l)+'</p>'}i++}return o}
+function r(){pv.innerHTML=md(inp.value);localStorage.setItem('mimo_md',inp.value)}
+inp.addEventListener('input',r);r();window.MimoMd={render:md};
+
+</script>
+</body>
+</html>
