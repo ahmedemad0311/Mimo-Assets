@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Color Mixer | خلاط الألوان</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ec4899;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a0a1e,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+#sw{height:min(30vh,200px);border-radius:20px;border:1px solid var(--line);margin-bottom:14px;transition:background .15s}.sl{display:grid;gap:12px;margin-bottom:14px}.sl label{font-size:.78rem;display:flex;justify-content:space-between;margin-bottom:4px}input[type=range]{padding:0;height:8px;accent-color:var(--ac)}.cd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.cd button{flex:1;min-width:130px;direction:ltr}.pal{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}.pal i{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);cursor:pointer;transition:.15s}.pal i:hover{transform:scale(1.12)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Color Mixer</div></div></div>
+<div class="wrap fade">
+<h1>خلاط الألوان 🎨</h1>
+<p class="sub">اتحكم في الأحمر والأخضر والأزرق بالسلايدر وشوف اللون الجديد وكوده (HEX و RGB و HSL). دوس على الكود لنسخه وتقدر تحفظ ألوانك في لوحة.</p>
+<div id="sw"></div><div class="card sl"><div><label>أحمر <b id="rv"></b></label><input type="range" id="r" min="0" max="255" value="236"></div><div><label>أخضر <b id="gv"></b></label><input type="range" id="g" min="0" max="255" value="72"></div><div><label>أزرق <b id="bv"></b></label><input type="range" id="b" min="0" max="255" value="153"></div></div><div class="cd"><button class="btn g" id="hx"></button><button class="btn g" id="rg"></button><button class="btn g" id="hs"></button></div><div class="row" style="display:flex;gap:8px;margin-bottom:10px"><button class="btn" id="sv">احفظ اللون</button><button class="btn g" id="rn">عشوائي</button></div><div class="pal" id="pal"></div>
+</div>
+<script>
+
+const $=i=>document.getElementById(i);let pal=JSON.parse(localStorage.getItem('mimo_pal')||'[]');
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function hsl(r,g,b){r/=255;g/=255;b/=255;const m=Math.max(r,g,b),n=Math.min(r,g,b),l=(m+n)/2;let h=0,s=0;if(m!=n){const d=m-n;s=l>.5?d/(2-m-n):d/(m+n);h=m==r?(g-b)/d+(g<b?6:0):m==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[Math.round(h),Math.round(s*100),Math.round(l*100)]}
+function cur(){return[+$('r').value,+$('g').value,+$('b').value]}
+function up(){const[r,g,b]=cur(),hx='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();$('sw').style.background=hx;$('rv').textContent=r;$('gv').textContent=g;$('bv').textContent=b;$('hx').textContent=hx;$('rg').textContent='rgb('+r+', '+g+', '+b+')';const h=hsl(r,g,b);$('hs').textContent='hsl('+h[0]+', '+h[1]+'%, '+h[2]+'%)'}
+['r','g','b'].forEach(i=>$(i).oninput=up);
+['hx','rg','hs'].forEach(i=>$(i).onclick=()=>{try{navigator.clipboard.writeText($(i).textContent)}catch(e){}const o=$(i).textContent;$(i).textContent='اتنسخ ✓';sfx('coin');setTimeout(up,900)});
+function drawp(){$('pal').innerHTML='';pal.forEach((c,i)=>{const e=document.createElement('i');e.style.background=c;e.title=c;e.onclick=()=>{const v=parseInt(c.slice(1),16);$('r').value=v>>16;$('g').value=(v>>8)&255;$('b').value=v&255;up();sfx('tap')};$('pal').appendChild(e)})}
+$('sv').onclick=()=>{pal.push($('hx').textContent);pal=pal.slice(-14);localStorage.setItem('mimo_pal',JSON.stringify(pal));drawp();sfx('coin')};
+$('rn').onclick=()=>{['r','g','b'].forEach(i=>$(i).value=Math.random()*256|0);up()};
+up();drawp();window.MimoColor={set:(r,g,b)=>{$('r').value=r;$('g').value=g;$('b').value=b;up()}};
+
+</script>
+</body>
+</html>
