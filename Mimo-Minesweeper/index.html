@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Minesweeper | كاسحة الألغام</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#f59e0b;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a1a05,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.bd{display:grid;gap:3px;direction:ltr;max-width:420px;margin:0 auto 12px;touch-action:manipulation}.c{aspect-ratio:1;border:0;border-radius:6px;background:#2a2a36;color:#fff;font-weight:900;font-size:clamp(.7rem,3.5vw,1.05rem);cursor:pointer;padding:0;transition:.15s}.c:hover{background:#3a3a48}.c.o{background:#14141b;cursor:default;animation:up .25s}.c.m{background:#dc2626}.c.n1{color:#60a5fa}.c.n2{color:#4ade80}.c.n3{color:#f87171}.c.n4{color:#c084fc}.c.n5{color:#fb923c}.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin-bottom:12px}#st{text-align:center;font-weight:700;min-height:26px;margin-bottom:40px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Minesweeper</div></div></div>
+<div class="wrap fade">
+<h1>كاسحة الألغام 💣</h1>
+<p class="sub">افتح الخانات من غير ما تدوس على لغم. الأرقام بتقولك كام لغم حوالين الخانة. دوسة طويلة أو زر "علم" لوضع علم.</p>
+<div class="bar"><select id="lv" style="width:auto"><option value="9,9,10">سهل 9×9</option><option value="9,12,16">متوسط 9×12</option></select><button class="btn" id="nw">لعبة جديدة</button><button class="btn g" id="fl">علم: واقف</button><b id="mc"></b></div><div class="bd" id="bd"></div><div id="st"></div>
+</div>
+<script>
+
+const bd=document.getElementById('bd'),st=document.getElementById('st');let C,R,N,cells,over,flag,first,left;
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function nw(){[C,R,N]=document.getElementById('lv').value.split(',').map(Number);cells=[];over=false;first=true;left=C*R-N;st.textContent='';bd.style.gridTemplateColumns='repeat(%d,1fr)'.replace('%d',C);bd.innerHTML='';
+for(let i=0;i<C*R;i++){const b=document.createElement('button');b.className='c';let t;b.onclick=()=>{if(flag)tg(i);else op(i)};b.oncontextmenu=e=>{e.preventDefault();tg(i)};b.addEventListener('touchstart',()=>{t=setTimeout(()=>{tg(i);t=-1},450)},{passive:true});b.addEventListener('touchend',e=>{if(t===-1){e.preventDefault()}clearTimeout(t)});bd.appendChild(b);cells.push({b,m:false,o:false,f:false,n:0})}upd()}
+function nb(i){const x=i%C,y=i/C|0,r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const a=x+dx,b=y+dy;if(a>=0&&a<C&&b>=0&&b<R)r.push(b*C+a)}return r}
+function place(s){let k=0;while(k<N){const i=Math.random()*C*R|0;if(i==s||cells[i].m||nb(s).includes(i))continue;cells[i].m=true;k++}cells.forEach((c,i)=>c.n=nb(i).filter(j=>cells[j].m).length)}
+function upd(){document.getElementById('mc').textContent='💣 '+(N-cells.filter(c=>c.f).length)}
+function tg(i){const c=cells[i];if(over||c.o)return;c.f=!c.f;c.b.textContent=c.f?'🚩':'';sfx('tap');upd()}
+function op(i){const c=cells[i];if(over||c.o||c.f)return;if(first){place(i);first=false}
+if(c.m){over=true;cells.forEach(x=>{if(x.m){x.b.textContent='💣';x.b.classList.add('o','m')}});st.textContent='💥 اتفجرت! جرب تاني';sfx('whoosh');return}
+const q=[i];while(q.length){const j=q.pop(),d=cells[j];if(d.o||d.f)continue;d.o=true;left--;d.b.classList.add('o');if(d.n){d.b.textContent=d.n;d.b.classList.add('n'+d.n)}else nb(j).forEach(k=>q.push(k))}
+sfx('tap');if(left==0){over=true;st.textContent='🎉 كسحت كل الألغام!';sfx('coin')}}
+document.getElementById('nw').onclick=nw;document.getElementById('lv').onchange=nw;document.getElementById('fl').onclick=function(){flag=!flag;this.textContent='علم: '+(flag?'شغال':'واقف')};
+nw();window.MimoMines={open:op,flag:tg,cells:()=>cells};
+
+</script>
+</body>
+</html>
