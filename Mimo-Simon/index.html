@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Simon | سيمون</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22d3ee;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#062229,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+#pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto 14px}.pad{aspect-ratio:1;border:0;border-radius:20px;cursor:pointer;opacity:.45;transition:.12s;box-shadow:inset 0 0 40px #0006}.pad.on{opacity:1;transform:scale(.97);box-shadow:0 0 26px currentColor}.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}#ms{text-align:center;font-weight:700;min-height:30px;margin-bottom:10px}.st{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}.st div{text-align:center;min-width:110px}.st b{display:block;font-size:1.4rem;color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Simon</div></div></div>
+<div class="wrap fade">
+<h1>سيمون 🎵</h1>
+<p class="sub">سيمون بيشغّل تسلسل ألوان وأصوات وبيزيد كل دور. كرر التسلسل بنفس الترتيب. الغلطة الواحدة بتنتهي اللعبة.</p>
+<div class="bar"><button class="btn" id="go">ابدأ</button><button class="btn g" id="rst">من الأول</button></div><div id="ms">دوس ابدأ عشان نلعب</div><div id="pads"></div><div class="st card"><div>الدور<b id="lv">0</b></div><div>أحسن دور<b id="bs">0</b></div></div>
+</div>
+<script>
+
+const COL=[['#22c55e',329.63],['#ef4444',261.63],['#facc15',392],['#3b82f6',196]];
+let ac=null,seq=[],idx=0,play=false,level=0,best=+localStorage.getItem('mimo_simon_best')||0;
+const pads=[],ms=document.getElementById('ms');
+function tone(f,d){if(localStorage.getItem('mimo_sfx')==='0')return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+COL.forEach((c,i)=>{const b=document.createElement('button');b.className='pad';b.style.background=c[0];b.style.color=c[0];b.onclick=()=>hit(i);document.getElementById('pads').appendChild(b);pads.push(b)});
+function flash(i,d){pads[i].classList.add('on');tone(COL[i][1],d/1000);setTimeout(()=>pads[i].classList.remove('on'),d)}
+function showSeq(){play=true;idx=0;ms.textContent='شوف كويس...';let t=200;seq.forEach((v,k)=>{setTimeout(()=>flash(v,420),t);t+=620});setTimeout(()=>{play=false;ms.textContent='دورك دلوقتي ('+seq.length+' خطوات)';document.getElementById('lv').textContent=level},t)}
+function next(){level++;if(level>best){best=level;localStorage.setItem('mimo_simon_best',best);document.getElementById('bs').textContent=best}seq.push(Math.random()*4|0);showSeq()}
+function hit(i){if(play||!seq.length)return;flash(i,220);
+ if(seq[idx]===i){idx++;if(idx===seq.length){ms.textContent='تمام! ✅';play=true;setTimeout(()=>{play=false;next()},700)}}
+ else{play=true;ms.textContent='غلط ❌ وصلت للدور '+level;seq=[];level=0;document.getElementById('lv').textContent=0;setTimeout(()=>{play=false;ms.textContent='دوس ابدأ من جديد'},900);try{MimoSFX.play('error')}catch(e){}}}
+document.getElementById('go').onclick=()=>{if(play)return;seq=[];level=0;idx=0;next()};
+document.getElementById('rst').onclick=()=>{seq=[];level=0;idx=0;play=false;document.getElementById('lv').textContent=0;ms.textContent='من الأول — دوس ابدأ'};
+document.getElementById('bs').textContent=best;
+window.MimoSimon={hit,seq:()=>seq};
+
+</script>
+</body>
+</html>
