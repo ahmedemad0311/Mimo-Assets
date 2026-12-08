@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Hash | بصمة النص</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a78bfa;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#160b2a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font-size:.9rem;width:100%;min-height:130px;outline:none;resize:vertical}.o{margin-bottom:10px}.o .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.o .h b{color:var(--ac);font-size:.82rem}.o code{display:block;background:#05050a;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;word-break:break-all;direction:ltr;min-height:20px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 40px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Hash</div></div></div>
+<div class="wrap fade">
+<h1>بصمة النص 🔐</h1>
+<p class="sub">اكتب أي نص وشوف بصمته (Hash) بخوارزميات SHA-1 وSHA-256 وSHA-384 وSHA-512. أي تغيير بحرف واحد بيغيّر البصمة بالكامل.</p>
+<textarea id="tx" placeholder="اكتب النص هنا...">Mimo</textarea><div class="row"><button class="btn g" id="cp1">انسخ SHA-256</button><span class="sub" style="margin:0" id="info"></span></div><div id="out"></div>
+</div>
+<script>
+
+const ALG=['SHA-1','SHA-256','SHA-384','SHA-512'];
+const out=document.getElementById('out'),tx=document.getElementById('tx'),info=document.getElementById('info');
+const codes={};
+ALG.forEach(a=>{const d=document.createElement('div');d.className='o';d.innerHTML='<div class="h"><b>'+a+'</b><button class="btn g" data-a="'+a+'" style="padding:4px 10px;font-size:.7rem">نسخ</button></div><code id="c_'+a.replace('-','_')+'"></code>';out.appendChild(d);codes[a]=d.querySelector('code')});
+let to;
+async function run(){const v=tx.value;info.textContent=v.length+' حرف · '+new TextEncoder().encode(v).length+' بايت';
+ if(!(window.crypto&&crypto.subtle)){ALG.forEach(a=>codes[a].textContent='المتصفح مش بيدعم crypto.subtle');return}
+ const buf=new TextEncoder().encode(v);
+ for(const a of ALG){try{const h=await crypto.subtle.digest(a,buf);codes[a].textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){codes[a].textContent='خطأ: '+e.message}}}
+tx.addEventListener('input',()=>{clearTimeout(to);to=setTimeout(run,250)});
+document.getElementById('cp1').onclick=function(){try{navigator.clipboard.writeText(codes['SHA-256'].textContent)}catch(e){}this.textContent='اتنسخ ✓';setTimeout(()=>this.textContent='انسخ SHA-256',900)};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(codes[b.dataset.a].textContent)}catch(e){}const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,800)});
+run();window.MimoHash={run};
+
+</script>
+</body>
+</html>
