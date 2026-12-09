@@ -49,6 +49,7 @@ background:
  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03) inset;display:flex;flex-direction:column;overflow:hidden;
  animation:winIn .18s ease both}
 @keyframes winIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.win::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40px;pointer-events:none;z-index:3;border-radius:0 0 14px 14px;background:linear-gradient(180deg,rgba(20,20,27,0) 0%,rgba(20,20,27,.85) 45%,rgba(20,20,27,1) 100%)}
 .win.closing{animation:winOut .16s ease both}
 @keyframes winOut{to{opacity:0;transform:scale(.95) translateY(6px)}}
 .wtitle{height:38px;flex:none;display:flex;align-items:center;gap:10px;padding:0 10px;background:linear-gradient(180deg,#1e1e28,#16161e);
@@ -232,8 +233,8 @@ function projHTML(cat){
  return h;
 }
 const APPS={
- projects:{title:'مشاريعي',icon:'folder',tile:'folder',w:720,h:500,html:function(){return projHTML('all')}},
- cv:{title:'السيرة الذاتية',icon:'doc',tile:'doc',w:600,h:470,html:function(){return ''+
+ projects:{title:'مشاريعي',icon:'folder',tile:'folder',w:720,h:640,html:function(){return projHTML('all')}},
+ cv:{title:'السيرة الذاتية',icon:'doc',tile:'doc',w:600,h:580,html:function(){return ''+
   '<h3>أحمد عماد علي قنانة</h3>'+
   '<p>طالب مصري من مدينة العبور، بيتعلم تطوير الويب من الصفر وبيبني كل حاجة بإيده. كل المشاريع تحت اسم <b>Mimo</b>.</p>'+
   '<p>بستخدم HTML وCSS وJavaScript من غير أي مكتبات خارجية، وأغلب المشاريع فيها كانفس وأنيميشن وصوت مبني من الصفر.</p>'+
@@ -241,7 +242,7 @@ const APPS={
   '<p style="margin-top:10px">أكثر من '+PROJ.length+' مشروع منشور على GitHub Pages، من الألعاب والأدوات لحد التجارب الإبداعية.</p>'+
   '<a class="bigbtn" href="'+CVURL+'" target="_blank" rel="noopener">افتح السيرة الذاتية الكاملة ↗</a>'+
   '<a class="bigbtn ghost" href="'+PORT+'" target="_blank" rel="noopener">المعرض الكامل</a>'}},
- channel:{title:'قنواتي',icon:'play',tile:'vid',w:580,h:460,html:function(){return ''+
+ channel:{title:'قنواتي',icon:'play',tile:'vid',w:580,h:540,html:function(){return ''+
   '<h3>قنواتي</h3>'+
   '<p>المحتوى اللي بنزّله تحت اسم Mimo: شورتس تاريخ بشكل ستيكمان وكوميديا مصرية — حكايات بسيطة وسريعة، على يوتيوب وتيك توك.</p>'+
   '<div class="chan"><b>يوتيوب</b><span>Random history tricks · @MimoRandomHistory</span>'+
@@ -249,7 +250,7 @@ const APPS={
   '<div class="chan"><b>تيك توك</b><span>@mimorandomhistory</span>'+
   '<a class="bigbtn ghost" href="'+TT+'" target="_blank" rel="noopener">افتح على تيك توك ↗</a></div>'+
   '<div class="meta"><span class="tag">شورتس</span><span class="tag">تاريخ</span><span class="tag">ستيكمان</span></div>'}},
- contact:{title:'تواصل',icon:'chat',tile:'chat',w:520,h:400,html:function(){return ''+
+ contact:{title:'تواصل',icon:'chat',tile:'chat',w:520,h:470,html:function(){return ''+
   '<h3>كلّمني</h3>'+
   '<p>لو عندك فكرة مشروع أو عايز تسأل عن أي حاجة في Mimo، ابعت على أي واحد من دول:</p>'+
   '<a class="bigbtn" href="mailto:'+MAIL+'">إيميل</a>'+
@@ -294,13 +295,14 @@ function openApp(id){
  if(openWins[id]){focusWin(openWins[id]);sfx('open');return}
  const mobile=window.innerWidth<760;
  const w=mobile?0:Math.min(app.w,layer.clientWidth-24);
- const h=mobile?0:Math.min(app.h,layer.clientHeight-24);
+ const h=mobile?0:Math.min(app.h,layer.clientHeight-140);
  const el=document.createElement('div');
  el.className='win';el.dataset.app=id;
  el.innerHTML='<div class="wtitle"><div class="dots"><button class="wclose" aria-label="إغلاق النافذة"><i class="r"></i></button><i class="y"></i><i class="g"></i></div><b>'+app.title+'</b></div><div class="wbody">'+app.html()+'</div>';
  if(!mobile){
   const pos=clampPos(48+(cascade%6)*34,36+(cascade%6)*28,w,h);cascade++;
-  el.style.left=pos[0]+'px';el.style.top=pos[1]+'px';el.style.width=w+'px';el.style.height=h+'px';
+  const hh=Math.max(360,Math.min(h,layer.clientHeight-pos[1]-104));
+  el.style.left=pos[0]+'px';el.style.top=pos[1]+'px';el.style.width=w+'px';el.style.height=hh+'px';
  }
  layer.appendChild(el);
  openWins[id]=el;
