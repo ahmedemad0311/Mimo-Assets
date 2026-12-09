@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mimo Space | أحمد قنانة</title>
+<meta name="description" content="Mimo Space — سطح مكتب تفاعلي من تصميم وبناء أحمد قنانة: معرض 124 مشروع، السيرة الذاتية، القنوات، والتواصل.">
+<meta name="theme-color" content="#08080b">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0d0d12; --card:#12121a; --card2:#171720; --line:#282832;
+  --red:#e11d2e; --red2:#ff3b4a; --red3:#7a0f18; --txt:#f3f4f7; --mut:#9aa0ab; --mut2:#6d7280;
+  --sh:0 30px 80px rgba(0,0,0,.75);
+  --ease:cubic-bezier(.2,.9,.2,1);
+  --pop:cubic-bezier(.2,1.35,.4,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--txt);overflow:hidden;
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+::selection{background:var(--red);color:#fff}
+/* ---------- scrollbars ---------- */
+.sc::-webkit-scrollbar{width:10px;height:10px}
+.sc::-webkit-scrollbar-thumb{background:#2e2e3a;border-radius:99px;border:2px solid transparent;background-clip:content-box}
+.sc::-webkit-scrollbar-thumb:hover{background:#4a4a5c;background-clip:content-box}
+.sc::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- boot ---------- */
+#boot{position:fixed;inset:0;z-index:9000;background:#050508;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .5s ease,transform .7s var(--ease)}
+#boot.done{opacity:0;transform:scale(1.06);pointer-events:none}
+#boot .bmark{display:flex;gap:.02em;font-weight:900;font-size:clamp(3rem,10vw,6rem);letter-spacing:.02em;direction:ltr;line-height:1}
+#boot .bmark span{display:inline-block;color:var(--red);animation:bpop .8s var(--pop) forwards}
+#boot .bmark span:nth-child(1){animation-delay:.10s}
+#boot .bmark span:nth-child(2){animation-delay:.22s}
+#boot .bmark span:nth-child(3){animation-delay:.34s}
+#boot .bmark span:nth-child(4){animation-delay:.46s}
+@keyframes bpop{from{opacity:0;transform:translateY(60px) rotateX(80deg) scale(.6)}}
+#boot .blabel{font-size:.82rem;color:var(--mut2);letter-spacing:.35em;direction:ltr;text-transform:uppercase}
+#boot .bbar{width:min(320px,64vw);height:3px;background:#1b1b22;border-radius:99px;overflow:hidden}
+#boot .bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red3),var(--red),var(--red2));box-shadow:0 0 16px var(--red);animation:bfill 2.1s var(--ease) forwards}
+@keyframes bfill{to{width:100%}}
+#boot .blog{height:1.2em;font-size:.78rem;color:#5b606c}
+#boot .blog span{animation:bfade .5s ease forwards}
+
+/* ---------- desktop ---------- */
+#desk{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+#wall{position:absolute;inset:-6%;z-index:0;background:
+   radial-gradient(60% 55% at 78% 8%,rgba(225,29,46,.30),transparent 62%),
+   radial-gradient(50% 50% at 12% 92%,rgba(122,15,24,.42),transparent 66%),
+   radial-gradient(70% 70% at 50% 50%,#101017 0%,#08080c 60%,#050507 100%);
+   animation:wallDrift 26s ease-in-out infinite alternate}
+@keyframes wallDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.4%,1.2%,0)}}
+#wall .grain{position:absolute;inset:0;opacity:.30;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#wall .ghost{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:clamp(8rem,26vw,26rem);letter-spacing:.06em;color:#fff;opacity:.026;direction:ltr;user-select:none}
+#parts{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#parts i{position:absolute;bottom:-10px;width:2px;height:2px;border-radius:50%;background:var(--red2);box-shadow:0 0 8px var(--red);opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx,0));opacity:0}}
+
+/* ---------- menubar ---------- */
+#bar{position:fixed;top:0;left:0;right:0;height:44px;z-index:60;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:linear-gradient(180deg,rgba(8,8,12,.88),rgba(8,8,12,.55));backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,.07);font-size:.78rem;color:#cfd3da}
+#bar .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em}
+#bar .brand b{color:#fff;font-size:.92rem}
+#bar .brand i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);display:block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(.8)}}
+#bar .spacer{flex:1}
+#bar .mitem{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;color:#c3c7cf;text-decoration:none;transition:.18s;white-space:nowrap}
+#bar .mitem:hover{background:rgba(255,255,255,.09);color:#fff}
+#bar .clock{direction:rtl;color:#e7e9ee;font-variant-numeric:tabular-nums}
+#bar .mbtn{border:0;background:rgba(255,255,255,.07);color:#d6dae1;border-radius:9px;width:30px;height:26px;display:grid;place-items:center;cursor:pointer;transition:.18s}
+#bar .mbtn:hover{background:rgba(225,29,46,.28);color:#fff}
+#bar .avatar{width:24px;height:24px;border-radius:7px;background:linear-gradient(140deg,var(--red2),var(--red3));display:grid;place-items:center;font-size:.7rem;font-weight:900;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.18);transition:.2s}
+#bar .avatar:hover{transform:translateY(-1px) scale(1.06);box-shadow:0 6px 18px rgba(225,29,46,.5)}
+
+/* ---------- dock ---------- */
+#dock{position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:flex-end;gap:10px;padding:9px 12px;
+  border-radius:20px;background:linear-gradient(180deg,rgba(26,26,34,.72),rgba(14,14,19,.72));backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .3s var(--ease)}
+.dockitem{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;padding:0;cursor:pointer}
+.dockitem .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;position:relative;
+  transition:transform .26s var(--pop),box-shadow .26s ease,filter .26s ease;
+  box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -8px 14px rgba(0,0,0,.35)}
+.dockitem .ico::after{content:"";position:absolute;inset:1px 1px 55% 1px;border-radius:13px 13px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0));pointer-events:none}
+.dockitem:hover .ico{transform:translateY(-10px) scale(1.16)}
+.dockitem:active .ico{transform:translateY(-4px) scale(1.04)}
+.dockitem .lbl{position:absolute;top:-30px;font-size:.68rem;padding:3px 9px;border-radius:7px;background:rgba(10,10,14,.94);border:1px solid rgba(255,255,255,.12);color:#e8eaef;white-space:nowrap;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+.dockitem:hover .lbl{opacity:1;transform:none}
+.dockitem .run{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2);opacity:0;transition:.2s}
+.dockitem.on .run{opacity:1}
+.ico.red{background:linear-gradient(160deg,#ff5560,#c1101f 55%,#7d0a14)}
+.ico.dark{background:linear-gradient(160deg,#31313f,#14141b 60%,#0b0b10)}
+.ico.maroon{background:linear-gradient(160deg,#8a1524,#4a0a12 65%,#26060a)}
+.ico.steel{background:linear-gradient(160deg,#4a4a58,#22222c 60%,#101016)}
+.ico.white{background:linear-gradient(160deg,#f7f8fa,#c9ccd4 60%,#9aa0ab)}
+.ico svg{width:26px;height:26px;position:relative;z-index:1}
+
+/* ---------- hero ---------- */
+#hero{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);
+  padding:104px 18px 56px;transition:opacity .55s ease,transform .7s var(--ease),filter .55s ease}
+#heroGhost{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:min(30vw,26rem);font-weight:900;letter-spacing:-.05em;
+  direction:ltr;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);user-select:none;pointer-events:none;white-space:nowrap;z-index:0;line-height:1}
+#hero.out{opacity:0;transform:scale(.95);filter:blur(8px);pointer-events:none}
+.heroRow{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(0px,.6vw,10px);max-width:100%;z-index:1}
+.heroName{font-size:clamp(2.1rem,7.4vw,6.1rem);font-weight:900;line-height:.9;letter-spacing:-.035em;direction:ltr;user-select:none;white-space:nowrap;
+  color:#fff;text-shadow:0 0 50px rgba(225,29,46,.5),0 8px 40px rgba(0,0,0,.8);animation:nameIn .9s var(--pop) forwards}
+.heroName.n2{animation-delay:.1s;color:#ff5b68;text-shadow:0 0 60px rgba(225,29,46,.65)}
+@keyframes nameIn{from{opacity:0;transform:translateY(34px) scale(.97);filter:blur(10px)}}
+.portrait{position:relative;flex:none;width:clamp(180px,25vw,352px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 34px 80px rgba(0,0,0,.8),0 0 60px rgba(225,29,46,.3),inset 0 1px 0 rgba(255,255,255,.22);
+  background:radial-gradient(120% 90% at 50% 8%,#4a0f1a,#1b070c 60%,#0a0407);animation:floaty 8s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px) rotate(.35deg)}}
+.portrait svg{width:100%;height:100%;display:block}
+.portrait .rim{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 100%,rgba(225,29,46,.42),transparent 62%);mix-blend-mode:screen}
+.portrait .dots{position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:4px 4px}
+.portrait .badge{position:absolute;bottom:8px;left:8px;right:8px;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;
+  background:rgba(8,8,12,.74);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);font-size:.6rem;color:#e6e8ee;justify-content:center}
+.portrait .badge i{width:6px;height:6px;border-radius:50%;background:#39d98a;box-shadow:0 0 10px #39d98a;flex:none}
+.heroNameM{display:none;font-size:clamp(1.5rem,8vw,2.2rem);font-weight:900;letter-spacing:-.03em;direction:ltr;color:#fff!important;-webkit-text-fill-color:#fff;text-shadow:0 0 40px rgba(225,29,46,.5);white-space:nowrap}
+.heroSide{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(560px,92vw)}
+.heroTag{font-size:clamp(.72rem,1.4vw,.88rem);color:#ffd9dd;background:rgba(225,29,46,.16);border:1px solid rgba(225,29,46,.42);
+  padding:6px 13px;border-radius:99px;white-space:nowrap;animation:nameIn .9s .25s var(--pop) forwards}
+.heroLine{font-size:clamp(.78rem,1.6vw,1rem);color:#c2c7d1;text-align:center;line-height:1.8;animation:nameIn .9s .35s var(--pop) forwards}
+.heroLine b{color:#fff}
+.enter{margin-top:2px;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.18);cursor:pointer;
+  background:linear-gradient(160deg,var(--red2),#b50f1d);color:#fff;font-weight:800;font-size:.9rem;padding:11px 24px;border-radius:13px;
+  box-shadow:0 16px 36px rgba(225,29,46,.42),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .22s var(--pop),box-shadow .22s;animation:nameIn .9s .45s var(--pop) forwards}
+.enter:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 24px 56px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.enter svg{width:17px;height:17px}
+@media (max-width:820px){
+  #hero{padding:96px 12px 118px;gap:12px}
+  .heroRow{gap:0;flex-direction:column;gap:14px}
+  .portrait{width:min(58vw,220px);border-radius:18px;order:-1}
+  #heroGhost{font-size:38vw;top:40%}
+  .heroName{display:none}
+  .heroNameM{display:block}
+  .heroLine{font-size:.8rem}
+}
+
+/* ---------- desktop dashboard ---------- */
+#dash{position:fixed;left:26px;top:50%;transform:translateY(-50%) translateX(-16px);z-index:38;width:min(390px,42vw);opacity:0;pointer-events:none;
+  transition:opacity .5s ease .1s,transform .6s var(--ease) .1s}
+#dash.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.dashcard{position:relative;border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(160deg,rgba(30,30,40,.92),rgba(14,14,20,.95));backdrop-filter:blur(16px);
+  box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden}
+.dashcard::before{content:"";position:absolute;inset:-40% 40% 60% -40%;background:radial-gradient(circle,rgba(225,29,46,.35),transparent 65%);pointer-events:none}
+.dashcard .live{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;color:#9fe8c4;background:rgba(57,217,138,.12);
+  border:1px solid rgba(57,217,138,.3);padding:4px 10px;border-radius:99px}
+.dashcard .live i{width:6px;height:6px;border-radius:50%;background:#39d98a;box-shadow:0 0 8px #39d98a}
+.dashcard h1{margin:12px 0 4px;font-size:1.6rem;font-weight:900;letter-spacing:-.01em;line-height:1.15}
+.dashcard h1 span{color:var(--red2);font-size:.9rem;font-weight:800;margin-inline-start:6px;direction:ltr;display:inline-block}
+.dashcard p{margin:0;color:#a9aeb9;font-size:.8rem;line-height:1.85}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 14px}
+.dstats div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 6px;text-align:center}
+.dstats b{display:block;font-size:1.15rem;color:var(--red2);font-weight:900;line-height:1}
+.dstats span{display:block;font-size:.62rem;color:#8b909b;margin-top:4px}
+.drow{display:flex;gap:8px}
+.drow button{flex:1;border:0;cursor:pointer;border-radius:11px;padding:10px;font-size:.78rem;font-weight:800;font-family:inherit;
+  background:linear-gradient(160deg,var(--red2),#b50f1d);color:#fff;box-shadow:0 10px 24px rgba(225,29,46,.35);transition:.2s}
+.drow button.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:none;color:#e3e6ec}
+.drow button:hover{transform:translateY(-2px)}
+.dashcard.mini{padding:14px;margin-top:10px}
+.minihead{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;font-weight:800;color:#e9ebf0;margin-bottom:9px}
+.minihead span{font-size:.62rem;color:#8b909b;font-weight:600;direction:ltr}
+.miniro{display:flex;flex-direction:column;gap:6px}
+.miniro a{display:flex;align-items:center;gap:8px;font-size:.74rem;color:#cfd3da;text-decoration:none;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:.18s;direction:ltr}
+.miniro a:hover{background:rgba(225,29,46,.14);border-color:rgba(225,29,46,.4);color:#fff;transform:translateX(2px)}
+.miniro i{width:8px;height:8px;border-radius:50%;flex:none}
+.miniro i.yt{background:#ff2b3d;box-shadow:0 0 8px #ff2b3d}
+.miniro i.tt{background:#4ad6f0;box-shadow:0 0 8px #4ad6f0}
+@media (max-width:900px){ #dash{display:flex;left:10px;right:10px;width:auto;top:64px;transform:translateY(0) translateX(0)} #dash.on{transform:translateY(0)} }
+
+/* ---------- folders ---------- */
+#folders{position:fixed;right:16px;top:104px;z-index:40;display:grid;grid-template-columns:repeat(2,106px);gap:10px;transition:opacity .4s ease,transform .5s var(--ease)}
+#folders.hide{opacity:0;transform:translateX(30px);pointer-events:none}
+.folder{border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));padding:11px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;width:106px;border-radius:15px;box-shadow:0 14px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);transition:background .2s,transform .2s var(--ease),border-color .2s}
+.folder:hover{background:linear-gradient(180deg,rgba(225,29,46,.2),rgba(225,29,46,.06));border-color:rgba(225,29,46,.5);transform:translateY(-3px)}
+.folder .fico{position:relative;width:76px;height:61px;transition:transform .24s var(--pop),filter .24s}
+.folder:hover .fico{transform:translateY(-3px) scale(1.07);filter:drop-shadow(0 10px 18px rgba(225,29,46,.45))}
+.folder .fico svg{width:100%;height:100%;display:block}
+.folder .fname{font-size:.75rem;font-weight:700;color:#eef0f4;text-align:center;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.folder .fcount{font-size:.66rem;color:#ff8d96;font-weight:700}
+.folder.stagger{animation:fIn .5s var(--pop) forwards}
+@keyframes fIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+
+/* ---------- marquee ---------- */
+#strip{position:fixed;left:0;right:0;bottom:26px;height:56px;z-index:5;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);opacity:.5}
+#strip .row{display:flex;gap:34px;white-space:nowrap;font-weight:900;font-size:1.5rem;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.20);animation:mv 60s linear infinite;padding-top:14px}
+@keyframes mv{to{transform:translateX(50%)}}
+
+#statusbar{position:fixed;left:0;right:0;bottom:0;height:26px;z-index:69;display:flex;align-items:center;gap:10px;padding:0 14px;
+  font-size:.64rem;color:#8b909b;background:linear-gradient(0deg,rgba(6,6,9,.94),rgba(6,6,9,.6));backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.07);opacity:0;transition:opacity .5s ease}
+#statusbar.on{opacity:1}
+#statusbar i{color:#4d515c;font-style:normal;margin:0 3px}
+#statusbar .sb-c{flex:1;text-align:center;color:#767b86}
+#statusbar .sb-l{direction:ltr;color:#a8adb8}
+@media (max-width:760px){#statusbar{display:none}}
+
+/* ---------- windows ---------- */
+#winlayer{position:fixed;inset:0;z-index:68;pointer-events:none}
+.win{position:absolute;pointer-events:auto;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;
+  background:linear-gradient(180deg,rgba(19,19,26,.985),rgba(12,12,18,.992));border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 50px 120px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:winIn .34s var(--ease) forwards}
+@keyframes winIn{from{opacity:0;transform:scale(.93) translateY(18px);filter:blur(10px)}}
+.win.closing{animation:winOut .2s ease forwards}
+@keyframes winOut{to{opacity:0;transform:scale(.95) translateY(10px);filter:blur(6px)}}
+.win.top{border-color:rgba(255,255,255,.2);box-shadow:0 60px 140px rgba(0,0,0,.85),0 0 60px rgba(225,29,46,.14)}
+.win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;z-index:4;
+  background:linear-gradient(180deg,rgba(13,13,19,0),rgba(13,13,19,.96))}
+.wtitle{height:42px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;cursor:grab;user-select:none;touch-action:none;
+  background:linear-gradient(180deg,rgba(36,36,46,.9),rgba(22,22,30,.9));border-bottom:1px solid rgba(255,255,255,.08)}
+.wtitle:active{cursor:grabbing}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots .r{background:#ff5f57}.dots .y{background:#febc2e}.dots .g{background:#28c840}
+.wtitle b{font-size:.8rem;font-weight:700;color:#e8eaef;letter-spacing:.01em}
+.wtitle .sub{font-size:.68rem;color:#8b909b}
+.wclose{border:0;background:none;padding:7px;margin:-7px;display:grid;place-items:center;cursor:pointer;border-radius:50%;transition:.2s}
+.wclose:hover{background:rgba(255,95,87,.22)}
+.wbody{flex:1;overflow:auto;overscroll-behavior:contain}
+
+/* ---------- projects app ---------- */
+.phead{padding:18px 18px 0}
+.phead h2{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:-.01em}
+.phead h2 span{color:var(--red2)}
+.phead p{margin:6px 0 0;color:var(--mut);font-size:.82rem;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 6px;position:sticky;top:0;z-index:3;background:linear-gradient(180deg,rgba(18,18,25,.98),rgba(18,18,25,.86));backdrop-filter:blur(6px)}
+.chip{border:1px solid var(--line);background:var(--card2);color:#cfd3da;border-radius:99px;padding:6px 13px;font-size:.74rem;cursor:pointer;transition:.18s;display:inline-flex;gap:6px;align-items:center}
+.chip b{color:#fff;font-weight:800}
+.chip:hover{border-color:rgba(225,29,46,.6);color:#fff;transform:translateY(-1px)}
+.chip.on{background:linear-gradient(160deg,var(--red2),#b50f1d);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(225,29,46,.4)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:12px 18px 40px}
+.pcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(24,24,33,.92),rgba(16,16,23,.92));transition:transform .2s var(--ease),border-color .2s,box-shadow .2s;overflow:hidden}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(225,29,46,.55);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 30px rgba(225,29,46,.16)}
+.pcard .tile{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:.95rem;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px rgba(0,0,0,.4)}
+.pcard h3{margin:0;font-size:.92rem;font-weight:800;letter-spacing:.01em}
+.pcard p{margin:0;font-size:.76rem;line-height:1.75;color:#a8adb8}
+.pcard a{margin-top:auto;font-size:.74rem;color:#ff8a92;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.pcard a:hover{color:#fff}
+.pcard .cat{position:absolute;top:12px;left:12px;font-size:.6rem;color:#7d828d}
+
+/* ---------- slides app ---------- */
+.slides{position:relative;height:100%;display:flex;flex-direction:column;background:radial-gradient(90% 80% at 50% 0%,#1a0a10,#0a0a0f 60%)}
+.slide{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);padding:clamp(16px,4vw,46px);text-align:center;position:relative;overflow:hidden}
+.slide.on{display:flex;animation:sIn .6s var(--ease) forwards}
+@keyframes sIn{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(8px)}}
+.slide .kick{font-size:clamp(.66rem,1.4vw,.8rem);letter-spacing:.28em;color:var(--red2);text-transform:uppercase}
+.slide h3{margin:0;font-size:clamp(1.7rem,7.4vw,5.2rem);font-weight:900;line-height:1.06;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff,#ffc9ce 70%,#ff5563);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide p{margin:0;font-size:clamp(.82rem,2vw,1.15rem);color:#b9bec9;line-height:1.9;max-width:52ch}
+.slide .big{font-size:clamp(3rem,15vw,9rem);font-weight:900;line-height:.9;color:#fff;letter-spacing:-.03em;text-shadow:0 0 70px rgba(225,29,46,.45)}
+.slide .big em{color:var(--red2);font-style:normal}
+.slide .ghost{position:absolute;font-size:clamp(6rem,26vw,20rem);font-weight:900;color:#fff;opacity:.03;pointer-events:none;user-select:none}
+.sfoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.sfoot .dots2{display:flex;gap:7px}
+.sfoot .dots2 i{width:7px;height:7px;border-radius:50%;background:#3a3a48;cursor:pointer;transition:.2s}
+.sfoot .dots2 i.on{background:var(--red2);box-shadow:0 0 10px var(--red2);transform:scale(1.25)}
+.sfoot .nav{display:flex;gap:8px}
+.sfoot button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dfe2e8;border-radius:9px;padding:6px 12px;font-size:.76rem;cursor:pointer;transition:.18s}
+.sfoot button:hover{background:rgba(225,29,46,.25);border-color:rgba(225,29,46,.5);color:#fff}
+.sbar{position:absolute;left:0;bottom:0;height:2px;background:var(--red2);box-shadow:0 0 12px var(--red2);transition:width .3s linear;z-index:5}
+
+/* ---------- cv app ---------- */
+.tl{padding:20px 18px 34px}
+.tl .item{position:relative;padding:0 24px 20px 0;border-right:1px solid rgba(255,255,255,.13)}
+.tl .item:last-child{border-color:transparent;padding-bottom:4px}
+.tl .item::before{content:"";position:absolute;right:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2)}
+.tl .yr{font-size:.64rem;color:var(--red2);font-weight:800;letter-spacing:.04em}
+.tl h3{margin:3px 0 5px;font-size:.92rem;font-weight:800}
+.tl p{margin:0;font-size:.76rem;color:#a8adb8;line-height:1.8}
+.cv{padding:20px}
+.cv .cvtop{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.cv .cvav{width:52px;height:52px;border-radius:14px;background:linear-gradient(150deg,var(--red2),var(--red3));display:grid;place-items:center;font-weight:900;font-size:1.1rem;box-shadow:0 10px 26px rgba(225,29,46,.4)}
+.cv h2{margin:0;font-size:1.12rem}
+.cv .cvt{color:var(--red2);font-size:.76rem;margin-top:2px}
+.cv p{color:#b6bbc5;font-size:.84rem;line-height:1.95;margin:0 0 12px}
+.cv p b{color:#fff}
+.cv .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:16px 0}
+.cv .stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.cv .stat b{display:block;font-size:1.4rem;color:var(--red2);font-weight:900;line-height:1}
+.cv .stat span{font-size:.66rem;color:#8b909b;display:block;margin-top:5px}
+.cv .tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.cv .tags b{background:rgba(225,29,46,.14);border:1px solid rgba(225,29,46,.34);color:#ffb3b9;font-size:.68rem;padding:4px 10px;border-radius:99px;font-weight:700}
+.cv .row{display:flex;gap:9px;flex-wrap:wrap}
+.cv a.btn{flex:1;min-width:130px;text-align:center;text-decoration:none;background:linear-gradient(160deg,var(--red2),#b50f1d);color:#fff;font-weight:800;font-size:.78rem;padding:11px 14px;border-radius:11px;box-shadow:0 12px 28px rgba(225,29,46,.35);transition:.2s}
+.cv a.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none;color:#e3e6ec}
+.cv a.btn:hover{transform:translateY(-2px)}
+
+/* ---------- channels / contact ---------- */
+.chan{padding:18px;display:flex;flex-direction:column;gap:12px}
+.ccard{display:flex;gap:13px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(26,26,35,.9),rgba(16,16,23,.9));text-decoration:none;color:inherit;transition:.22s var(--ease)}
+.ccard:hover{transform:translateY(-3px);border-color:rgba(225,29,46,.55);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.ccard .ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.ccard b{display:block;font-size:.88rem}
+.ccard span{display:block;font-size:.72rem;color:#9aa0ab;margin-top:3px;line-height:1.6}
+.ccard .go{margin-inline-start:auto;color:#ff8a92;font-size:1.1rem}
+.contact{padding:18px;display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-decoration:none;color:inherit;transition:.2s}
+.crow:hover{border-color:rgba(225,29,46,.55);background:rgba(225,29,46,.09);transform:translateX(-3px)}
+.crow .cico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(225,29,46,.16);border:1px solid rgba(225,29,46,.3)}
+.crow b{font-size:.84rem;display:block}
+.crow span{font-size:.72rem;color:#9aa0ab;direction:ltr;display:block;margin-top:2px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:200;background:rgba(16,16,22,.96);border:1px solid rgba(255,255,255,.14);
+  color:#e9ebf0;font-size:.78rem;padding:10px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:.28s;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  #dock{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));gap:7px;padding:7px 9px;border-radius:18px}
+  .dockitem .ico{width:44px;height:44px;border-radius:12px}
+  .dockitem .ico svg{width:22px;height:22px}
+  .dockitem:hover .ico{transform:translateY(-4px) scale(1.06)}
+  .dockitem .lbl{display:none}
+  #folders{display:flex;top:auto;bottom:calc(78px + env(safe-area-inset-bottom));right:8px;left:8px;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .folder{width:90px;padding:8px 4px 7px}
+  .folder .fico{width:58px;height:47px}
+  .folder{width:74px;flex:none}
+  .folder .fico{width:52px;height:42px}
+  #strip{display:none}
+  .win{left:8px!important;right:8px!important;top:52px!important;width:auto!important;height:auto!important;bottom:auto!important;max-height:calc(100vh - 150px - env(safe-area-inset-bottom))!important;border-radius:14px}
+  .win::after{height:22px}
+  #bar{font-size:.72rem;gap:8px;padding:0 10px}
+  #bar .hideS{display:none}
+  .pgrid{grid-template-columns:1fr}
+  .heroFoot{bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<!-- boot -->
+<div id="boot" aria-hidden="true">
+  <div class="bmark"><span>M</span><span>I</span><span>M</span><span>O</span></div>
+  <div class="blabel">Mimo Space</div>
+  <div class="bbar"><i></i></div>
+  <div class="blog" id="blog">تحميل النظام…</div>
+</div>
+
+<div id="desk">
+  <div id="wall"><div class="grain"></div><div class="ghost">MIMO</div></div>
+  <div id="parts"></div>
+
+  <header id="bar">
+    <div class="brand"><i></i><b>Mimo Space</b><span class="hideS" style="color:#8b909b">أحمد قنانة</span></div>
+    <div class="avatar" id="avatar" title="أحمد قنانة">أ</div>
+    <div class="spacer"></div>
+    <span class="clock" id="clock">—</span>
+    <div class="spacer"></div>
+    <a class="mitem hideS" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">المعرض</a>
+    <button class="mbtn" id="mute" aria-label="كتم الصوت" title="كتم الصوت">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+    </button>
+  </header>
+
+  <nav id="dock" aria-label="التطبيقات"></nav>
+
+  <section id="hero">
+    <div class="heroRow">
+      <div class="heroName">Ahmed</div>
+      <div class="portrait" id="portrait">
+        <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="mBg" cx="50%" cy="24%" r="74%">
+              <stop offset="0%" stop-color="#6b1728"/><stop offset="58%" stop-color="#250a11"/><stop offset="100%" stop-color="#080306"/>
+            </radialGradient>
+            <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff3b4a" stop-opacity=".5"/><stop offset="100%" stop-color="#ff3b4a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mLimb" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3a1620"/><stop offset="55%" stop-color="#190b12"/><stop offset="100%" stop-color="#0a0409"/>
+            </linearGradient>
+            <linearGradient id="mHead" x1="0.15" y1="0" x2="0.95" y2="1">
+              <stop offset="0%" stop-color="#431a26"/><stop offset="60%" stop-color="#1d0c14"/><stop offset="100%" stop-color="#100610"/>
+            </linearGradient>
+            <linearGradient id="mCape" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff3b4a" stop-opacity=".8"/><stop offset="55%" stop-color="#a3121f" stop-opacity=".62"/><stop offset="100%" stop-color="#4d0810" stop-opacity=".5"/>
+            </linearGradient>
+            <linearGradient id="mVisor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffa0a8"/><stop offset="40%" stop-color="#ff3b4a"/><stop offset="100%" stop-color="#8f0d18"/>
+            </linearGradient>
+            <filter id="mSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="mBlurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+          </defs>
+          <rect width="320" height="400" fill="url(#mBg)"/>
+          <ellipse cx="160" cy="192" rx="140" ry="166" fill="url(#mGlow)"/>
+          <ellipse cx="160" cy="374" rx="86" ry="12" fill="#000" opacity=".65" filter="url(#mSoft)"/>
+          <!-- cape -->
+          <path d="M116 190c-34 56-30 126 6 164l38-26 38 26c36-38 40-108 6-164z" fill="url(#mCape)"/>
+          <path d="M122 354l38-26 38 26" fill="none" stroke="#ff8a92" stroke-opacity=".45" stroke-width="2"/>
+          <!-- legs -->
+          <g fill="none" stroke="url(#mLimb)" stroke-width="30" stroke-linecap="round">
+            <path d="M146 286l-14 64"/><path d="M174 286l14 64"/>
+          </g>
+          <g fill="none" stroke="#ff5560" stroke-opacity=".26" stroke-width="7" stroke-linecap="round" transform="translate(4,-3)">
+            <path d="M146 286l-14 64"/><path d="M174 286l14 64"/>
+          </g>
+          <ellipse cx="128" cy="356" rx="20" ry="11" fill="#120710" stroke="#ff3b4a" stroke-opacity=".4" stroke-width="1.6"/>
+          <ellipse cx="192" cy="356" rx="20" ry="11" fill="#120710" stroke="#ff3b4a" stroke-opacity=".4" stroke-width="1.6"/>
+          <!-- torso -->
+          <path d="M160 168v122" fill="none" stroke="url(#mLimb)" stroke-width="38" stroke-linecap="round"/>
+          <path d="M160 168v122" fill="none" stroke="#ff5560" stroke-opacity=".2" stroke-width="8" stroke-linecap="round" transform="translate(7,0)"/>
+          <!-- shoulders -->
+          <g>
+            <ellipse cx="129" cy="186" rx="27" ry="21" fill="url(#mLimb)" transform="rotate(-18 129 186)"/>
+            <ellipse cx="191" cy="186" rx="27" ry="21" fill="url(#mLimb)" transform="rotate(18 191 186)"/>
+            <path d="M108 172a27 21 0 0 1 40 6" fill="none" stroke="#ff8a92" stroke-opacity=".32" stroke-width="3" transform="rotate(-18 129 186)"/>
+            <path d="M172 178a27 21 0 0 1 40-6" fill="none" stroke="#ff8a92" stroke-opacity=".32" stroke-width="3" transform="rotate(18 191 186)"/>
+            <path d="M160 164v44" stroke="#ff5560" stroke-opacity=".16" stroke-width="3"/>
+          </g>
+          <!-- right arm (down, out) -->
+          <path d="M160 190l52 44" fill="none" stroke="url(#mLimb)" stroke-width="31" stroke-linecap="round"/>
+          <path d="M160 190l52 44" fill="none" stroke="#ff5560" stroke-opacity=".24" stroke-width="6" stroke-linecap="round" transform="translate(3,-3)"/>
+          <circle cx="220" cy="240" r="16" fill="#1b0a12" stroke="#ff3b4a" stroke-opacity=".55" stroke-width="2"/>
+          <!-- left arm (raised) -->
+          <path d="M160 190l-38-26-14-34" fill="none" stroke="url(#mLimb)" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M160 190l-38-26-14-34" fill="none" stroke="#ff5560" stroke-opacity=".26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3,-3)"/>
+          <circle cx="106" cy="124" r="17" fill="#1b0a12" stroke="#ff3b4a" stroke-opacity=".6" stroke-width="2"/>
+          <circle cx="106" cy="124" r="26" fill="none" stroke="#ff3b4a" stroke-opacity=".18" stroke-width="2" filter="url(#mBlurS)"/>
+          <!-- head -->
+          <circle cx="160" cy="132" r="56" fill="url(#mHead)" stroke="#ff3b4a" stroke-opacity=".5" stroke-width="2.2"/>
+          <path d="M108 108a56 56 0 0 1 104 0" fill="none" stroke="#ff8a92" stroke-opacity=".3" stroke-width="3"/>
+          <rect x="108" y="116" width="104" height="29" rx="14.5" fill="url(#mVisor)"/>
+          <rect x="108" y="116" width="104" height="29" rx="14.5" fill="none" stroke="#ffc2c7" stroke-opacity=".6" stroke-width="1.4"/>
+          <path d="M120 126h34" stroke="#fff" stroke-opacity=".6" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M146 168q14 10 28 0" fill="none" stroke="#ff8a92" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- chest emblem -->
+          <path d="M160 218l16 28h-32z" fill="#ff3b4a"/>
+          <path d="M160 218l16 28h-32z" fill="none" stroke="#ffd0d4" stroke-opacity=".5" stroke-width="1.2"/>
+          <!-- antenna -->
+          <path d="M160 76v-18" stroke="#ff3b4a" stroke-opacity=".75" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="160" cy="52" r="7" fill="#ff3b4a"/>
+          <circle cx="160" cy="52" r="14" fill="#ff3b4a" opacity=".25"/>
+        </svg>
+        <div class="rim"></div>
+        <div class="dots"></div>
+        
+      </div>
+      <div class="heroName n2">Qunana</div>
+      <div class="heroNameM">Ahmed Qunana</div>
+    </div>
+    <div class="heroSide">
+      <div class="heroTag">Mimo Space · مبرمج واجهات ويب</div>
+      <div class="heroLine">ببني الحاجة كاملة من الصفر: <b>الفكرة، التصميم، الكود، والنشر</b> — من غير أي مكتبة خارجية.</div>
+      <button class="enter" id="enter">ادخل المكتب
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+<aside id="dash">
+    <div class="dashcard">
+      <span class="live"><i></i>متاح للشغل</span>
+      <h1>أحمد قنانة <span>Mimo Space</span></h1>
+      <p>مبرمج واجهات ويب — ببني الحاجة كاملة من الصفر، من غير أي مكتبة خارجية.</p>
+      <div class="dstats">
+        <div><b>124</b><span>مشروع</span></div>
+        <div><b>5</b><span>تصنيفات</span></div>
+        <div><b>+30</b><span>فيديو</span></div>
+      </div>
+      <div class="drow">
+        <button data-open="projects">المعرض</button>
+        <button class="ghost" data-open="cv">السيرة</button>
+      </div>
+    </div>
+    <div class="dashcard mini">
+      <div class="minihead">قنواتي <span>YouTube · TikTok</span></div>
+      <div class="miniro">
+        <a href="https://www.youtube.com/@MimoRandomHistory" target="_blank" rel="noopener"><i class="yt"></i>Random history tricks</a>
+        <a href="https://www.tiktok.com/@mimorandomhistory" target="_blank" rel="noopener"><i class="tt"></i>@mimorandomhistory</a>
+      </div>
+    </div>
+  </aside>
+
+  <div id="folders"></div>
+  <div id="strip"><div class="row" id="stripRow"></div></div>
+  <div id="statusbar">
+    <span class="sb-l">Mimo Space <i>·</i> 2026</span>
+    <span class="sb-c">دوس على أي أيقونة · اسحب النوافذ من شريط العنوان · Esc يقفل</span>
+    <span class="sb-r">124 مشروع <i>·</i> 6 تطبيقات</span>
+  </div>
+  <div id="winlayer"></div>
+  <div id="toast"></div>
+</div>
+<script>
+/* ============ data ============ */
+const PROJ = [{"n": "Mimo Dice", "d": "نرد تفاعلي بيتحرك بأنيميشن لما تدوس: نرد واحد أو نردين، وبتشوف مجموع الرمية على طول — مناسب لأي لعبة طاولة.", "u": "https://ahmedemad0311.github.io/Mimo-Dice/", "c": "games"}, {"n": "Mimo Coin", "d": "قرعة بين ملك وكتابة بأنيميشن دوران، مع عدّاد لكل نتيجة ونتايجك محفوظة في المتصفح — اقلب وقول اختيارك قبل ما تشوف.", "u": "https://ahmedemad0311.github.io/Mimo-Coin/", "c": "games"}, {"n": "Mimo Clicker", "d": "لعبة دوس: عندك 10 ثواني تجمع فيهم أكبر عدد دوسات، بعدّاد حي ونتيجة نهائية بتتسجل، وزرار تبدأ من جديد تحدى نفسك.", "u": "https://ahmedemad0311.github.io/Mimo-Click/", "c": "games"}, {"n": "Mimo Game Hub", "d": "خمس ألعاب صغيرة في مكان واحد بقائمة اختيار، وكل لعبة بتحفظ أفضل نتيجة ليك في لوحة أعلى النتائج.", "u": "https://ahmedemad0311.github.io/Mimo-Games/", "c": "games"}, {"n": "Mimo World", "d": "عالم 3D تمشي فيه بنفسك بـ WASD أو باللمس، بأبواب ومهام وميني ماب وأصوات مولّدة من المتصفح.", "u": "https://ahmedemad0311.github.io/Mimo-World/", "c": "games"}, {"n": "Mimo Chess", "d": "شطرنج كامل بقواعده بتلعب ضد كمبيوتر بيفكر: تلات مستويات صعوبة، حركات قانونية بس، تراجع عن الحركة، ومؤشر للمادة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Chess/", "c": "games"}, {"n": "Mimo TypeRacer", "d": "سباق كتابة: الكلمات بتنزل من فوق واكتبها قبل ما تلمس الأرض، بسرعة بتزيد مع مستواك، بنقط وقلوب ونتيجة في الآخر.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-TypeRacer/", "c": "games"}, {"n": "Mimo Maze3D", "d": "متاهة ثلاثية الأبعاد بتتولد عشوائي كل مرة: اوصل للنجمة المضيئة بأسرع وقت بالكيبورد أو بالأسهم، بعدّاد وقت ومستوى وأحسن وقت محفوظ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Maze3D/", "c": "games"}, {"n": "Mimo Quiz", "d": "مسابقة 12 سؤال عام بالعربي، كل سؤال 15 ثانية والعدّاد بيجري، بنقاط ونتيجة نهائية في الآخر وزرار بدء قبل ما تبدأ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Quiz/", "c": "games"}, {"n": "Mimo Memory", "d": "لعبة ذاكرة بـ 8 أزواج: اقلب الكروت ولاقي كل شكل مع شكله التاني، بتعدّ الحركات والوقت وأحسن نتيجة ليك، وزرار لعبة جديدة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Memory/", "c": "games"}, {"n": "Mimo Snake", "d": "الثعبان الكلاسيكي: كُل التفاح وكبّر نفسك من غير ما تخبط في نفسك أو في الحيطة، اسحب بإيدك أو بالأسهم، بسرعة بتزيد وأحسن نتيجة محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Snake/", "c": "games"}, {"n": "Mimo PhotoLevel", "d": "ارفع أي صورة وهي تتحول لمرحلة تلعبها: الصورة نفسها هي الخريطة، الأجزاء الغامقة حواجز، وانت بتمشي تجمع الجواهر وتوصل للنهاية.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PhotoLevel/", "c": "games"}, {"n": "Mimo Snake 3D", "d": "الثعبان بمنظور 3D: مكعبات ليها وش وضلع، شبكة متساوية القياس، أكل بيلمع، سرعة بتزيد كل ما تاكل، ونتيجة بتتحفظ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Snake3D/", "c": "games"}, {"n": "Mimo Typing", "d": "تدريب كتابة بالعربي والإنجليزي: جمل عشوائية، تلوين حرف حرف، سرعة بالكلمة في الدقيقة، دقة وأخطاء، ومود 30 أو 60 ثانية.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Typing/", "c": "games"}, {"n": "Mimo Quiz Pro", "d": "مسابقة بعشر أسئلة عشوائية من 26 سؤال في البرمجة والجغرافيا والعلوم والرياضة، 15 ثانية للسؤال، وشرح الإجابات في الآخر.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-QuizPro/", "c": "games"}, {"n": "Mimo Platformer", "d": "لعبة منصات بتلات مستويات: قفز وجاذبية وصدامات، عملات وأعداء متحركين وكاميرا بتتبعك، وأزرار لمس للموبايل.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Platformer/", "c": "games"}, {"n": "Mimo Tower Defense", "d": "لعبة دفاع: 5 موجات أعداء على طريق، تلات أنواع أبراج بمدى وسرعة مختلفة، تطوير كل برج لـ 3 مستويات، وفلوس وأرواح.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-TowerDefense/", "c": "games"}, {"n": "Mimo Racing", "d": "سباق بمنظور 3D: طريق بيتلوي وعربيات بتيجي عليك، السرعة بتزيد كل ما تمشي، وأفضل مسافة بتتحفظ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Racing/", "c": "games"}, {"n": "Mimo Tic Tac Toe", "d": "لعبة X و O ضد الكمبيوتر بتلات مستويات: عشوائي، متوسط بيهاجم ويدافع، وصعب بيلعب بأفضل حركة ممكنة (مينيماكس) فصعب تكسبه. بتحسب فوزك وتعادلاتك وخسارتك وبتفضل محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-TicTacToe/", "c": "games"}, {"n": "Mimo Memory Pro", "d": "لعبة ذاكرة بتلات أحجام لحد 6×5: قلب الكروت بأنيميشن 3D، عدّاد حركات ووقت، وأفضل نتيجة بتتحفظ لكل حجم على حدة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-MemoryPro/", "c": "games"}, {"n": "Mimo Sudoku", "d": "سودوكو بلوحة كاملة وتوليد ألغاز عشوائية كل مرة: تلات صعوبات، تمييز الصف والعمود والمربع، عدّاد وقت وغلطات، مساعدة وتحقق، وشغال بالكيبورد أو بلوحة أرقام على الشاشة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Sudoku/", "c": "games"}, {"n": "Mimo 2048", "d": "لعبة 2048 بدمج الأرقام: سحب باللمس أو أسهم الكيبورد، أنيميشن للدمج، نقاط وأفضل نتيجة محفوظة، وزرار رجوع حركة لو غلطت.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-2048/", "c": "games"}, {"n": "Mimo Breakout", "d": "كسر الطوب على canvas: 9 أعمدة و5 صفوف بألوان مختلفة، المضرب بيتحرك بالماوس أو الإصبع أو الأسهم، الكورة بتتسارع كل مستوى، تلات حيوات وأفضل نتيجة محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Breakout/", "c": "games"}, {"n": "Mimo Pong", "d": "تنس كلاسيكي بمضربين على canvas: انت ضد الكمبيوتر بتلات مستويات صعوبة، الكورة بتسرع مع كل تبادل، أول واحد يوصل 7 نقط يكسب، وأطول تبادل ليك بيتحفظ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Pong/", "c": "games"}, {"n": "Mimo Space Shooter", "d": "لعبة فضاء: مركبتك بتتحرك بالماوس أو الإصبع وبتضرب بـ space، موجات أعداء بتزيد سرعتها كل موجة، نوعين أعداء، انفجارات جزيئات، تلات حيوات وأفضل نتيجة محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-SpaceShooter/", "c": "games"}, {"n": "Mimo Runner", "d": "عدّاء لا نهائي: قفزة مزدوجة، عوائق على الأرض وطايرة، عملات بتجمعها، سرعة بتزيد مع المسافة، وخلفية بطبقات بارالاكس مع أفضل مسافة محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Runner/", "c": "games"}, {"n": "Mimo Dice 3D", "d": "زهر ثلاثي الأبعاد بيتلف في الفضاء وبيقف على الرقم: من زهرة لـ 3 زهرات، مجموع وأعلى وأقل رقم، سجل آخر 12 رمية، وصوت خفيف لكل رمية.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Dice3D/", "c": "games"}, {"n": "Mimo Word Search", "d": "كلمات مبعثرة بثلاث أحجام: اسحب على الحروف أفقياً أو رأسياً أو بالقطر، الكلمة بتتعلّم أخضر لما تلاقيها، وعدّاد وقت للعبة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-WordSearch/", "c": "games"}, {"n": "Mimo Solitaire", "d": "سوليتير كلونداي كامل: 7 أعمدة و4 أساسات وكومة، اختيار ونقل بالدوس، دبل كليك يودي الكارت على الأساسة، تراجع، وزرار حركة ممكنة لما تقف.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Solitaire/", "c": "games"}, {"n": "Mimo Stack", "d": "لعبة برج: القطع بتتحرك يمين وشمال وانت بتنزلها فوق بعض، وكل جزء بيطلع برة القطعة اللي تحته بيتكسر ويتطاير. أنيميشن ثلاثي الأبعاد، السرعة بتزيد مع الطول، وبيرفكت كومبو لما تحط القطعة بالظبط.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Stack/", "c": "games"}, {"n": "Mimo Checkers", "d": "ضامة كاملة على لوحة 8×8 ضد كمبيوتر بيفكر: تلات مستويات صعوبة، أكل إجباري وسلاسل أكل متعددة، ملكة بتتحرك في كل الاتجاهات، تراجع عن الحركة، وأنيميشن لكل نقلة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Checkers/", "c": "games"}, {"n": "Mimo Word Guess", "d": "خمّن كلمة إنجليزي من 5 حروف في 6 محاولات: أخضر للمكان الصح وأصفر للحرف في مكان تاني، مع كيبورد على الشاشة بيتلوّن وبيشتغل من الموبايل والكيبورد.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-WordGuess/", "c": "games"}, {"n": "Mimo Minesweeper", "d": "كاسحة ألغام بمستويين: أول دوسة دايمًا آمنة، والأرقام بتقولك كام لغم حوالين الخانة، وبتفتح المساحات الفاضية لوحدها، مع وضع علم بالدوسة الطويلة أو زر العلم على الموبايل.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Minesweeper/", "c": "games"}, {"n": "Mimo Reaction", "d": "اختبار رد فعل: استنى الشاشة تبقى خضرا ودوس بأسرع ما تقدر، وهتشوف وقتك بالملّي ثانية مع أحسن نتيجة محفوظة ومتوسط آخر 5 محاولات، ولو دوست بدري بتتحسب غلطة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Reaction/", "c": "games"}, {"n": "Mimo Plinko", "d": "بلينكو: كورة بتنزل بين دبابيس وتقف في خانة بمضاعف من x0.6 لحد x10، وتقدر تنزّل كورات ورا بعض أو تدوس على اللوحة، والنتيجة بتتجمع قدامك مع صوت كل هبوط.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Plinko/", "c": "games"}, {"n": "Mimo Simon", "d": "لعبة سيمون: تسلسل ألوان وأصوات بيطول كل دور وبتكرره بنفس الترتيب، بأربع نغمات مختلفة وأحسن دور محفوظ في المتصفح — اختبار تركيز وذاكرة سمعي.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Simon/", "c": "games"}, {"n": "Mimo Dots", "d": "لعبة النقط: وصّل بين النقط بخطوط، واللي يقفل المربع بياخده ويلعب تاني — بتلعب ضد الكمبيوتر اللي بيحاول ياخد المربعات الكبيرة، وممكن تكبّر الشبكة لـ7×7.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Dots/", "c": "games"}, {"n": "Mimo Hangman", "d": "خمّن الكلمة الإنجليزي قبل ما رسمة المشنقة تكتمل: 6 محاولات غلط، تلميح بالعربي لكل كلمة، وكيبورد على الشاشة بيتلوّن بالأخضر للصح والأحمر للغلط.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Hangman/", "c": "games"}, {"n": "Mimo Pass", "d": "مولد كلمات مرور قوية: تحدد الطول والحروف الكبيرة والأرقام والرموز، مع مقياس قوة ونسخ بنقرة.", "u": "https://ahmedemad0311.github.io/Mimo-Pass/", "c": "tools"}, {"n": "Mimo Clock", "d": "ساعة رقمية بتعرض الوقت بالثانية واليوم والتاريخ بعرض عربي وستايل مظلم مريح للعين، وبتتحدث كل ثانية من غير ما تعمل أي حاجة.", "u": "https://ahmedemad0311.github.io/Mimo-Clock/", "c": "tools"}, {"n": "Mimo Calculator", "d": "آلة حاسبة بالعمليات الأساسية والنسبة والأشارة، أزرار كبيرة تشتغل باللمس والكيبورد، والنتيجة بتتحدث لحظيًا.", "u": "https://ahmedemad0311.github.io/Mimo-Calc/", "c": "tools"}, {"n": "Mimo Stopwatch", "d": "ساعة إيقاف بأجزاء الثانية: ابدأ وصفّر وسجّل لفات، وتشوف أسرع لفة وأبطأ لفة في القايمة — للتمرين أو للمطبخ أو لأي حاجة محتاجة عدّ.", "u": "https://ahmedemad0311.github.io/Mimo-Stopwatch/", "c": "tools"}, {"n": "Mimo Colors", "d": "مولّد ألوان بيعمل بالِت متناسق كل مرة، بتعرض كود HEX لكل لون وتنسخه بنقرة وتجرّب بالِت تاني.", "u": "https://ahmedemad0311.github.io/Mimo-Colors/", "c": "tools"}, {"n": "Mimo Weather", "d": "طقس لأي مدينة: اكتب اسم المدينة وتشوف الحرارة والحالة والرطوبة والريح، وتحفظ مدنك المفضلة.", "u": "https://ahmedemad0311.github.io/Mimo-Weather/", "c": "tools"}, {"n": "Mimo Code", "d": "محرر كود بملفات HTML وCSS وJS: تكتب وتشوف النتيجة في معاينة مباشرة، وتحفظ مشروعك أو تحمله على جهازك.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Code/", "c": "tools"}, {"n": "Mimo Auth", "d": "عرض تجريبي لتسجيل الدخول في المتصفح بس (مفيش سيرفر ولا حسابات حقيقية): إنشاء حساب وهمي، تحقق من البيانات، مقياس قوة كلمة السر، سؤال أمان للاستعادة، وجلسة بتفضل مفتوحة. اكتب بيانات وهمية — متستخدمش كلمة سر حقيقية.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Auth/", "c": "tools"}, {"n": "Mimo Sheet", "d": "شيت إكسل في المتصفح: خلايا قابلة للتعديل ودوال SUM وAVG وMIN وMAX وCOUNT وشريط معادلات، مع حفظ تلقائي وتحميل CSV.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Sheet/", "c": "tools"}, {"n": "Mimo Maps", "d": "خريطة مصر تفاعلية: 32 مدينة، تكبير وسحب، بحث، وتحدد مدينتين فيحسب المسافة بينهم بالكيلومتر ووقت السواقة التقريبي.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Maps/", "c": "tools"}, {"n": "Mimo Translate", "d": "مترجم شغال من غير إنترنت: قاموس أكتر من 150 كلمة وعبارة عربي وإنجليزي، تبديل الاتجاه، نطق بصوت المتصفح، ونسخ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Translate/", "c": "tools"}, {"n": "Mimo Calc Pro", "d": "حاسبة علمية: sin وcos وtan وlog وln والجذر والأس والمضروب والنسبة، درجات أو راديان، ذاكرة، وتاريخ عمليات بيتحفظ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-CalcPro/", "c": "tools"}, {"n": "Mimo Clock World", "d": "ساعات العالم: 20 مدينة، ساعة تحليلية بتتحرك كل ثانية، التوقيت والفرق عن توقيتك، وتضيف وتشيل أي مدينة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-ClockWorld/", "c": "tools"}, {"n": "Mimo Timer", "d": "مؤقت تنازلي بحلقة تقدم: مدد جاهزة أو مخصصة، إيقاف وكمّل، صوت تنبيه لما يخلص، والوقت بيظهر في عنوان التاب.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Timer/", "c": "tools"}, {"n": "Mimo Weather 3D", "d": "مشهد جو ثلاثي الأبعاد: مدينة ومباني بعمق، شمس وقمر حسب وقت اليوم، غيوم بتتحرك، مطر وتلج جزيئات، والجو الحقيقي من Open-Meteo مع توقعات 5 أيام ووضع تجريبي لو مفيش نت.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Weather3D/", "c": "tools"}, {"n": "Mimo Password Vault", "d": "عرض تجريبي لخزنة كلمات سر جوه المتصفح بس: تشفير AES-GCM بمفتاح مشتق من كلمة سر رئيسية بـ PBKDF2 120 ألف دورة، إضافة ونسخ وحذف، ومولّد كلمات قوية. جرّب ببيانات وهمية — متكتبش كلمات سر حقيقية.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PasswordVault/", "c": "tools"}, {"n": "Mimo Unit Converter", "d": "تحويل وحدات في 9 فئات: طول ووزن ومساحة وحجم وسرعة ووقت وحرارة وبيانات وزاوية، تحويل في الاتجاهين، تبديل سريع، وقايمة بالتحويلات الشائعة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-UnitConverter/", "c": "tools"}, {"n": "Mimo Split Bill", "d": "تقسيم فاتورة بين أصحابك: كل واحد يكتب دفع كام، البرنامج يحسب نصيبه الحقيقي ويقول مين يدفع لمين كام بأقل عدد تحويلات، مع بقشيش 10 و12 و15٪.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-SplitBill/", "c": "tools"}, {"n": "Mimo Graph Plotter", "d": "ارسم لحد 3 معادلات بدلالة x زي sin(x) و x^2 في نفس اللحظة، واسحب للتحريك وكبّر بعجلة الماوس أو بصباعين على الموبايل، والشبكة بتتظبط تلقائيًا مع التكبير.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-GraphPlotter/", "c": "tools"}, {"n": "Mimo Markdown", "d": "محرر Markdown بمعاينة حية: اكتب عناوين وخط عريض ومائل وقوايم وروابط وكود واقتباسات وشوف الشكل النهائي فورًا جنب النص، ونصك بيتحفظ في المتصفح تلقائيًا.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Markdown/", "c": "tools"}, {"n": "Mimo Text Tools", "d": "الصق أي نص وشوف عدد الكلمات والحروف والجمل والأسطر ووقت القراءة لحظيًا، وحوّله لحروف كبيرة أو صغيرة أو اعكسه أو شيل المسافات والأسطر المكررة وانسخه بضغطة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-TextTools/", "c": "tools"}, {"n": "Mimo Morse", "d": "محوّل شفرة مورس: اكتب كلام إنجليزي وشوفه نقط وشرطات واسمعه صوت بنغمات حقيقية، أو الصق مورس وحوّله لكلام، مع جدول كامل للحروف والأرقام بتدوس عليه.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Morse/", "c": "tools"}, {"n": "Mimo Hash", "d": "احسب بصمة أي نص بخوارزميات SHA-1 وSHA-256 وSHA-384 وSHA-512 لحظيًا مع عدد الحروف والبايتات وزر نسخ لكل بصمة — بتوريك إزاي تغيير حرف واحد بيغيّر الناتج كله.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Hash/", "c": "tools"}, {"n": "Mimo Roman", "d": "محوّل الأرقام الرومانية في الاتجاهين: اكتب رقم من 1 لـ3999 يطلعلك الروماني، أو العكس، مع جدول الرموز وأمثلة سريعة لسنين زي 1999 و2026.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Roman/", "c": "tools"}, {"n": "Mimo Base64", "d": "حوّل أي نص لـBase64 والعكس مع دعم كامل للعربي والإيموجي وخيار الصيغة الآمنة للروابط، وكل التحويل بيحصل في المتصفح عندك مع زر نسخ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Base64/", "c": "tools"}, {"n": "Mimo Store (Shoes)", "d": "متجر سنيكرز كامل بصفحة منتجات وسلة وطلب على واتساب، ولوحة تحكم سرية تضيف وتعدل وتمسح المنتجات، وكل حاجة بتتحفظ في المتصفح.", "u": "https://ahmedemad0311.github.io/Mimo-Store-Shoes/", "c": "apps"}, {"n": "Mimo Restaurant", "d": "موقع مطعم فاخر بستايل مظلم: منيو بأقسام، صفحة لكل طبق، حجز طاولة بالتاريخ والوقت، وسلة مشتريات.", "u": "https://ahmedemad0311.github.io/Mimo-Restaurant/", "c": "apps"}, {"n": "Mimo Tasks", "d": "تنظيم مهامك اليومية: إضافة وتعديل وحذف وعلامة تم، وفلترة المفتوح والمكتمل، وكل المهام بتفضل محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Tasks/", "c": "apps"}, {"n": "Mimo Notes", "d": "ملاحظات سريعة بتتحفظ تلقائي وانت بتكتب، تضيف وتمسح وتفتح الصفحة تاني تلاقي كل حاجة زي ما سيبتها.", "u": "https://ahmedemad0311.github.io/Mimo-Notes/", "c": "apps"}, {"n": "Mimo Quotes", "d": "اقتباسات وأمثال عربية بتتغير بنقرة، وتقدر تنسخ الاقتباس وتشاركه مع أي حد، وفي زرار بيجيبلك اقتباس تاني على طول.", "u": "https://ahmedemad0311.github.io/Mimo-Quotes/", "c": "apps"}, {"n": "Mimo Flix", "d": "تصفح أفلام: كروت ببوسترات وتقييمات، صفحة تفاصيل لكل فيلم، ترتيب بالأعلى تقييم والأحدث، وقائمة مفضلة بتتحفظ.", "u": "https://ahmedemad0311.github.io/Mimo-Flix/", "c": "apps"}, {"n": "Mimo Kanban", "d": "لوحة مهام بثلاث أعمدة وأولوية بألوان: تضيف كارت وتحرره وتسحبه بين الأعمدة، وكل حاجة بتتحفظ في متصفحك.", "u": "https://ahmedemad0311.github.io/Mimo-Kanban/", "c": "apps"}, {"n": "Mimo Fit", "d": "خطة تمارين أسبوعية: جدول أيام، تايمر لكل تمرين، عدّاد سعرات وتتبع تقدمك — وكل ده بيتحفظ في متصفحك.", "u": "https://ahmedemad0311.github.io/Mimo-Fit/", "c": "apps"}, {"n": "Mimo Learn", "d": "دروس قصيرة واختبارات في تلات كورسات: تجمع نقاط XP وسلسلة أيام وشارات، وتقدمك بيتحفظ — اتعلم واختبر واكسب.", "u": "https://ahmedemad0311.github.io/Mimo-Learn/", "c": "apps"}, {"n": "Mimo Shop Pro", "d": "متجر تجريبي كامل: منتجات وفلترة وسلة وكود خصم MIMO20 وحساب الإجمالي وتأكيد الطلب — من غير أي دفع حقيقي.", "u": "https://ahmedemad0311.github.io/Mimo-Shop/", "c": "apps"}, {"n": "Mimo Breathe", "d": "تمرين تنفس 4-4-6: شهيق 4 ثواني وحبس 4 وزفير 6، مع دايرة بأنيميشن بتتبعها وعدّاد دورات — 3 دورات كفاية تهدي أعصابك.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Breathe/", "c": "apps"}, {"n": "Mimo OS", "d": "نظام تشغيل كامل جوه المتصفح: شاشة تحميل وتسجيل دخول، مدير ملفات بفولدرز ورفع صور من جهازك، وعشرة تطبيقات شغالة جوه النظام: حاسبة وتقويم وموسيقى وصور ورسم ومحرر كود وشات وألعاب ومتصفح ومتجر.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-OS/", "c": "apps"}, {"n": "Mimo Chat", "d": "شات كامل جوه المتصفح: محادثات ومجموعات، تلات بوتات محلية بترد عليك، وكل الرسائل محفوظة وبتفضل بعد ما تقفل الصفحة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Chat/", "c": "apps"}, {"n": "Mimo Learn Pro", "d": "تلات كورسات بدروس ورا بعض واختبار في آخر كل كورس، نقاط XP بتتحفظ، وشهادة بتطلعلك لما تخلص.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Learn/", "c": "apps"}, {"n": "Mimo Docs", "d": "محرر مستندات: عناوين وقوائم وألوان ومحاذاة، عدة مستندات جنب بعض، حفظ تلقائي، وتحميل HTML أو TXT.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Docs/", "c": "apps"}, {"n": "Mimo Budget", "d": "متابعة مصاريفك: تسجل دخل ومصروف بأقسام، تشوف الإجمالي والفاضل، رسمة بالأقسام، وحد شهري بيحذرك لما تقرب توصله.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Budget/", "c": "apps"}, {"n": "Mimo Habit", "d": "متابعة عاداتك: تعلم كل يوم، تشوف سلسلة الأيام المتواصلة، نسبة الأسبوع، وخريطة حرارية لآخر 30 يوم.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Habit/", "c": "apps"}, {"n": "Mimo Notes Pro", "d": "ملاحظات بألوان ووسوم: بطاقة بلون لكل ملاحظة، تثبيت المهم فوق، بحث في العنوان والنص والوسوم، وفلترة بالوسم.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-NotesPro/", "c": "apps"}, {"n": "Mimo Cards", "d": "كروت مذاكرة بقلب 3D: مجموعات كروت، وش وضهر، خلط عشوائي، «عرفتها» أو «راجعها»، وشريط تقدم وإحصائيات.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Cards/", "c": "apps"}, {"n": "Mimo Calendar Pro", "d": "تقويم شهري: تنقل بين الشهور، أحداث بوقت ولون، نقاط على الأيام اللي فيها أحداث، وقايمة بالأحداث الجاية.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-CalendarPro/", "c": "apps"}, {"n": "Mimo Gallery", "d": "معرض صورك: ارفع صور من جهازك وبتفضل محفوظة، عرض كبير بالسابق والتالي ولوحة المفاتيح، بحث وتحميل وحذف.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Gallery/", "c": "apps"}, {"n": "Mimo Player", "d": "مشغل فيديو وصوت: افتح ملفاتك بالسحب أو من الجهاز، قائمة تشغيل وتنقل بينها، تقديم وتأخير، سرعة، تكرار، شاشة كاملة، واختصارات كيبورد.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Player/", "c": "apps"}, {"n": "Mimo Bot", "d": "بوت شغال جوه المتصفح من غير سيرفر: يحسب معادلات، يقول الوقت والتاريخ، نكت ونصايح، ويعرّفك على مشاريع Mimo، والمحادثة بتتحفظ.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Bot/", "c": "apps"}, {"n": "Mimo Countdown", "d": "عدّاد تنازلي لأي مناسبة: اسم وتاريخ ووقت، أربع خانات أيام وساعات ودقايق وثواني بتتحدث كل ثانية، ترتيب تلقائي بالأقرب، وتحذير لما الوقت يوصل.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Countdown/", "c": "apps"}, {"n": "Mimo Intro", "d": "أنيميشن للاسم واللقب مع سيرة ذاتية بتتكتب حرف حرف، وخلفية متحركة، وبيشتغل على أي مقاس شاشة.", "u": "https://ahmedemad0311.github.io/Mimo-Intro/", "c": "creative"}, {"n": "Mimo Hamo", "d": "مشغل أغاني حمو الطيخا: مختارات فوق وكل أغانيه تحت بلينكاتها، بواجهة مظلمة وقائمة أغاني من غير ما تخرج من الصفحة.", "u": "https://ahmedemad0311.github.io/Mimo-Hamo/", "c": "creative"}, {"n": "Mimo Paint", "d": "رسم بالفرشة والألوان: حجم وشفافية للفرشة، تراجع وإعادة، حفظ PNG وإضافة الرسمة لمعرض جوه الموقع، وشغال باللمس على الموبايل.", "u": "https://ahmedemad0311.github.io/Mimo-Paint/", "c": "creative"}, {"n": "Mimo Music", "d": "مشغل موسيقى وبيت ميكر: تراكات مولّدة جوه المتصفح وبيت ميكر 16 خطوة، تسجل إيقاعك وتشغله وتحمّله WAV — مفيش ملفات صوت ولا حقوق.", "u": "https://ahmedemad0311.github.io/Mimo-Music/", "c": "creative"}, {"n": "Mimo Studio", "d": "استوديو تصميم وبرمجة (خيالي): صفحة كاملة بخدمات وأعمال وأسعار وأسئلة شائعة ونموذج تواصل، بستايل مظلم وأنيميشن.", "u": "https://ahmedemad0311.github.io/Mimo-Studio/", "c": "creative"}, {"n": "Mimo WordBeat", "d": "اكتب أي كلمة أو اسم ويتحول لتراك موسيقي، ونفس الكلمة بتدي نفس التراك دايماً، مع فيجواليزر ولينك تشارك بيه.", "u": "https://ahmedemad0311.github.io/Mimo-WordBeat/", "c": "creative"}, {"n": "Mimo SoundMap", "d": "خريطة صوت: ارسم بإيدك أو بالماوس وكل نقطة بتطلع نغمة، وبعدين شغّل رسمتك كأنها أغنية، مع رسمة عشوائية ومسح وحفظ PNG.", "u": "https://ahmedemad0311.github.io/Mimo-SoundMap/", "c": "creative"}, {"n": "Mimo Echo", "d": "سجّل 3 ثواني من صوتك، اعكسها، وكررها لوب وضيف طبقات فوقها لحد ما يطلع بيت — كله بيتعمل في المتصفح من غير رفع أي حاجة.", "u": "https://ahmedemad0311.github.io/Mimo-Echo/", "c": "creative"}, {"n": "Mimo GravityDraw", "d": "ارسم والأشكال بتقع وبتترطم وبتتصادم مع بعض بفيزياء حقيقية، غيّر الجاذبية والحجم وشكل الشكل، ونزّل مطر أشكال واحفظ الرسمة PNG.", "u": "https://ahmedemad0311.github.io/Mimo-GravityDraw/", "c": "creative"}, {"n": "Mimo Constellation", "d": "كوكبة بتصنعها بنفسك: دوس في السما تحط نجمة وكل نجمة نغمة، اسحب النجوم وغيّر شكل الكوكبة وشغّلها كأغنية، مع سما عشوائية ومسح وحفظ PNG والنجوم بتفضل محفوظة.", "u": "https://ahmedemad0311.github.io/Mimo-Constellation/", "c": "creative"}, {"n": "Mimo VoicePaint", "d": "ارسم بصوتك: شغّل الميكروفون وارسم بإيدك، وعلو صوتك بيغيّر حجم الفرشاة ولونها — اتكلم وارسم في نفس الوقت.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-VoicePaint/", "c": "creative"}, {"n": "Mimo BeatBox", "d": "بيت بوكس بمربعات إيقاع: اضغط المربعات تعمل لوب درمز، غيّر السرعة بالـBPM، اسمعه بيتكرر، ونزّله ملف WAV — كل الأصوات مولّدة من المتصفح.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-BeatBox/", "c": "creative"}, {"n": "Mimo PixelCam", "d": "كاميرا بتحوّل الصورة لبكسلات أو ASCII بستايلات مختلفة (نقط وأبيض وأسود)، تغيّر حجم البكسل والستايل وتحفظ الصورة — كله بيتعالج في المتصفح.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PixelCam/", "c": "creative"}, {"n": "Mimo Piano", "d": "بيانو بأصوات مولّدة من المتصفح: اعزف بالمفاتيح أو بكيبورد الكمبيوتر، سجّل لحنك وشغّله تاني، وبدّل نوع الصوت.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Piano/", "c": "creative"}, {"n": "Mimo Studio Pro", "d": "كانفس تصميم حر: مستطيل ودايرة ومثلث ونص وخط وصور، تحرّكهم بالماوس وترتّب الطبقات وتغيّر اللون والحجم وتصدّر التصميم PNG.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Studio/", "c": "creative"}, {"n": "Mimo Paint Pro", "d": "رسم بالفرشة والخط والمستطيل والدائرة والممحاة وشفط اللون، بتراجع وتكرار وتحميل PNG، وشغال باللمس.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PaintPro/", "c": "creative"}, {"n": "Mimo Camera", "d": "كاميرا جوه المتصفح: صوّر من كاميرا جهازك بست فلاتر، مؤقت 3 و5 ثواني، مرايا وتبديل الكاميرا، معرض للجلسة، وتحميل PNG.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Camera/", "c": "creative"}, {"n": "Mimo Voice", "d": "مسجل صوت: يسجل من المايك برسم بياني حي للموجة، إيقاف مؤقت وكمّل، ومكتبة تسجيلات تشغلها أو تحملها.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Voice/", "c": "creative"}, {"n": "Mimo Piano Pro", "d": "بيانو متولّد بالكامل من Web Audio من غير أي ملفات صوت: 13 مفتاح بأسودهم، أربع أشكال موجة، تغيير اوكتاف، تسجيل وتشغيل اللي عزفته، مترونوم، وتلات ألحان جاهزة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PianoPro/", "c": "creative"}, {"n": "Mimo Drum Machine", "d": "درم ماكينة 16 خطوة بـ 8 أصوات متولّدة من Web Audio (كيك، سنير، هات، كلاب، توم، ريم، كراش): سرعة من 60 لـ 180، أربع أنماط جاهزة، نمط عشوائي، وحفظ للنمط.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-DrumMachine/", "c": "creative"}, {"n": "Mimo Whiteboard", "d": "سبورة رسم: قلم وممحاة وخط ومستطيل ودايرة وسهم، 8 ألوان وحجم متغير، تراجع وإعادة، ومسح وتحميل الرسمة PNG. بتشتغل بالماوس واللمس.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Whiteboard/", "c": "creative"}, {"n": "Mimo Gradient Lab", "d": "مولّد تدرجات لونية: خطي ودائري ومخروطي، لحد 6 ألوان بمواقع متغيرة، زاوية كاملة، 8 تدرجات جاهزة، نسخ كود CSS، وتحميل التدرج صورة PNG.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-GradientLab/", "c": "creative"}, {"n": "Mimo Pixel Art", "d": "محرر رسم بكسل بشبكة 16 أو 24 أو 32: 16 لون جاهز ولون مخصص، قلم ومسح وتعبئة، تراجع، وتحميل الرسمة PNG بحجم 512.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PixelArt/", "c": "creative"}, {"n": "Mimo Fireworks", "d": "سما ليل وصواريخ ألعاب نارية بتنفجر بألوان وأشكال مختلفة: دوس أو اسحب لإطلاق صواريخ بإيدك، أو سيب العرض التلقائي يشتغل لوحده بصوت الانطلاق والانفجار.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Fireworks/", "c": "creative"}, {"n": "Mimo Synth", "d": "سينثسايزر بمفاتيح بيانو بتلعبها باللمس أو بكيبورد الكمبيوتر، تختار نوع الموجة وتظبط الـ Attack والـ Release والصوت، وتشوف شكل الموجة حي وهي بتتحرك.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Synth/", "c": "creative"}, {"n": "Mimo Color Mixer", "d": "اخلط الأحمر والأخضر والأزرق بالسلايدر وشوف اللون قدامك مع كوده بصيغ HEX وRGB وHSL بتنسخها بدوسة، وتحفظ ألوانك في لوحة بترجع لها بعدين.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-ColorMixer/", "c": "creative"}, {"n": "Mimo Spirograph", "d": "عجلتين بتلف جوا بعض وقلم بيرسم أشكال سبيروجراف ملونة بتتبني قدامك، وتتحكم في حجم العجلتين وبعد القلم أو تدوس عشوائي عشان تطلع تصميم جديد كل مرة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Spirograph/", "c": "creative"}, {"n": "Mimo ASCII Art", "d": "حوّل أي كلام لرسمة ASCII بحروف ورموز: بنرسم النص على كانفس ونحوّل البكسلات لحروف، وتتحكم في عرض الرسمة وتنسخها أو تنزّلها ملف نصي.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-AsciiArt/", "c": "creative"}, {"n": "Mimo Kaleido", "d": "رسام كالايدو: ارسم بإيدك والخط بيتكرر متماثل على شكل نجمة، وتغيّر عدد الأضلاع من 4 لـ12 واللون المتغير، وتنزّل الرسمة صورة PNG.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Kaleido/", "c": "creative"}, {"n": "Mimo Word Cloud", "d": "سحابة كلمات من أي نص: الكلمة اللي بتتكرر أكتر بتطلع أكبر، مع 3 لوحات ألوان وتنزيل الصورة PNG — كل حاجة بتترسم على كانفس من غير أي مكتبة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-WordCloud/", "c": "creative"}, {"n": "Mimo Matrix", "d": "مطر الحروف زي فيلم Matrix: اكتب الكلام اللي عايزه بدل الحروف العشوائية، وتتحكم في السرعة والكثافة، وتوقف وتكمل بالدوس على الشاشة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-Matrix/", "c": "creative"}, {"n": "Mimo SpeakNumber", "d": "اكتب أي رقم وهو يقولك بيتنطق إزاي بالمصري ويكتبهولك صح، وينطقه بصوت المتصفح، مع رقم عشوائي ونسخ النطق.", "u": "https://ahmedemad0311.github.io/Mimo-SpeakNumber/", "c": "experiments"}, {"n": "Mimo Shadow", "d": "كائن ظل عايش في الصفحة بيتبع إيدك بتأخير ويردّد حركتك، بتلات أوضاع (ظل واحد وأشباح وذيل)، تبدّل بينهم وترجّع الظل وتحمّل المشهد صورة.", "u": "https://ahmedemad0311.github.io/Mimo-Shadow/", "c": "experiments"}, {"n": "Mimo PhysicsRope", "d": "حبل فيزيائي بتسحبه بإيدك وبيتمايل ويتشد، ودوس في أي مكان تعلّق وزن بيه، مع تحكم في الجاذبية والشد وحبل جديد وحفظ الصورة PNG.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-PhysicsRope/", "c": "experiments"}, {"n": "Mimo GravityText", "d": "اكتب أي كلمة وارميها: كل حرف بيقع بفيزياء ويتصادم مع التاني، وتسحب الحروف بإيدك أو تفجّرهم كلهم.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-GravityText/", "c": "experiments"}, {"n": "Mimo DNA", "d": "اكتب اسمك والموقع يولّد كائن حي جيناته من حروف الاسم: الجسم والحركة والعيون والقرون والألوان، وبيكبر مع كل زيارة.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-DNA/", "c": "experiments"}, {"n": "Mimo Particle Field", "d": "حقل جزيئات تفاعلي: 4 أنماط (شبكة، حرة، دوامة، جذب للماوس)، خطوط بتوصل الجزيئات القريبة، عدد وسرعة وألوان متغيرة، وزرار انفجار.", "u": "https://ahmedemad0311.github.io/Mimo-Assets/Mimo-ParticleField/", "c": "experiments"}];
+const CATS = [
+  {k:'all', n:'الكل'},
+  {k:'games', n:'ألعاب'},
+  {k:'tools', n:'أدوات'},
+  {k:'apps', n:'تطبيقات'},
+  {k:'creative', n:'إبداعي'},
+  {k:'experiments', n:'تجارب'}
+];
+const CATCOL = {games:'linear-gradient(160deg,#ff5560,#b3121f)',tools:'linear-gradient(160deg,#ff9f45,#d1560c)',apps:'linear-gradient(160deg,#ff6b9a,#c01b52)',creative:'linear-gradient(160deg,#c084fc,#7c3aed)',experiments:'linear-gradient(160deg,#4fd1c5,#0e7490)'};
+const CATNAME = {games:'لعبة',tools:'أداة',apps:'تطبيق',creative:'إبداعي',experiments:'تجربة'};
+const N_AR = n => String(n);
+
+/* ============ sound ============ */
+const SKEY='mimo_sfx_v2';
+let muted = localStorage.getItem(SKEY)==='0';
+let AC=null;
+function ac(){
+  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } }
+  if(AC && AC.state==='suspended') AC.resume();
+  return AC;
+}
+function tone(f1,f2,dur,type,vol,delay){
+  const c=ac(); if(!c||muted) return;
+  const t0=c.currentTime+(delay||0);
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(f1,t0);
+  if(f2) o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol||.05,t0+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+.02);
+}
+function sfx(k){
+  if(muted) return;
+  if(k==='hover') tone(1180,1180,.045,'sine',.012);
+  else if(k==='click') { tone(520,760,.07,'triangle',.05); tone(1040,1040,.04,'sine',.02,.02); }
+  else if(k==='open') { tone(300,700,.14,'sine',.06); tone(600,1200,.1,'triangle',.025,.03); }
+  else if(k==='close') { tone(620,240,.13,'sine',.05); }
+  else if(k==='boot') { tone(220,440,.5,'sine',.05); tone(330,660,.5,'sine',.03,.08); tone(660,990,.45,'triangle',.02,.16); }
+  else if(k==='tap') tone(880,880,.05,'sine',.03);
+}
+const muteBtn=document.getElementById('mute');
+function paintMute(){
+  muteBtn.style.color = muted ? '#6d7280' : '#ffb3b9';
+  muteBtn.setAttribute('aria-label', muted?'تشغيل الصوت':'كتم الصوت');
+  muteBtn.innerHTML = muted
+    ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+}
+paintMute();
+muteBtn.addEventListener('click',function(){ muted=!muted; localStorage.setItem(SKEY, muted?'0':'1'); paintMute(); if(!muted) sfx('click'); });
+
+/* ============ icons ============ */
+const ICON = {
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="12" rx="3"/><path d="m8 3 4 4 4-4"/><path d="M10 11.5v3l3-1.5z" fill="currentColor" stroke="none"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>',
+  route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.6 6H14a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h6.4"/></svg>',
+  folder:'<svg viewBox="0 0 64 52"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff5560"/><stop offset="100%" stop-color="#9c0f1c"/></linearGradient></defs><path d="M4 12a4 4 0 0 1 4-4h14l5 6h29a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#fg)" opacity=".55"/><path d="M4 20a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#fg)"/><path d="M4 20a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v3H4z" fill="#fff" opacity=".22"/></svg>'
+};
+
+/* ============ dock ============ */
+const APPS = {
+  projects:{title:'مشاريعي', sub:'124 مشروع', icon:'grid', cls:'red', w:920, h:660, body:projectsHTML},
+  slides:{title:'عرض', sub:'تقديم', icon:'play', cls:'maroon', w:980, h:620, body:slidesHTML},
+  cv:{title:'السيرة الذاتية', sub:'Ahmed Qunana', icon:'doc', cls:'white', w:660, h:578, body:cvHTML},
+  channel:{title:'قنواتي', sub:'YouTube · TikTok', icon:'tv', cls:'dark', w:580, h:344, body:chanHTML},
+  contact:{title:'تواصل', sub:'Contact', icon:'chat', cls:'steel', w:540, h:424, body:contactHTML},
+  timeline:{title:'المشوار', sub:'Timeline', icon:'route', cls:'dark', w:620, h:620, body:timelineHTML}
+};
+const dock=document.getElementById('dock');
+Object.keys(APPS).forEach(function(id){
+  const a=APPS[id];
+  const b=document.createElement('button');
+  b.className='dockitem'; b.dataset.app=id; b.setAttribute('aria-label',a.title);
+  b.innerHTML='<span class="lbl">'+a.title+'</span><span class="ico '+a.cls+'">'+ICON[a.icon]+'</span><span class="run"></span>';
+  b.addEventListener('mouseenter',function(){sfx('hover')});
+  b.addEventListener('click',function(){ openApp(id); });
+  dock.appendChild(b);
+});
+
+/* ============ folders ============ */
+const FOLDERS=[
+  {id:'projects', cat:'all', name:'كل المشاريع', n:PROJ.length},
+  {id:'projects', cat:'games', name:'ألعاب', n:PROJ.filter(p=>p.c==='games').length},
+  {id:'projects', cat:'tools', name:'أدوات', n:PROJ.filter(p=>p.c==='tools').length},
+  {id:'projects', cat:'apps', name:'تطبيقات', n:PROJ.filter(p=>p.c==='apps').length},
+  {id:'projects', cat:'creative', name:'إبداعي', n:PROJ.filter(p=>p.c==='creative').length},
+  {id:'projects', cat:'experiments', name:'تجارب', n:PROJ.filter(p=>p.c==='experiments').length}
+];
+const foldersEl=document.getElementById('folders');
+FOLDERS.forEach(function(f,i){
+  const b=document.createElement('button');
+  b.className='folder stagger';
+  b.style.animationDelay=(i*60)+'ms';
+  b.innerHTML='<span class="fico">'+ICON.folder+'</span><span class="fname">'+f.name+'</span><span class="fcount">'+N_AR(f.n)+'</span>';
+  b.addEventListener('mouseenter',function(){sfx('hover')});
+  b.addEventListener('click',function(){ openApp('projects',f.cat); });
+  foldersEl.appendChild(b);
+});
+
+/* ============ marquee ============ */
+(function(){
+  const row=document.getElementById('stripRow');
+  const names=PROJ.map(p=>p.n);
+  const html=names.map(n=>'<span>'+n+'</span>').join('');
+  row.innerHTML=html+html;
+})();
+
+/* ============ particles ============ */
+(function(){
+  const p=document.getElementById('parts');
+  for(let i=0;i<26;i++){
+    const s=document.createElement('i');
+    s.style.left=(Math.random()*100)+'%';
+    s.style.animationDuration=(9+Math.random()*16)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    s.style.setProperty('--dx',((Math.random()*80)-40)+'px');
+    s.style.opacity=(.15+Math.random()*.5).toFixed(2);
+    p.appendChild(s);
+  }
+})();
+
+/* ============ clock ============ */
+function tick(){
+  const d=new Date();
+  const t=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  const day=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('clock').textContent=day+' · '+t;
+}
+tick(); setInterval(tick,15000);
+
+/* ============ boot ============ */
+const BOOTLINES=['تحميل النواة…','تجهيز المشاريع…','توصيل القنوات…','جاهز.'];
+(function(){
+  const el=document.getElementById('blog');
+  BOOTLINES.forEach(function(l,i){ setTimeout(function(){ el.innerHTML='<span>'+l+'</span>'; }, 420+i*420); });
+  setTimeout(function(){ sfx('boot'); }, 180);
+  setTimeout(function(){
+    document.getElementById('boot').classList.add('done');
+    document.body.classList.add('ready');
+  }, 2200);
+})();
+
+/* ============ hero enter/leave ============ */
+const hero=document.getElementById('hero');
+let inDesk=false;
+function enterDesk(){
+  if(inDesk) return;
+  inDesk=true; sfx('open');
+  hero.classList.add('out');
+  foldersEl.classList.remove('hide');
+  document.getElementById('dash').classList.add('on');
+  document.getElementById('statusbar').classList.add('on');
+  document.getElementById('strip').style.opacity='.42';
+  toast('دوس على أي أيقونة تفتح نافذة — أو اسحبها من شريط العنوان');
+}
+function showHero(){
+  inDesk=false;
+  hero.classList.remove('out');
+  foldersEl.classList.add('hide');
+  document.getElementById('dash').classList.remove('on');
+  document.getElementById('statusbar').classList.remove('on');
+  document.getElementById('strip').style.opacity='0';
+  Object.keys(openWins).forEach(closeWin);
+}
+document.getElementById('enter').addEventListener('click',enterDesk);
+document.querySelectorAll('[data-open]').forEach(function(b){
+  b.addEventListener('click',function(){ openApp(b.dataset.open); });
+});
+document.getElementById('avatar').addEventListener('click',function(){ showHero(); });
+foldersEl.classList.add('hide');
+
+/* ============ toast ============ */
+let toastT=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on')},3200);
+}
+
+/* ============ window manager ============ */
+const layer=document.getElementById('winlayer');
+const openWins={};
+let z=100, cascade=0;
+function openApp(id,cat){
+  if(!inDesk) enterDesk();
+  const a=APPS[id];
+  if(openWins[id]){ focusWin(openWins[id]); if(cat) setFilter(cat); sfx('open'); return; }
+  const mobile=window.innerWidth<760;
+  const w=mobile?0:Math.min(a.w,layer.clientWidth-40);
+  const h=mobile?0:Math.min(a.h,layer.clientHeight-60);
+  const el=document.createElement('div');
+  el.className='win'; el.dataset.app=id;
+  el.innerHTML='<div class="wtitle"><div class="dots"><button class="wclose" aria-label="إغلاق"><i class="r"></i></button><i class="y"></i><i class="g"></i></div><b>'+a.title+'</b><span class="sub">'+a.sub+'</span></div><div class="wbody sc">'+a.body()+'</div>';
+  if(!mobile){
+    const top=Math.max(134,Math.min(layer.clientHeight-h-24, 140+(cascade%5)*22));
+    const left=Math.max(12,Math.min(layer.clientWidth-w-24, 60+(cascade%5)*34));
+    el.style.left=left+'px'; el.style.top=top+'px'; el.style.width=w+'px'; el.style.height=Math.min(h,layer.clientHeight-top-34)+'px';
+    cascade++;
+  }
+  layer.appendChild(el);
+  openWins[id]=el;
+  document.querySelectorAll('.dockitem').forEach(function(d){ if(d.dataset.app===id) d.classList.add('on'); });
+  focusWin(el); sfx('open');
+  el.querySelector('.wclose').addEventListener('click',function(e){ e.stopPropagation(); closeWin(id); });
+  el.addEventListener('pointerdown',function(){ focusWin(el); });
+  makeDraggable(el);
+  const title=el.querySelector('.wtitle');
+  title.addEventListener('dblclick',function(){ el.style.height=Math.min(a.h,layer.clientHeight-70)+'px'; });
+  if(id==='projects'){ initProjects(el,cat); }
+  if(id==='slides'){ initSlides(el); }
+  if(mobile){ document.getElementById('folders').classList.add('hide'); }
+}
+function focusWin(el){ el.style.zIndex=++z; Object.keys(openWins).forEach(function(k){ if(openWins[k]!==el) openWins[k].classList.remove('top'); }); el.classList.add('top'); }
+function closeWin(id){
+  const el=openWins[id]; if(!el) return;
+  el.classList.add('closing');
+  sfx('close');
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },200);
+  delete openWins[id];
+  document.querySelectorAll('.dockitem').forEach(function(d){ if(d.dataset.app===id) d.classList.remove('on'); });
+  if(!Object.keys(openWins).length && window.innerWidth<760) document.getElementById('folders').classList.remove('hide');
+}
+function makeDraggable(el){
+  const t=el.querySelector('.wtitle');
+  let sx=0,sy=0,ox=0,oy=0,drag=false;
+  t.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.wclose')) return;
+    drag=true; sx=e.clientX; sy=e.clientY;
+    const r=el.getBoundingClientRect(); ox=r.left; oy=r.top;
+    t.setPointerCapture(e.pointerId);
+  });
+  t.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    const nx=Math.max(-el.offsetWidth+120, Math.min(layer.clientWidth-120, ox+(e.clientX-sx)));
+    const ny=Math.max(44, Math.min(layer.clientHeight-60, oy+(e.clientY-sy)));
+    el.style.left=nx+'px'; el.style.top=ny+'px';
+  });
+  t.addEventListener('pointerup',function(){ drag=false; });
+  t.addEventListener('pointercancel',function(){ drag=false; });
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const ids=Object.keys(openWins);
+    if(ids.length){
+      let top=ids[0];
+      ids.forEach(function(k){ if(+openWins[k].style.zIndex>+openWins[top].style.zIndex) top=k; });
+      closeWin(top);
+    } else if(inDesk){ showHero(); }
+  }
+});
+
+/* ============ app: projects ============ */
+function projectsHTML(){
+  const counts={all:PROJ.length};
+  CATS.forEach(function(c){ if(c.k!=='all') counts[c.k]=PROJ.filter(p=>p.c===c.k).length; });
+  const chips=CATS.map(function(c,i){
+    return '<button class="chip'+(i===0?' on':'')+'" data-cat="'+c.k+'">'+c.n+' <b>'+N_AR(counts[c.k])+'</b></button>';
+  }).join('');
+  return '<div class="phead"><h2>'+N_AR(PROJ.length)+' مشروع <span>· كلهم منشورين</span></h2>'+
+    '<p>كل مشروع بنيته ونشرته على GitHub Pages — بلا مكتبات خارجية. دوس على أي كارت تفتح المشروع نفسه.</p></div>'+
+    '<div class="chips">'+chips+'</div><div class="pgrid" id="pgrid"></div>';
+}
+function cardHTML(p){
+  const ini=(p.n||'?').replace(/^Mimo\s*/i,'').trim().charAt(0)||'M';
+  return '<article class="pcard"><span class="cat">'+CATNAME[p.c]+'</span>'+
+    '<div class="tile" style="background:'+(CATCOL[p.c]||CATCOL.games)+'">'+ini+'</div>'+
+    '<h3>'+p.n+'</h3><p>'+p.d+'</p>'+
+    '<a href="'+p.u+'" target="_blank" rel="noopener">افتح المشروع ←</a></article>';
+}
+function renderGrid(el,cat){
+  const grid=el.querySelector('#pgrid');
+  const list=(cat==='all')?PROJ:PROJ.filter(p=>p.c===cat);
+  grid.innerHTML=list.map(cardHTML).join('');
+}
+function initProjects(el,cat){
+  el.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      ch.classList.add('on'); sfx('tap');
+      renderGrid(el,ch.dataset.cat);
+      el.querySelector('.wbody').scrollTop=0;
+    });
+  });
+  renderGrid(el,cat||'all');
+  if(cat){
+    el.querySelectorAll('.chip').forEach(function(ch){ ch.classList.toggle('on', ch.dataset.cat===cat); });
+  }
+}
+function setFilter(cat){
+  const el=openWins.projects; if(!el) return;
+  el.querySelectorAll('.chip').forEach(function(ch){ ch.classList.toggle('on', ch.dataset.cat===cat); });
+  renderGrid(el,cat);
+}
+
+/* ============ app: slides ============ */
+const SLIDES=[
+  {kick:'MIMO · 2026', big:'من الصفر', p:'الفكرة، التصميم، الكود، والنشر — كل حاجة بإيدي، من أول سطر لآخر ضغطة نشر.'},
+  {kick:'بدون مكتبات', h:'HTML · CSS · JavaScript', p:'أبني تطبيقات ويب شغالة بـ JavaScript من غير أي مكتبة خارجية.'},
+  {kick:'المعرض', big:'124', p:'مشروع ويب منشور على GitHub Pages، مقسومين على خمس تصنيفات: ألعاب، أدوات، تطبيقات، إبداعي، وتجارب.'},
+  {kick:'هدف 2026', h:'كان الهدف 100 مشروع… واتحقق في 6 ديسمبر', p:'والمعرض ماشي — كل مشروع ليه صفحته ووصفه ومكانه في الفلاتر.'},
+  {kick:'المحتوى', h:'Random history tricks', p:'قناة يوتيوب بتنشر شورتس عن تاريخ الحاجات العشوائية — من ترتيب حروف الكيبورد لحد البابل راب — وبتتنشر كمان على تيك توك.'},
+  {kick:'الاسم', h:'كل شغلي بينزل تحت اسم Mimo', p:'من أول مشروع بنيته لحد آخر واحد.'}
+];
+function slidesHTML(){
+  const sl=SLIDES.map(function(s,i){
+    return '<div class="slide'+(i===0?' on':'')+'" data-i="'+i+'">'+
+      '<span class="ghost">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<div class="kick">'+s.kick+'</div>'+
+      (s.big?'<div class="big">'+s.big+'</div>':'')+
+      (s.h?'<h3>'+s.h+'</h3>':'')+
+      (s.p?'<p>'+s.p+'</p>':'')+
+    '</div>';
+  }).join('');
+  const dots=SLIDES.map((s,i)=>'<i class="'+(i===0?'on':'')+'" data-i="'+i+'"></i>').join('');
+  return '<div class="slides">'+sl+
+    '<div class="sbar" style="width:0"></div>'+
+    '<div class="sfoot"><div class="dots2">'+dots+'</div>'+
+    '<div class="nav"><button data-nav="prev">السابق</button><button data-nav="next">التالي</button></div></div></div>';
+}
+function initSlides(el){
+  const slides=[].slice.call(el.querySelectorAll('.slide'));
+  const dots=[].slice.call(el.querySelectorAll('.dots2 i'));
+  const bar=el.querySelector('.sbar');
+  let i=0, t0=Date.now(), dur=6000, timer=null;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    t0=Date.now(); bar.style.width='0%';
+  }
+  function loop(){
+    const p=Math.min(1,(Date.now()-t0)/dur);
+    bar.style.width=(p*100)+'%';
+    if(p>=1) show(i+1);
+    timer=requestAnimationFrame(loop);
+  }
+  el.querySelectorAll('[data-nav]').forEach(function(b){
+    b.addEventListener('click',function(){ sfx('tap'); show(i+(b.dataset.nav==='next'?1:-1)); });
+  });
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){ sfx('tap'); show(k); }); });
+  el.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft') show(i+1);
+    if(e.key==='ArrowRight') show(i-1);
+  });
+  loop();
+  el._stopSlides=function(){ cancelAnimationFrame(timer); };
+}
+
+/* ============ app: timeline ============ */
+const TL=[
+  {y:'6 ديسمبر 2026', t:'الهدف اتحقق', d:'كان هدف 2026 إن 100 مشروع منشور قبل آخر السنة — واتحقق في 6 ديسمبر.'},
+  {y:'ديسمبر 2026', t:'تيك توك', d:'نفس حلقات القناة بتتنشر على تيك توك بإيقاع مختلف لكل منصة.'},
+  {y:'نوفمبر 2026', t:'قناة Random history tricks', d:'سلسلة شورتس عن تاريخ الحاجات العشوائية، بأسلوب ستيكمان سريع ومعلومة واحدة واضحة في كل فيديو.'},
+  {y:'2026', t:'Mimo WordBeat', d:'بتحوّل أي كلمة بتكتبها لمقطوعة موسيقية.'},
+  {y:'2026', t:'Mimo World', d:'معرض ثلاثي الأبعاد بيتحرك فيه الزائر بالكيبورد (WASD) ويفتح المشاريع من أبواب جوه العالم.'},
+  {y:'2026', t:'Mimo OS', d:'نظام تشغيل جوه المتصفح: شاشة إقلاع ودخول، مدير ملفات، وأكتر من 10 تطبيقات جوّه النظام.'},
+  {y:'2026', t:'124 مشروع ويب', d:'38 لعبة، 31 مشروع إبداعي، 25 أداة، 24 تطبيق، و6 تجارب — كلهم في معرض واحد تحت اسم Mimo.'},
+  {y:'2026', t:'أول أربع مشاريع', d:'متجر سنيكرز، موقع مطعم، مولد كلمات مرور، ومدير مهام — أول أربع مشاريع بنيتهم ونشرتهم بنفسي.'}
+];
+function timelineHTML(){
+  return '<div class="tl">'+TL.map(function(x){
+    return '<div class="item"><div class="yr">'+x.y+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p></div>';
+  }).join('')+'</div>';
+}
+
+/* ============ app: cv ============ */
+function cvHTML(){
+  return '<div class="cv">'+
+    '<div class="cvtop"><div class="cvav">أ</div><div><h2>أحمد قنانة</h2><div class="cvt">مبرمج واجهات ويب · Mimo</div></div></div>'+
+    '<p>أنا <b>أحمد قنانة</b>، مبرمج ويب مصري ببني الحاجة كاملة من الصفر: الفكرة، التصميم، الكود، والنشر. بدأت بالـ HTML والـ CSS، وبعدها بقيت أبني تطبيقات ويب شغالة بـ JavaScript <b>من غير أي مكتبة خارجية</b>.</p>'+
+    '<p>كل شغلي بينزل تحت اسم <b>Mimo</b>.</p>'+
+    '<div class="stats">'+
+      '<div class="stat"><b>124</b><span>مشروع ويب</span></div>'+
+      '<div class="stat"><b>5</b><span>تصنيفات</span></div>'+
+      '<div class="stat"><b>+30</b><span>فيديو منشور</span></div>'+
+    '</div>'+
+    '<div class="tags"><b>HTML5</b><b>CSS3</b><b>JavaScript</b><b>بدون مكتبات</b><b>Canvas 2D</b><b>أنيميشن CSS</b><b>RTL</b><b>GitHub Pages</b></div>'+
+    '<p style="font-size:.78rem">هدف 2026 كان 100 مشروع منشور قبل آخر السنة، واتحقق في 6 ديسمبر.</p>'+
+    '<div class="row">'+
+      '<a class="btn" href="https://ahmedemad0311.github.io/Mimo-Intro/" target="_blank" rel="noopener">السيرة الكاملة ←</a>'+
+      '<a class="btn ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">المعرض</a>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ============ app: channels ============ */
+function chanHTML(){
+  return '<div class="chan">'+
+    '<a class="ccard" href="https://www.youtube.com/@MimoRandomHistory" target="_blank" rel="noopener">'+
+      '<span class="ci" style="background:linear-gradient(160deg,#ff5560,#b3121f)"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2z"/></svg></span>'+
+      '<span><b>YouTube · Random history tricks</b><span>شورتس عن تاريخ الحاجات العشوائية — معلومة واحدة واضحة في كل فيديو.</span></span>'+
+      '<span class="go">↗</span></a>'+
+    '<a class="ccard" href="https://www.tiktok.com/@mimorandomhistory" target="_blank" rel="noopener">'+
+      '<span class="ci" style="background:linear-gradient(160deg,#31313f,#0b0b10)"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M16.5 3c.3 2.2 1.6 3.7 3.8 3.9v2.6c-1.4.1-2.7-.3-3.9-1.1v5.9a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.7a2.9 2.9 0 1 0 2 2.8V3z"/></svg></span>'+
+      '<span><b>TikTok · @mimorandomhistory</b><span>نفس الحلقات على تيك توك، بإيقاع نشر مختلف لكل منصة.</span></span>'+
+      '<span class="go">↗</span></a>'+
+    '<p style="font-size:.74rem;color:#8b909b;margin:2px 2px 0;line-height:1.8">جدول النشر: 3 فيديوهات في اليوم — 17:00 / 19:00 / 21:00.</p>'+
+  '</div>';
+}
+
+/* ============ app: contact ============ */
+function contactHTML(){
+  const rows=[
+    ['إيميل','ahmedemadknana@gmail.com','mailto:ahmedemadknana@gmail.com','<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>'],
+    ['واتساب','+20 10 2273 4368','https://wa.me/201022734368','<path d="M21 12a9 9 0 0 1-13.3 8L3 21l1.1-4.4A9 9 0 1 1 21 12z"/>'],
+    ['GitHub','github.com/ahmedemad0311','https://github.com/ahmedemad0311','<path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7A5.2 5.2 0 0 0 18.7 4a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.6 0C5.7.1 4.6.4 4.6.4A4.9 4.9 0 0 0 4.5 4 5.2 5.2 0 0 0 3 7.8c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"/>'],
+    ['المعرض','ahmedemad0311.github.io','https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/>']
+  ];
+  return '<div class="contact">'+rows.map(function(r){
+    return '<a class="crow" href="'+r[2]+'" target="_blank" rel="noopener">'+
+      '<span class="cico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#ff8a92" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+r[3]+'</svg></span>'+
+      '<span><b>'+r[0]+'</b><span>'+r[1]+'</span></span></a>';
+  }).join('')+'</div>';
+}
+
+/* ============ deep links ============ */
+function route(){
+  const h=(location.hash||'').replace('#','');
+  const map={projects:'projects',cv:'cv',channel:'channel',contact:'contact',slides:'slides',show:'slides',timeline:'timeline',about:'cv'};
+  if(h==='desk'){ enterDesk(); return; }
+  if(map[h]){ enterDesk(); openApp(map[h]); }
+}
+window.addEventListener('hashchange',route);
+setTimeout(route,2400);
+</script>
+</body>
+</html>
