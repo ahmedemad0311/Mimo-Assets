@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Roman | الأرقام الرومانية</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#fbbf24;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#241a05,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}input{font-size:1.4rem;text-align:center;font-weight:900;letter-spacing:2px}label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:6px}.note{color:var(--mut);font-size:.8rem;min-height:22px;margin-bottom:12px}.tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;font-size:.8rem;margin-bottom:12px;direction:ltr}.tbl div{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}.tbl b{color:var(--ac)}.ex{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:40px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Roman</div></div></div>
+<div class="wrap fade">
+<h1>الأرقام الرومانية 🏛️</h1>
+<p class="sub">حوّل أي رقم من 1 لـ3999 لأرقام رومانية والعكس، وشوف الخطوات والشرح. مفيد في التواريخ وأسماء الملوك.</p>
+<div class="two"><div><label>رقم عادي</label><input id="num" value="2026" inputmode="numeric"></div><div><label>رقم روماني</label><input id="rom" value="MMXXVI"></div></div><div class="note" id="note"></div><div class="tbl" id="tbl"></div><div class="ex" id="ex"></div>
+</div>
+<script>
+
+const V=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const num=document.getElementById('num'),rom=document.getElementById('rom'),note=document.getElementById('note');
+function toRom(n){if(!(n>=1&&n<=3999))return null;let s='',k=n;for(const[v,r]of V){while(k>=v){s+=r;k-=v}}return s}
+function toNum(s){s=s.toUpperCase().replace(/[^IVXLCDM]/g,'');if(!s)return null;let i=0,n=0;while(i<s.length){let done=false;
+ for(const[v,r]of V){if(s.startsWith(r,i)){n+=v;i+=r.length;done=true;break}}if(!done)return null}
+ return toRom(n)===s?n:null}
+let lock=false;
+num.addEventListener('input',()=>{if(lock)return;lock=true;const n=parseInt(num.value,10);const r=toRom(n);rom.value=r||'';note.textContent=r?'':'اكتب رقم بين 1 و3999';lock=false});
+rom.addEventListener('input',()=>{if(lock)return;lock=true;const n=toNum(rom.value);num.value=n||'';note.textContent=n?'':'مش رقم روماني صحيح';lock=false});
+const tb=document.getElementById('tbl');
+V.forEach(([v,r])=>{const d=document.createElement('div');d.innerHTML='<b>'+r+'</b> = '+v;tb.appendChild(d)});
+const ex=document.getElementById('ex');
+[['سنة','2026'],['سنة','1999'],['سنة','1984'],['سنة','2024'],['رقم','49'],['رقم','444']].forEach(([t,n])=>{const b=document.createElement('button');b.className='btn g';b.textContent=t+' '+n;b.onclick=()=>{num.value=n;num.dispatchEvent(new Event('input'));try{MimoSFX.play('tap')}catch(e){}};ex.appendChild(b)});
+note.textContent='';window.MimoRoman={toRom,toNum};
+
+</script>
+</body>
+</html>
