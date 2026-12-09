@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Dots | لعبة النقط</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#38bdf8;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#081a2a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+#c{width:100%;aspect-ratio:1;max-height:68vh;background:#05080c;border-radius:20px;border:1px solid var(--line);touch-action:manipulation;display:block;margin:0 auto}.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 8px}.sc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}.sc div{text-align:center;min-width:110px}.sc b{display:block;font-size:1.4rem}.me b{color:#38bdf8}.ai b{color:#f472b6}#ms{text-align:center;font-weight:700;min-height:28px;margin-bottom:40px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Dots</div></div></div>
+<div class="wrap fade">
+<h1>لعبة النقط ⬛</h1>
+<p class="sub">وصّل النقط بخطوط. اللي يقفل المربع بياخده ويلعب تاني. العب ضد الكمبيوتر وخد أكبر عدد مربعات.</p>
+<div class="sc card"><div class="me">انت<b id="sm">0</b></div><div class="ai">الكمبيوتر<b id="sa">0</b></div></div><canvas id="c"></canvas><div class="bar"><button class="btn" id="nw">لعبة جديدة</button><button class="btn g" id="sz">5×5 نقط</button></div><div id="ms">دوس على أي خط فاضي بين نقطتين</div>
+</div>
+<script>
+
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let N=5,S=600,PAD=0,cell=0,h=[],v=[],box=[],turn=0,score=[0,0],over=false,busy=false;
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function reset(n){if(n)N=n;h=[];v=[];box=[];for(let r=0;r<N;r++){h.push(new Array(Math.max(0,N-1)).fill(0));v.push(new Array(N).fill(0))}for(let r=0;r<N-1;r++)box.push(new Array(N-1).fill(0));turn=0;score=[0,0];over=false;busy=false;document.getElementById('sm').textContent=0;document.getElementById('sa').textContent=0;document.getElementById('ms').textContent='دورك';draw()}
+function sz(){const r=cv.getBoundingClientRect();S=Math.round(r.width*Math.min(devicePixelRatio||1,2));cv.width=S;cv.height=S;PAD=S*0.1;cell=(S-2*PAD)/(N-1);draw()}
+const px=c=>PAD+c*cell;
+function draw(){g.setTransform(1,0,0,1,0,0);g.fillStyle='#05080c';g.fillRect(0,0,S,S);
+ for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++){if(box[r][c]){g.fillStyle=box[r][c]===1?'rgba(56,189,248,.22)':'rgba(244,114,182,.22)';g.fillRect(px(c)+3,px(r)+3,cell-6,cell-6)}}
+ g.strokeStyle='#5b6472';g.lineWidth=Math.max(2,S/240);g.lineCap='round';
+ for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)if(h[r][c]){g.strokeStyle=h[r][c]===1?'#38bdf8':'#f472b6';g.beginPath();g.moveTo(px(c),px(r));g.lineTo(px(c+1),px(r));g.stroke()}
+ for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)if(v[r][c]){g.strokeStyle=v[r][c]===1?'#38bdf8':'#f472b6';g.beginPath();g.moveTo(px(c),px(r));g.lineTo(px(c),px(r+1));g.stroke()}
+ g.fillStyle='#e2e8f0';for(let r=0;r<N;r++)for(let c=0;c<N;c++){g.beginPath();g.arc(px(c),px(r),Math.max(2.5,S/110),0,7);g.fill()}}
+function near(e){const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*S,y=(e.clientY-r.top)/r.height*S;let best=null,bd=cell*0.42;
+ for(let rr=0;rr<N;rr++)for(let cc=0;cc<N-1;cc++){if(h[rr][cc])continue;const d=Math.abs(y-px(rr))+Math.abs(x-(px(cc)+cell/2));if(d<bd){bd=d;best=['h',rr,cc]}}
+ for(let rr=0;rr<N-1;rr++)for(let cc=0;cc<N;cc++){if(v[rr][cc])continue;const d=Math.abs(x-px(cc))+Math.abs(y-(px(rr)+cell/2));if(d<bd){bd=d;best=['v',rr,cc]}}
+ return best}
+function setLine(t,r,c,p){if(t==='h')h[r][c]=p;else v[r][c]=p;const got=[];for(let rr=0;rr<N-1;rr++)for(let cc=0;cc<N-1;cc++){if(box[rr][cc])continue;if(h[rr][cc]&&h[rr+1][cc]&&v[rr][cc]&&v[rr][cc+1]){box[rr][cc]=p;got.push([rr,cc])}}return got}
+function count(r,c){return (h[r][c]?1:0)+(h[r+1][c]?1:0)+(v[r][c]?1:0)+(v[r][c+1]?1:0)}
+function left(){let n=0;for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++)if(!box[r][c])n++;return n}
+function finish(){over=true;const m=document.getElementById('ms');m.textContent=score[0]>score[1]?'كسبت! 🎉 '+score[0]+' ضد '+score[1]:score[0]<score[1]?'الكمبيوتر كسب 😅 '+score[1]+' ضد '+score[0]:'تعادل '+score[0]+' لكل واحد';sfx(score[0]>score[1]?'coin':'whoosh')}
+function aiMove(){const cand=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)if(!h[r][c])cand.push(['h',r,c]);
+ for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)if(!v[r][c])cand.push(['v',r,c]);
+ if(!cand.length)return;
+ const gain=[],safe=[];
+ for(const m of cand){const t=m[0],r=m[1],c=m[2];if(t==='h')h[r][c]=2;else v[r][c]=2;
+  let g2=0,danger=0;
+  for(let rr=0;rr<N-1;rr++)for(let cc=0;cc<N-1;cc++){if(box[rr][cc])continue;const k=count(rr,cc);if(k===4)g2++;else if(k===3)danger++}
+  if(t==='h')h[r][c]=0;else v[r][c]=0;
+  if(g2)gain.push([m,g2]);else if(!danger)safe.push(m)}
+ let pick;
+ if(gain.length){gain.sort((a,b)=>b[1]-a[1]);pick=gain[0][0]}
+ else if(safe.length)pick=safe[Math.random()*safe.length|0];
+ else pick=cand[Math.random()*cand.length|0];
+ const got=setLine(pick[0],pick[1],pick[2],2);
+ if(got.length){score[1]+=got.length;document.getElementById('sa').textContent=score[1];sfx('tap');draw();
+  if(!left()){finish();return}
+  setTimeout(aiMove,450)}else{turn=0;document.getElementById('ms').textContent='دورك';sfx('tick');draw();if(!left())finish()}}
+cv.addEventListener('pointerdown',e=>{if(over||busy||turn!==0)return;const m=near(e);if(!m)return;busy=true;
+ const got=setLine(m[0],m[1],m[2],1);
+ if(got.length){score[0]+=got.length;document.getElementById('sm').textContent=score[0];sfx('coin')}
+ else{turn=1;sfx('tap')}
+ draw();busy=false;
+ if(!left()){finish();return}
+ if(!got.length){document.getElementById('ms').textContent='دور الكمبيوتر...';setTimeout(aiMove,500)}});
+document.getElementById('nw').onclick=()=>reset(0);
+document.getElementById('sz').onclick=function(){const n=N===5?7:5;this.textContent=n+'×'+n+' نقط';reset(n);sz()};
+addEventListener('resize',sz);reset(5);sz();
+window.MimoDots={reset,state:()=>({score,box})};
+
+</script>
+</body>
+</html>
