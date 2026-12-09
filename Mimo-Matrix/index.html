@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Matrix | مطر الحروف</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#22c55e;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#04140a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+#c{width:100%;height:min(62vh,520px);background:#02060a;border-radius:20px;border:1px solid var(--line);display:block;touch-action:manipulation}.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}label{font-size:.75rem;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:4px}input[type=range]{padding:0;height:8px;accent-color:var(--ac)}input[type=text]{margin-bottom:4px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Matrix</div></div></div>
+<div class="wrap fade">
+<h1>مطر الحروف 🟩</h1>
+<p class="sub">حروف بتنزل على الشاشة زي فيلم Matrix — اكتب الكلام اللي عايزه بدل الحروف العشوائية، وغيّر السرعة والكثافة.</p>
+<canvas id="c"></canvas><div class="card ctl"><div><label>الكلام</label><input type="text" id="txt" value="MIMO أحمد 01" placeholder="اتركه فاضي لحروف عشوائية"></div><div><label>السرعة <b id="sv">1.0</b></label><input type="range" id="sp" min="0.3" max="3" step="0.1" value="1"></div><div><label>الكثافة <b id="dv">1.0</b></label><input type="range" id="de" min="0.3" max="2" step="0.1" value="1"></div></div><div class="row"><button class="btn" id="go">ابدأ من جديد</button><button class="btn g" id="pause">وقف مؤقت</button></div>
+</div>
+<script>
+
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let cols=[],W=0,H=0,fs=16,raf=0,paused=false,D=Math.min(devicePixelRatio||1,2);
+const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789MIMO';
+function pool(){const t=document.getElementById('txt').value.trim();return t?[...t]:[...CH]}
+function rs(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);
+ fs=Math.max(12,Math.round(W/26));const n=Math.floor(W/fs);cols=[];for(let i=0;i<n;i++)cols.push({y:Math.random()*H/fs,sp:0.4+Math.random()*0.8});
+ g.fillStyle='#02060a';g.fillRect(0,0,W,H)}
+function frame(){if(paused)return;
+ g.fillStyle='rgba(2,6,10,.13)';g.fillRect(0,0,W,H);
+ const speed=+document.getElementById('sp').value,dens=+document.getElementById('de').value,P=pool();
+ g.font='700 '+fs+'px ui-monospace,Consolas,monospace';g.textAlign='center';
+ cols.forEach((c,i)=>{
+  if(c.sp>dens*0.75||Math.random()<0.02*dens){
+   const ch=P[Math.random()*P.length|0];
+   const x=i*fs+fs/2,y=c.y*fs;
+   g.fillStyle='#d9ffe4';g.fillText(ch,x,y);
+   g.fillStyle='rgba(34,197,94,.85)';g.fillText(ch,x,y-fs*1.2);
+   c.y+=c.sp*speed;
+   if(c.y*fs>H){c.y=0;c.sp=0.4+Math.random()*0.8}}});
+ raf=requestAnimationFrame(frame)}
+function go(){cancelAnimationFrame(raf);rs();paused=false;document.getElementById('pause').textContent='وقف مؤقت';frame()}
+document.getElementById('go').onclick=go;
+document.getElementById('pause').onclick=function(){paused=!paused;this.textContent=paused?'كمّل':'وقف مؤقت';if(!paused)frame()};
+document.getElementById('sp').oninput=()=>document.getElementById('sv').textContent=(+document.getElementById('sp').value).toFixed(1);
+document.getElementById('de').oninput=()=>document.getElementById('dv').textContent=(+document.getElementById('de').value).toFixed(1);
+addEventListener('resize',()=>{cancelAnimationFrame(raf);rs();if(!paused)frame()});
+cv.addEventListener('pointerdown',()=>{paused=!paused;document.getElementById('pause').textContent=paused?'كمّل':'وقف مؤقت';if(!paused)frame()});
+go();window.MimoMatrix={go};
+
+</script>
+</body>
+</html>
