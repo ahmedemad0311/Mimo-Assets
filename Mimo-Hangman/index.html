@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Hangman | المشنقة</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#fb923c;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a1405,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}@media(max-width:560px){.top{grid-template-columns:1fr}}canvas{background:#05080c;border-radius:16px;border:1px solid var(--line);width:100%;max-height:220px}#w{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0;direction:ltr;font-size:1.6rem;font-weight:900;letter-spacing:4px}#w span{min-width:22px;border-bottom:3px solid #3a3a48;text-align:center}#w span.f{border-color:var(--ac)}.kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:5px;direction:ltr;margin-bottom:12px}.kb button{aspect-ratio:1;border:0;border-radius:8px;background:#2a2a36;color:#fff;font-weight:700;cursor:pointer;font-size:.85rem;padding:0}.kb button:disabled{background:#14141b;color:#555}.kb button.bad{background:#7f1d1d;color:#fca5a5}.kb button.ok{background:#166534;color:#86efac}#ms{text-align:center;font-weight:700;min-height:28px;margin-bottom:10px}.bar{display:flex;gap:8px;justify-content:center;margin-bottom:40px}.hint{text-align:center;color:var(--mut);font-size:.85rem;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Hangman</div></div></div>
+<div class="wrap fade">
+<h1>المشنقة 🪢</h1>
+<p class="sub">خمّن الكلمة الإنجليزي قبل ما الرسمة تكتمل. عندك 6 محاولات غلط، والكلمة معاها تلميح بالعربي.</p>
+<div class="top"><canvas id="c"></canvas><div><div class="hint" id="hint"></div><div id="w"></div><div id="ms"></div></div></div><div class="kb" id="kb"></div><div class="bar"><button class="btn" id="nw">كلمة جديدة</button></div>
+</div>
+<script>
+
+const W=[['apple','فاكهة حمرا'],['bridge','حاجة بتعدي عليها فوق النهر'],['castle','مبنى كبير فيه ملوك'],['dragon','وحش بيطير وبيطلع نار'],['engine','قلب العربية'],['forest','مكان فيه شجر كتير'],['garden','فيه زرع وورد'],['hunter','اللي بيصطاد'],['island','أرض محاطة بماية'],['jungle','غابة كتيفة'],['knight','محارب بلبس حديد'],['ladder','بتطلع بيها لفوق'],['market','مكان بيع وشرا'],['needle','بتخيط بيها'],['ocean','بحر كبير جدا'],['pencil','بتكتب بيها'],['rabbit','حيوان بيقفز وودانه طويلة'],['silver','معدن لامع زي الفضة'],['temple','مكان عبادة قديم'],['window','فتحة في الحيطة للضوء'],['yellow','لون الليمون'],['zebra','حيوان مخطط'],['planet','كوكب'],['rocket','بيروح الفضاء'],['summer','فصل الحر'],['winter','فصل البرد'],['guitar','آلة موسيقية بستة أوتار'],['camera','بتصور بيها'],['doctor','بيداوي الناس'],['school','مكان التعليم']];
+let word='',hint='',guessed={},wrong=0,over=false;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function pick(){const w=W[Math.random()*W.length|0];word=w[0].toUpperCase();hint=w[1];guessed={};wrong=0;over=false;
+ document.getElementById('hint').textContent='تلميح: '+hint;document.getElementById('ms').textContent='';render();keys();draw();}
+function render(){const w=document.getElementById('w');w.innerHTML='';[...word].forEach(c=>{const s=document.createElement('span');const ok=guessed[c];s.textContent=ok?c:'';if(ok)s.className='f';w.appendChild(s)})}
+function keys(){const k=document.getElementById('kb');k.innerHTML='';for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){const b=document.createElement('button');b.textContent=c;b.dataset.k=c;
+ if(guessed[c]){b.disabled=true;b.className=word.includes(c)?'ok':'bad'}
+ b.onclick=()=>guess(c);k.appendChild(b)}}
+function guess(c){if(over||guessed[c])return;guessed[c]=1;
+ if(word.includes(c)){sfx('tap')}else{wrong++;sfx('error')}
+ render();keys();draw();
+ const done=[...word].every(ch=>guessed[ch]);
+ if(done){over=true;document.getElementById('ms').textContent='كسبت! 🎉 الكلمة: '+word;sfx('coin')}
+ else if(wrong>=6){over=true;document.getElementById('ms').textContent='خسرت 😅 الكلمة كانت: '+word;sfx('whoosh')}}
+function draw(){const r=cv.getBoundingClientRect();const S=Math.round(r.width*Math.min(devicePixelRatio||1,2));cv.width=S;cv.height=Math.round(S*0.72);
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#05080c';g.fillRect(0,0,cv.width,cv.height);
+ const H=cv.height,k=Math.min(S,H);g.strokeStyle='#fb923c';g.lineWidth=Math.max(2,k/70);g.lineCap='round';
+ const bx=k*0.18,by=k*0.62,bw=k*0.34,bh=k*0.06;
+ g.beginPath();g.moveTo(bx,by);g.lineTo(bx+bw,by);g.stroke();
+ g.beginPath();g.moveTo(bx+bw*0.3,by);g.lineTo(bx+bw*0.3,by-k*0.5);g.stroke();
+ g.beginPath();g.moveTo(bx+bw*0.3,by-k*0.5);g.lineTo(bx+bw*0.85,by-k*0.5);g.stroke();
+ g.beginPath();g.moveTo(bx+bw*0.85,by-k*0.5);g.lineTo(bx+bw*0.85,by-k*0.4);g.stroke();
+ const cx=bx+bw*0.85,cy=by-k*0.32,rr=k*0.08;
+ g.strokeStyle='#e2e8f0';
+ if(wrong>0){g.beginPath();g.arc(cx,cy,rr,0,7);g.stroke()}
+ if(wrong>1){g.beginPath();g.moveTo(cx,cy+rr);g.lineTo(cx,cy+rr+k*0.14);g.stroke()}
+ if(wrong>2){g.beginPath();g.moveTo(cx,cy+rr*1.6);g.lineTo(cx-rr*1.1,cy+rr*2.6);g.stroke()}
+ if(wrong>3){g.beginPath();g.moveTo(cx,cy+rr*1.6);g.lineTo(cx+rr*1.1,cy+rr*2.6);g.stroke()}
+ if(wrong>4){g.beginPath();g.moveTo(cx,cy+rr+k*0.14);g.lineTo(cx-rr*0.9,cy+rr*2.9+k*0.06);g.stroke()}
+ if(wrong>5){g.beginPath();g.moveTo(cx,cy+rr+k*0.14);g.lineTo(cx+rr*0.9,cy+rr*2.9+k*0.06);g.stroke()}}
+addEventListener('keydown',e=>{const c=e.key.toUpperCase();if(/^[A-Z]$/.test(c))guess(c)});
+document.getElementById('nw').onclick=pick;addEventListener('resize',draw);pick();
+window.MimoHangman={guess,word:()=>word};
+
+</script>
+</body>
+</html>
