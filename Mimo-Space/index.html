@@ -145,6 +145,7 @@ button{font-family:inherit}
 }
 
 /* ---------- desktop dashboard ---------- */
+#deskflow{display:contents}
 #dash{position:fixed;left:26px;top:50%;transform:translateY(-50%) translateX(-16px);z-index:38;width:min(390px,42vw);opacity:0;pointer-events:none;
   transition:opacity .5s ease .1s,transform .6s var(--ease) .1s}
 #dash.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
@@ -176,7 +177,20 @@ button{font-family:inherit}
 .miniro i{width:8px;height:8px;border-radius:50%;flex:none}
 .miniro i.yt{background:#ff2b3d;box-shadow:0 0 8px #ff2b3d}
 .miniro i.tt{background:#4ad6f0;box-shadow:0 0 8px #4ad6f0}
-@media (max-width:900px){ #dash{display:flex;left:10px;right:10px;width:auto;top:64px;transform:translateY(0) translateX(0)} #dash.on{transform:translateY(0)} .dashcard.mini{display:none} }
+@media (max-width:900px){
+  #deskflow{display:flex;position:fixed;left:0;right:0;top:54px;bottom:calc(92px + env(safe-area-inset-bottom));flex-direction:column;gap:10px;
+    padding:6px 10px 16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:38}
+  #deskflow #dash{display:flex;position:static;left:auto;right:auto;top:auto;width:auto;max-height:none;transform:none!important;margin:0}
+  #deskflow #dash.on{transform:none!important}
+  .dashcard.mini{display:none}
+  #deskflow #folders{position:static;left:auto;right:auto;top:auto;bottom:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+    overflow:visible;padding:0;transform:none!important}
+  #deskflow #folders.hide{transform:none!important}
+  .folder{width:auto;padding:12px 8px 10px;border-radius:16px}
+  .folder .fico{width:62px;height:50px}
+  .folder .fname{font-size:.8rem}
+  .folder .fcount{font-size:.72rem}
+}
 
 /* ---------- folders ---------- */
 #folders{position:fixed;right:16px;top:104px;z-index:40;display:grid;grid-template-columns:repeat(2,106px);gap:10px;transition:opacity .4s ease,transform .5s var(--ease)}
@@ -327,11 +341,6 @@ button{font-family:inherit}
   .dockitem .ico svg{width:22px;height:22px}
   .dockitem:hover .ico{transform:translateY(-4px) scale(1.06)}
   .dockitem .lbl{display:none}
-  #folders{display:flex;top:auto;bottom:calc(78px + env(safe-area-inset-bottom));right:8px;left:8px;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
-  .folder{width:90px;padding:8px 4px 7px}
-  .folder .fico{width:58px;height:47px}
-  .folder{width:74px;flex:none}
-  .folder .fico{width:52px;height:42px}
   #strip{display:none}
   .win{left:8px!important;right:8px!important;top:52px!important;width:auto!important;height:auto!important;bottom:auto!important;max-height:calc(100vh - 150px - env(safe-area-inset-bottom))!important;border-radius:14px}
   .win::after{height:22px}
@@ -465,7 +474,8 @@ button{font-family:inherit}
     </div>
   </section>
 
-<aside id="dash">
+<div id="deskflow">
+  <aside id="dash">
     <div class="dashcard">
       <span class="live"><i></i>متاح للشغل</span>
       <h1>أحمد قنانة <span>Mimo Space</span></h1>
@@ -490,6 +500,7 @@ button{font-family:inherit}
   </aside>
 
   <div id="folders"></div>
+  </div>
   <div id="strip"><div class="row" id="stripRow"></div></div>
   <div id="statusbar">
     <span class="sb-l">Mimo Space <i>·</i> 2026</span>
