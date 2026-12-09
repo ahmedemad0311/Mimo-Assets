@@ -87,7 +87,8 @@ function resize(){
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   HORIZON = H * 0.40;
-  FOCAL = Math.max(H * 0.82, W * 0.62);
+  // clamp so the outer lanes (and the player standing in them) stay on screen on phones
+  FOCAL = Math.min(Math.max(H * 0.82, W * 0.62), W * 0.98);
 }
 window.addEventListener('resize', resize);
 
@@ -629,13 +630,6 @@ function drawWorld(){
   items.sort(function(a, b){ return b.z - a.z; });
   items.forEach(function(it){ it.d(); });
 
-  // Dove
-  if (S.state !== 'ready'){
-  var s = sc(PLAYER_Z);
-  var laneTilt = clamp((LANES[S.lane] - S.laneX) * 0.5, -0.6, 0.6);
-  drawDove(px(S.laneX, PLAYER_Z), py(0, PLAYER_Z), s, S.t, S.slide > 0, laneTilt);
-  }
-
   // speed streaks
   if (S.state === 'play'){
     g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2;
@@ -645,6 +639,13 @@ function drawWorld(){
       var xx = px(side * (3.6 + (i % 3) * 0.5), zz);
       g.beginPath(); g.moveTo(xx, py(0, zz)); g.lineTo(xx, py(1.6, zz)); g.stroke();
     }
+  }
+
+  // Dove last: nothing in the world can be drawn over her
+  if (S.state !== 'ready'){
+    var pScale = sc(PLAYER_Z);
+    var laneTilt = clamp((LANES[S.lane] - S.laneX) * 0.5, -0.6, 0.6);
+    drawDove(px(S.laneX, PLAYER_Z), py(0, PLAYER_Z), pScale, S.t, S.slide > 0, laneTilt);
   }
   g.restore();
 
