@@ -179,7 +179,8 @@ button{font-family:inherit}
 .miniro i.tt{background:#4ad6f0;box-shadow:0 0 8px #4ad6f0}
 @media (max-width:900px){
   #deskflow{display:flex;position:fixed;left:0;right:0;top:54px;bottom:calc(92px + env(safe-area-inset-bottom));flex-direction:column;gap:8px;
-    padding:6px 10px 8px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:38}
+    padding:6px 10px 8px;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:38}
+  #deskflow::-webkit-scrollbar{width:0;height:0;display:none}
   #deskflow #dash{display:flex;position:static;left:auto;right:auto;top:auto;width:auto;max-height:none;transform:none!important;margin:0}
   #deskflow #dash.on{transform:none!important}
   .dashcard.mini{display:none}
