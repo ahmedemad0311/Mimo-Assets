@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Orbit | المجموعة الشمسية</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#60a5fa;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#06101f,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+#c{width:100%;aspect-ratio:1;max-width:640px;margin:0 auto;display:block;background:radial-gradient(circle at 50% 50%,#0a1526,#04080f 70%);border-radius:22px;border:1px solid var(--line);cursor:pointer}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:14px 0 10px;font-size:.8rem;color:var(--mut)}input[type=range]{padding:0;max-width:220px}.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:40px}.info h3{margin-bottom:4px;font-size:1rem}.info .lat{color:var(--mut);font-size:.75rem;margin-bottom:10px;direction:ltr;text-align:right}.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.facts div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px}.facts span{display:block;font-size:.68rem;color:var(--mut)}.facts b{font-size:.86rem}.pick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}.pick button{background:var(--card2);border:1px solid var(--line);color:#dfe3e6;border-radius:999px;padding:6px 11px;font-family:inherit;font-size:.75rem;cursor:pointer}.pick button.on{border-color:var(--ac);color:#fff}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Orbit</div></div></div>
+<div class="wrap fade">
+<h1>المجموعة الشمسية 🪐</h1>
+<p class="sub">شوف الكواكب بتلف حوالين الشمس بسرعاتها الحقيقية نسبة لبعض، ودوس على أي كوكب تشوف بياناته.</p>
+<canvas id="c" width="600" height="600"></canvas>
+<div class="bar"><span>السرعة</span><input type="range" id="sp" min="1" max="60" value="12"><b id="spv" style="color:var(--ac)">12 يوم/ث</b><button class="btn g" id="pause">إيقاف</button></div>
+<div class="pick" id="pick"></div>
+<div class="info"><h3 id="pn">الأرض</h3><div class="lat" id="pl">Earth</div><div class="facts" id="pf"></div></div>
+</div>
+<script>
+
+const P=[
+{n:'عطارد',en:'Mercury',a:0.34,p:88,rad:5,col:'#b8b0a6',f:[['البعد عن الشمس','57.9 مليون كم'],['السنة','88 يوم أرضي'],['اليوم','59 يوم أرضي'],['القطر','4,879 كم'],['أقمار','0']]},
+{n:'الزهرة',en:'Venus',a:0.47,p:225,rad:8,col:'#e8c07a',f:[['البعد عن الشمس','108.2 مليون كم'],['السنة','225 يوم أرضي'],['اليوم','243 يوم أرضي'],['القطر','12,104 كم'],['أقمار','0']]},
+{n:'الأرض',en:'Earth',a:0.6,p:365.25,rad:8.5,col:'#4d9de0',f:[['البعد عن الشمس','149.6 مليون كم'],['السنة','365.25 يوم'],['اليوم','24 ساعة'],['القطر','12,742 كم'],['أقمار','1']]},
+{n:'المريخ',en:'Mars',a:0.72,p:687,rad:6.5,col:'#e07a5f',f:[['البعد عن الشمس','228 مليون كم'],['السنة','687 يوم أرضي'],['اليوم','24.6 ساعة'],['القطر','6,779 كم'],['أقمار','2']]},
+{n:'المشتري',en:'Jupiter',a:1.0,p:4333,rad:16,col:'#d8a06a',f:[['البعد عن الشمس','778 مليون كم'],['السنة','11.9 سنة أرضية'],['اليوم','9.9 ساعة'],['القطر','139,820 كم'],['أقمار','أكتر من 90']]},
+{n:'زُحل',en:'Saturn',a:1.26,p:10759,rad:13,col:'#e6d3a3',f:[['البعد عن الشمس','1.43 مليار كم'],['السنة','29.5 سنة أرضية'],['اليوم','10.7 ساعة'],['القطر','116,460 كم'],['أقمار','أكتر من 140']]},
+{n:'أورانوس',en:'Uranus',a:1.48,p:30687,rad:10,col:'#8fd6e0',f:[['البعد عن الشمس','2.87 مليار كم'],['السنة','84 سنة أرضية'],['اليوم','17.2 ساعة'],['القطر','50,724 كم'],['أقمار','28']]},
+{n:'نبتون',en:'Neptune',a:1.68,p:60190,rad:9.5,col:'#5b7fd4',f:[['البعد عن الشمس','4.5 مليار كم'],['السنة','165 سنة أرضية'],['اليوم','16.1 ساعة'],['القطر','49,244 كم'],['أقمار','16']]}
+];
+const cv=document.getElementById('c'),g=cv.getContext('2d'),sp=document.getElementById('sp'),spv=document.getElementById('spv');
+let t=0,run=true,sel=2,last=0,stars=[];
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function fit(){const r=cv.getBoundingClientRect();const s=Math.round(r.width*Math.min(devicePixelRatio||1,2));cv.width=s;cv.height=s;stars=[];for(let i=0;i<90;i++)stars.push([Math.random()*s,Math.random()*s,Math.random()*1.4+.3])}
+function pos(i,R){const p=P[i];const ang=t/p.p*Math.PI*2+i;const rr=p.a*R;return [Math.cos(ang)*rr,Math.sin(ang)*rr]}
+function draw(){
+  const S=cv.width,R=S*0.44,cx=S/2,cy=S/2;
+  g.clearRect(0,0,S,S);
+  g.fillStyle='#fff';stars.forEach(s=>{g.globalAlpha=.35+Math.random()*.25;g.beginPath();g.arc(s[0],s[1],s[2],0,7);g.fill()});g.globalAlpha=1;
+  g.strokeStyle='#1e2a3d';g.lineWidth=1;
+  P.forEach(p=>{g.beginPath();g.arc(cx,cy,p.a*R,0,7);g.stroke()});
+  const gr=g.createRadialGradient(cx,cy,0,cx,cy,S*0.075);
+  gr.addColorStop(0,'#fffbe0');gr.addColorStop(.45,'#ffd24a');gr.addColorStop(1,'#ff8a0030');
+  g.fillStyle=gr;g.beginPath();g.arc(cx,cy,S*0.07,0,7);g.fill();
+  P.forEach((p,i)=>{
+    const [x,y]=pos(i,R);
+    g.beginPath();g.arc(cx+x,cy+y,p.rad*1.5*(S/620),0,7);g.fillStyle=p.col;g.fill();
+    if(i===sel){g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(cx+x,cy+y,p.rad*1.5*(S/620)+5,0,7);g.stroke()}
+    if(i===5){g.strokeStyle='#e6d3a3aa';g.lineWidth=2;g.beginPath();g.ellipse(cx+x,cy+y,p.rad*1.5*(S/620)*1.8,p.rad*1.5*(S/620)*.6,0.4,0,7);g.stroke()}
+    g.fillStyle='#cbd5e1';g.font=(S/58)+'px system-ui';g.textAlign='center';g.fillText(p.n,cx+x,cy+y-p.rad*1.5*(S/620)-7);
+  });
+}
+function loop(ts){
+  const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;
+  if(run)t+=dt*(+sp.value)*2;
+  draw();requestAnimationFrame(loop);
+}
+function info(i){sel=i;const p=P[i];document.getElementById('pn').textContent=p.n;document.getElementById('pl').textContent=p.en;
+  document.getElementById('pf').innerHTML=p.f.map(f=>'<div><span>'+f[0]+'</span><b>'+f[1]+'</b></div>').join('');
+  [...document.querySelectorAll('#pick button')].forEach((b,k)=>b.classList.toggle('on',k===i));
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),S=cv.width,R=S*0.44;
+  const mx=(e.clientX-r.left)/r.width*S-S/2,my=(e.clientY-r.top)/r.height*S-S/2;
+  let best=-1,bd=1e9;
+  P.forEach((p,i)=>{const [x,y]=pos(i,R);const d=Math.hypot(mx-x,my-y);if(d<bd){bd=d;best=i}});
+  if(best>=0&&bd<40){info(best);sfx('tap')}
+});
+const pk=document.getElementById('pick');
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.n;b.onclick=()=>{info(i);sfx('tap')};pk.appendChild(b)});
+sp.addEventListener('input',()=>spv.textContent=sp.value+' يوم/ث');
+document.getElementById('pause').onclick=e=>{run=!run;e.target.textContent=run?'إيقاف':'تشغيل';sfx('tap')};
+window.addEventListener('resize',fit);
+fit();info(2);requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>
