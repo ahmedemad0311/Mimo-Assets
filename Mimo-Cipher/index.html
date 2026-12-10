@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Cipher | آلة التشفير</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#a78bfa;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#1a1030,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font-size:.92rem;width:100%;resize:vertical;outline:none;line-height:1.9}textarea:focus{border-color:var(--ac)}label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bar .btn.on{outline:2px solid #fff3}.strip{display:flex;gap:5px;flex-wrap:wrap;direction:ltr;margin:14px 0;min-height:52px}.ch{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:.8rem;text-align:center;min-width:34px;animation:pop .3s ease both}.ch b{display:block;color:var(--ac);font-size:.95rem}.ch span{color:var(--mut);font-size:.68rem}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}.note{color:var(--mut);font-size:.8rem;min-height:20px;margin-bottom:8px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:40px}input[type=range]{padding:0}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Cipher</div></div></div>
+<div class="wrap fade">
+<h1>آلة التشفير 🔐</h1>
+<p class="sub">شفّر أي كلام عربي أو إنجليزي بسيزر أو فيجينير أو أتباش، وشوف كل حرف بيروح فين خطوة بخطوة.</p>
+<div class="two"><div><label>النص الأصلي</label><textarea id="inp" rows="4">اهلا يا صاحبي، الموقع ده بيشفّر الكلام</textarea></div><div><label>الناتج</label><textarea id="out" rows="4" readonly></textarea></div></div>
+<div class="bar"><button class="btn on" data-m="caesar">سيزر</button><button class="btn g" data-m="vig">فيجينير</button><button class="btn g" data-m="atbash">أتباش</button><button class="btn g" data-m="rev">عكسي</button></div>
+<div class="row" id="kr"><span style="font-size:.8rem;color:var(--mut)">الإزاحة</span><input type="range" id="shift" min="1" max="25" value="3" style="max-width:180px"><b id="shiftv" style="color:var(--ac)">3</b><span style="font-size:.8rem;color:var(--mut)">أو كلمة مفتاح</span><input id="key" value="مفتاح" style="max-width:150px"></div>
+<div id="strip" class="strip"></div><div class="note" id="note"></div>
+</div>
+<script>
+
+const AR='ابتثجحخدذرزسشصضطظعغفقكلمنهوي',EN='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const inp=document.getElementById('inp'),out=document.getElementById('out'),strip=document.getElementById('strip'),note=document.getElementById('note'),shift=document.getElementById('shift'),shiftv=document.getElementById('shiftv'),keyEl=document.getElementById('key'),kr=document.getElementById('kr');
+let mode='caesar';
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function mapCh(ch,fn){const i=AR.indexOf(ch);if(i>=0)return fn(AR,i,true);const j=EN.indexOf(ch.toUpperCase());if(j>=0)return fn(EN,j,false);return null}
+function caes(ch,n){return mapCh(ch,(al,i)=>{const r=al[(i+n)%al.length];return al===EN?r.toLowerCase():r})}
+function atb(ch){return mapCh(ch,(al,i)=>al[al.length-1-i])}
+function vigKey(){return [...keyEl.value].filter(c=>AR.includes(c)||EN.includes(c.toUpperCase())).map(c=>{const i=AR.indexOf(c);if(i>=0)return i;return EN.indexOf(c.toUpperCase())})}
+function vig(ch,idx){const k=vigKey();if(!k.length)return ch;const n=k[idx%k.length];return caes(ch,n)}
+function run(){
+  const txt=inp.value;let res='',i=0;
+  for(const ch of txt){let r=null;
+    if(mode==='caesar')r=caes(ch,+shift.value);
+    else if(mode==='atbash')r=atb(ch);
+    else if(mode==='vig')r=vig(ch,i);
+    else r=ch;
+    res+=r===null?ch:r;
+    const isLetter=r!==null;
+    if(isLetter)i++;
+  }
+  if(mode==='rev')res=[...txt].reverse().join('');
+  out.value=res;
+  strip.innerHTML='';
+  const chars=[...txt].slice(0,60);
+  chars.forEach((ch,n)=>{
+    const r=mode==='rev'?null:(mode==='caesar'?caes(ch,+shift.value):mode==='atbash'?atb(ch):vig(ch,n));
+    const d=document.createElement('div');d.className='ch';d.style.animationDelay=(n*14)+'ms';
+    d.innerHTML='<span>'+(ch===' '?'␣':ch)+'</span><b>'+((r===null||r===' ')?(r===' '?'␣':'•'):r)+'</b>';
+    strip.appendChild(d);
+  });
+  note.textContent=mode==='caesar'?'كل حرف بيتزح برقم ثابت جوه الأبجدية':mode==='atbash'?'الأبجدية بتتقلب: أول حرف يبقى آخر حرف':mode==='vig'?'الإزاحة بتتغير مع كل حرف حسب كلمة المفتاح':'الكلام بيتقرا من الآخر للأول';
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('g',x!==b)});kr.classList.toggle('hide',mode!=='caesar'&&mode!=='vig');sfx('tap');run()});
+inp.addEventListener('input',run);shift.addEventListener('input',()=>{shiftv.textContent=shift.value;run()});keyEl.addEventListener('input',run);
+window.MimoCipher={caesar:s=>[...s].map(c=>caes(c,3)||c).join(''),atbash:s=>[...s].map(c=>atb(c)||c).join('')};
+run();
+
+</script>
+</body>
+</html>
