@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Fractions | مختبر الكسور</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#fb923c;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#2a1206,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(max-width:640px){.two{grid-template-columns:1fr}}.fr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.fr h3{font-size:.8rem;color:var(--mut);margin-bottom:10px;font-weight:600;cursor:pointer}.num{display:flex;align-items:center;gap:10px;justify-content:center;font-size:1.6rem;font-weight:900;margin-bottom:10px}.num button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:1.1rem;cursor:pointer}.frac{display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:44px}.frac i{font-style:normal;border-top:2px solid var(--ac);padding-top:2px}.pizza{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}.pc{width:22px;height:22px;border-radius:5px;background:var(--card2);border:1px solid var(--line);transition:.25s}.pc.on{background:var(--ac);border-color:var(--ac);transform:scale(1.06)}.ops{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:40px}.res .big{font-size:1.5rem;font-weight:900;color:var(--ac);margin-bottom:8px;direction:ltr;text-align:center}.res .st{font-size:.82rem;color:#cfd3d7;line-height:2}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Fractions</div></div></div>
+<div class="wrap fade">
+<h1>مختبر الكسور 🍕</h1>
+<p class="sub">شوف الكسور بعينك: قطع متحركة، ومقارنة، وجمع وطرح وضرب وقسمة، والخطوات مكتوبة بالعربي.</p>
+<div class="two">
+<div class="fr"><h3 id="ha">الكسر الأول — دوس هنا لتغيير المقام</h3><div class="num"><button data-k="a" data-d="-1">−</button><div class="frac"><span id="an">1</span><i id="ad">2</i></div><button data-k="a" data-d="1">+</button></div><div class="pizza" id="pa"></div></div>
+<div class="fr"><h3 id="hb">الكسر التاني — دوس هنا لتغيير المقام</h3><div class="num"><button data-k="b" data-d="-1">−</button><div class="frac"><span id="bn">1</span><i id="bd">3</i></div><button data-k="b" data-d="1">+</button></div><div class="pizza" id="pb"></div></div>
+</div>
+<div class="ops"><button class="btn on" data-op="+">جمع +</button><button class="btn g" data-op="-">طرح −</button><button class="btn g" data-op="*">ضرب ×</button><button class="btn g" data-op="/">قسمة ÷</button><button class="btn g" data-op="cmp">قارن</button></div>
+<div class="res"><div class="big" id="big"></div><div class="st" id="st"></div></div>
+</div>
+<script>
+
+let A={n:1,d:2},B={n:1,d:3},op='+';
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t}return a||1}
+function simp(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
+function drawPizza(el,f){el.innerHTML='';const d=Math.min(f.d,12);const on=Math.round(f.n/f.d*d);for(let i=0;i<d;i++){const c=document.createElement('div');c.className='pc'+(i<on?' on':'');c.style.animationDelay=(i*30)+'ms';el.appendChild(c)}}
+function render(){
+  document.getElementById('an').textContent=A.n;document.getElementById('ad').textContent=A.d;
+  document.getElementById('bn').textContent=B.n;document.getElementById('bd').textContent=B.d;
+  drawPizza(document.getElementById('pa'),A);drawPizza(document.getElementById('pb'),B);
+  const big=document.getElementById('big'),st=document.getElementById('st');
+  if(op==='cmp'){
+    const l=A.n*B.d,r=B.n*A.d;
+    big.textContent=l>r?'<':l<r?'>':'=';
+    st.innerHTML='بنوحّد المقامات: '+A.n+'×'+B.d+' = '+l+' و '+B.n+'×'+A.d+' = '+r+'<br>'+
+      (l>r?'الكسر التاني أكبر':l<r?'الكسر الأول أكبر':'الاتنين متساويين');
+    return;
+  }
+  let n,d,steps;
+  if(op==='+'){n=A.n*B.d+B.n*A.d;d=A.d*B.d;steps='نوحّد المقامات: ('+A.n+'×'+B.d+') + ('+B.n+'×'+A.d+') = '+n+'<br>المقام: '+A.d+'×'+B.d+' = '+d}
+  else if(op==='-'){n=A.n*B.d-B.n*A.d;d=A.d*B.d;steps='نوحّد المقامات: ('+A.n+'×'+B.d+') − ('+B.n+'×'+A.d+') = '+n+'<br>المقام: '+A.d+'×'+B.d+' = '+d}
+  else if(op==='*'){n=A.n*B.n;d=A.d*B.d;steps='بسط × بسط، ومقام × مقام: '+A.n+'×'+B.n+' = '+n+' و '+A.d+'×'+B.d+' = '+d}
+  else {if(B.n===0){big.textContent='÷ 0';st.textContent='مينفعش نقسم على صفر';return}n=A.n*B.d;d=A.d*B.n;steps='نقلب الكسر التاني ونضرب: '+A.n+'×'+B.d+' = '+n+' و '+A.d+'×'+B.n+' = '+d}
+  const s=simp(n,d);
+  big.textContent=s[0]+' / '+s[1];
+  st.innerHTML=steps+'<br>نختصر على '+gcd(n,d)+': '+s[0]+'/'+s[1]+'<br>بالأرقام: '+(s[0]/s[1]).toFixed(3)+(s[1]===1?'<br>يعني عدد صحيح '+s[0]:'');
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+  const f=b.dataset.k==='a'?A:B;
+  if(b.dataset.d==='-1'){f.n--;if(f.n<0)f.n=f.d-1}
+  else{f.n++;if(f.n>f.d)f.n=0}
+  sfx('tap');render();
+});
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{op=b.dataset.op;document.querySelectorAll('[data-op]').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('g',x!==b)});sfx('tap');render()});
+[['ha',A],['hb',B]].forEach(p=>{document.getElementById(p[0]).onclick=()=>{const f=p[1];f.d=f.d>=8?2:f.d+1;if(f.n>f.d)f.n=f.d;sfx('tap');render()}});
+render();
+
+</script>
+</body>
+</html>
