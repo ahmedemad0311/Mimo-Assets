@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Tarot | كروت التاروت</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#e879f9;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#241033,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}.spread{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}.slot{width:min(190px,42vw);aspect-ratio:5/8;perspective:1000px}.tc{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);cursor:pointer}.tc.flip{transform:rotateY(180deg)}.tf{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;text-align:center}.tb{background:linear-gradient(160deg,#3b1250,#1a0a26);font-size:2rem}.tb:before{content:"";position:absolute;inset:10px;border:1px dashed #ffffff2a;border-radius:10px}.tfront{background:linear-gradient(160deg,#4a1563,#250d33);transform:rotateY(180deg)}.tfront .g{font-size:1.8rem}.tfront .n{font-weight:900;font-size:.9rem;line-height:1.5}.tfront .m{font-size:.7rem;color:#e6d6f0;line-height:1.6}.txt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:40px;font-size:.88rem;line-height:2;min-height:60px}.txt b{color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Tarot</div></div></div>
+<div class="wrap fade">
+<h1>كروت التاروت 🔮</h1>
+<p class="sub">اسحب كارت واحد أو ثلاثة، وشوف معنى كل كارت في السياق اللي انت فيه. الكروت بتتقلب في الهوا واحدة ورا التانية.</p>
+<div class="bar"><button class="btn" id="one">اسحب كارت واحد</button><button class="btn g" id="three">اسحب ثلاثة</button><button class="btn g" id="reset">من الأول</button></div>
+<div class="spread" id="spread"></div><div class="txt" id="txt">دوس على زرار السحب واتنفس مرة واحدة قبل ما تقرا.</div>
+</div>
+<script>
+
+const CARDS=[
+['🃏','الحمق','بداية جديدة ومخاطرة حلوة، بس خد بالك من التهور'],
+['🪄','الساحر','عندك الأدوات اللي محتاجها، ابدأ نَفّذ'],
+['🌙','الكاهنة العليا','اسمع حدسك، مش كل حاجة تتقال'],
+['👑','الإمبراطورة','خصب ورعاية، اهتم بالحاجة اللي بتكبر'],
+['🪑','الإمبراطور','نظام وحدود، القرار الحاسم بيحتاج ترتيب'],
+['📜','البابا','اسأل اللي فاهم قبلك، التعلم مش عيب'],
+['💞','العشاق','اختيار بين طريقين، والقرار من القلب'],
+['🐎','العربة','تقدم سريع، اقبض على الدفة'],
+['🦁','القوة','الهدوء أقوى من العصبية، اصبر وشيل'],
+['🏮','الناسك','وقت تفكير لوحدك، بعيد عن الدوشة'],
+['🎡','عجلة الحظ','الدورة بتلف، حاجة هتتغير لوحدها'],
+['⚖️','العدالة','حاسب على كل حاجة بالعدل، ومفيش لف ودوران'],
+['🙃','المشنوق','توقف مقصود، شوف الموضوع من زاوية تانية'],
+['💀','الموت','نهاية مرحلة وبداية غيرها، مش موت حرفي'],
+['🏺','الاعتدال','خد الوسط، متطرفش في حاجة'],
+['😈','الشيطان','حاجة ماسكة فيك، اعرفها وقوم'],
+['🗼','البرج','تغيير مفاجئ بيهد اللي مش ثابت'],
+['⭐','النجمة','أمل وإشارة حلوة، كمّل'],
+['🌕','القمر','غموض وقلق، متاخدش قرار كبير دلوقتي'],
+['☀️','الشمس','نجاح ووضوح، الدنيا بتضحكلك'],
+['📣','الحكم','قرار نهائي وحساب، اتحاسب بضمير'],
+['🌍','العالم','خلاصة واكتمال، حاجة بتقفل صح']
+];
+const spread=document.getElementById('spread'),txt=document.getElementById('txt');
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function pick(n){return [...CARDS].sort(()=>Math.random()-.5).slice(0,n)}
+function draw(n){
+  spread.innerHTML='';txt.textContent='';
+  const picks=pick(n);
+  picks.forEach((c,k)=>{
+    const slot=document.createElement('div');slot.className='slot';
+    const tc=document.createElement('div');tc.className='tc';
+    tc.innerHTML='<div class="tf tb">✨</div><div class="tf tfront"><div class="g">'+c[0]+'</div><div class="n">'+c[1]+'</div><div class="m">'+c[2]+'</div></div>';
+    slot.appendChild(tc);spread.appendChild(slot);
+    setTimeout(()=>{tc.classList.add('flip');sfx('whoosh')},350+k*450);
+    tc.onclick=()=>{tc.classList.toggle('flip');sfx('tap')};
+  });
+  setTimeout(()=>{
+    txt.innerHTML=picks.map(c=>'<b>'+c[1]+'</b> — '+c[2]).join('<br>')+(n===3?'<br><br><span style="color:#9aa0a6">اقرا التلاتة كقصة واحدة: اللي كان، اللي هو، واللي جاي.</span>':'');
+  },400+n*450);
+}
+document.getElementById('one').onclick=()=>draw(1);
+document.getElementById('three').onclick=()=>draw(3);
+document.getElementById('reset').onclick=()=>{spread.innerHTML='';txt.textContent='دوس على زرار السحب واتنفس مرة واحدة قبل ما تقرا.';sfx('tap')};
+draw(1);
+
+</script>
+</body>
+</html>
