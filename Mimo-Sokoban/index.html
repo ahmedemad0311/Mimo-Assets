@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Sokoban | لعبة الصناديق</title>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#f472b6;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
+body{background:radial-gradient(circle at 20% 0%,#24101c,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
+.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.back:hover{border-color:var(--ac);color:#fff}
+h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
+.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
+input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
+input:focus{border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:up .4s ease both}
+canvas{max-width:100%;display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}.hud{display:flex;gap:14px;justify-content:center;font-size:.8rem;color:var(--mut);margin-bottom:10px}.hud b{color:#fff}.board{display:grid;gap:3px;justify-content:center;margin:0 auto 12px;touch-action:none;direction:ltr}.cell{width:min(11vw,46px);height:min(11vw,46px);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:min(5.6vw,22px);transition:.12s}.wall{background:#43365a;box-shadow:inset 0 0 0 1px #574670}.floor{background:#100c14}.goal{background:#3d1f2e;box-shadow:inset 0 0 0 2px #f472b655}.box{background:linear-gradient(160deg,#c084fc,#7c3aed);box-shadow:inset 0 0 0 2px #ffffff22}.on{background:linear-gradient(160deg,#34d399,#059669);animation:pop .25s ease}@keyframes pop{50%{transform:scale(1.15)}}.me{background:#fde68a;border-radius:50%;box-shadow:0 0 0 3px #fbbf2455}.dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px;justify-content:center;margin-bottom:40px}.dpad button{border-radius:14px;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:1.1rem;cursor:pointer}.dpad button:active{background:var(--ac)}.win{text-align:center;font-weight:800;color:#34d399;min-height:24px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Sokoban</div></div></div>
+<div class="wrap fade">
+<h1>لعبة الصناديق 📦</h1>
+<p class="sub">حرّك العامل وحط كل صندوق على الهدف. الأسهم أو الإنجليزي، وعلى الموبايل دوس على الأسهم اللي تحت.</p>
+<div class="hud"><span>المرحلة <b id="lv">1</b></span><span>حركات <b id="mv">0</b></span><span>صناديق <b id="bx">0</b></span></div>
+<div class="win" id="win"></div>
+<div class="board" id="b"></div>
+<div class="bar"><button class="btn g" id="undo">↩ تراجع</button><button class="btn g" id="rst">إعادة</button><button class="btn" id="nxt">المرحلة اللي بعدها</button></div>
+<div class="dpad"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
+</div>
+<script>
+
+const LEVELS=[
+['#######','#     #','# .$@ #','#     #','#######'],
+['########','#      #','# .$@  #','#  $ . #','#      #','########'],
+['#######','#  .  #','# $$  #','# .@  #','#######'],
+['#########','#   #   #','# $ $   #','# . . @ #','#       #','#########'],
+['########','#  #   #','#  $ . #','#  $ . #','#  @   #','########']
+];
+let li=0,grid=[],px=0,py=0,hist=[],moves=0;
+const bEl=document.getElementById('b');
+function sfx(n){try{MimoSFX.play(n)}catch(e){}}
+function parse(rows){
+  grid=rows.map(r=>[...r].map(c=>c==='#'?'#':'.'));
+  let goals=[];
+  rows.forEach((r,y)=>[...r].forEach((c,x)=>{
+    if(c==='.'||c==='*'||c==='+')goals.push([y,x]);
+    if(c==='$'||c==='*')grid[y][x]='$';
+    if(c==='@'||c==='+'){px=x;py=y}
+  }));
+  window.goals=goals;
+}
+function boxAt(x,y){return grid[y]&&grid[y][x]==='$'}
+function goalAt(x,y){return goals.some(g=>g[0]===y&&g[1]===x)}
+function render(){
+  bEl.innerHTML='';bEl.style.gridTemplateColumns='repeat('+grid[0].length+',auto)';
+  grid.forEach((row,y)=>row.forEach((c,x)=>{
+    const d=document.createElement('div');d.className='cell ';
+    if(c==='#')d.className+='wall';
+    else{d.className+='floor';if(goalAt(x,y))d.className+=' goal';
+      if(c==='$')d.className+=goalAt(x,y)?' box on':' box';
+      if(x===px&&y===py)d.className+=' me';d.textContent=(x===px&&y===py)?'🙂':''}
+    bEl.appendChild(d);
+  }));
+  document.getElementById('lv').textContent=li+1;
+  document.getElementById('mv').textContent=moves;
+  const boxes=grid.flat().filter(c=>c==='$').length;
+  const done=goals.filter(g=>boxAt(g[1],g[0])).length;
+  document.getElementById('bx').textContent=done+'/'+goals.length;
+  const w=document.getElementById('win');
+  if(done===goals.length&&goals.length){w.textContent='خلصتها! 🎉 دوس المرحلة اللي بعدها';sfx('coin')}else w.textContent='';
+}
+function move(dx,dy){
+  const nx=px+dx,ny=py+dy;
+  if(grid[ny]===undefined||grid[ny][nx]==='#')return;
+  const before=JSON.stringify({g:grid,p:[px,py]});
+  if(boxAt(nx,ny)){
+    const bx2=nx+dx,by2=ny+dy;
+    if(grid[by2]===undefined||grid[by2][bx2]==='#'||boxAt(bx2,by2))return;
+    grid[ny][nx]='.';grid[by2][bx2]='$';sfx('whoosh');
+  } else sfx('tap');
+  px=nx;py=ny;moves++;hist.push(before);render();
+}
+function load(i){li=(i+LEVELS.length)%LEVELS.length;parse(LEVELS[li]);moves=0;hist=[];render()}
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='arrowup'||k==='w'){move(0,-1);e.preventDefault()}
+  else if(k==='arrowdown'||k==='s'){move(0,1);e.preventDefault()}
+  else if(k==='arrowleft'||k==='a'){move(-1,0);e.preventDefault()}
+  else if(k==='arrowright'||k==='d'){move(1,0);e.preventDefault()}
+  else if(k==='z'){undo()}
+});
+function undo(){if(!hist.length)return;const s=JSON.parse(hist.pop());grid=s.g;px=s.p[0];py=s.p[1];moves=Math.max(0,moves-1);sfx('tap');render()}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;move(d==='l'?-1:d==='r'?1:0,d==='u'?-1:d==='d'?1:0)});
+document.getElementById('undo').onclick=undo;
+document.getElementById('rst').onclick=()=>load(li);
+document.getElementById('nxt').onclick=()=>load(li+1);
+load(0);
+
+</script>
+</body>
+</html>
