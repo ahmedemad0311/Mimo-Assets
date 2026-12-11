@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "rent-vs-buy",
+    "title_en": "Rent vs Buy 2060",
+    "title_ar": "شراء ولا إيجار في القاهرة",
+    "desc_ar": "بيحسب القسط والفوايد وسنة التعادل بين إنك تشتري شقة بتمويل أو تسكن بإيجار وتستثمر الفرق، ويرسم صافي الثروة في الحالتين سنة بسنة.",
+    "tags": [
+      "تمويل",
+      "عقار",
+      "حاسبة"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/rent-vs-buy/"
+  },
+  {
+    "slug": "cashflow-runway",
+    "title_en": "Runway 2060",
+    "title_ar": "عدّاد الكاش للمشروع الصغير",
+    "desc_ar": "بتحط إيرادك ومصاريفك وموسمية السوق، وبيوريك كام شهر الكاش هيصمد وفين خط التحذير قبل ما توصل لصفر.",
+    "tags": [
+      "مشروع",
+      "كاش",
+      "تخطيط"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/cashflow-runway/"
+  },
+  {
+    "slug": "contract-scanner",
+    "title_en": "Clause Scan 2060",
+    "title_ar": "فاحص بنود العقود",
+    "desc_ar": "الصق نص أي عقد، وبيظلل البنود اللي بتحمّلك المخاطرة ويشرحها بعربي بسيط مع السؤال اللي تسأله قبل التوقيع.",
+    "tags": [
+      "قانون",
+      "عقود",
+      "تحليل نص"
+    ],
+    "accent": "#e8434f",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/contract-scanner/"
+  },
+  {
+    "slug": "court-timeline",
+    "title_en": "CaseLine 2060",
+    "title_ar": "خط سير القضية",
+    "desc_ar": "كل مذكرة وجلسة وميعاد قانوني في خط زمني واحد، بيتحرك لوحده وبيعلّم المتأخر بالأحمر عشان مايفوتكش ميعاد.",
+    "tags": [
+      "قانون",
+      "قضايا",
+      "مواعيد"
+    ],
+    "accent": "#ff5566",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/court-timeline/"
+  },
+  {
+    "slug": "traffic-fine",
+    "title_en": "Fine Calc 2060",
+    "title_ar": "حاسبة مخالفات المرور",
+    "desc_ar": "تختار المحافظة ونوع المخالفة والسرعة، وبيحسب الغرامة والنقاط ويوريك نص البند اللي المخالفة بتتنسب له في قانون المرور.",
+    "tags": [
+      "مرور",
+      "حاسبة",
+      "قانون"
+    ],
+    "accent": "#ff7a8a",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/traffic-fine/"
+  },
+  {
+    "slug": "zakat",
+    "title_en": "Zakat 2060",
+    "title_ar": "حاسبة الزكاة",
+    "desc_ar": "أصولك ودهبك وديونك في مكان واحد، مع نصاب ٨٥ جرام ذهب بسعر تحطه انت من السوق النهارده، وتفصيل كامل للمبلغ المستحق.",
+    "tags": [
+      "مال",
+      "زكاة",
+      "حاسبة"
+    ],
+    "accent": "#ff5c6c",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/zakat/"
+  },
+  {
+    "slug": "heritage-crafts",
+    "title_en": "Craft Atlas 2060",
+    "title_ar": "أطلس الحرف المصرية",
+    "desc_ar": "خريطة لدبابيس الحرف اليدوية في مصر: الخيامية والنحاس والسجاد والتلي والخوص، كل دبوس بيفتح كارت للحرفة ومكانها.",
+    "tags": [
+      "تراث",
+      "خريطة",
+      "حرف"
+    ],
+    "accent": "#ff6348",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/heritage-crafts/"
+  },
+  {
+    "slug": "dialect-lab",
+    "title_en": "Dialect Lab 2060",
+    "title_ar": "معمل اللهجات",
+    "desc_ar": "نفس الجملة بالقاهري والإسكندري والصعيدي جنب بعض، والكلمات اللي بتختلف بتتعلّم بالأحمر مع زرار نطق.",
+    "tags": [
+      "لغة",
+      "لهجات",
+      "صوت"
+    ],
+    "accent": "#ff4d5e",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/dialect-lab/"
+  },
+  {
+    "slug": "complaint-tracker",
+    "title_en": "Civic Track 2060",
+    "title_ar": "متابع شكاوى الحي",
+    "desc_ar": "تسجّل شكوى نظافة أو إنارة أو حفرة، وتشوفها بتتحرك على خمس مراحل بشريط حالة وسجل وقت لكل خطوة.",
+    "tags": [
+      "مدني",
+      "شكاوى",
+      "متابعة"
+    ],
+    "accent": "#ff375f",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/complaint-tracker/"
+  },
+  {
+    "slug": "budget-envelopes",
+    "title_en": "Envelopes 2060",
+    "title_ar": "مخطط ميزانية البيت",
+    "desc_ar": "طريقة الظروف بالعربي: كل فئة ليها ظرف وحلقة بتوريك نسبة الصرف، واللي يفضل بيتحوّل تلقائي للشهر الجاي.",
+    "tags": [
+      "ميزانية",
+      "أسرة",
+      "ادخار"
+    ],
+    "accent": "#ff8b9a",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-f/budget-envelopes/"
+  }
+]
