@@ -107,7 +107,7 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
   <div><span class="eyebrow"><i></i> Mimo · نظام حيوي</span></div>
   <h1>دَين النوم<span class="sh">.</span></h1>
   <div class="en">Sleep Debt</div>
-  <p class="lead">سجّل ساعات نومك كل ليلة، وشوف الدين اللي عليك بالساعات، وعدد الليالي اللي محتاجها تسدّده لو زوّدت ساعة ونص كل ليلة.</p>
+  <p class="lead">سجّل ساعات نومك كل ليلة، وشوف الدين اللي عليك بالساعات، وعدد الليالي اللي الحساب بيطلعها لو زوّدت ساعة ونص كل ليلة.</p>
 </header>
 <main>
 <section class="panel rev">
@@ -135,7 +135,7 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 </section>
 
 <section class="panel rev">
-  <div class="phead"><h2>خطة التعويض</h2><div class="line"></div><span class="idx">04</span></div>
+  <div class="phead"><h2>محاكاة التعويض</h2><div class="line"></div><span class="idx">04</span></div>
   <div class="mgrid" style="margin-bottom:12px">
     <div class="metric"><b id="pN">—</b><span>ليلة تعويض</span><em>NIGHTS</em></div>
     <div class="metric"><b id="pBed">—</b><span>تنام فيها</span><em>BEDTIME</em></div>
@@ -148,7 +148,7 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 </section>
 
 <section class="panel rev">
-  <div class="phead"><h2>قواعد سريعة</h2><div class="line"></div><span class="idx">05</span></div>
+  <div class="phead"><h2>ملاحظات</h2><div class="line"></div><span class="idx">05</span></div>
   <p class="note" style="margin-bottom:8px">قيلولة ٢٠ دقيقة بتصحّي الانتباه من غير ما تبوّظ نوم الليل. قيلولة ٩٠ دقيقة بتكمّل دورة نوم كاملة، وتتحسب من الدين كساعة كاملة تقريبًا.</p>
   <p class="note">زيادة النوم أكتر من ساعتين في ليلة واحدة مش بتسدّد الدين كله؛ الجسم بيوزّع التعويض على كام ليلة، وده اللي الخطة بتحسبه.</p>
 </section>
@@ -266,7 +266,7 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
     S('pCons').textContent=avg>=st.target-0.5?'منتظم':'متفاوت';
     S('verdict').textContent = debt<=0.5?'مفيش دين متراكم؛ نومك في آخر أسبوع مطابق لهدفك.'
       : debt<4? 'عليك '+M.fmt(debt,1)+' ساعة. ليلتين زيادة بـ'+M.fmt(st.cap,1)+' ساعة بيسدّدوا الدين.'
-      : 'عليك '+M.fmt(debt,1)+' ساعة، وده محتاج '+nightsN+' ليالٍ بمعدل زيادة '+M.fmt(st.cap,1)+' ساعة، مع الحفاظ على وقت استيقاظ ثابت.';
+      : 'عليك '+M.fmt(debt,1)+' ساعة، والحساب بيطلع '+nightsN+' ليالٍ بمعدل زيادة '+M.fmt(st.cap,1)+' ساعة، مع الحفاظ على وقت استيقاظ ثابت.';
     S('tgV').textContent=st.target;S('cpV').textContent=st.cap;
     S('wkV').textContent=hm(st.wake);
     // nights rows

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كتلة الجسم والحرق · Mimo BMI</title>
-<meta name="description" content="تدخل وزنك وطولك وسنك، وتشوف كتلة الجسم ووزنك المثالي وحرق جسمك في الراحة وفي يوم مشغول، من غير ما تفتح أي تطبيق تاني.">
+<meta name="description" content="تدخل وزنك وطولك وسنك، وتشوف كتلة الجسم ووزن مرجعي على المقياس وحرق جسمك في الراحة وفي يوم مشغول، من غير ما تفتح أي تطبيق تاني.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +156,7 @@ main .span2{grid-column:1/-1}
   </div>
   <h1><span>كتلة الجسم والحرق</span></h1>
   <div class="en">BMI</div>
-  <p class="sub">تدخل وزنك وطولك وسنك، وتشوف كتلة الجسم ووزنك المثالي وحرق جسمك في الراحة وفي يوم مشغول، من غير ما تفتح أي تطبيق تاني.</p>
+  <p class="sub">تدخل وزنك وطولك وسنك، وتشوف كتلة الجسم ووزن مرجعي على المقياس وحرق جسمك في الراحة وفي يوم مشغول، من غير ما تفتح أي تطبيق تاني.</p>
 </header>
 <main>
 
@@ -180,7 +180,7 @@ main .span2{grid-column:1/-1}
 </section>
 
 <section class="card rv">
-  <h2>القراءة <small id="catName">وزن طبيعي</small></h2>
+  <h2>موقع الرقم على المقياس <small id="catName">١٨.٥–٢٥</small></h2>
   <div class="kpis" id="kpis"></div>
   <p class="note" id="verdict"></p>
 </section>
@@ -202,7 +202,7 @@ main .span2{grid-column:1/-1}
   <div class="scroll-x"><table class="tbl" id="tbl"></table></div>
 </section>
 
-</main>
+<p class="note" style="margin:16px 0 0">الحساب تقديري على معادلة Mifflin-St Jeor ومعامل نشاط ثابت؛ مقياس BMI نفسه بيقارن الوزن والطول بس، ومش بيقيس الدهون ولا حالة صحية.</p></main>
 <footer class="ft"><span>Mimo · BMI</span><span>bmi-calc · batch-n</span></footer>
 </div>
 <script>
@@ -248,13 +248,13 @@ function render(){
   $('#catName').textContent=cat.n;
   kpis('#kpis',[
     {v:bmi.toFixed(1),s:'كتلة الجسم',c:cat.c},
-    {v:fmt(lo,1)+' – '+fmt(hi,1),u:'كجم',s:'الوزن الصحي لطولك',c:''},
+    {v:fmt(lo,1)+' – '+fmt(hi,1),u:'كجم',s:'الوزن المقابل للمدى ١٨.٥–٢٥ لطولك',c:''},
     {v:fmt(bmr),u:'سعر',s:'حرق في الراحة',c:''},
     {v:fmt(bmr*1.2),u:'سعر',s:'يوم قاعد في البيت',c:''},
     {v:fmt(bmr*1.55),u:'سعر',s:'يوم فيه مشي وحركة',c:''},
-    {v:(S.w>hi?fmt(S.w-hi,1):(S.w<lo?fmt(lo-S.w,1):'0')),u:'كجم',s:(S.w>hi?'لازم تنزل':'لو ناقص تزوّد'),c:''}
+    {v:(S.w>hi?fmt(S.w-hi,1):(S.w<lo?fmt(lo-S.w,1):'0')),u:'كجم',s:'الفرق عن المدى',c:''}
   ]);
-  $('#verdict').textContent='كتلتك '+bmi.toFixed(1)+' وده '+cat.n+'. المدى الصحي لطول '+S.h+' سم بين '+fmt(lo,1)+' و '+fmt(hi,1)+' كجم. جسمك بيحرق حوالي '+fmt(bmr)+' سعر في اليوم وهو ساكن، وأي حركة بتحرق فوقهم.';
+  $('#verdict').textContent='كتلتك '+bmi.toFixed(1)+'، وده موقعها على المقياس ('+cat.n+'). المدى اللي بيقابله المقياس لطول '+S.h+' سم بين '+fmt(lo,1)+' و '+fmt(hi,1)+' كجم. جسمك بيحرق حوالي '+fmt(bmr)+' سعر في اليوم وهو ساكن، وأي حركة بتحرق فوقهم.';
   const pct=clamp((bmi-14)/(40-14)*100,0,100);
   $('#mark').style.left='calc('+pct.toFixed(1)+'% - 2px)';
   $('#tbl').innerHTML='<thead><tr><th>المدى</th><th class="num">كتلة الجسم</th><th class="num">وزنك لو كنت فيه</th></tr></thead><tbody>'+

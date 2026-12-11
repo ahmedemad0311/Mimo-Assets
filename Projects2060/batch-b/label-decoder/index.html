@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>فاكّ الملصق · Label Decode · Mimo</title>
-<meta name="description" content="يحوّل جدول القيم الغذائية على أي منتج لحكم واضح بالنسب اليومية.">
+<meta name="description" content="يحوّل جدول القيم الغذائية على أي منتج لقراءة مقارنة بالنسب اليومية، من غير حكم على المنتج.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb142'/%3E%3Ctext x='32' y='45' font-size='34' fill='%230d0d0d' text-anchor='middle' font-family='Arial'%3ED%3C/text%3E%3C/svg%3E">
 <style>
@@ -107,11 +107,11 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
   <div><span class="eyebrow"><i></i> Mimo · نظام حيوي</span></div>
   <h1>فاكّ الملصق<span class="sh">.</span></h1>
   <div class="en">Label Decode</div>
-  <p class="lead">اكتب اللي على الملصق لكل ١٠٠ جرام، والأداة تحسب الحصة الواحدة ونسبتها من احتياجك اليومي وتطلع حكم على المنتج.</p>
+  <p class="lead">اكتب اللي على الملصق لكل ١٠٠ جرام، والأداة تحسب الحصة الواحدة ونسبتها من احتياجك اليومي وتعرض قراءة مقارنة بالنسب اليومية.</p>
 </header>
 <main>
 <section class="panel rev">
-  <div class="phead"><h2>الحكم</h2><div class="line"></div><span class="idx">01</span></div>
+  <div class="phead"><h2>قراءة مقارنة</h2><div class="line"></div><span class="idx">01</span></div>
   <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
     <div style="width:82px;height:82px;border-radius:18px;border:1px solid var(--am);background:var(--as);display:grid;place-items:center;font-size:2.6rem;font-weight:900;color:var(--a)" id="grade">—</div>
     <div style="flex:1;min-width:150px">
@@ -150,11 +150,11 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 <section class="panel rev">
   <div class="phead"><h2>منتجات للتجربة</h2><div class="line"></div><span class="idx">04</span></div>
   <div id="presets" style="display:flex;flex-wrap:wrap;gap:7px"></div>
-  <p class="note" style="margin-top:10px">النسب اليومية محسوبة على نظام FDA لعمر ٤ سنين وأكبر. الحكم على المنتج مش على وجبتك كلها.</p>
+  <p class="note" style="margin-top:10px">النسب اليومية محسوبة على نظام FDA لعمر ٤ سنين وأكبر. القراءة على المنتج نفسه مش على وجبتك كلها، ومش حكم عليه.</p>
 </section>
 </main>
 <footer>
-  <div>يحوّل جدول القيم الغذائية على أي منتج لحكم واضح بالنسب اليومية.</div>
+  <div>يحوّل جدول القيم الغذائية على أي منتج لقراءة مقارنة بالنسب اليومية، من غير حكم على المنتج.</div>
   <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة قياس وتتبع، مش تشخيص ولا نصيحة طبية.</div>
   <div class="sig">MIMO</div>
 </footer>
@@ -257,10 +257,10 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
       B:'توازن كويس؛ ينفع يكون جزء أساسي من الوجبة.',
       C:'مقبول، بس سعراته بتيجي من سكر ودهون أكتر من بروتين وألياف.',
       D:'سكر أو دهون مشبعة أو ملح عاليين مقابل قيمته الغذائية.',
-      E:'قيمة غذائية ضعيفة مقابل السعرات؛ خليه استثناء مش أساس.'
+      E:'نسب منخفضة من البروتين والألياف مقابل السعرات.'
     };
     S('grade').textContent=grade;
-    S('gTitle').textContent='درجة '+grade+' · '+M.fmt(st.kcal,0)+' سعرة لكل ١٠٠ جم';
+    S('gTitle').textContent='الفئة '+grade+' على مقياس النسب · '+M.fmt(st.kcal,0)+' سعرة لكل ١٠٠ جم';
     S('gNote').textContent=notes[grade];
     var flags=[];
     if(st.sug>=15)flags.push({t:'سكر عالي '+st.sug+'جم/١٠٠جم',c:'#ff4757'});

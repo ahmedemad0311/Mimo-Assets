@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة الزكاة · Zakat · Mimo</title>
-<meta name="description" content="أصولك ودهبك وديونك في مكان واحد، مع نصاب ٨٥ جرام ذهب بسعر تحطه انت من السوق النهارده، وتفصيل كامل للمبلغ المستحق.">
+<meta name="description" content="أصولك ودهبك وديونك في مكان واحد، مع نصاب ٨٥ جرام ذهب بسعر تحطه انت من السوق النهارده، وتفصيل كامل للمبلغ المحسوب من المعادلة.">
 <meta name="theme-color" content="#0d0d0d">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5c6c'/%3E%3Ctext x='32' y='44' font-size='19' fill='white' text-anchor='middle' font-family='Arial'%3EMimo%3C/text%3E%3C/svg%3E">
@@ -155,7 +155,7 @@ textarea{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);borde
   </div>
   <h1><span>حاسبة الزكاة</span></h1>
   <div class="en">Zakat</div>
-  <p class="sub">أصولك ودهبك وديونك في مكان واحد، مع نصاب ٨٥ جرام ذهب بسعر تحطه انت من السوق النهارده، وتفصيل كامل للمبلغ المستحق.</p>
+  <p class="sub">أصولك ودهبك وديونك في مكان واحد، مع نصاب ٨٥ جرام ذهب بسعر تحطه انت من السوق النهارده، وتفصيل كامل للمبلغ المحسوب من المعادلة.</p>
 </header>
 <main>
 
@@ -185,7 +185,7 @@ textarea{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);borde
 <section class="card rv">
   <h2>الحساب <small>وعاء · نصاب · ٢٫٥٪</small></h2>
   <div class="kpis">
-    <div class="kpi hot"><b id="k_z">—</b><span>الزكاة المستحقة</span></div>
+    <div class="kpi hot"><b id="k_z">—</b><span>الزكاة المحسوبة</span></div>
     <div class="kpi"><b id="k_base">—</b><span>الوعاء الزكوي</span></div>
     <div class="kpi warn"><b id="k_nis">—</b><span>قيمة النصاب (٨٥ جم)</span></div>
     <div class="kpi"><b id="k_pct">—</b><span>نسبة الوعاء من النصاب</span></div>
@@ -199,7 +199,7 @@ textarea{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);borde
   <p class="note"><b>ملاحظة:</b> النصاب هنا محسوب على <b>٨٥ جرام ذهب</b> (مذهب الجمهور)، والزكاة ٢٫٥٪ بعد مرور الحَوْل. لو فلوسك من راتب بتصرفه في حاجاتك الأساسية، الجزء اللي بيتزكى هو اللي فضل معاك سنة كاملة فوق حاجتك. راجع شيخك في حالتك.</p>
 </section>
 
-</main>
+<p class="note" style="margin:16px 0 0">تقدير حسابي على المعادلة المنشورة: الوعاء الزكوي اللي بتدخله (أصول ودهب وديون) مقارنة بالنصاب (٨٥ جم ذهب أو ٥٩٥ جم فضة بسعر السوق اللي تكتبه)، ونسبة ٢٫٥٪. مش فتوى ولا بديل عن جهة الإفتاء اللي بتقيّم المبلغ.</p></main>
 <footer class="ft"><span>Zakat</span><span>Mimo · Ahmed Qunana</span></footer>
 </div>
 <script>
@@ -265,7 +265,7 @@ function render(){
     ['مقدار الزكاة (٢٫٥٪)',num(Math.round(r.due))+' ج.م']];
   $('#tbl tbody').innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td class="num">'+x[1]+'</td></tr>').join('');
   $('#verdict').innerHTML=r.due>0
-    ?'وعاءك عدّى النصاب، فالمستحق <b>'+num(Math.round(r.due))+' ج.م</b> بعد مرور سنة على المال.'
+    ?'وعاءك عدّى النصاب، فالمحسوب <b>'+num(Math.round(r.due))+' ج.م</b> بعد مرور سنة على المال.'
     :'وعاءك لسه <b>تحت النصاب</b> بـ '+num(Math.round(r.nisab-r.base))+' ج.م، فمفيش زكاة واجبة على الأرقام دي.';
   $('#legend').innerHTML=r.items.filter(i=>i[1]>0).map((it,i)=>
     '<div style="display:flex;align-items:center;gap:8px"><i style="width:10px;height:10px;border-radius:3px;background:'+COL[i%COL.length]+'"></i>'+

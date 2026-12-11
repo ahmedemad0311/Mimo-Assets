@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فاحص بنود العقود · Clause Scan · Mimo</title>
-<meta name="description" content="الصق نص أي عقد، وبيظلل البنود اللي بتحمّلك المخاطرة ويشرحها بعربي بسيط مع السؤال اللي تسأله قبل التوقيع.">
+<meta name="description" content="الصق نص أي عقد، وبيظلل البنود اللي بتحمّلك المخاطرة ويشرحها بعربي بسيط مع نقطة المراجعة اللي تخصها.">
 <meta name="theme-color" content="#0d0d0d">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8434f'/%3E%3Ctext x='32' y='44' font-size='19' fill='white' text-anchor='middle' font-family='Arial'%3EMimo%3C/text%3E%3C/svg%3E">
@@ -155,7 +155,7 @@ textarea{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);borde
   </div>
   <h1><span>فاحص بنود العقود</span></h1>
   <div class="en">Clause Scan</div>
-  <p class="sub">الصق نص أي عقد، وبيظلل البنود اللي بتحمّلك المخاطرة ويشرحها بعربي بسيط مع السؤال اللي تسأله قبل التوقيع.</p>
+  <p class="sub">الصق نص أي عقد، وبيظلل البنود اللي بتحمّلك المخاطرة ويشرحها بعربي بسيط مع نقطة المراجعة اللي تخصها.</p>
 </header>
 <main>
 
@@ -168,24 +168,24 @@ textarea{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);borde
   </div>
   <label class="row" style="gap:10px;margin-top:10px;min-height:44px;align-items:center">
     <input type="checkbox" class="sw" id="safe">
-    <span style="font-size:.85rem">وريني البنود الآمنة كمان</span>
+    <span style="font-size:.85rem">وريني باقي البنود كمان</span>
   </label>
-  <p class="note">الفحص <b>قواعد نصية</b> مش استشارة قانونية: بيدوّر على صياغات معروفة إنها بتحمّل الطرف التاني المخاطرة، ويشرحها بعربي بسيط عشان تسأل عنها قبل التوقيع.</p>
+  <p class="note">الفحص <b>قواعد نصية</b> مش استشارة قانونية: بيدوّر على صياغات معروفة إنها بتحمّل الطرف التاني المخاطرة، ويشرحها بعربي بسيط كنقطة للمراجعة.</p>
 </section>
 
 <section class="card rv">
   <h2>النتيجة <small>بنود مظللة + تفسير</small></h2>
   <div class="kpis">
-    <div class="kpi hot"><b id="k_risk">—</b><span>بنود محتاجة سؤال</span></div>
-    <div class="kpi warn"><b id="k_high">—</b><span>منها خطر عالي</span></div>
+    <div class="kpi hot"><b id="k_risk">—</b><span>بنود للمراجعة</span></div>
+    <div class="kpi warn"><b id="k_high">—</b><span>منها أولوية عالية</span></div>
     <div class="kpi"><b id="k_all">—</b><span>إجمالي البنود</span></div>
-    <div class="kpi"><b id="k_score">—</b><span>درجة الخطورة /100</span></div>
+    <div class="kpi"><b id="k_score">—</b><span>أنماط متلاقية /100</span></div>
   </div>
   <div id="doc" class="note" style="font-size:.86rem;line-height:2.1;color:var(--ink);margin-top:14px;background:var(--p3);border:1px solid var(--ln);border-radius:12px;padding:14px"></div>
   <div id="find" style="margin-top:14px;display:grid;gap:9px"></div>
 </section>
 
-</main>
+<p class="note" style="margin:16px 0 0">الأداة بتدوّر على أنماط معروفة في نصوص العقود وبتعرضها للمراجعة؛ مش رأي قانوني ولا حكم على العقد.</p></main>
 <footer class="ft"><span>Clause Scan</span><span>Mimo · Ahmed Qunana</span></footer>
 </div>
 <script>
@@ -241,7 +241,7 @@ const RULES=[
   ask:'اطلب إن التجديد يكون بموافقة كتابية، أو مدّة إخطار أقصر (٦٠ يوم بدل ٣٠) وتذكير مكتوب.'},
  {id:'penalty',name:'شرط جزائي',sev:3,kw:['شرط جزائي','غرامة','تعويض اتفاقي'],
   why:'مبلغ ثابت بيتحسب من غير ما حد يثبت الخسارة الفعلية، وغالباً أكبر من الضرر الحقيقي.',
-  ask:'اسأل: الشرط جزائي بيتحسب إزاي؟ وهل فيه سقف؟ واطلب ربطه بالخسارة الفعلية المثبتة.'},
+  ask:'ملاحظة: الشرط جزائي بيتحسب إزاي؟ وهل فيه سقف؟ واطلب ربطه بالخسارة الفعلية المثبتة.'},
  {id:'unilateral',name:'تعديل من طرف واحد',sev:3,kw:['يحق للطرف الأول تعديل','دون حاجة لموافقة','بإخطار شفهي'],
   why:'الطرف التاني يقدر يغيّر السعر أو الشروط لوحده، وإخطار شفهي صعب تثبته بعدين.',
   ask:'اطلب إن أي تعديل يحتاج موافقة كتابية من الطرفين، وإن الإخطار كتابي دايماً.'},
@@ -291,13 +291,13 @@ function scan(){
   const uniq=[];hits.forEach(h=>{if(!uniq.some(u=>u.r.id===h.r.id))uniq.push(h)});
   $('#find').innerHTML=uniq.map(h=>{
     const tag=h.r.sev===3?'a':h.r.sev===2?'w':'g';
-    const lbl=h.r.sev===3?'خطر عالي':h.r.sev===2?'متوسط':'يستاهل سؤال';
+    const lbl=h.r.sev===3?'أولوية عالية':h.r.sev===2?'متوسط':'يستاهل سؤال';
     return '<div style="background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px">'+
       '<div class="row" style="justify-content:space-between;gap:8px"><b style="font-size:.9rem">'+h.r.name+'</b>'+
       '<span class="tag '+tag+'">'+lbl+'</span></div>'+
       '<p class="note" style="color:var(--dim);margin-top:6px">'+h.r.why+'</p>'+
-      '<p class="note" style="margin-top:6px"><b>اسأل عن:</b> '+h.r.ask+'</p></div>';}).join('')
-    ||'<div class="note">مفيش بنود معروفة إنها خطرة في النص ده. راجع برضه المدة والمدفوعات بنفسك.</div>';
+      '<p class="note" style="margin-top:6px"><b>نقطة للمراجعة:</b> '+h.r.ask+'</p></div>';}).join('')
+    ||'<div class="note">مفيش بنود من القائمة التجميعية في النص ده. راجع برضه المدة والمدفوعات بنفسك.</div>';
   sfx(score>=55?'error':'confirm');
 }
 $('#scan').addEventListener('click',scan);
