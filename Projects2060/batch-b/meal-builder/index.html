@@ -112,7 +112,7 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 <main>
 <section class="panel rev">
   <div class="phead"><h2>النتيجة</h2><div class="line"></div><span class="idx">01</span></div>
-  <div class="mgrid" style="margin-bottom:12px">
+  <div class="mgrid" style="margin-bottom:12px;grid-template-columns:repeat(2,1fr)">
     <div class="metric"><b id="tP">—</b><span>جرام بروتين</span><em>PROTEIN</em></div>
     <div class="metric"><b id="tC">—</b><span>سعر حراري</span><em>KCAL</em></div>
     <div class="metric"><b id="tE">—</b><span>جنيه</span><em>COST</em></div>
@@ -222,46 +222,49 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
   var M=window.M2060,S=id=>document.getElementById(id);
   var st=M.store('meal',{p:35,b:30,c:700,variant:0});
   var DB=[
-    {n:'صدور فراخ',e:'Chicken breast',k:165,p:31,c:0,f:3.6,price:65},
-    {n:'بيض',e:'Eggs',k:155,p:13,c:1.1,f:11,price:64},
-    {n:'فول مدمس',e:'Fava beans',k:110,p:7.6,c:19,f:0.5,price:15},
-    {n:'عدس مطبوخ',e:'Lentils',k:116,p:9,c:20,f:0.4,price:22},
-    {n:'جبنة قريش',e:'Cottage cheese',k:98,p:11,c:3.4,f:4.3,price:30},
-    {n:'تونة معلبة',e:'Canned tuna',k:132,p:28,c:0,f:1,price:140},
-    {n:'لحم مفروم',e:'Minced beef',k:250,p:26,c:0,f:15,price:320},
-    {n:'زبادي',e:'Yogurt',k:59,p:10,c:3.6,f:0.4,price:25},
-    {n:'لبن',e:'Milk',k:61,p:3.2,c:4.8,f:3.3,price:14},
-    {n:'أرز مطبوخ',e:'Rice',k:130,p:2.7,c:28,f:0.3,price:10},
-    {n:'مكرونة مطبوخة',e:'Pasta',k:131,p:5,c:25,f:1.1,price:11},
-    {n:'عيش بلدي',e:'Baladi bread',k:265,p:8.5,c:50,f:1.5,price:8},
-    {n:'بطاطس',e:'Potatoes',k:87,p:2,c:20,f:0.1,price:12},
-    {n:'حمص',e:'Chickpeas',k:164,p:8.9,c:27,f:2.6,price:30}
+    {n:'صدور فراخ',e:'Chicken breast',k:165,p:31,c:0,f:3.6,price:18},
+    {n:'بيض',e:'Eggs',k:155,p:13,c:1.1,f:11,price:10},
+    {n:'فول مدمس',e:'Fava beans',k:110,p:7.6,c:19,f:0.5,price:3},
+    {n:'عدس مطبوخ',e:'Lentils',k:116,p:9,c:20,f:0.4,price:3},
+    {n:'جبنة قريش',e:'Cottage cheese',k:98,p:11,c:3.4,f:4.3,price:9},
+    {n:'تونة معلبة',e:'Canned tuna',k:132,p:28,c:0,f:1,price:40},
+    {n:'لحم مفروم',e:'Minced beef',k:250,p:26,c:0,f:15,price:45},
+    {n:'زبادي',e:'Yogurt',k:59,p:10,c:3.6,f:0.4,price:4},
+    {n:'لبن',e:'Milk',k:61,p:3.2,c:4.8,f:3.3,price:2},
+    {n:'أرز مطبوخ',e:'Rice',k:130,p:2.7,c:28,f:0.3,price:1.5},
+    {n:'مكرونة مطبوخة',e:'Pasta',k:131,p:5,c:25,f:1.1,price:1.5},
+    {n:'عيش بلدي',e:'Baladi bread',k:265,p:8.5,c:50,f:1.5,price:1.2},
+    {n:'بطاطس',e:'Potatoes',k:87,p:2,c:20,f:0.1,price:1.5},
+    {n:'حمص',e:'Chickpeas',k:164,p:8.9,c:27,f:2.6,price:4}
   ];
   function cost(f,g){return f.price*g/100}
   function kc(f,g){return f.k*g/100}
   function pr(f,g){return f.p*g/100}
   // build: pick an anchor protein food, step 25g until target or budget/calorie stop, then fill calories with cheapest kcal per pound
   function build(target, budget, cap, variant){
-    var anchors=DB.slice().sort(function(a,b){return (b.p/b.price)-(a.p/a.price)});
-    var plans=[];
-    anchors.forEach(function(anchor){
-      var plan=[],costSum=0,protSum=0,kcalSum=0,g=25;
-      while(protSum<target && costSum+25*anchor.price/100<=budget && kcalSum+25*anchor.k/100<=cap && g<=600){
-        plan.push({f:anchor,g:g});costSum+=25*anchor.price/100;protSum+=25*anchor.p/100;kcalSum+=25*anchor.k/100;g+=25;
+    var pool=DB.filter(function(f){return f.p>=9}).sort(function(a,b){return (b.p/b.price)-(a.p/a.price)});
+    if(variant)pool=pool.slice(variant%5).concat(pool.slice(0,variant%5));
+    var plan=[],costSum=0,protSum=0,kcalSum=0,used={};
+    pool.forEach(function(f){
+      var g=0;
+      while(protSum<target-0.5&&g<300){
+        var ng=g+25;
+        if(costSum+25*f.price/100>budget)break;
+        if(kcalSum+25*f.k/100>cap)break;
+        g=ng;costSum+=25*f.price/100;protSum+=25*f.p/100;kcalSum+=25*f.k/100;
       }
-      if(protSum<target)return;
-      // fill remaining calories with the cheapest kcal per pound among carb-ish foods
-      var fillers=DB.filter(function(f){return f!==anchor&&f.p<=9}).sort(function(a,b){return (a.price/a.k)-(b.price/b.k)});
-      fillers.forEach(function(f){
-        var gg=25;
-        while(kcalSum+25*f.k/100<=cap&&costSum+25*f.price/100<=budget&&gg<=200){
-          plan.push({f:f,g:gg});costSum+=25*f.price/100;protSum+=25*f.p/100;kcalSum+=25*f.k/100;gg+=25;
-        }
-      });
-      plans.push({plan:plan,cost:costSum,prot:protSum,kcal:kcalSum});
+      if(g>0){plan.push({f:f,g:g});used[f.n]=1}
     });
-    plans.sort(function(a,b){return a.cost-b.cost});
-    return plans[variant%Math.max(1,plans.length)]||null;
+    if(protSum<target-0.5)return null;
+    var fillers=DB.filter(function(f){return f.p<=9&&!used[f.n]}).sort(function(a,b){return (a.price/a.k)-(b.price/b.k)});
+    fillers.forEach(function(f){
+      var g=0;
+      while(g<200&&kcalSum+25*f.k/100<=cap&&costSum+25*f.price/100<=budget){
+        g+=25;costSum+=25*f.price/100;protSum+=25*f.p/100;kcalSum+=25*f.k/100;
+      }
+      if(g>0)plan.push({f:f,g:g});
+    });
+    return {plan:plan,cost:costSum,prot:protSum,kcal:kcalSum};
   }
   function paint(){
     var r=build(st.p,st.b,st.c,st.variant);
