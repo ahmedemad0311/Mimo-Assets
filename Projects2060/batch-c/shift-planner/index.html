@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GRID · مخطط الشغل والدراسة</title>
 <style>
-:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#a29bfe;--ac2:#6c5ce7;--acg:rgba(162,155,254,.16);--rad:16px;--bad:#ff4757;--ok:#2ed573}
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#ff7a8a;--ac2:#d63031;--acg:rgba(255,122,138,.17);--rad:16px;--bad:#ff4757;--ok:#2ed573}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(162,155,254,.06),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(255,122,138,.06),transparent 70%)}
 .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:20px 15px 56px}
 @keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
 .hd{padding:10px 0 16px;animation:rise .7s both}
@@ -250,5 +250,6 @@ input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
   document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
 })();
 </script>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 </body>
 </html>
