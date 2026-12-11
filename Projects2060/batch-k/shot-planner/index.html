@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#e85d3d;--ac2:#ff4757;--glow:rgba(232,93,61,0.19)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(232,93,61,.12),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
+header{padding:34px 2px 16px;text-align:center}
+.kick{display:inline-flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.06em;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;background:#111}
+.kick b{color:var(--ac)}
+h1{font-size:clamp(1.7rem,6.2vw,2.7rem);font-weight:900;margin:14px 0 4px;animation:rise .8s both}
+h1 em{font-style:normal;display:inline-block;direction:ltr;margin-inline-start:.3em;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.sub{color:var(--mu);font-size:.94rem;max-width:560px;margin:0 auto;animation:rise .8s .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;transition:border-color .3s,box-shadow .3s}
+.panel:hover{border-color:var(--ln2);box-shadow:0 10px 26px var(--glow)}
+main{display:grid;gap:12px;margin-top:8px}
+.stage{padding:8px;animation:open .7s cubic-bezier(.2,1.15,.3,1) both}
+@keyframes open{from{opacity:0;transform:scale(.94) rotateX(9deg)}to{opacity:1;transform:none}}
+canvas{display:block;width:100%;border-radius:10px;background:#0a0a0a}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+h2{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:#eaeaea}
+h2:after{content:'';flex:1;height:1px;background:#232323}
+.ctl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
+.row label{font-size:.84rem;color:#cfd3d7}
+.row .val{font-size:.83rem;color:var(--ac);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;grid-column:1/-1;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2c2c2c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:var(--ac);border:2px solid #0d0d0d;box-shadow:0 0 0 1px var(--ac),0 2px 10px var(--glow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #0d0d0d;border-radius:50%;background:var(--ac)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:99px;padding:9px 14px;cursor:pointer;border:1px solid #2b2b2b;background:#131317;color:#cfd3d7;transition:.2s;min-height:42px}
+button:hover{border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.stat{background:#131317;border:1px solid #262626;border-radius:12px;padding:11px 10px;transition:.25s}
+.stat:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.stat b{display:block;font-size:1.02rem;font-weight:900;color:var(--ac);line-height:1.3}
+.stat span{display:block;font-size:.7rem;color:#8d97a1;margin-top:3px}
+.state{margin-top:11px;border:1px solid #262626;border-radius:12px;padding:11px 13px;background:#131317;font-size:.87rem}
+.state b{color:var(--ac)}
+.note{color:#8d97a1;font-size:.76rem;line-height:1.8;margin-top:10px}
+footer{margin-top:26px;text-align:center;color:#6f7883;font-size:.78rem}
+footer a{color:#9aa4ae;text-decoration:none;border-bottom:1px solid #2b2b2b}
+footer a:hover{color:var(--ac);border-color:var(--ac)}
+@media(min-width:820px){main{grid-template-columns:1.2fr .8fr;align-items:start}.stage{grid-row:span 2}.stats{grid-column:1/-1;grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<title>مخطط المشاهد | Mimo Shot Planner</title>
+<meta name="description" content="ابنِ قائمة مشاهد بعدسة ومدة لكل مشهد، والمخطط يحسب زمن الشوتنج وعدد أيام التصوير ويرسم التايم لاين.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+:root{--ac:#ff5e57;--ac2:#ff8a75;--glow:rgba(255,94,87,.18)}
+select,.num{width:100%;background:#0f0f12;border:1px solid #2b2b2b;border-radius:9px;color:#cfd3d7;padding:9px 10px;font-family:inherit;font-size:.85rem;min-height:42px}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:10px}
+.tbl th{color:#6f7883;font-weight:600;font-size:.68rem;text-align:right;padding:6px 4px;border-bottom:1px solid #262626}
+.tbl td{padding:7px 4px;border-bottom:1px solid #1c1c1c;color:#cfd3d7}
+.tbl td .mono{color:var(--ac)}
+.del{min-height:28px;padding:2px 9px;font-size:.7rem;border-radius:7px}
+.tag{display:inline-block;font-size:.62rem;padding:2px 7px;border-radius:6px;background:#1a1a1e;border:1px solid #2b2b2b;color:#a4b0be}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<header>
+  <span class="kick"><b>2060</b> · تصوير</span>
+  <h1>مخطط المشاهد <em>SHOT LIST</em></h1>
+  <p class="sub">كل مشهد بنوعه وعدسته ومدته. المخطط يحسب زمن التصوير الحقيقي بثلاث لقطات لكل مشهد، ويقسّمه على أيام، ويرسم التايم لاين.</p>
+</header>
+<main>
+  <section class="panel stage"><canvas id="cv"></canvas></section>
+  <section class="panel">
+    <h2>أضف مشهد</h2>
+    <div class="ctl">
+      <div class="grid3">
+        <div><label for="ty" style="font-size:.78rem;color:#cfd3d7">نوع اللقطة</label>
+          <select id="ty">
+            <option value="wide">وايد</option>
+            <option value="medium" selected>ميديوم</option>
+            <option value="close">كلوز أب</option>
+            <option value="ots">أوفر ذا شولدر</option>
+            <option value="pov">بي أو في</option>
+            <option value="insert">إنست</option>
+          </select></div>
+        <div><label for="ln" style="font-size:.78rem;color:#cfd3d7">العدسة</label>
+          <select id="ln">
+            <option value="18">18mm</option><option value="24">24mm</option>
+            <option value="35" selected>35mm</option><option value="50">50mm</option>
+            <option value="85">85mm</option><option value="135">135mm</option>
+          </select></div>
+      </div>
+      <div class="row"><label for="du">مدة المشهد في الفيلم</label><span class="val mono" id="vDu">4.0s</span><input type="range" id="du" min="1" max="20" step="0.5" value="4"></div>
+      <div class="presets">
+        <button id="add">أضف المشهد</button>
+        <button data-p="dialogue">مشهد حوار</button>
+        <button data-p="chase">مشهد مطاردة</button>
+        <button data-p="intro">إنترو</button>
+        <button id="clr">امسح الكل</button>
+      </div>
+    </div>
+    <div class="state" id="st">المدة الكلية: <b>0.0 ثانية</b>، ولا مشهد لسه.</div>
+  </section>
+  <section class="panel stats">
+    <div class="stat"><b class="mono" id="sCount">0</b><span>عدد المشاهد</span></div>
+    <div class="stat"><b class="mono" id="sRun">0.0s</b><span>مدة الفيلم</span></div>
+    <div class="stat"><b class="mono" id="sAvg">0.0s</b><span>متوسط المشهد</span></div>
+    <div class="stat"><b class="mono" id="sShoot">0m</b><span>زمن التصوير</span></div>
+    <div class="stat"><b class="mono" id="sDays">0</b><span>أيام تصوير</span></div>
+    <div class="stat"><b class="mono" id="sLens">0mm</b><span>متوسط العدسة</span></div>
+  </section>
+  <section class="panel">
+    <h2>قائمة المشاهد</h2>
+    <div class="scroll"><table class="tbl" id="tbl"><thead><tr><th>#</th><th>النوع</th><th>العدسة</th><th>المدة</th><th>تراكمي</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="note">زمن التصوير = لكل مشهد (٣ لقطات × المدة) + وقت تحضير حسب النوع، واليوم ٨ ساعات.</div>
+  </section>
+</main>
+<footer>من معرض <a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">Mimo</a> · تقديرات تخطيط، مش جدول تصوير نهائي</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=0,H=0,DPR=1;
+var shots=[], dur=4;
+var TYPES={wide:{n:'وايد',c:'#ff4757',setup:18},medium:{n:'ميديوم',c:'#ff6b6b',setup:12},close:{n:'كلوز أب',c:'#ff8a75',setup:10},ots:{n:'أوفر شولدر',c:'#d63031',setup:14},pov:{n:'بي أو في',c:'#ff4d6d',setup:16},insert:{n:'إنست',c:'#ffb3a0',setup:6}};
+function el(i){return document.getElementById(i);}
+
+function calc(){
+  var run=0,shoot=0,lens=0;
+  for(var i=0;i<shots.length;i++){
+    run+=shots[i].d;
+    shoot+=shots[i].d*3+TYPES[shots[i].t].setup;
+    lens+=+shots[i].lens;
+  }
+  return {run:run,shoot:shoot,lens:shots.length?lens/shots.length:0};
+}
+function draw(){
+  if(!W)return;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,W,H);
+  var pad=14, x0=pad, y0=48, bw=W-pad*2, bh=Math.max(34,H-y0-30);
+  var c=calc();
+  ctx.fillStyle='#6f7883'; ctx.font='700 10px ui-monospace,monospace'; ctx.textAlign='right';
+  ctx.fillText('TIMELINE',W-pad,13);
+  if(!shots.length){
+    ctx.fillStyle='#4b5259'; ctx.font='600 12px Cairo,Tahoma,sans-serif'; ctx.textAlign='center';
+    ctx.fillText('أضف مشهدًا ليظهر التايم لاين',W/2,y0+bh/2);
+    return;
+  }
+  var total=Math.max(1,c.run), x=x0;
+  for(var i=0;i<shots.length;i++){
+    var w=Math.max(3,(shots[i].d/total)*bw);
+    ctx.fillStyle=TYPES[shots[i].t].c;
+    ctx.globalAlpha=.85;
+    ctx.fillRect(x,y0,w-1.5,bh);
+    ctx.globalAlpha=1;
+    if(w>22){
+      ctx.fillStyle='#0d0d0d'; ctx.font='900 10px ui-monospace,monospace'; ctx.textAlign='center';
+      ctx.fillText(String(i+1),x+w/2,y0+bh/2+3);
+    }
+    x+=w;
+  }
+  // scale ticks
+  ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1;
+  for(var s=0;s<=4;s++){
+    var tx=x0+(bw/4)*s;
+    ctx.beginPath(); ctx.moveTo(tx,y0+bh); ctx.lineTo(tx,y0+bh+5); ctx.stroke();
+    ctx.fillStyle='#5c646d'; ctx.font='9px ui-monospace,monospace'; ctx.textAlign='center';
+    ctx.fillText((total/4*s).toFixed(0)+'s',tx,y0+bh+17);
+  }
+  // legend
+  var used={},lx=x0;
+  for(var k=0;k<shots.length;k++)used[shots[k].t]=true;
+  ctx.textAlign='left'; ctx.font='600 10px Cairo,Tahoma,sans-serif';
+  for(var t in TYPES){
+    if(!used[t])continue;
+    ctx.fillStyle=TYPES[t].c; ctx.fillRect(lx,26,9,9);
+    ctx.fillStyle='#8d97a1'; ctx.fillText(TYPES[t].n,lx+13,34);
+    lx+=ctx.measureText(TYPES[t].n).width+27;
+  }
+}
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=cv.parentNode.clientWidth-16;
+  H=150;
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  draw();
+}
+function table(){
+  var tb=el('tbl').querySelector('tbody'), acc=0;
+  tb.innerHTML='';
+  for(var i=0;i<shots.length;i++){
+    acc+=shots[i].d;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="mono">'+(i+1)+'</td>'+
+      '<td><span class="tag" style="border-color:'+TYPES[shots[i].t].c+';color:'+TYPES[shots[i].t].c+'">'+TYPES[shots[i].t].n+'</span></td>'+
+      '<td class="mono">'+shots[i].lens+'mm</td>'+
+      '<td class="mono">'+shots[i].d.toFixed(1)+'s</td>'+
+      '<td class="mono">'+acc.toFixed(1)+'s</td>'+
+      '<td><button class="del" data-i="'+i+'">حذف</button></td>';
+    tb.appendChild(tr);
+  }
+}
+function stats(){
+  var c=calc();
+  el('sCount').textContent=shots.length;
+  el('sRun').textContent=c.run.toFixed(1)+'s';
+  el('sAvg').textContent=(shots.length?c.run/shots.length:0).toFixed(1)+'s';
+  var mins=Math.round(c.shoot);
+  el('sShoot').textContent=(mins>=60?(mins/60).toFixed(1)+'h':mins+'m');
+  el('sDays').textContent=Math.ceil(c.shoot/480)||0;
+  el('sLens').textContent=Math.round(c.lens)+'mm';
+  el('st').innerHTML='المدة الكلية: <b>'+c.run.toFixed(1)+' ثانية</b> في '+shots.length+' مشهد.';
+  table(); draw();
+}
+function add(t,lens,d){
+  shots.push({t:t,lens:String(lens),d:d});
+  stats();
+}
+el('du').addEventListener('input',function(){dur=+this.value;el('vDu').textContent=dur.toFixed(1)+'s';});
+el('add').addEventListener('click',function(){
+  add(el('ty').value,el('ln').value,dur);
+  el('st').innerHTML='اتضاف مشهد <b>'+TYPES[el('ty').value].n+'</b> بعدسة '+el('ln').value+'mm.';
+  if(window.MimoSFX)MimoSFX.play('pop');
+});
+el('tbl').addEventListener('click',function(e){
+  var b=e.target.closest('.del'); if(!b)return;
+  shots.splice(+b.getAttribute('data-i'),1);
+  stats();
+});
+el('clr').addEventListener('click',function(){shots=[];stats();el('st').innerHTML='القائمة فاضية.';});
+var PR={
+  dialogue:[['wide',35,5],['medium',50,4],['ots',85,3],['close',85,2.5],['medium',50,4]],
+  chase:[['wide',24,3],['medium',35,2],['pov',18,1.5],['close',85,1.5],['wide',24,3],['insert',135,1]],
+  intro:[['wide',24,6],['insert',135,2],['medium',50,4]]
+};
+var pb=document.querySelectorAll('[data-p]');
+for(var i=0;i<pb.length;i++)pb[i].addEventListener('click',function(){
+  var k=this.getAttribute('data-p'), seq=PR[k];
+  for(var j=0;j<seq.length;j++)shots.push({t:seq[j][0],lens:String(seq[j][1]),d:seq[j][2]});
+  stats();
+  el('st').innerHTML='اتضاف <b>'+seq.length+' مشاهد</b> جاهزة، عدّل أو احذف اللي مش عاجبك.';
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  el('bar').style.width=(h>0?(window.scrollY/h*100):0)+'%';
+},{passive:true});
+window.addEventListener('resize',resize);
+resize(); stats();
+})();
+</script>
+</body>
+</html>
