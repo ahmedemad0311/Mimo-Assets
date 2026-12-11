@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "bridge-load",
+    "title_en": "SPANLOAD",
+    "title_ar": "اختبار تحميل كوبري",
+    "desc_ar": "تحرّك البحر والحمل وعمق الكمرة وتشوف الكوبري بينحني قدامك، مع ترخيم بالمليمتر ومعامل أمان بيحكم لو التصميم آمن ولا لأ.",
+    "tags": [
+      "structure",
+      "bridge",
+      "civil-engineering"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/bridge-load/"
+  },
+  {
+    "slug": "concrete-mix",
+    "title_en": "MIXDESK",
+    "title_ar": "حاسبة خلطة خرسانة",
+    "desc_ar": "تحدد المقاومة المطلوبة وظروف الصب فيطلعلك وزن الأسمنت والرمل والزلط والمية للمتر المكعب، وتكلفة المتر، ومقطع خرسانة بتشوف فيه الزلط والرمل بعينك.",
+    "tags": [
+      "concrete",
+      "mix-design",
+      "construction"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/concrete-mix/"
+  },
+  {
+    "slug": "solar-inverter",
+    "title_en": "INVSIZE",
+    "title_ar": "تحجيم إنفرتر شمسي",
+    "desc_ar": "تدخل استهلاك البيت وعدد الألواح وساعات الشمس، فيطلعلك حجم الإنفرتر والبطاريات، ومنحنى ٢٤ ساعة بيوضّح إمتى بتصدّر للشبكة وإمتى بتسحب منها.",
+    "tags": [
+      "solar",
+      "energy",
+      "sizing"
+    ],
+    "accent": "#ff5c6c",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/solar-inverter/"
+  },
+  {
+    "slug": "wind-power",
+    "title_en": "WINDGRID",
+    "title_ar": "منحنى قدرة توربين رياح",
+    "desc_ar": "اسحب سرعة الريح وقطر الريشة وتشوف التوربين بيلف قدامك، ومنحنى القدرة بيتحرك معاه، وحدود التشغيل (cut-in و cut-out) بتظهر بالأحمر.",
+    "tags": [
+      "wind",
+      "energy",
+      "turbine"
+    ],
+    "accent": "#ff7a45",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/wind-power/"
+  },
+  {
+    "slug": "line-balance",
+    "title_en": "TAKTLINE",
+    "title_ar": "موازنة خط إنتاج",
+    "desc_ar": "ست محطات على خط واحد، تحرّك زمن كل محطة وتشوف الاختناق بيظهر بالأحمر، والمنتجات بتتحرك على الخط بسرعة المحطة الأبطأ، والطاقة الإنتاجية بتتغير معاها.",
+    "tags": [
+      "manufacturing",
+      "lean",
+      "throughput"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/line-balance/"
+  },
+  {
+    "slug": "slicer-3d",
+    "title_en": "SLICERLAB",
+    "title_ar": "محاكي تقطيع الطباعة ثلاثية الأبعاد",
+    "desc_ar": "تحط مقاس الموديل وسماكة الطبقة ونسبة الحشو، فيطلعلك زمن الطباعة ووزن الفتيل والتكلفة، ومقطع طبقة طبقة بيترسم قدامك لحد آخر طبقة.",
+    "tags": [
+      "3d-printing",
+      "manufacturing",
+      "slicer"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/slicer-3d/"
+  },
+  {
+    "slug": "drone-route",
+    "title_en": "DRONEPATH",
+    "title_ar": "مخطط رحلة درون",
+    "desc_ar": "دوس على الخريطة تحط نقاط المسار، والدرون بيحسب المسافة والطاقة، ويحذّرك لو الطريق عدّى منطقة ممنوعة أو البطارية مش هتكفي.",
+    "tags": [
+      "drone",
+      "routing",
+      "energy"
+    ],
+    "accent": "#ff7a45",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/drone-route/"
+  },
+  {
+    "slug": "warehouse-layout",
+    "title_en": "AISLEFLOW",
+    "title_ar": "تحسين تخطيط مخزن",
+    "desc_ar": "تحدد عدد الممرات ورفوف كل ممر، وتشوف خريطة المخزن بتتلوّن حسب كثافة السحب، وكم متر بتمشيه في الطلب الواحد قبل وبعد ترتيب الأصناف السريعة.",
+    "tags": [
+      "warehouse",
+      "logistics",
+      "layout"
+    ],
+    "accent": "#ff5c6c",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/warehouse-layout/"
+  },
+  {
+    "slug": "flat-loads",
+    "title_en": "LOADPANEL",
+    "title_ar": "حاسبة أحمال كهرباء شقة",
+    "desc_ar": "تعلّم الأجهزة اللي عندك في الشقة وتشوف الحمل الكلي وحمل الطلب، والقاطع والكابل المناسبين، وكل جهاز بياخد قد إيه من الحمل على شريط واحد.",
+    "tags": [
+      "electrical",
+      "loads",
+      "panel"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/flat-loads/"
+  },
+  {
+    "slug": "robot-arm",
+    "title_en": "ARMTWO",
+    "title_ar": "حركية ذراع روبوت",
+    "desc_ar": "ذراع بمفصلين: تحرّك الطولين والزوايا وتشوف منطقة الوصول بتكبر وتصغر، ودوس على أي نقطة والذراع يتحرك ناحيتها بحساب عكسي للزوايا.",
+    "tags": [
+      "robotics",
+      "kinematics",
+      "arm"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-l/robot-arm/"
+  }
+]
