@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#e85d3d;--ac2:#ff4757;--glow:rgba(232,93,61,0.19)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(232,93,61,.12),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
+header{padding:34px 2px 16px;text-align:center}
+.kick{display:inline-flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.06em;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;background:#111}
+.kick b{color:var(--ac)}
+h1{font-size:clamp(1.7rem,6.2vw,2.7rem);font-weight:900;margin:14px 0 4px;animation:rise .8s both}
+h1 em{font-style:normal;display:inline-block;direction:ltr;margin-inline-start:.3em;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.sub{color:var(--mu);font-size:.94rem;max-width:560px;margin:0 auto;animation:rise .8s .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;transition:border-color .3s,box-shadow .3s}
+.panel:hover{border-color:var(--ln2);box-shadow:0 10px 26px var(--glow)}
+main{display:grid;gap:12px;margin-top:8px}
+.stage{padding:8px;animation:open .7s cubic-bezier(.2,1.15,.3,1) both}
+@keyframes open{from{opacity:0;transform:scale(.94) rotateX(9deg)}to{opacity:1;transform:none}}
+canvas{display:block;width:100%;border-radius:10px;background:#0a0a0a}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+h2{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:#eaeaea}
+h2:after{content:'';flex:1;height:1px;background:#232323}
+.ctl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
+.row label{font-size:.84rem;color:#cfd3d7}
+.row .val{font-size:.83rem;color:var(--ac);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;grid-column:1/-1;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2c2c2c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:var(--ac);border:2px solid #0d0d0d;box-shadow:0 0 0 1px var(--ac),0 2px 10px var(--glow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #0d0d0d;border-radius:50%;background:var(--ac)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:99px;padding:9px 14px;cursor:pointer;border:1px solid #2b2b2b;background:#131317;color:#cfd3d7;transition:.2s;min-height:42px}
+button:hover{border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.stat{background:#131317;border:1px solid #262626;border-radius:12px;padding:11px 10px;transition:.25s}
+.stat:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.stat b{display:block;font-size:1.02rem;font-weight:900;color:var(--ac);line-height:1.3}
+.stat span{display:block;font-size:.7rem;color:#8d97a1;margin-top:3px}
+.state{margin-top:11px;border:1px solid #262626;border-radius:12px;padding:11px 13px;background:#131317;font-size:.87rem}
+.state b{color:var(--ac)}
+.note{color:#8d97a1;font-size:.76rem;line-height:1.8;margin-top:10px}
+footer{margin-top:26px;text-align:center;color:#6f7883;font-size:.78rem}
+footer a{color:#9aa4ae;text-decoration:none;border-bottom:1px solid #2b2b2b}
+footer a:hover{color:var(--ac);border-color:var(--ac)}
+@media(min-width:820px){main{grid-template-columns:1.2fr .8fr;align-items:start}.stage{grid-row:span 2}.stats{grid-column:1/-1;grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<title>ستوري بورد | Mimo Storyboard</title>
+<meta name="description" content="ارسم كل كادر بإيدك، رتّب الكوادر، وكل كادر بياخد رقمه في الشريط. كانفس حقيقي مع فرشاة وحجم قابل للتغيير.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+:root{--ac:#d63031;--ac2:#ff6b6b;--glow:rgba(214,48,49,.20)}
+#cv{background:#f7f7f9;cursor:crosshair;touch-action:none}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:12px}
+.fr{position:relative;border:2px solid #262626;border-radius:9px;overflow:hidden;background:#f7f7f9;cursor:pointer;aspect-ratio:16/10}
+.fr canvas{display:block;width:100%;height:100%}
+.fr.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--glow)}
+.fr b{position:absolute;top:2px;right:4px;font-size:.6rem;color:#ff4757;font-family:ui-monospace,monospace;text-shadow:0 1px 2px #000}
+.fr canvas{border-radius:0}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<header>
+  <span class="kick"><b>2060</b> · تحضير</span>
+  <h1>ستوري بورد <em>STORYBOARD</em></h1>
+  <p class="sub">كل كادر كانفس ترسم فيه بإيدك أو بالماوس. أضف كوادر، رتّبها، وامسح الكادر الحالي، والشريط تحت بيحمّل مصغّرات حقيقية.</p>
+</header>
+<main>
+  <section class="panel stage"><canvas id="cv"></canvas>
+    <div class="strip" id="strip"></div>
+  </section>
+  <section class="panel">
+    <h2>الكادر الحالي</h2>
+    <div class="ctl">
+      <div class="row"><label for="br">سُمك الفرشاة</label><span class="val mono" id="vBr">4px</span><input type="range" id="br" min="1" max="24" step="1" value="4"></div>
+      <div class="row"><label for="sh">الظل والتظليل</label><span class="val mono" id="vSh">0.0</span><input type="range" id="sh" min="0" max="100" step="5" value="0"></div>
+      <div class="presets">
+        <button id="add">كادر جديد</button>
+        <button id="dup">نسخ الكادر</button>
+        <button id="left">قدّم</button>
+        <button id="right">أخّر</button>
+        <button id="clr">امسح الكادر</button>
+      </div>
+    </div>
+    <div class="state" id="st">ارسم في المستطيل الأبيض. الكادر الأول جاهز.</div>
+  </section>
+  <section class="panel stats">
+    <div class="stat"><b class="mono" id="sFrames">1</b><span>عدد الكوادر</span></div>
+    <div class="stat"><b class="mono" id="sCur">1</b><span>الكادر الحالي</span></div>
+    <div class="stat"><b class="mono" id="sSize">1280×800</b><span>مقاس الكادر</span></div>
+    <div class="stat"><b class="mono" id="sBrush">4px</b><span>الفرشاة</span></div>
+    <div class="stat"><b class="mono" id="sRatio">16:10</b><span>النسبة</span></div>
+    <div class="stat"><b class="mono" id="sSec">8s</b><span>زمن مقترح</span></div>
+  </section>
+</main>
+<footer>من معرض <a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">Mimo</a> · رسم حر داخل المتصفح</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var FW=1280,FH=800;
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var frames=[],cur=0,brush=4,shade=0,drawing=false,lastX=0,lastY=0,DPR=1;
+function el(i){return document.getElementById(i);}
+
+function newFrame(){var c=document.createElement('canvas');c.width=FW;c.height=FH;var g=c.getContext('2d');g.fillStyle='#f7f7f9';g.fillRect(0,0,FW,FH);return c;}
+
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  var w=cv.parentNode.clientWidth-16;
+  cv.style.width=w+'px'; cv.style.height=(w*FH/FW)+'px';
+  cv.width=Math.round(w*DPR); cv.height=Math.round(w*FH/FW*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  blit();
+}
+function blit(){
+  var w=cv.width/DPR,h=cv.height/DPR;
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(frames[cur],0,0,w,h);
+}
+function commit(){
+  var f=frames[cur],g=f.getContext('2d');
+  g.setTransform(1,0,0,1,0,0);
+  g.fillStyle='#f7f7f9'; g.fillRect(0,0,FW,FH);
+  g.drawImage(cv,0,0,FW,FH);
+  thumbs();
+}
+function thumbs(){
+  var s=el('strip'); s.innerHTML='';
+  for(var i=0;i<frames.length;i++){
+    var d=document.createElement('div');
+    d.className='fr'+(i===cur?' on':''); d.setAttribute('data-i',i);
+    var c=document.createElement('canvas'); c.width=160; c.height=100;
+    c.getContext('2d').drawImage(frames[i],0,0,160,100);
+    d.appendChild(c);
+    var b=document.createElement('b'); b.textContent=(i+1); d.appendChild(b);
+    s.appendChild(d);
+  }
+  el('sFrames').textContent=frames.length;
+  el('sCur').textContent=cur+1;
+  el('sSec').textContent=(frames.length*2)+'s';
+}
+function pos(e){
+  var r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(FW/r.width),y:(e.clientY-r.top)*(FH/r.height)};
+}
+function start(e){
+  drawing=true;
+  var p=pos(e); lastX=p.x; lastY=p.y;
+  var w=cv.width/DPR;
+  ctx.save();
+  ctx.scale((cv.width/DPR)/w,1);
+  ctx.restore();
+  stroke(p.x,p.y,p.x+0.1,p.y+0.1);
+}
+function stroke(x1,y1,x2,y2){
+  var sx=cv.width/DPR/FW;
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle=shade>0?'rgba(20,20,24,'+(1-shade/100*0.85)+')':'#14141a';
+  ctx.lineWidth=Math.max(1,brush*sx);
+  ctx.beginPath(); ctx.moveTo(x1*sx,y1*sx); ctx.lineTo(x2*sx,y2*sx); ctx.stroke();
+}
+function move(e){
+  if(!drawing)return;
+  e.preventDefault();
+  var p=pos(e);
+  stroke(lastX,lastY,p.x,p.y);
+  lastX=p.x; lastY=p.y;
+}
+function end(){ if(!drawing)return; drawing=false; commit(); }
+
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);start(e);});
+cv.addEventListener('pointermove',move);
+cv.addEventListener('pointerup',end);
+cv.addEventListener('pointercancel',end);
+
+el('strip').addEventListener('click',function(e){
+  var d=e.target.closest('.fr'); if(!d)return;
+  cur=+d.getAttribute('data-i'); blit(); thumbs();
+  el('st').innerHTML='بقيت على الكادر <b>'+(cur+1)+'</b>.';
+});
+el('add').addEventListener('click',function(){
+  frames.push(newFrame()); cur=frames.length-1; blit(); thumbs();
+  el('st').innerHTML='كادر جديد رقم <b>'+(cur+1)+'</b>.';
+  if(window.MimoSFX)MimoSFX.play('pop');
+});
+el('dup').addEventListener('click',function(){
+  var c=newFrame(),g=c.getContext('2d'); g.drawImage(frames[cur],0,0);
+  frames.splice(cur+1,0,c); cur++; blit(); thumbs();
+  el('st').innerHTML='اتنسخ الكادر، بقى <b>'+(cur+1)+'</b>.';
+});
+el('left').addEventListener('click',function(){
+  if(cur===0)return;
+  var t=frames[cur]; frames[cur]=frames[cur-1]; frames[cur-1]=t; cur--; blit(); thumbs();
+  el('st').innerHTML='الكادر اتحرك لرقم <b>'+(cur+1)+'</b>.';
+});
+el('right').addEventListener('click',function(){
+  if(cur===frames.length-1)return;
+  var t=frames[cur]; frames[cur]=frames[cur+1]; frames[cur+1]=t; cur++; blit(); thumbs();
+  el('st').innerHTML='الكادر اتحرك لرقم <b>'+(cur+1)+'</b>.';
+});
+el('clr').addEventListener('click',function(){
+  var g=frames[cur].getContext('2d'); g.fillStyle='#f7f7f9'; g.fillRect(0,0,FW,FH);
+  blit(); thumbs(); el('st').innerHTML='الكادر <b>'+(cur+1)+'</b> اتمسح.';
+});
+el('br').addEventListener('input',function(){brush=+this.value;el('vBr').textContent=brush+'px';el('sBrush').textContent=brush+'px';});
+el('sh').addEventListener('input',function(){shade=+this.value;el('vSh').textContent=(shade/100).toFixed(1);});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  el('bar').style.width=(h>0?(window.scrollY/h*100):0)+'%';
+},{passive:true});
+window.addEventListener('resize',resize);
+frames.push(newFrame()); cur=0;
+el('sSize').textContent=FW+'×'+FH;
+resize(); thumbs();
+})();
+</script>
+</body>
+</html>
