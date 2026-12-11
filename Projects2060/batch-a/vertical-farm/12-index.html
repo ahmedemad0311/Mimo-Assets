@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertical Allocator · توزيع مساحات الزراعة العمودية</title>
+<meta name="description" content="يوزّع صواني الزراعة على المحاصيل بأعلى ربح مع تغطية طلب السوق، ويحسب المية والطاقة اللي بيستهلكها كل محصول.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0392b'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#c0392b;--acc-soft:rgba(192,57,43,.10);--acc-line:rgba(192,57,43,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة المدن والنقل
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>توزيع مساحات الزراعة العمودية</span></h1>
+  <div class="en">Vertical Allocator</div>
+  <p class="sub">يوزّع صواني الزراعة على المحاصيل بأعلى ربح مع تغطية طلب السوق، ويحسب المية والطاقة اللي بيستهلكها كل محصول.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>موارد المزرعة <small>مساحة · مية · طاقة</small></h2>
+  <div class="ctl">
+    <div class="lb"><span>مساحة الصواني الكلية</span><b id="vArea">900 م²</b></div>
+    <input type="range" id="area" min="100" max="2400" value="900" aria-label="المساحة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سقف المية اليومي</span><b id="vWater">7,000 لتر</b></div>
+    <input type="range" id="water" min="500" max="20000" value="7000" aria-label="سقف المية">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سقف الطاقة اليومي</span><b id="vEnergy">1,600 kWh</b></div>
+    <input type="range" id="energy" min="200" max="6000" value="1600" aria-label="سقف الطاقة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سعر المية</span><b id="vWc">0.012 ج/لتر</b></div>
+    <input type="range" id="wc" min="3" max="40" value="12" aria-label="سعر المية">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سعر الكهرباء</span><b id="vEc">1.90 ج/kWh</b></div>
+    <input type="range" id="ec" min="60" max="450" value="190" aria-label="سعر الكهرباء">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>مضاعف الطلب</span><b id="vDem">×1.0</b></div>
+    <input type="range" id="dem" min="40" max="220" value="100" aria-label="مضاعف الطلب">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>أقصى حصة لمحصول واحد</span><b id="vCap">35%</b></div>
+    <input type="range" id="cap" min="15" max="100" value="35" aria-label="أقصى حصة لمحصول">
+  </div>
+  <div class="ctl" style="margin-top:16px">
+    <div class="lb"><span>أولوية التوزيع</span></div>
+    <label class="row" style="gap:10px;margin-top:6px;min-height:44px;align-items:center">
+      <input type="checkbox" class="sw" id="profitFirst" checked>
+      <span style="font-size:.85rem">أعلى ربح للمتر (وإلا: تغطية الطلب أولًا)</span>
+    </label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="reset">الافتراضي</button></div>
+  <p class="note">التوزيع جشع مرتّب بالهامش لكل متر مربع أسبوعيًا، مقيّد بالطلب وسقف المية والطاقة. الهامش = سعر البيع − تكلفة المية − تكلفة الكهرباء، والعائد الأسبوعي = محصول الدورة × (7 ÷ طول الدورة).</p>
+</section>
+
+<section class="card rv">
+  <h2>الصواني <small>كل رف مقسوم بنسبة المساحة</small></h2>
+  <canvas class="cv" id="racks" style="aspect-ratio:4/3"></canvas>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card rv">
+  <h2>تغطية الطلب <small>كجم/أسبوع</small></h2>
+  <div id="cov" style="margin-top:12px;display:grid;gap:11px"></div>
+</section>
+
+<section class="card span2 rv">
+  <h2>التوزيع بالمحصول <small>مرتّب بالهامش</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl">
+    <thead><tr><th>المحصول</th><th>مساحة</th><th>كجم/أسبوع</th><th>مية/يوم</th><th>طاقة/يوم</th><th>هامش/أسبوع</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+
+
+<footer class="ft"><span>Vertical Allocator</span><span>Projects 2060 · batch-a · vertical-farm</span></footer>
+</div>
+<script>
+const SLUG='vertical-farm';
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem('p2060.'+SLUG+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('p2060.'+SLUG+'.'+k,JSON.stringify(v))}catch(e){}}};
+function fit(cv){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w,h,c};}
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};
+ window.addEventListener('resize',run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.body);return fn;}
+(function(){const b=$('#prog');if(!b)return;const up=()=>{const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;b.style.width=(max>4?clamp(h.scrollTop/max*100,0,100):0)+'%'};
+ addEventListener('scroll',up,{passive:true});up();})();
+let AC=null,muted=store.get('mute',false);
+function beep(f,d,t='sine',v=.05){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+ o.connect(g);g.connect(AC.destination);const n=AC.currentTime;
+ g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start();o.stop(n+d+.02);}catch(e){}}
+(function(){const mb=document.getElementById('mute');if(!mb)return;
+ const paint=()=>{mb.classList.toggle('off',muted);mb.setAttribute('aria-pressed',muted?'true':'false');
+  mb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت');};
+ paint();mb.addEventListener('click',e=>{e.preventDefault();muted=!muted;store.set('mute',muted);paint();if(!muted)beep(880,.09,'sine',.06);});})();
+let lastTick=0;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,select,input,canvas,.tag');if(!el)return;
+ beep(el.tagName==='BUTTON'?520:400,.055,'triangle',.04);},{passive:true});
+document.addEventListener('input',e=>{const n=Date.now();if(n-lastTick<70)return;lastTick=n;beep(680,.028,'sine',.022);},{passive:true});
+(function(){const els=$$('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e));})();
+
+
+const CROPS=[
+  {n:'خس',yld:3.2,days:28,w:12,e:1.8,price:22,dem:70,col:'#8fd14f'},
+  {n:'طماطم كرزية',yld:5.6,days:70,w:22,e:4.2,price:45,dem:110,col:'#ff4757'},
+  {n:'فراولة',yld:2.4,days:90,w:18,e:5.5,price:90,dem:40,col:'#ffa502'},
+  {n:'ريحان',yld:1.1,days:35,w:9,e:2.4,price:120,dem:18,col:'#4aa8ff'},
+  {n:'فلفل',yld:3.4,days:75,w:20,e:4.0,price:38,dem:55,col:'#b48cff'},
+  {n:'سبانخ',yld:2.0,days:30,w:8,e:1.5,price:26,dem:65,col:'#35d0e0'}
+];
+const DEF={area:900,water:7000,energy:1600,wc:0.012,ec:1.9,dem:1,cap:0.35,profitFirst:true};
+let S=Object.assign({},DEF,store.get('s',{}));
+
+function alloc(){
+  const wc=S.wc, ec=S.ec;
+  const rows=CROPS.map(c=>{
+    const kgW=c.yld*7/c.days;             // kg per m2 per week
+    const waterW=kgW*c.w;                  // L per m2 per week
+    const energyW=kgW*c.e;                 // kWh per m2 per week
+    const marginW=kgW*c.price-waterW*wc-energyW*ec;
+    return {c,kgW,waterW,energyW,marginW,demand:c.dem*S.dem,area:0,kg:0};
+  });
+  const order=[...rows].sort((a,b)=> S.profitFirst ? b.marginW-a.marginW : b.demand-a.demand);
+  let areaLeft=S.area, waterLeft=S.water*7, energyLeft=S.energy*7;
+  for(const r of order){
+    if(areaLeft<=0.01)break;
+    const byDemand=r.demand/Math.max(r.kgW,1e-6);
+    const byWater=r.waterW>0?waterLeft/r.waterW:Infinity;
+    const byEnergy=r.energyW>0?energyLeft/r.energyW:Infinity;
+    const room=Math.max(0,S.area*S.cap-r.area);
+    const take=Math.min(areaLeft,byDemand,byWater,byEnergy,room);
+    if(take>0.01){
+      r.area=take; r.kg=take*r.kgW;
+      areaLeft-=take; waterLeft-=take*r.waterW; energyLeft-=take*r.energyW;
+    }
+  }
+  const used=rows.reduce((a,r)=>a+r.area,0);
+  const kg=rows.reduce((a,r)=>a+r.kg,0);
+  const margin=rows.reduce((a,r)=>a+r.marginW*r.area,0);
+  const waterDay=rows.reduce((a,r)=>a+r.waterW*r.area,0)/7;
+  const energyDay=rows.reduce((a,r)=>a+r.energyW*r.area,0)/7;
+  const demand=rows.reduce((a,r)=>a+r.demand,0);
+  const needArea=rows.reduce((a,r)=>a+r.demand/Math.max(r.kgW,1e-6),0);
+  return {rows:rows.sort((a,b)=>b.area-a.area),used,kg,margin,waterDay,energyDay,demand,areaLeft,needArea};
+}
+function drawRacks(res){
+  const cv=$('#racks'),{w,h,c}=fit(cv);
+  c.clearRect(0,0,w,h);
+  const rows=6, pad=8, rh=(h-pad*2-(rows-1)*7)/rows;
+  const total=Math.max(res.used,1);
+  for(let i=0;i<rows;i++){
+    const y=pad+i*(rh+7);
+    c.fillStyle='#131313';c.fillRect(pad,y,w-pad*2,rh);
+    c.strokeStyle='rgba(255,255,255,.06)';c.strokeRect(pad+.5,y+.5,w-pad*2-1,rh-1);
+    let x=pad;
+    const avail=w-pad*2;
+    for(const r of res.rows){
+      if(r.area<=0.01)continue;
+      const ww=avail*(r.area/total);
+      c.fillStyle=r.c.col;
+      c.globalAlpha=.82;
+      c.fillRect(x+1,y+2,Math.max(ww-2,1),rh-4);
+      c.globalAlpha=1;
+      if(ww>26){
+        c.fillStyle='#0a0a0a';c.font='700 10px Cairo,system-ui,sans-serif';c.textAlign='center';
+        c.fillText(r.c.n,x+ww/2,y+rh/2+3.5);
+      }
+      x+=ww;
+    }
+    if(x<pad+avail){
+      c.fillStyle='rgba(255,255,255,.05)';c.fillRect(x+1,y+2,avail-(x-pad)-2,rh-4);
+    }
+  }
+  c.fillStyle='rgba(255,255,255,.35)';c.font='9px ui-monospace,monospace';c.textAlign='left';
+  c.fillText('6 shelves · '+fmt(res.used,0)+' m²',pad,h-1);
+}
+function render(){
+  const res=alloc();
+  drawRacks(res);
+  const cov=res.demand>0?res.kg/res.demand*100:0;
+  $('#kpis').innerHTML=`
+    <div class="kpi hot"><b>${fmt(res.margin,0)}<small>ج.م</small></b><span>هامش أسبوعي</span></div>
+    <div class="kpi"><b>${fmt(res.kg,0)}<small>kg</small></b><span>إنتاج أسبوعي</span></div>
+    <div class="kpi ${cov>95?'ok':cov>70?'warn':'hot'}"><b>${fmt(cov,0)}<small>%</small></b><span>تغطية الطلب</span></div>
+    <div class="kpi"><b>${fmt(res.waterDay,0)}<small>L/d</small></b><span>مية يومية</span></div>
+    <div class="kpi"><b>${fmt(res.energyDay,0)}<small>kWh/d</small></b><span>طاقة يومية</span></div>
+    <div class="kpi ${res.areaLeft>1?'warn':'ok'}"><b>${fmt(res.areaLeft,0)}<small>m²</small></b><span>مساحة غير مستغلة</span></div>
+    <div class="kpi"><b>${fmt(res.needArea,0)}<small>m²</small></b><span>مساحة تغطي الطلب كله</span></div>`;
+  $('#cov').innerHTML=res.rows.map(r=>{
+    const p=clamp(r.demand>0?r.kg/r.demand*100:0,0,100);
+    return `<div>
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:.82rem;align-items:baseline">
+        <b>${r.c.n}</b><span style="color:var(--dim2);font-family:var(--mono);font-size:.75rem">${fmt(r.kg,0)} / ${fmt(r.demand,0)} كجم</span>
+      </div>
+      <div class="bar"><i style="width:${p}%;background:${r.c.col}"></i></div></div>`;
+  }).join('');
+  $('#tbl tbody').innerHTML=res.rows.map(r=>`<tr>
+    <td>${r.c.n}<div style="font-size:.7rem;color:var(--dim2)">دورة ${r.c.days} يوم</div></td>
+    <td class="num">${fmt(r.area,0)}</td><td class="num">${fmt(r.kg,0)}</td>
+    <td class="num">${fmt(r.waterW*r.area/7,0)}</td><td class="num">${fmt(r.energyW*r.area/7,1)}</td>
+    <td class="num">${fmt(r.marginW*r.area,0)}</td></tr>`).join('');
+  sync();
+  store.set('s',S);
+}
+function sync(){
+  $('#vArea').textContent=fmt(S.area,0)+' م²';
+  $('#vWater').textContent=fmt(S.water,0)+' لتر';
+  $('#vEnergy').textContent=fmt(S.energy,0)+' kWh';
+  $('#vWc').textContent=fmt(S.wc,3)+' ج/لتر';
+  $('#vEc').textContent=fmt(S.ec,2)+' ج/kWh';
+  $('#vDem').textContent='×'+fmt(S.dem,1);
+  $('#area').value=S.area;$('#water').value=S.water;$('#energy').value=S.energy;
+  $('#wc').value=Math.round(S.wc*1000);$('#ec').value=Math.round(S.ec*100);$('#dem').value=Math.round(S.dem*100);
+  $('#cap').value=Math.round(S.cap*100);
+  $('#vCap').textContent=fmt(S.cap*100,0)+'%';
+  $('#profitFirst').checked=S.profitFirst;
+}
+const bind=(id,key,f)=>$('#'+id).addEventListener('input',e=>{S[key]=f(+e.target.value);render();});
+bind('area','area',v=>v);bind('water','water',v=>v);bind('energy','energy',v=>v);
+bind('cap','cap',v=>v/100);bind('wc','wc',v=>v/1000);bind('ec','ec',v=>v/100);bind('dem','dem',v=>v/100);
+$('#profitFirst').addEventListener('change',e=>{S.profitFirst=e.target.checked;render();});
+$('#reset').addEventListener('click',()=>{S=Object.assign({},DEF);render();});
+onResize(render);
+render();
+
+</script>
+</body>
+</html>
