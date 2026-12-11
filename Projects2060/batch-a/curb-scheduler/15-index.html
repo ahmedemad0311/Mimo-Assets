@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CurbShift · جدولة مساحة الرصيف</title>
+<meta name="description" content="يوزّع مساحة الرصيف على طلبات التحميل والتاكسي والباركنج بأعلى منفعة وبأقل تعارض بين المواعيد.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f0563a'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#f0563a;--acc-soft:rgba(240,86,58,.10);--acc-line:rgba(240,86,58,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة المدن والنقل
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>جدولة مساحة الرصيف</span></h1>
+  <div class="en">CurbShift</div>
+  <p class="sub">يوزّع مساحة الرصيف على طلبات التحميل والتاكسي والباركنج بأعلى منفعة وبأقل تعارض بين المواعيد.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>طلب جديد <small>الرصيف · النوع · المدة</small></h2>
+  <div class="ctl">
+    <div class="lb"><span>القطاع</span></div>
+    <select id="fSeg" aria-label="القطاع"></select>
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>نوع الاستخدام</span></div>
+    <select id="fType" aria-label="نوع الاستخدام"></select>
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>بداية الطلب</span><b id="vStart">09:00</b></div>
+    <input type="range" id="fStart" min="60" max="210" value="90" aria-label="بداية الطلب">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>المدة</span><b id="vDur">45 دقيقة</b></div>
+    <input type="range" id="fDur" min="15" max="240" value="45" aria-label="المدة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>طول الرصيف المطلوب</span><b id="vLen">12 م</b></div>
+    <input type="range" id="fLen" min="4" max="40" value="12" aria-label="طول الرصيف">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>الأولوية</span><b id="vPri">3</b></div>
+    <input type="range" id="fPri" min="1" max="5" value="3" aria-label="الأولوية">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="add">أضف الطلب</button>
+    <button class="btn gh" id="reset">رجّع الطلبات</button>
+  </div>
+  <div class="ctl" style="margin-top:14px">
+    <label class="row" style="gap:10px;min-height:44px;align-items:center">
+      <input type="checkbox" class="sw" id="byRev">
+      <span style="font-size:.85rem">رتّب بالإيراد للمتر بدل الأولوية</span>
+    </label>
+  </div>
+  <p class="note">الجدولة جشعة: كل طلب بياخد مساحة على الرصيف في الفترة بتاعته، ومجموع الأمتار في أي ربع ساعة ما يعديش طول القطاع. الطلبات المرفوضة بتظهر بمعارضة الموعد.</p>
+</section>
+
+<section class="card rv">
+  <h2>خط الزمن <small>6:00 — 22:00</small></h2>
+  <canvas class="cv" id="gantt" style="aspect-ratio:1/1"></canvas>
+  <div class="row" style="margin-top:9px;gap:9px;font-size:.72rem;color:var(--dim)">
+    <span><i style="display:inline-block;width:9px;height:9px;background:#ff7f45;border-radius:2px"></i> تحميل</span>
+    <span><i style="display:inline-block;width:9px;height:9px;background:#4aa8ff;border-radius:2px"></i> تاكسي</span>
+    <span><i style="display:inline-block;width:9px;height:9px;background:#8b8b8b;border-radius:2px"></i> باركنج</span>
+    <span><i style="display:inline-block;width:9px;height:9px;background:#3ddc97;border-radius:2px"></i> باركليت</span>
+    <span><i style="display:inline-block;width:9px;height:9px;background:#b48cff;border-radius:2px"></i> دراجات</span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card rv">
+  <h2>إشغال القطاعات <small>نسبة الأمتار·الدقيقة</small></h2>
+  <div id="segs" style="margin-top:12px;display:grid;gap:11px"></div>
+</section>
+
+<section class="card span2 rv">
+  <h2>الطلبات <small>مرتّبة بالنتيجة</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl">
+    <thead><tr><th>الطلب</th><th>القطاع</th><th>الوقت</th><th>أمتار</th><th>إيراد</th><th>الحالة</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+
+
+<footer class="ft"><span>CurbShift</span><span>Projects 2060 · batch-a · curb-scheduler</span></footer>
+</div>
+<script>
+const SLUG='curb-scheduler';
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem('p2060.'+SLUG+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('p2060.'+SLUG+'.'+k,JSON.stringify(v))}catch(e){}}};
+function fit(cv){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w,h,c};}
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};
+ window.addEventListener('resize',run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.body);return fn;}
+(function(){const b=$('#prog');if(!b)return;const up=()=>{const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;b.style.width=(max>4?clamp(h.scrollTop/max*100,0,100):0)+'%'};
+ addEventListener('scroll',up,{passive:true});up();})();
+let AC=null,muted=store.get('mute',false);
+function beep(f,d,t='sine',v=.05){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+ o.connect(g);g.connect(AC.destination);const n=AC.currentTime;
+ g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start();o.stop(n+d+.02);}catch(e){}}
+(function(){const mb=document.getElementById('mute');if(!mb)return;
+ const paint=()=>{mb.classList.toggle('off',muted);mb.setAttribute('aria-pressed',muted?'true':'false');
+  mb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت');};
+ paint();mb.addEventListener('click',e=>{e.preventDefault();muted=!muted;store.set('mute',muted);paint();if(!muted)beep(880,.09,'sine',.06);});})();
+let lastTick=0;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,select,input,canvas,.tag');if(!el)return;
+ beep(el.tagName==='BUTTON'?520:400,.055,'triangle',.04);},{passive:true});
+document.addEventListener('input',e=>{const n=Date.now();if(n-lastTick<70)return;lastTick=n;beep(680,.028,'sine',.022);},{passive:true});
+(function(){const els=$$('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e));})();
+
+
+const SEGS=[{n:'شارع ١ شمال',len:48},{n:'شارع ١ جنوب',len:42},{n:'السوق',len:36}];
+const TYPES={
+  load:{n:'تحميل',col:'#ff7f45',rev:34},
+  taxi:{n:'تاكسي',col:'#4aa8ff',rev:22},
+  park:{n:'باركنج',col:'#8b8b8b',rev:16},
+  parklet:{n:'باركليت',col:'#3ddc97',rev:9},
+  bike:{n:'دراجات',col:'#b48cff',rev:6}
+};
+const SEED=[
+  {id:1,seg:0,type:'load',start:7.5,dur:60,m:14,pri:5},
+  {id:2,seg:0,type:'park',start:8,dur:180,m:24,pri:2},
+  {id:3,seg:1,type:'taxi',start:7,dur:120,m:12,pri:4},
+  {id:4,seg:2,type:'parklet',start:9,dur:240,m:18,pri:3},
+  {id:5,seg:1,type:'load',start:12,dur:45,m:16,pri:5},
+  {id:6,seg:2,type:'taxi',start:13,dur:90,m:12,pri:3},
+  {id:7,seg:0,type:'bike',start:10,dur:600,m:8,pri:4},
+  {id:8,seg:1,type:'park',start:14,dur:240,m:20,pri:2},
+  {id:9,seg:2,type:'load',start:16,dur:60,m:14,pri:5},
+  {id:10,seg:0,type:'taxi',start:17,dur:120,m:16,pri:4},
+  {id:11,seg:1,type:'parklet',start:11,dur:300,m:15,pri:2},
+  {id:12,seg:2,type:'bike',start:15,dur:300,m:10,pri:3},
+  {id:13,seg:0,type:'load',start:8,dur:60,m:20,pri:5},
+  {id:14,seg:0,type:'taxi',start:17.5,dur:90,m:18,pri:4},
+  {id:15,seg:1,type:'load',start:7.2,dur:50,m:18,pri:5},
+  {id:16,seg:2,type:'park',start:9.5,dur:200,m:22,pri:2},
+  {id:17,seg:1,type:'bike',start:12.5,dur:420,m:12,pri:3}
+];
+const DEF={byRev:false};
+let S=Object.assign({},DEF,store.get('s',{}));
+let REQ=store.get('req',SEED.map(r=>Object.assign({},r)));
+
+const SLOTS=16*4;          // 15-min slots from 6:00 to 22:00
+function slotOf(t){return Math.round((t-6)*4);}
+function schedule(){
+  const order=[...REQ].sort((a,b)=>{
+    if(S.byRev){
+      const da=TYPES[a.type].rev*a.pri/(a.m*a.dur), db=TYPES[b.type].rev*b.pri/(b.m*b.dur);
+      return db-da;
+    }
+    return b.pri-a.pri || TYPES[b.type].rev-TYPES[a.type].rev || a.start-b.start;
+  });
+  const used=SEGS.map(()=>new Array(SLOTS).fill(0));
+  const out=[];
+  for(const r of order){
+    const s0=slotOf(r.start), s1=slotOf(r.start+r.dur/60);
+    let ok=s0>=0&&s1<=SLOTS&&s1>s0;
+    if(ok)for(let s=s0;s<s1;s++){ if(used[r.seg][s]+r.m>SEGS[r.seg].len+0.001){ok=false;break;} }
+    if(ok)for(let s=s0;s<s1;s++)used[r.seg][s]+=r.m;
+    out.push({...r,ok,s0,s1,rev:TYPES[r.type].rev*(r.dur/60)*(r.m/10)});
+  }
+  return {out,used};
+}
+function drawGantt(res){
+  const cv=$('#gantt'),{w,h,c}=fit(cv);
+  c.clearRect(0,0,w,h);
+  const padL=68,padR=6,padT=8,axisH=14;
+  const rowH=(h-padT-axisH-6)/3;
+  const gw=w-padL-padR;
+  const x=t=>padL+gw*((t-6)/16);
+  c.font='9px ui-monospace,monospace';
+  for(let hh=6;hh<=22;hh+=4){
+    c.strokeStyle='rgba(255,255,255,.05)';c.beginPath();c.moveTo(x(hh),padT);c.lineTo(x(hh),padT+rowH*3);c.stroke();
+    c.fillStyle='rgba(255,255,255,.32)';c.textAlign=hh>=22?'right':'center';
+    c.fillText(hh+':00',x(hh)-(hh>=22?2:0),h-3);
+  }
+  SEGS.forEach((sg,i)=>{
+    const y=padT+i*(rowH+4);
+    c.fillStyle='rgba(255,255,255,.035)';c.fillRect(padL,y,gw,rowH);
+    c.strokeStyle='rgba(255,255,255,.07)';c.strokeRect(padL+.5,y+.5,gw-1,rowH-1);
+    const acc=res.out.filter(r=>r.ok&&r.seg===i);
+    for(const r of acc){
+      const bx=x(6+r.s0/4), bw=Math.max(2,gw*((r.s1-r.s0)/4)/16);
+      const bh=rowH-8;
+      c.fillStyle=TYPES[r.type].col;c.globalAlpha=.85;
+      c.fillRect(bx,y+4,bw,bh);c.globalAlpha=1;
+      if(bw>34){c.fillStyle='#0a0a0a';c.font='700 9px Cairo,system-ui,sans-serif';c.textAlign='center';
+        c.fillText(TYPES[r.type].n,bx+bw/2,y+4+bh/2+3);}
+    }
+  });
+  // segment names in the gutter
+  SEGS.forEach((sg,i)=>{
+    const y=padT+i*(rowH+4);
+    c.fillStyle='rgba(255,255,255,.62)';c.font='9px Cairo,system-ui,sans-serif';c.textAlign='left';
+    c.fillText(sg.n,2,y+rowH/2+3);
+    c.fillStyle='rgba(255,255,255,.3)';c.font='8px ui-monospace,monospace';
+    c.fillText(sg.len+' m',2,y+rowH/2+13);
+  });
+}
+function render(){
+  const res=schedule();
+  drawGantt(res);
+  const ok=res.out.filter(r=>r.ok);
+  const rev=ok.reduce((a,r)=>a+r.rev,0);
+  let usedM=0,availM=0;
+  res.used.forEach((u,i)=>{u.forEach(v=>{usedM+=v;availM+=SEGS[i].len;});});
+  const util=usedM/availM*100;
+  const rejM=res.out.filter(r=>!r.ok).reduce((a,r)=>a+r.m,0);
+  $('#kpis').innerHTML=`
+    <div class="kpi hot"><b>${fmt(rev,0)}<small>ج.م</small></b><span>إيراد الرصيف في اليوم</span></div>
+    <div class="kpi ${ok.length===REQ.length?'ok':''}"><b>${ok.length}<small>/${REQ.length}</small></b><span>طلبات مقبولة</span></div>
+    <div class="kpi ${util>85?'warn':'ok'}"><b>${fmt(util,0)}<small>%</small></b><span>إشغال الأمتار·الوقت</span></div>
+    <div class="kpi"><b>${fmt(rejM,0)}<small>م</small></b><span>طلب مرفوض</span></div>`;
+  $('#segs').innerHTML=SEGS.map((sg,i)=>{
+    let u=0;res.used[i].forEach(v=>u+=v);
+    const p=u/(sg.len*SLOTS)*100;
+    return `<div>
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:.82rem;align-items:baseline">
+        <b>${sg.n}</b><span style="color:var(--dim2);font-family:var(--mono);font-size:.75rem">${fmt(p,0)}٪ · ${sg.len} م</span>
+      </div>
+      <div class="bar"><i style="width:${clamp(p,0,100)}%"></i></div></div>`;
+  }).join('');
+  $('#tbl tbody').innerHTML=res.out.map(r=>`<tr class="${r.ok?'':'hl'}">
+    <td>${TYPES[r.type].n}<div style="font-size:.68rem;color:var(--dim2)">أولوية ${r.pri}</div></td>
+    <td>${SEGS[r.seg].n}</td>
+    <td class="num">${fmt(r.start,1)}–${fmt(r.start+r.dur/60,1)}</td>
+    <td class="num">${r.m}</td><td class="num">${fmt(r.rev,0)}</td>
+    <td>${r.ok?'<span class="tag g">مقبول</span>':'<span class="tag w">مرفوض</span>'}</td></tr>`).join('');
+  store.set('req',REQ);store.set('s',S);
+}
+function fillForms(){
+  $('#fSeg').innerHTML=SEGS.map((s,i)=>`<option value="${i}">${s.n} (${s.len} م)</option>`).join('');
+  $('#fType').innerHTML=Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');
+}
+const hm=t=>{const hh=Math.floor(t),mm=Math.round((t-hh)*60);return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;};
+$('#fStart').addEventListener('input',e=>{$('#vStart').textContent=hm(+e.target.value/10);});
+$('#fDur').addEventListener('input',e=>{$('#vDur').textContent=e.target.value+' دقيقة';});
+$('#fLen').addEventListener('input',e=>{$('#vLen').textContent=e.target.value+' م';});
+$('#fPri').addEventListener('input',e=>{$('#vPri').textContent=e.target.value;});
+$('#add').addEventListener('click',()=>{
+  const id=Math.max(0,...REQ.map(r=>r.id))+1;
+  REQ.push({id,seg:+$('#fSeg').value,type:$('#fType').value,start:+$('#fStart').value/10,
+    dur:+$('#fDur').value,m:+$('#fLen').value,pri:+$('#fPri').value});
+  render();
+});
+$('#reset').addEventListener('click',()=>{REQ=SEED.map(r=>Object.assign({},r));render();});
+$('#byRev').addEventListener('change',e=>{S.byRev=e.target.checked;render();});
+fillForms();
+$('#byRev').checked=S.byRev;
+onResize(render);
+render();
+
+</script>
+</body>
+</html>
