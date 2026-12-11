@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدار | Mimo Orbit</title>
+<meta name="description" content="محاكي مدارات ثنائي الجسم يحسب المسار والسرعة والدورة من معادلة كبلر.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ff4757;--ac2:#ffa502;--glow:rgba(255,71,87,.20)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 82% -8%,rgba(255,71,87,.10),transparent 70%),radial-gradient(520px 420px at 6% 108%,rgba(255,165,2,.06),transparent 70%)}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
+header{padding:34px 2px 16px;text-align:center}
+.kick{display:inline-flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.06em;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;background:#111}
+.kick b{color:var(--ac)}
+h1{font-size:clamp(1.75rem,6.6vw,2.8rem);font-weight:900;margin:14px 0 4px;animation:rise .8s both;letter-spacing:-.01em}
+h1 em{font-style:normal;display:inline-block;direction:ltr;margin-inline-start:.35em;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.sub{color:var(--mu);font-size:.94rem;max-width:540px;margin:0 auto;animation:rise .8s .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;transition:border-color .3s,box-shadow .3s}
+.panel:hover{border-color:var(--ln2);box-shadow:0 10px 26px var(--glow)}
+main{display:grid;gap:12px;margin-top:8px}
+.stage{position:relative;padding:8px;animation:open .7s cubic-bezier(.2,1.15,.3,1) both}
+@keyframes open{from{opacity:0;transform:scale(.94) rotateX(9deg)}to{opacity:1;transform:none}}
+canvas{display:block;width:100%;border-radius:10px;background:#0a0a0a;touch-action:manipulation}
+.hud{position:absolute;top:16px;inset-inline-start:16px;display:flex;flex-direction:column;gap:3px;font-size:.66rem;color:#8d97a1;pointer-events:none;line-height:1.5}
+.hud b{color:#fff;font-weight:700}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+.ctl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px}
+.row label{font-size:.86rem;color:#cfd3d7}
+.row .val{font-size:.84rem;color:var(--ac);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;grid-column:1/-1;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2c2c2c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:var(--ac);border:2px solid #0d0d0d;box-shadow:0 0 0 1px var(--ac),0 2px 10px var(--glow)}
+input[type=range]::-moz-range-track{height:3px;border-radius:99px;background:#2c2c2c}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #0d0d0d;border-radius:50%;background:var(--ac)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+button{font-family:inherit;font-size:.86rem;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--ln2);background:#1a1a1a;color:#dfe3e7;transition:.2s;min-height:44px}
+button:hover{border-color:var(--ac);color:#fff;transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+button.primary{background:#d63031;border-color:#d63031;color:#fff}
+button.primary:hover{background:var(--ac);border-color:var(--ac);transform:scale(1.03)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.stat{background:#131317;border:1px solid #262626;border-radius:12px;padding:11px 10px;transition:.25s}
+.stat:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.stat b{display:block;font-size:1.06rem;font-weight:900;color:var(--ac);line-height:1.25}
+.stat span{display:block;font-size:.7rem;color:#8d97a1;margin-top:3px}
+.stat.w b{color:var(--ac2)}
+footer{margin-top:26px;text-align:center;color:#6f7883;font-size:.78rem}
+footer a{color:#9aa4ae;text-decoration:none;border-bottom:1px solid #2b2b2b}
+footer a:hover{color:var(--ac);border-color:var(--ac)}
+h2{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:#eaeaea}
+h2:after{content:'';flex:1;height:1px;background:#232323}
+@media(min-width:820px){main{grid-template-columns:1.35fr .8fr;align-items:start}.stage{grid-row:span 2}.stats{grid-column:1/-1;grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<header>
+  <span class="kick"><b>2060</b> · ميكانيكا مدارية</span>
+  <h1>مدار <em>ORBIT</em></h1>
+  <p class="sub">احسب مسار قمر صناعي حول الأرض بمعادلة كبلر: المسار والسرعة والدورة والطاقة، لحظة بلحظة.</p>
+</header>
+<main>
+  <section class="panel stage">
+    <canvas id="cv"></canvas>
+    <div class="hud"><span>الحضيض <b class="mono" id="hPeri">-</b></span><span>الأوج <b class="mono" id="hApo">-</b></span><span>الدورة <b class="mono" id="hPer">-</b></span></div>
+  </section>
+  <section class="panel">
+    <h2>مدخلات المدار</h2>
+    <div class="ctl">
+      <div class="row"><label for="hp">ارتفاع الحضيض</label><span class="val mono" id="vHp">400 كم</span>
+        <input type="range" id="hp" min="160" max="8000" step="10" value="400"></div>
+      <div class="row"><label for="ec">الشذوذ المركزي e</label><span class="val mono" id="vEc">0.350</span>
+        <input type="range" id="ec" min="0" max="0.85" step="0.005" value="0.35"></div>
+      <div class="row"><label for="sp">سرعة المحاكاة</label><span class="val mono" id="vSp">30×</span>
+        <input type="range" id="sp" min="1" max="400" step="1" value="30"></div>
+      <div class="btns">
+        <button class="primary" id="play">إيقاف مؤقت</button>
+        <button id="reset">إعادة من الحضيض</button>
+        <button id="circ">مدار دائري</button>
+      </div>
+    </div>
+  </section>
+  <section class="stats" id="stats">
+    <div class="stat"><b class="mono" id="sA">-</b><span>نصف المحور الأكبر</span></div>
+    <div class="stat"><b class="mono" id="sT">-</b><span>زمن الدورة</span></div>
+    <div class="stat"><b class="mono" id="sVp">-</b><span>سرعة الحضيض</span></div>
+    <div class="stat"><b class="mono" id="sVa">-</b><span>سرعة الأوج</span></div>
+    <div class="stat"><b class="mono" id="sE">-</b><span>الطاقة النوعية</span></div>
+    <div class="stat w"><b class="mono" id="sDv">-</b><span>Δv للدائري عند الأوج</span></div>
+    <div class="stat"><b class="mono" id="sAlt">-</b><span>الارتفاع الحالي</span></div>
+    <div class="stat"><b class="mono" id="sVel">-</b><span>السرعة الحالية</span></div>
+    <div class="stat"><b class="mono" id="sTime">-</b><span>الزمن المنقضي</span></div>
+    <div class="stat"><b class="mono" id="sNu">-</b><span>الشذوذ الحقيقي</span></div>
+    <div class="stat"><b class="mono" id="sRp">-</b><span>نصف قطر الحضيض</span></div>
+    <div class="stat w"><b class="mono" id="sRa">-</b><span>نصف قطر الأوج</span></div>
+  </section>
+</main>
+<footer>من معرض <a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">Mimo</a> · نموذج ثنائي الجسم، جاذبية أرضية فقط</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var MU=398600.4418, RE=6378.137;
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var hpEl=document.getElementById('hp'), ecEl=document.getElementById('ec'), spEl=document.getElementById('sp');
+var playBtn=document.getElementById('play');
+var hp=400, ecc=0.35, rate=30, playing=true, tsec=0, last=0, W=0, H=0, DPR=1;
+
+function els(id){return document.getElementById(id);}
+function fmt(n,d){return isFinite(n)?n.toFixed(d===undefined?0:d):'—';}
+
+function orbit(){
+  var rp=RE+hp, a=rp/(1-ecc), ra=a*(1+ecc);
+  var vp=Math.sqrt(MU*(1+ecc)/rp), va=Math.sqrt(MU*(1-ecc)/ra);
+  var T=2*Math.PI*Math.sqrt(a*a*a/MU);
+  var vcirc=Math.sqrt(MU/ra);
+  return {rp:rp,a:a,ra:ra,vp:vp,va:va,T:T,energy:-MU/(2*a),dv:vcirc-va};
+}
+function solveKepler(M,e){
+  M=M%(2*Math.PI); if(M<0)M+=2*Math.PI;
+  var E=M+e*Math.sin(M), d, i=0;
+  do{ d=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E)); E-=d; i++; }while(Math.abs(d)>1e-10&&i<60);
+  return E;
+}
+function resize(){
+  var rect=cv.parentElement.getBoundingClientRect();
+  W=Math.max(240,Math.floor(rect.width-16));
+  H=Math.round(Math.min(W*0.8, Math.max(260, window.innerHeight*0.42)));
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*DPR; cv.height=H*DPR;
+  cv.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+function draw(){
+  var o=orbit();
+  var cx=W/2, cy=H/2, pad=26;
+  var scale=(Math.min(W,H)/2-pad)/o.ra;
+  ctx.clearRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='rgba(255,255,255,.035)'; ctx.lineWidth=1;
+  for(var gx=0;gx<W;gx+=34){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+  for(var gy=0;gy<H;gy+=34){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+  var ox=cx-o.a*ecc*scale;
+  var rx=o.a*scale, ry=o.a*Math.sqrt(1-ecc*ecc)*scale;
+  // full orbit
+  ctx.beginPath(); ctx.ellipse(ox,cy,rx,ry,0,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,71,87,.30)'; ctx.lineWidth=1.4; ctx.setLineDash([4,5]); ctx.stroke(); ctx.setLineDash([]);
+  // apsides line
+  ctx.beginPath(); ctx.moveTo(cx+o.rp*scale,cy); ctx.lineTo(cx-o.ra*scale,cy);
+  ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=1; ctx.stroke();
+  // planet
+  var pr=Math.min(30,Math.max(10,RE*scale));
+  var grd=ctx.createRadialGradient(cx-pr*0.4,cy-pr*0.4,pr*0.2,cx,cy,pr);
+  grd.addColorStop(0,'#2a3d55'); grd.addColorStop(1,'#0f1720');
+  ctx.beginPath(); ctx.arc(cx,cy,pr,0,Math.PI*2); ctx.fillStyle=grd; ctx.fill();
+  ctx.strokeStyle='rgba(125,211,252,.45)'; ctx.lineWidth=1.2; ctx.stroke();
+  // current state
+  var n=Math.sqrt(MU/(o.a*o.a*o.a)), M=n*tsec;
+  var E=solveKepler(M,ecc);
+  var x=o.a*(Math.cos(E)-ecc), y=o.a*Math.sqrt(1-ecc*ecc)*Math.sin(E);
+  var px=cx+x*scale, py=cy+y*scale;
+  // traveled arc
+  var Em=((E%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  ctx.beginPath(); ctx.ellipse(ox,cy,rx,ry,0,0,Em,false);
+  ctx.strokeStyle='rgba(255,71,87,.95)'; ctx.lineWidth=2.2; ctx.stroke();
+  // apo / peri markers
+  ctx.fillStyle='rgba(255,165,2,.9)';
+  ctx.beginPath(); ctx.arc(cx+o.rp*scale,cy,3.2,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(164,176,190,.8)';
+  ctx.beginPath(); ctx.arc(cx-o.ra*scale,cy,3.2,0,Math.PI*2); ctx.fill();
+  // velocity vector
+  var dEdt=n/(1-ecc*Math.cos(E));
+  var vx=-o.a*Math.sin(E)*dEdt, vy=o.a*Math.sqrt(1-ecc*ecc)*Math.cos(E)*dEdt;
+  var vmag=Math.sqrt(vx*vx+vy*vy)||1;
+  var vl=Math.min(46, 20+vmag*2.2);
+  ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+vx/vmag*vl,py+vy/vmag*vl);
+  ctx.strokeStyle='rgba(125,211,252,.85)'; ctx.lineWidth=1.6; ctx.stroke();
+  // satellite
+  ctx.beginPath(); ctx.arc(px,py,6.5,0,Math.PI*2); ctx.fillStyle='rgba(255,71,87,.18)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(px,py,3.4,0,Math.PI*2); ctx.fillStyle='#ff4757'; ctx.fill();
+  // labels
+  ctx.font='11px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(164,176,190,.75)'; ctx.textAlign='center';
+  ctx.fillText('الأرض',cx,cy+pr+14);
+  ctx.textAlign='start';
+  ctx.font='9.5px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(164,176,190,.45)';
+  ctx.fillText('الكوكب مرسوم أصغر من المقياس',8,H-8);
+  // readouts
+  var r=Math.sqrt(x*x+y*y), alt=r-RE, v=Math.sqrt(MU*(2/r-1/o.a));
+  var nu=Math.atan2(Math.sqrt(1-ecc*ecc)*Math.sin(E),Math.cos(E)-ecc)*180/Math.PI;
+  if(nu<0)nu+=360;
+  els('hPeri').textContent=fmt(hp,0)+' كم';
+  els('hApo').textContent=fmt(o.ra-RE,0)+' كم';
+  els('hPer').textContent=(o.T/3600).toFixed(2)+' س';
+  els('sA').textContent=fmt(o.a,0)+' كم';
+  els('sT').textContent=(o.T/60).toFixed(1)+' د';
+  els('sVp').textContent=o.vp.toFixed(3);
+  els('sVa').textContent=o.va.toFixed(3);
+  els('sE').textContent=o.energy.toFixed(2);
+  els('sDv').textContent=o.dv.toFixed(3)+' كم/ث';
+  els('sAlt').textContent=fmt(alt,0)+' كم';
+  els('sVel').textContent=v.toFixed(3)+' كم/ث';
+  els('sTime').textContent=fmtDur(tsec);
+  els('sNu').textContent=nu.toFixed(1)+'°';
+  els('sRp').textContent=fmt(o.rp,0)+' كم';
+  els('sRa').textContent=fmt(o.ra,0)+' كم';
+  document.getElementById('bar').style.width=(tsec%o.T)/o.T*100+'%';
+}
+function fmtDur(s){
+  if(s<3600) return (s/60).toFixed(1)+' د';
+  var h=Math.floor(s/3600), m=Math.floor((s%3600)/60);
+  if(h<48) return h+' س '+m+' د';
+  return (s/86400).toFixed(2)+' يوم';
+}
+function frame(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.08,(ts-last)/1000); last=ts;
+  if(playing) tsec+=dt*rate;
+  draw();
+  requestAnimationFrame(frame);
+}
+function syncLabels(){
+  els('vHp').textContent=hp+' كم';
+  els('vEc').textContent=ecc.toFixed(3);
+  els('vSp').textContent=rate+'×';
+}
+hpEl.addEventListener('input',function(){hp=+this.value;syncLabels();tsec=0;draw();});
+ecEl.addEventListener('input',function(){ecc=+this.value;syncLabels();tsec=0;draw();});
+spEl.addEventListener('input',function(){rate=+this.value;syncLabels();});
+playBtn.addEventListener('click',function(){playing=!playing;this.textContent=playing?'إيقاف مؤقت':'تشغيل';});
+document.getElementById('reset').addEventListener('click',function(){tsec=0;draw();});
+document.getElementById('circ').addEventListener('click',function(){ecc=0;ecEl.value=0;syncLabels();tsec=0;draw();});
+window.addEventListener('resize',function(){resize();draw();});
+resize(); syncLabels(); draw();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
