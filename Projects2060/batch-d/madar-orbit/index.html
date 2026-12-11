@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مدار | Mimo Orbit</title>
@@ -8,10 +9,10 @@
 <meta name="theme-color" content="#0d0d0d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ff4757;--ac2:#ffa502;--glow:rgba(255,71,87,.20)}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ff4757;--ac2:#ff6b6b;--glow:rgba(255,71,87,0.19)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 82% -8%,rgba(255,71,87,.10),transparent 70%),radial-gradient(520px 420px at 6% 108%,rgba(255,165,2,.06),transparent 70%)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 82% -8%,rgba(255,71,87,.10),transparent 70%),radial-gradient(520px 420px at 6% 108%,rgba(255,107,107,.06),transparent 70%)}
 #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
 header{padding:34px 2px 16px;text-align:center}
@@ -163,7 +164,7 @@ function draw(){
   var grd=ctx.createRadialGradient(cx-pr*0.4,cy-pr*0.4,pr*0.2,cx,cy,pr);
   grd.addColorStop(0,'#2a3d55'); grd.addColorStop(1,'#0f1720');
   ctx.beginPath(); ctx.arc(cx,cy,pr,0,Math.PI*2); ctx.fillStyle=grd; ctx.fill();
-  ctx.strokeStyle='rgba(125,211,252,.45)'; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.strokeStyle='rgba(255,71,87,.45)'; ctx.lineWidth=1.2; ctx.stroke();
   // current state
   var n=Math.sqrt(MU/(o.a*o.a*o.a)), M=n*tsec;
   var E=solveKepler(M,ecc);
@@ -174,7 +175,7 @@ function draw(){
   ctx.beginPath(); ctx.ellipse(ox,cy,rx,ry,0,0,Em,false);
   ctx.strokeStyle='rgba(255,71,87,.95)'; ctx.lineWidth=2.2; ctx.stroke();
   // apo / peri markers
-  ctx.fillStyle='rgba(255,165,2,.9)';
+  ctx.fillStyle='rgba(255,107,107,.9)';
   ctx.beginPath(); ctx.arc(cx+o.rp*scale,cy,3.2,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='rgba(164,176,190,.8)';
   ctx.beginPath(); ctx.arc(cx-o.ra*scale,cy,3.2,0,Math.PI*2); ctx.fill();
@@ -184,7 +185,7 @@ function draw(){
   var vmag=Math.sqrt(vx*vx+vy*vy)||1;
   var vl=Math.min(46, 20+vmag*2.2);
   ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+vx/vmag*vl,py+vy/vmag*vl);
-  ctx.strokeStyle='rgba(125,211,252,.85)'; ctx.lineWidth=1.6; ctx.stroke();
+  ctx.strokeStyle='rgba(255,71,87,.85)'; ctx.lineWidth=1.6; ctx.stroke();
   // satellite
   ctx.beginPath(); ctx.arc(px,py,6.5,0,Math.PI*2); ctx.fillStyle='rgba(255,71,87,.18)'; ctx.fill();
   ctx.beginPath(); ctx.arc(px,py,3.4,0,Math.PI*2); ctx.fillStyle='#ff4757'; ctx.fill();
@@ -233,7 +234,7 @@ function syncLabels(){
   els('vEc').textContent=ecc.toFixed(3);
   els('vSp').textContent=rate+'×';
 }
-hpEl.addEventListener('input',function(){hp=+this.value;syncLabels();tsec=0;draw();});
+hpEl.addEventListener('input',function(){hp=+this.value;syncLabels();tsec=0;draw();if(window.MimoSFX)MimoSFX.play('pop');});
 ecEl.addEventListener('input',function(){ecc=+this.value;syncLabels();tsec=0;draw();});
 spEl.addEventListener('input',function(){rate=+this.value;syncLabels();});
 playBtn.addEventListener('click',function(){playing=!playing;this.textContent=playing?'إيقاف مؤقت':'تشغيل';});
