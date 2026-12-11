@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "gene-switch",
+    "title_en": "GENESWITCH",
+    "title_ar": "مستكشف التعبير الجيني",
+    "desc_ar": "تختار نسيج من جسمك فيقوم مشغّل الجينات اللي اتشغلت فيه، بأرقام حقيقية من أطلس التعبير، وتشوف الفرق بين الأنسجة على شريط حرارة واحد.",
+    "tags": [
+      "biology",
+      "genomics",
+      "expression"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/gene-switch/"
+  },
+  {
+    "slug": "protein-fold",
+    "title_en": "FOLDLAB",
+    "title_ar": "ملعب طي البروتين",
+    "desc_ar": "اسحب الفقرات بإيدك وشوف سلسلة البروتين بتطوى، والطاقة بتقل كل ما التلامسات الكارهة للماء تقرب. آلة طي صغيرة بتلعبها في المتصفح.",
+    "tags": [
+      "biology",
+      "protein",
+      "simulation"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/protein-fold/"
+  },
+  {
+    "slug": "neuron-signal",
+    "title_en": "SPIKE2060",
+    "title_ar": "محاكي سيال العصبون",
+    "desc_ar": "تطلق سيال عصبي وتشوف قنوات الصوديوم والبوتاسيوم بتفتح واحدة ورا التانية، والجهد الكهربي بيرتفع وينزل زي ما بيحصل في خلاياك بالظبط.",
+    "tags": [
+      "biology",
+      "neuroscience",
+      "simulation"
+    ],
+    "accent": "#ff5c6c",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/neuron-signal/"
+  },
+  {
+    "slug": "pandemic-spread",
+    "title_en": "OUTBREAK2060",
+    "title_ar": "نموذج انتشار الوباء",
+    "desc_ar": "تحرّك R0 والتطعيم والزمن وتشوف منحنى العدوى بيطلع وينزل، وخريطة نقط بتتحول من حي للعدوى لشفاء، مع رقم صريح للوفيات المتوقعة.",
+    "tags": [
+      "epidemiology",
+      "model",
+      "public-health"
+    ],
+    "accent": "#e8434f",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/pandemic-spread/"
+  },
+  {
+    "slug": "antibiotic-resistance",
+    "title_en": "RESIST2060",
+    "title_ar": "متتبع مقاومة المضادات",
+    "desc_ar": "تشغّل مستعمرة بكتيريا تحت جرعة مضاد حيوي وتشوف الطفرات المقاومة وهي بتنجو وتتكاثر جيل ورا جيل لحد ما الدوا يبقى مية مية بلا فايدة.",
+    "tags": [
+      "microbiology",
+      "evolution",
+      "simulation"
+    ],
+    "accent": "#ff7a8a",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/antibiotic-resistance/"
+  },
+  {
+    "slug": "soil-health",
+    "title_en": "SOILLAB",
+    "title_ar": "لوحة صحة التربة",
+    "desc_ar": "تحرّك حموضة ونيتروجين ورطوبة التربة وتشوف المحصول المتوقع بيتحرك معاها بالطن للفدان، مع توصية واحدة واضحة باللي ناقص.",
+    "tags": [
+      "agriculture",
+      "soil",
+      "yield"
+    ],
+    "accent": "#ff8b9a",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/soil-health/"
+  },
+  {
+    "slug": "coral-bleaching",
+    "title_en": "REEFWATCH",
+    "title_ar": "محاكي ابيضاض الشعاب",
+    "desc_ar": "تحرّك حرارة البحر وسيناريو الانبعاثات وتشوف الشعاب بتفقد لونها سنة ورا سنة، ومؤشر التنوع بيرجع لورا معاها.",
+    "tags": [
+      "ocean",
+      "climate",
+      "ecology"
+    ],
+    "accent": "#ff4d5e",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/coral-bleaching/"
+  },
+  {
+    "slug": "sleep-cycles",
+    "title_en": "CYCLESLEEP",
+    "title_ar": "مهندس دورات النوم",
+    "desc_ar": "تدخل معاد نومك وصحيتك فيحسب لك دورات النوم ويرسمها، ويقولك أوقات الاستيقاظ اللي هتصحى فيها صاحي فعلاً بدل ما تبقى مكسّر.",
+    "tags": [
+      "sleep",
+      "health",
+      "planner"
+    ],
+    "accent": "#ff5566",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/sleep-cycles/"
+  },
+  {
+    "slug": "microbiome-map",
+    "title_en": "GUTMAP",
+    "title_ar": "خريطة الميكروبيوم",
+    "desc_ar": "خريطة لأمعائك من المعدة للقولون، فيها أربع عائلات بكتيريا بتتزاحم على المكان، وتغيّر الأكل أو مضاد حيوي بيقلب الميزان في ثانية.",
+    "tags": [
+      "biology",
+      "microbiome",
+      "health"
+    ],
+    "accent": "#ff6348",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/microbiome-map/"
+  },
+  {
+    "slug": "vaccine-cold-chain",
+    "title_en": "COLDLINE2060",
+    "title_ar": "مراقب سلسلة التبريد",
+    "desc_ar": "تتابع شحنة لقاح من المصنع للقرية، وتشوف كل ساعة عدّت برة المدى المسموح ٢–٨ درجات، وكل اختراق بياخد من فعالية الجرعات.",
+    "tags": [
+      "health",
+      "logistics",
+      "monitoring"
+    ],
+    "accent": "#e11d2e",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-e/vaccine-cold-chain/"
+  }
+]
