@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مقياس الريح | Mimo Wind Site</title>
@@ -8,10 +9,10 @@
 <meta name="theme-color" content="#0d0d0d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#7dd3fc;--ac2:#6366f1;--glow:rgba(125,211,252,.18)}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ff4d6d;--ac2:#d63031;--glow:rgba(255,77,109,0.19)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(125,211,252,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(99,102,241,.08),transparent 70%)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(255,77,109,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(214,48,49,.08),transparent 70%)}
 #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
 header{padding:34px 2px 16px;text-align:center}
@@ -152,7 +153,7 @@ function draw(){
     var xx=X(vs[i][0]), yy2=padT+gH*(1-(vs[i][1]/maxf)*0.85);
     if(i===0)ctx.moveTo(xx,yy2); else ctx.lineTo(xx,yy2);
   }
-  ctx.strokeStyle='rgba(125,211,252,.55)'; ctx.lineWidth=1.4; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(255,77,109,.55)'; ctx.lineWidth=1.4; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
   // power curve
   ctx.beginPath();
   for(var v3=0;v3<=vmax;v3+=0.25){
@@ -160,11 +161,11 @@ function draw(){
     if(v3===0)ctx.moveTo(x3,y3); else ctx.lineTo(x3,y3);
   }
   var gp=ctx.createLinearGradient(0,padT,0,padT+gH);
-  gp.addColorStop(0,'rgba(125,211,252,.30)'); gp.addColorStop(1,'rgba(99,102,241,.02)');
+  gp.addColorStop(0,'rgba(255,77,109,.30)'); gp.addColorStop(1,'rgba(214,48,49,.02)');
   ctx.lineTo(X(vmax),Y(0)); ctx.lineTo(X(0),Y(0)); ctx.closePath(); ctx.fillStyle=gp; ctx.fill();
   ctx.beginPath();
   for(var v4=0;v4<=vmax;v4+=0.25){var x4=X(v4),y4=Y(power(v4)); if(v4===0)ctx.moveTo(x4,y4); else ctx.lineTo(x4,y4);}
-  ctx.strokeStyle='#7dd3fc'; ctx.lineWidth=2.2; ctx.stroke();
+  ctx.strokeStyle='#ff4d6d'; ctx.lineWidth=2.2; ctx.stroke();
   // hub wind marker
   ctx.beginPath(); ctx.moveTo(X(m.vHub),padT); ctx.lineTo(X(m.vHub),padT+gH);
   ctx.strokeStyle='rgba(255,71,87,.5)'; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
@@ -173,8 +174,8 @@ function draw(){
   ctx.fillStyle='rgba(164,176,190,.7)';
   for(var t2=0;t2<=vmax;t2+=5) ctx.fillText(t2,X(t2),H-9);
   ctx.textAlign='start';
-  ctx.fillStyle='rgba(125,211,252,.9)'; ctx.fillText('منحنى القدرة',8,padT+11);
-  ctx.fillStyle='rgba(125,211,252,.55)'; ctx.fillText('توزيع ويبل',8,padT+25);
+  ctx.fillStyle='rgba(255,77,109,.9)'; ctx.fillText('منحنى القدرة',8,padT+11);
+  ctx.fillStyle='rgba(255,77,109,.55)'; ctx.fillText('توزيع ويبل',8,padT+25);
 
   el('sAep').textContent=(m.aep/1000).toFixed(2)+' GWh';
   el('sCf').textContent=(m.cf*100).toFixed(1)+'%';
