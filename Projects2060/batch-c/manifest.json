@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "mizan",
+    "title_en": "MIZAN",
+    "title_ar": "ميزان",
+    "desc_ar": "يتوقع رصيدك يوم بيوم على مدى شهر كامل من مصروفك اليومي ودخلك الثابت، وينبهك قبل ما الفلوس تخلص.",
+    "tags": [
+      "money",
+      "budget",
+      "forecast"
+    ],
+    "accent": "#ff4757",
+    "screenshot": "Projects2060/batch-c/shots/mizan.png"
+  },
+  {
+    "slug": "savings-engine",
+    "title_en": "COMPOUND",
+    "title_ar": "محاكي هدف التوفير",
+    "desc_ar": "يحسب مدة الوصول لهدف التوفير بالعائد المركب والتضخم، ويوريك الفايدة الحقيقية في الطريق.",
+    "tags": [
+      "savings",
+      "compounding",
+      "planning"
+    ],
+    "accent": "#ff6b81",
+    "screenshot": "Projects2060/batch-c/shots/savings-engine.png"
+  },
+  {
+    "slug": "freelance-rate",
+    "title_en": "RATE",
+    "title_ar": "سعر ساعتك",
+    "desc_ar": "يطلع سعر ساعة شغلك الحر من دخلك المطلوب والضرائب والمصاريف والإجازات، ويسعّر مشروع كامل عليه.",
+    "tags": [
+      "freelance",
+      "pricing",
+      "income"
+    ],
+    "accent": "#ff5c6c",
+    "screenshot": "Projects2060/batch-c/shots/freelance-rate.png"
+  },
+  {
+    "slug": "invoice-2060",
+    "title_en": "INVOICE",
+    "title_ar": "فاتورة",
+    "desc_ar": "يطلع فاتورة كاملة بالبنود والخصم وضريبة 14% وإجمالي بالجنيه، ويصدّرها ملف نصي جاهز للعميل.",
+    "tags": [
+      "billing",
+      "invoice",
+      "business"
+    ],
+    "accent": "#e8434f",
+    "screenshot": "Projects2060/batch-c/shots/invoice-2060.png"
+  },
+  {
+    "slug": "shift-planner",
+    "title_en": "GRID",
+    "title_ar": "أسبوعك",
+    "desc_ar": "يرتب بلوكات الشغل والدراسة في أسبوع واحد، ويكشف التعارض ويقترح أقرب وقت فاضي تزحزحله.",
+    "tags": [
+      "schedule",
+      "planning",
+      "study"
+    ],
+    "accent": "#ff7a8a",
+    "screenshot": "Projects2060/batch-c/shots/shift-planner.png"
+  },
+  {
+    "slug": "focus-log",
+    "title_en": "PULSE",
+    "title_ar": "تركيز",
+    "desc_ar": "مؤقت جلسات يسجل كل جلسة بالدقيقة ويرسم آخر أسبوعين عشان تشوف تركيزك الحقيقي مش إحساسك بيه.",
+    "tags": [
+      "focus",
+      "timer",
+      "habits"
+    ],
+    "accent": "#ff4757",
+    "screenshot": "Projects2060/batch-c/shots/focus-log.png"
+  },
+  {
+    "slug": "srs-deck",
+    "title_en": "SPACED",
+    "title_ar": "كروت",
+    "desc_ar": "نظام تكرار متباعد بيحدد لكل كارت ميعاد مراجعة من تقييمك ليه، فالصعب يرجع بكرة والسهل بعد أسبوعين.",
+    "tags": [
+      "memory",
+      "study",
+      "flashcards"
+    ],
+    "accent": "#ff5566",
+    "screenshot": "Projects2060/batch-c/shots/srs-deck.png"
+  },
+  {
+    "slug": "grade-tracker",
+    "title_en": "MARK",
+    "title_ar": "درجاتك",
+    "desc_ar": "يحسب اللي محققه بأوزان كل بند، ويتوقع نتيجة آخر الترم، ويقولك إيه المطلوب بالظبط في اللي فاضل.",
+    "tags": [
+      "grades",
+      "school",
+      "projection"
+    ],
+    "accent": "#ff8b9a",
+    "screenshot": "Projects2060/batch-c/shots/grade-tracker.png"
+  },
+  {
+    "slug": "skills-map",
+    "title_en": "ATLAS",
+    "title_ar": "مهاراتك",
+    "desc_ar": "يرسم كل مهارة مقابل هدفها ويرتب الفجوات بالأولوية عشان تعرف تبدأ بإيه.",
+    "tags": [
+      "skills",
+      "learning",
+      "planning"
+    ],
+    "accent": "#ff4d5e",
+    "screenshot": "Projects2060/batch-c/shots/skills-map.png"
+  },
+  {
+    "slug": "press-cost",
+    "title_en": "PRESS COST",
+    "title_ar": "تكلفة الطبعة",
+    "desc_ar": "يحسب تكلفة النسخة لمطبعة من الورق والحبر والماكينة والتشغيل، ويطلع سعر البيع ونقطة التعادل.",
+    "tags": [
+      "costing",
+      "print",
+      "business"
+    ],
+    "accent": "#ff6b81",
+    "screenshot": "Projects2060/batch-c/shots/press-cost.png"
+  }
+]
