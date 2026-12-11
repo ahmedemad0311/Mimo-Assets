@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPIKE2060 2060 · محاكي سيال العصبون</title>
+<meta name="description" content="تطلق سيال عصبي وتشوف قنوات الصوديوم والبوتاسيوم بتفتح واحدة ورا التانية، والجهد الكهربي بيرتفع وينزل زي ما بيحصل في خلاياك بالظبط.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · العلوم والأحياء
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>محاكي سيال العصبون</span></h1>
+  <div class="en">SPIKE2060</div>
+  <p class="sub">تطلق سيال عصبي وتشوف قنوات الصوديوم والبوتاسيوم بتفتح واحدة ورا التانية، والجهد الكهربي بيرتفع وينزل زي ما بيحصل في خلاياك بالظبط.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>التحفيز <small>تيار خارجي</small></h2>
+  <div class="ctl" style="margin-top:8px">
+    <div class="lb"><span>شدة التيار</span><b id="vI">12 µA</b></div>
+    <input type="range" id="ii" min="0" max="40" value="12" aria-label="شدة التيار">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>بوتاسيوم خارج الخلية</span><b id="vK">5.0 mM</b></div>
+    <input type="range" id="kk" min="20" max="90" value="50" aria-label="بوتاسيوم خارج الخلية">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="fire">أطلق السيال</button>
+    <button class="btn gh" id="train">تحفيز مستمر</button>
+  </div>
+  <p class="note">التحفيز تحت العتبة مش بيعمل سيال. فوقها، قنوات <b>الصوديوم</b> بتفتح الأول فجأة، وبعدها قنوات <b>البوتاسيوم</b> بتفتح تقفل السيال وترجّع الجهد تحت خط الراحة.</p>
+</section>
+
+<section class="card rv span2">
+  <h2>جهد الغشاء <small id="lead">mV · آخر ١٢٠ مللي ثانية</small></h2>
+  <canvas class="cv" id="trace" style="height:260px"></canvas>
+</section>
+
+<section class="card rv">
+  <h2>قنوات الأيونات <small>تفتح بالتتابع</small></h2>
+  <canvas class="cv" id="gates" style="height:170px"></canvas>
+  <div class="row" style="margin-top:8px;font-size:.72rem;color:var(--dim2);justify-content:space-between">
+    <span style="display:flex;gap:8px;align-items:center"><i style="width:16px;height:3px;background:#ffa502;display:block"></i>صوديوم Na⁺</span>
+    <span style="display:flex;gap:8px;align-items:center"><i style="width:16px;height:3px;background:#ff4757;display:block"></i>بوتاسيوم K⁺</span>
+  </div>
+</section>
+
+<section class="card rv">
+  <h2>القراءة <small>الخلايا العصبية</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="note"></p>
+</section>
+</main>
+<footer class="ft"><span>2060 · SPIKE2060</span><span>neuron-signal · batch-e</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+const Cm=1, gNa=120, gK=36, gL=0.3, ENa=50, EL=-54.4;
+let I=12, Kout=5.0, mode='single';
+function EK(){return 61.54*Math.log10(Kout/140);}
+function safe(x,den){return Math.abs(den)<1e-6?x/1e-6*1:den;}
+function rates(V){
+  const am = Math.abs(V+40)<1e-4 ? 1.0 : 0.1*(V+40)/(1-Math.exp(-(V+40)/10));
+  const bm = 4*Math.exp(-(V+65)/18);
+  const ah = 0.07*Math.exp(-(V+65)/20);
+  const bh = 1/(1+Math.exp(-(V+35)/10));
+  const an = Math.abs(V+55)<1e-4 ? 0.1 : 0.01*(V+55)/(1-Math.exp(-(V+55)/10));
+  const bn = 0.125*Math.exp(-(V+65)/80);
+  return [am,bm,ah,bh,an,bn];
+}
+function simulate(dur, stim){
+  const dt=0.01, n=Math.round(dur/dt);
+  let V=-70, m=0.05, h=0.6, nb=0.32;
+  const out={t:[],V:[],Na:[],K:[],spikes:0};
+  const ek=EK();
+  for(let s=0;s<3000;s++){ // settle
+    const [am,bm,ah,bh,an,bn]=rates(V);
+    m+=dt*(am*(1-m)-bm*m); h+=dt*(ah*(1-h)-bh*h); nb+=dt*(an*(1-nb)-bn*nb);
+    const iNa=gNa*m*m*m*h*(V-ENa), iK=gK*nb**4*(V-ek), iL=gL*(V-EL);
+    V+=dt*(-(iNa+iK+iL)/Cm);
+  }
+  let above=false;
+  for(let s=0;s<n;s++){
+    const t=s*dt;
+    const cur = stim(t);
+    const [am,bm,ah,bh,an,bn]=rates(V);
+    m+=dt*(am*(1-m)-bm*m); h+=dt*(ah*(1-h)-bh*h); nb+=dt*(an*(1-nb)-bn*nb);
+    const iNa=gNa*m*m*m*h*(V-ENa), iK=gK*nb**4*(V-ek), iL=gL*(V-EL);
+    V+=dt*((cur-(iNa+iK+iL))/Cm);
+    if(V>0&&!above){out.spikes++;above=true;}
+    if(V<-10&&above)above=false;
+    out.t.push(t); out.V.push(V); out.Na.push(m*m*m*h); out.K.push(nb**4);
+  }
+  return out;
+}
+function curve(cv,data,dur,opts){
+  const H=cv.getBoundingClientRect().height||220;
+  const {ctx,w}=fit(cv,H);
+  ctx.clearRect(0,0,w,H);
+  const L=34,R=8,T=10,B=20;
+  const y0=opts.min, y1=opts.max;
+  const X=t=>L+(t/dur)*(w-L-R);
+  const Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  ctx.strokeStyle='#1e1e1e'; ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){
+    const y=T+(g/4)*(H-T-B);
+    ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(w-R,y); ctx.stroke();
+  }
+  ctx.fillStyle='#6f6f6f'; ctx.font='10px ui-monospace,monospace'; ctx.textAlign='right'; ctx.textBaseline='middle';
+  for(let g=0;g<=4;g++){const v=y1-(g/4)*(y1-y0); ctx.fillText(fmt(v,0),L-6,T+(g/4)*(H-T-B));}
+  if(opts.thresh!==undefined){
+    ctx.strokeStyle='rgba(255,165,2,.45)'; ctx.setLineDash([4,4]); ctx.beginPath();
+    ctx.moveTo(L,Y(opts.thresh)); ctx.lineTo(w-R,Y(opts.thresh)); ctx.stroke(); ctx.setLineDash([]);
+  }
+  (opts.series||[]).forEach(ser=>{
+    ctx.strokeStyle=ser.color; ctx.lineWidth=ser.w||2; ctx.beginPath();
+    for(let i=0;i<data.t.length;i++){
+      const x=X(data.t[i]), y=Y(ser.get(i));
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.stroke();
+  });
+  return {X,Y,w,H,L,R};
+}
+let last=null;
+function render(){
+  const dur=120;
+  const stim = mode==='single'
+    ? t=>(t>=3&&t<3.8?I:0)
+    : t=>(t>=3?I:0);
+  const d=simulate(dur, stim);
+  last=d;
+  const ek=EK();
+  curve($('#trace'), d, dur, {min:-85,max:55,thresh:-55,series:[{color:'#ff4757',w:2.4,get:i=>d.V[i]}]});
+  curve($('#gates'), d, dur, {min:0,max:1,series:[
+    {color:'#ffa502',w:2,get:i=>d.Na[i]},
+    {color:'#ff4757',w:2,get:i=>d.K[i]}
+  ]});
+  const peak=Math.max(...d.V);
+  const rest=d.V[0];
+  let active=0; d.V.forEach(v=>{if(v>-20)active++;});
+  const trainDur=600;
+  const tr=simulate(trainDur, t=>(t>=3?I:0));
+  const freq=tr.spikes/(trainDur/1000);
+  const kp=[
+    {v:fmt(peak,0),s:'ذروة الجهد mV',c:peak>0?'hot':''},
+    {v:fmt(rest,0),s:'جهد الراحة mV',c:''},
+    {v:fmt(freq,0),s:'سيال / ثانية',c:freq>0?'ok':'warn'},
+    {v:fmt(active*0.01,1),s:'مدة السيال ms',c:''}
+  ];
+  $('#kpis').innerHTML=kp.map(x=>'<div class="kpi '+x.c+'"><b>'+x.v+'</b><span>'+x.s+'</span></div>').join('');
+  $('#lead').textContent='mV · '+(mode==='single'?'نبضة واحدة':'تحفيز مستمر');
+  $('#note').textContent = peak<0
+    ? 'التيار ده تحت العتبة: مفيش سيال. الخلية رجعت لراحتها من غير ما توصّل حاجة.'
+    : 'سيال كامل: صوديوم دخل بسرعة (الخط الأصفر طلع الأول)، والبوتاسيوم خرج بعده (الأحمر) فنزّل الجهد. فترة الجموح هي اللي بتمنع السيال إنه يرجع لورا.';
+}
+$('#ii').addEventListener('input',e=>{I=+e.target.value;$('#vI').textContent=I+' µA';render();});
+$('#kk').addEventListener('input',e=>{Kout=+e.target.value/10;$('#vK').textContent=Kout.toFixed(1)+' mM';render();});
+$('#fire').addEventListener('click',()=>{mode='single';render();if(window.MimoSFX)MimoSFX.play('confirm');});
+$('#train').addEventListener('click',()=>{mode='train';render();if(window.MimoSFX)MimoSFX.play('whoosh');});
+addEventListener('resize',render);
+render();
+})();
+</script>
+</body>
+</html>
