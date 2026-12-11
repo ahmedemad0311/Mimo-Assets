@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPACED · كروت المراجعة</title>
 <style>
-:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#e17055;--ac2:#c0392b;--acg:rgba(225,112,85,.16);--rad:16px;--ok:#2ed573;--wr:#ffa502}
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#ff5566;--ac2:#c0392b;--acg:rgba(255,85,102,.17);--rad:16px;--ok:#2ed573;--wr:#ffa502}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(225,112,85,.06),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(255,85,102,.06),transparent 70%)}
 .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:20px 15px 56px}
 @keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.96) translateY(10px)}100%{opacity:1;transform:none}}
@@ -32,7 +32,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--acg)}.btn:active{transform:scale(.98)}
 .btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:700}.btn.gh:hover{border-color:var(--ac)}
 .btn.sm{min-height:36px;padding:6px 11px;font-size:12px;border-radius:9px}
-.revcard{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:22px 14px;background:radial-gradient(120% 120% at 50% 0%,rgba(225,112,85,.09),transparent 60%),#0f0f13;border:1px solid #2a2a32;border-radius:14px;animation:pop .45s both}
+.revcard{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:22px 14px;background:radial-gradient(120% 120% at 50% 0%,rgba(255,85,102,.09),transparent 60%),#0f0f13;border:1px solid #2a2a32;border-radius:14px;animation:pop .45s both}
 .revcard .q{font-size:clamp(19px,5.6vw,26px);font-weight:800;letter-spacing:-.3px}
 .revcard .a{font-size:clamp(15px,4.4vw,19px);color:#ffd9cf;font-weight:700;border-top:1px solid #2a2a32;padding-top:12px;width:100%}
 .grades{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -201,5 +201,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 
   document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
 })();
 </script>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 </body>
 </html>
