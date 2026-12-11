@@ -9,8 +9,7 @@
    "محاكاة",
    "فيزياء"
   ],
-  "accent": "#ff4757",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/madar-orbit/"
+  "accent": "#ff4757"
  },
  {
   "slug": "window-launch",
@@ -22,8 +21,7 @@
    "أدوات",
    "حسابات"
   ],
-  "accent": "#ff6b6b",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/window-launch/"
+  "accent": "#ff6b6b"
  },
  {
   "slug": "solar-cairo",
@@ -35,8 +33,7 @@
    "أدوات",
    "مناخ"
   ],
-  "accent": "#ff5e57",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/solar-cairo/"
+  "accent": "#ff5e57"
  },
  {
   "slug": "battery-home",
@@ -48,8 +45,7 @@
    "محاكاة",
    "اقتصاد"
   ],
-  "accent": "#d63031",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/battery-home/"
+  "accent": "#d63031"
  },
  {
   "slug": "wind-site",
@@ -61,8 +57,7 @@
    "أدوات",
    "إحصاء"
   ],
-  "accent": "#ff4d6d",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/wind-site/"
+  "accent": "#ff4d6d"
  },
  {
   "slug": "mars-dust",
@@ -74,8 +69,7 @@
    "فيزياء",
    "محاكاة"
   ],
-  "accent": "#e85d3d",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/mars-dust/"
+  "accent": "#e85d3d"
  },
  {
   "slug": "sky-tonight",
@@ -87,8 +81,7 @@
    "أدوات",
    "رصد"
   ],
-  "accent": "#ff7b72",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/sky-tonight/"
+  "accent": "#ff7b72"
  },
  {
   "slug": "chess-engine",
@@ -100,8 +93,7 @@
    "ذكاء",
    "تحدي"
   ],
-  "accent": "#c0392b",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/chess-engine/"
+  "accent": "#c0392b"
  },
  {
   "slug": "sound-engine",
@@ -113,8 +105,7 @@
    "إبداعي",
    "موسيقى"
   ],
-  "accent": "#ff375f",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/sound-engine/"
+  "accent": "#ff375f"
  },
  {
   "slug": "physics-lab",
@@ -126,7 +117,6 @@
    "محاكاة",
    "تفاعل"
   ],
-  "accent": "#ff6348",
-  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/physics-lab/"
+  "accent": "#ff6348"
  }
 ]
