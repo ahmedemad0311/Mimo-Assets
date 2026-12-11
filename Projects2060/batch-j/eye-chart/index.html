@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VISION2060 2060 · لوحة فحص النظر</title>
+<meta name="description" content="لوحة حروف E بمقاسات محسوبة بالمليمتر على أساس بعدك عن الشاشة، بتعلّم على آخر سطر قدرت تقراه فيطلعلك حدة النظر، ومعاها اختبار اتجاه الحرف ومسطرة المسافة.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+:root{--acc:#ff5c6c;--acc-soft:rgba(255,92,108,.10);--acc-line:rgba(255,92,108,.42)}
+.kpi.hot b,.tag.a{color:#ff5c6c}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · الطب والجسم
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>لوحة فحص النظر</span></h1>
+  <div class="en">VISION2060</div>
+  <p class="sub">لوحة حروف E بمقاسات محسوبة بالمليمتر على أساس بعدك عن الشاشة، بتعلّم على آخر سطر قدرت تقراه فيطلعلك حدة النظر، ومعاها اختبار اتجاه الحرف ومسطرة المسافة.</p>
+</header>
+<main>
+
+<section class="card stick rv">
+  <h2>الإعداد <small>قبل ما تبدأ</small></h2>
+  <div class="ctl"><div class="lb"><span>مسافة الوقوف من الشاشة</span><b id="vDist">3 م</b></div>
+    <input type="range" id="dist" min="1" max="6" step="0.5" value="3" aria-label="المسافة بالمتر"></div>
+  <div class="ctl"><div class="lb"><span>العين المفحوصة</span><b id="vEye">الاتنين</b></div>
+    <div class="row" id="eye" style="margin-top:6px"></div></div>
+  <div class="ctl"><div class="lb"><span>تكبير العرض</span><b id="vZoom">100%</b></div>
+    <input type="range" id="zoom" min="50" max="150" step="5" value="100" aria-label="تكبير اللوحة"></div>
+  <p class="note" id="guide"></p>
+  <div class="row" style="margin-top:12px"><button class="btn gh sm" id="regen">لوحة جديدة</button></div>
+</section>
+
+<section class="card rv">
+  <h2>اللوحة <small id="rowHint">دوس على آخر سطر قدرت تقراه</small></h2>
+  <canvas class="cv" id="chart" style="height:420px"></canvas>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card rv">
+  <h2>اختبر اتجاه الحرف <small>جولة سريعة</small></h2>
+  <div style="display:flex;justify-content:center;padding:6px 0 2px"><canvas id="one" style="width:120px;height:120px;background:#0a0a0a;border:1px solid var(--ln);border-radius:12px"></canvas></div>
+  <div class="row" style="justify-content:center;margin-top:10px">
+    <button class="btn gh sm" id="bu">فوق ↑</button><button class="btn gh sm" id="bd">تحت ↓</button>
+    <button class="btn gh sm" id="bl">شمال ←</button><button class="btn gh sm" id="br">يمين →</button>
+  </div>
+  <p class="note" id="quizNote">الحرف بيلف عشوائي. كل إجابة صح بتنزّلك سطر أصغر، وأول غلطة بتوقف الجولة عند مستواك.</p>
+</section>
+
+<section class="card rv span2">
+  <h2>إيه معنى النتيجة <small>وتنبيه مهم</small></h2>
+  <div class="scroll-x"><table class="tbl"><thead><tr><th>السطر</th><th>المعنى</th><th>بيتقاس إزاي</th></tr></thead><tbody>
+    <tr><td class="num">6/6</td><td>حدة نظر عادية</td><td>بتشوف على ٦ متر اللي المفروض يتشاف على ٦</td></tr>
+    <tr><td class="num">6/9</td><td>أقل من العادي بدرجة</td><td>بتشوف على ٦ متر اللي المفروض يتشاف على ٩</td></tr>
+    <tr><td class="num">6/12</td><td>ضعف خفيف</td><td>غالباً محتاج نظارة للقراءة أو للسواقة</td></tr>
+    <tr><td class="num">6/24 وأكبر</td><td>ضعف واضح</td><td>كشف عيون لازم، مش تجربة شاشة</td></tr>
+  </tbody></table></div>
+  <p class="note"><b>تنبيه:</b> دي محاكاة على شاشة. حدة النظر الحقيقية بتتقاس عند دكتور عيون في غرفة بمقاس ثابت وإضاءة مضبوطة. سطوع الشاشة والمسافة بيغيّروا الرقم، فخدها تجربة فضول مش تشخيص.</p>
+</section>
+
+</main>
+<footer class="ft"><span>2060 · VISION2060</span><span>eye-chart · batch-j</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));
+  if(window.MimoSFX)MimoSFX.mute(off); if(window.__muteHook)window.__muteHook(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;
+  prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+function sfx(n){if(window.MimoSFX&&MimoSFX.play)MimoSFX.play(n||'pop');}
+
+
+const ROWS=[
+ {lab:'6/60',r:10},{lab:'6/36',r:6},{lab:'6/24',r:4},{lab:'6/18',r:3},
+ {lab:'6/12',r:2},{lab:'6/9',r:1.5},{lab:'6/6',r:1},{lab:'6/5',r:0.83}
+];
+const S={dist:3,eye:0,zoom:1,rot:[],best:-1,quizRow:2,quizDir:0,score:0};
+const EYES=['الاتنين','اليمين','الشمال'];
+const cv=$('#chart'), one=$('#one');
+const CH=420, TOP=14, GAP=6;
+function optoPx(row){
+  const mm=0.0014544*(S.dist*1000)*row.r;
+  return Math.max(6,mm*3.7795275591*S.zoom);
+}
+function drawE(ctx,cx,cy,size,dir){
+  const u=size/5;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(dir*Math.PI/2);
+  ctx.fillStyle='#f2f2f2';
+  ctx.fillRect(-size/2,-size/2,size,u);
+  ctx.fillRect(-size/2,-size/2,u,size);
+  ctx.fillRect(-size/2,size/2-u,size,u);
+  ctx.fillRect(-size/2+u*2,-size/2+u,u,size-2*u);
+  ctx.restore();
+}
+function genRot(){ S.rot=ROWS.map(()=>Math.floor(Math.random()*4)); }
+function layout(){
+  const sizes=ROWS.map(r=>optoPx(r));
+  const total=sizes.reduce((a,b)=>a+b,0)+GAP*ROWS.length;
+  const k=Math.min(1,(CH-TOP-14)/total);
+  return sizes.map(s=>s*k);
+}
+function drawChart(){
+  const {ctx,w}=fit(cv,CH);
+  ctx.clearRect(0,0,w,CH);
+  ctx.fillStyle='#0a0a0a';ctx.fillRect(0,0,w,CH);
+  const sizes=layout();
+  let y=TOP;
+  ROWS.forEach((row,i)=>{
+    const size=sizes[i], h=size+GAP;
+    if(i===S.best){ctx.fillStyle='rgba(255,71,87,.10)';ctx.fillRect(0,y-2,w,h);}
+    const n=Math.max(2,Math.min(7,Math.floor((w-80)/(size*1.35))));
+    for(let j=0;j<n;j++){
+      drawE(ctx,w-36-j*(size*1.35),y+h/2,size,(S.rot[i]+j)%4);
+    }
+    ctx.fillStyle=i===S.best?'#ff4757':'#6f6f6f';
+    ctx.font='600 11px ui-monospace,monospace';ctx.textAlign='left';
+    ctx.fillText(row.lab,6,y+h/2+4);
+    y+=h;
+  });
+  ctx.strokeStyle='#1e1e1e';ctx.beginPath();ctx.moveTo(0,TOP-2);ctx.lineTo(w,TOP-2);ctx.stroke();
+}
+function rowAt(px){
+  const sizes=layout();
+  let y=TOP;
+  for(let i=0;i<ROWS.length;i++){
+    const h=sizes[i]+GAP;
+    if(px>=y&&px<y+h)return i;
+    y+=h;
+  }
+  return -1;
+}
+function acuityText(idx){
+  const notes=['ضعف واضح، كشف عيون لازم.','ضعف واضح، كشف عيون لازم.','ضعف متوسط، محتاج كشف.','ضعف خفيف، ممكن تحتاج نظارة.',
+    'أقل من العادي بدرجة، راقبها.','قريب جداً من العادي.','حدة نظر عادية.','حدة نظر ممتازة.'];
+  if(idx<0)return {acu:'—',note:'لسه مفيش سطر متسجّل. دوس على السطر اللي قدرت تقراه.'};
+  return {acu:ROWS[idx].lab,note:notes[idx]};
+}
+function renderKpis(){
+  const a=acuityText(S.best);
+  $('#kpis').innerHTML=[
+    {v:a.acu,s:'آخر سطر مقروء',c:S.best>=6?'ok':(S.best>=0?'warn':'')},
+    {v:S.dist+' م',s:'مسافة الوقوف',c:''},
+    {v:EYES[S.eye],s:'العين المفحوصة',c:''},
+    {v:fmt(S.score),s:'إجابات صح في الجولة',c:''}
+  ].map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#rowHint').textContent=a.note;
+}
+function drawOne(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  one.width=120*dpr;one.height=120*dpr;
+  const x=one.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0,0,120,120);
+  drawE(x,60,60,74,S.quizDir);
+}
+function guide(){
+  const d=S.dist, steps=Math.round(d/0.75);
+  $('#guide').innerHTML='ابعد <b>'+String(d).replace('.0','')+' متر</b> عن الشاشة، يعني حوالي '+steps+' خطوات كبيرة. خلّي الشاشة في مستوى عينك، ونوّر الأوضة، وغطّي العين التانية بكف إيدك من غير ما تضغط عليها.';
+}
+function renderEye(){
+  const box=$('#eye');box.innerHTML='';
+  EYES.forEach((e,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.className='btn sm '+(i===S.eye?'pri':'gh');b.textContent=e;
+    b.onclick=()=>{S.eye=i;$('#vEye').textContent=e;renderEye();sfx('pop');};
+    box.appendChild(b);
+  });
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect();
+  const idx=rowAt(e.clientY-r.top);
+  if(idx>=0){S.best=Math.max(S.best,idx);drawChart();renderKpis();sfx('pop');}
+});
+function answer(dir){
+  if(dir===S.quizDir){
+    S.score++; S.quizRow=Math.min(ROWS.length-1,S.quizRow+1);
+    S.best=Math.max(S.best,S.quizRow); sfx('confirm');
+    $('#quizNote').textContent='صح. طلعت لسطر '+ROWS[Math.min(S.quizRow,ROWS.length-1)].lab+'. كمّل.';
+  } else {
+    sfx('pop');
+    $('#quizNote').textContent='غلط عند سطر '+ROWS[S.quizRow].lab+'. الجولة خلصت بـ '+fmt(S.score)+' إجابة صح، والتقدير الأخير '+ROWS[Math.max(0,S.quizRow-1)].lab+'.';
+  }
+  S.quizDir=Math.floor(Math.random()*4);
+  drawOne(); drawChart(); renderKpis();
+}
+$('#bu').onclick=()=>answer(0);$('#bd').onclick=()=>answer(2);
+$('#bl').onclick=()=>answer(3);$('#br').onclick=()=>answer(1);
+$('#dist').addEventListener('input',e=>{S.dist=+e.target.value;$('#vDist').textContent=String(S.dist).replace('.0','')+' م';guide();drawChart();});
+$('#zoom').addEventListener('input',e=>{S.zoom=+e.target.value/100;$('#vZoom').textContent=fmt(+e.target.value)+'%';drawChart();});
+$('#regen').onclick=()=>{genRot();drawChart();sfx('pop');};
+addEventListener('resize',drawChart);
+genRot();renderEye();guide();drawChart();drawOne();renderKpis();
+
+})();
+</script>
+</body>
+</html>
