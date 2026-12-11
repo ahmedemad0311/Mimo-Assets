@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إمكانيات الطاقة الشمسية لسطح عمارة في القاهرة · Mimo ROOFSUN</title>
+<meta name="description" content="حدّد مساحة السطح وميل الألواح والظل، وتشوف إنتاج كل شهر في القاهرة، والفلوس اللي هترجع ومن امتى.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5c6c'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff5c6c;--acc-soft:rgba(255,92,108,.10);--acc-line:rgba(255,92,108,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>Mimo · المناخ والطاقة
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>إمكانيات الطاقة الشمسية لسطح عمارة في القاهرة</span></h1>
+  <div class="en">ROOFSUN</div>
+  <p class="sub">حدّد مساحة السطح وميل الألواح والظل، وتشوف إنتاج كل شهر في القاهرة، والفلوس اللي هترجع ومن امتى.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>السطح <small>إعدادات</small></h2>
+  <div class="row" id="pan" style="gap:6px;margin-top:10px"></div>
+
+  <div class="ctl" style="margin-top:16px">
+    <div class="lb"><span>مساحة السطح (م²)</span><b id="vArea">180</b></div>
+    <input type="range" id="area" min="60" max="400" step="5" value="180" aria-label="المساحة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>ميل الألواح</span><b id="vTilt">25°</b></div>
+    <input type="range" id="tilt" min="0" max="45" step="1" value="25" aria-label="الميل">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>فقد من الظل والغبار</span><b id="vSh">8٪</b></div>
+    <input type="range" id="sh" min="0" max="40" step="1" value="8" aria-label="الظل">
+  </div>
+
+  <div class="row" style="margin-top:14px">
+    <button class="btn pri" id="run">احسب الإنتاج</button>
+    <button class="btn gh" id="reset">رجّع الافتراضي</button>
+  </div>
+  <p class="note">الإنتاج محسوب من إشعاع القاهرة الشهري الحقيقي، معدّل بميل الألواح وفقد الظل وكفاءة العاكس.</p>
+</section>
+
+<section class="card rv">
+  <h2>المحصلة <small id="panName">مونو كريستال</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="verdict"></p>
+</section>
+
+<section class="card rv span2">
+  <h2>الإنتاج شهر بشهر <small>kWh</small></h2>
+  <canvas class="cv" id="chart" style="height:240px"></canvas>
+  <div class="row" style="margin-top:8px;justify-content:space-between;font-size:.72rem;color:var(--dim2)">
+    <span>أعمدة: إجمالي الشهر · الخط: المتوسط اليومي</span>
+    <span id="bestNote"></span>
+  </div>
+</section>
+
+<section class="card rv span2">
+  <h2>لوحة الأرقام <small>الواح ومحول وعائد</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl"></table></div>
+</section>
+</main>
+<footer class="ft"><span>Mimo · ROOFSUN</span><span>roof-solar · batch-h</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,h/2,w/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+const S={pan:0,area:180,tilt:25,sh:8};
+const PANELS=[{n:'مونو كريستال',eff:0.215},{n:'بولي كريستال',eff:0.175}];
+const GHI=[3.6,4.6,5.7,6.7,7.4,7.9,7.8,7.3,6.4,5.3,4.1,3.4];
+const DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const MON=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+const TARIFF=2.35, COST_KWP=18000, CO2=0.45, PR=0.78, SOIL=0.97;
+
+function tiltFactor(t){ return clamp(0.88+0.0112*t-0.0002*t*t,0.6,1.1); }
+
+function calc(){
+  const eff=PANELS[S.pan].eff;
+  const usable=S.area*0.72;
+  const kwp=usable*eff;
+  const tf=tiltFactor(S.tilt);
+  const keep=(1-S.sh/100)*PR*SOIL;
+  const monthly=GHI.map((g,i)=>kwp*g*DAYS[i]*tf*keep);
+  const year=monthly.reduce((a,b)=>a+b,0);
+  return {eff,usable,kwp,tf,keep,monthly,year};
+}
+
+function panButtons(){
+  $('#pan').innerHTML=PANELS.map((p,i)=>'<button class="btn sm '+(i===S.pan?'pri':'gh')+'" data-p="'+i+'">'+p.n+'</button>').join('');
+  $$('#pan button').forEach(b=>b.addEventListener('click',()=>{S.pan=+b.dataset.p;if(window.MimoSFX)MimoSFX.play('tap');panButtons();render();}));
+}
+
+function render(){
+  const r=calc();
+  const panels=Math.ceil(r.usable/1.95);
+  const inverter=Math.max(3,Math.round(r.kwp/1.15*10)/10);
+  const save=r.year*TARIFF;
+  const capex=r.kwp*COST_KWP;
+  const payback=capex/save;
+  const kp=[
+    {v:fmt(r.kwp,1),s:'كيلوواط مركّب',c:'hot'},
+    {v:fmt(r.year),s:'kWh في السنة',c:''},
+    {v:fmt(r.year/365,0),s:'kWh في اليوم',c:''},
+    {v:fmt(save/1000,1),s:'ألف جنيه توفير سنوي',c:'ok'},
+    {v:fmt(payback,1),s:'سنة استرداد',c:payback>8?'warn':''}
+  ];
+  $('#kpis').innerHTML=kp.map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#panName').textContent=PANELS[S.pan].n;
+  $('#vArea').textContent=fmt(S.area); $('#vTilt').textContent=S.tilt+'°'; $('#vSh').textContent=S.sh+'٪';
+  const best=r.monthly.indexOf(Math.max(...r.monthly));
+  $('#bestNote').textContent='أحسن شهر: '+MON[best]+' · '+fmt(r.monthly[best])+' kWh';
+  $('#verdict').textContent='على '+fmt(S.area)+' م² هتحط '+panels+' لوح ومحول '+fmt(inverter,1)+' kW، وهتوفر '+fmt(save/12,0)+' جنيه في الشهر. تقليل الظل ١٠ نقاط بيزوّد الإنتاج أكتر من زيادة الميل ٢٠ درجة.';
+  $('#tbl').innerHTML='<tr><th>البند</th><th>القيمة</th></tr>'+
+    [['مساحة الألواح الفعلية',fmt(r.usable,0)+' م²'],
+     ['كفاءة اللوح',fmt(r.eff*100,1)+'٪'],
+     ['عدد الألواح (٤٥٠ واط)',fmt(panels)],
+     ['معامل الميل',fmt(r.tf,3)],
+     ['الإنتاج لكل كيلوواط',fmt(r.year/Math.max(r.kwp,0.01),0)+' kWh'],
+     ['ثاني أكسيد كربون متجنّب',fmt(r.year*CO2/1000,1)+' طن/سنة'],
+     ['تكلفة التركيب التقديرية',fmt(capex/1000,0)+' ألف جنيه']
+    ].map(x=>'<tr><td>'+x[0]+'</td><td class="num">'+x[1]+'</td></tr>').join('');
+  drawChart(r);
+}
+
+function drawChart(r){
+  const H=240,{ctx,w}=fit($('#chart'),H);
+  ctx.clearRect(0,0,w,H);
+  const pad={t:18,r:14,b:26,l:44};
+  const pw=w-pad.l-pad.r, ph=H-pad.t-pad.b;
+  const max=Math.max(...r.monthly)*1.12;
+  const bw=pw/12*0.62, step=pw/12;
+  ctx.strokeStyle='#242424';
+  for(let i=0;i<=4;i++){const y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+pw,y);ctx.stroke();
+    ctx.fillStyle='#6f6f6f';ctx.font='10px ui-monospace,monospace';ctx.textAlign='left';
+    ctx.fillText(fmt(max-max*i/4,0),3,y+3);}
+  const g=ctx.createLinearGradient(0,pad.t,0,pad.t+ph);
+  g.addColorStop(0,'#ff4757');g.addColorStop(1,'rgba(255,71,87,.35)');
+  r.monthly.forEach((v,i)=>{
+    const x=pad.l+step*i+step/2-bw/2;
+    const h=Math.max(2,v/max*ph);
+    ctx.fillStyle=g; rr(ctx,x,pad.t+ph-h,bw,h,3); ctx.fill();
+    ctx.fillStyle='#8b8b8b';ctx.font='10px Cairo,sans-serif';ctx.textAlign='center';
+    ctx.fillText(MON[i],x+bw/2,H-8);
+  });
+  ctx.strokeStyle='#ffa502';ctx.lineWidth=2;ctx.beginPath();
+  r.monthly.forEach((v,i)=>{const x=pad.l+step*i+step/2;const y=pad.t+ph-(v/DAYS[i])/max*ph;
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+  ctx.fillStyle='#ffa502';ctx.font='600 10px Cairo,sans-serif';ctx.textAlign='right';
+  ctx.fillText('kWh/يوم',pad.l+pw,pad.t+ph+16);
+}
+
+$('#area').addEventListener('input',e=>{S.area=+e.target.value;render();});
+$('#tilt').addEventListener('input',e=>{S.tilt=+e.target.value;render();});
+$('#sh').addEventListener('input',e=>{S.sh=+e.target.value;render();});
+$('#run').addEventListener('click',()=>{render();if(window.MimoSFX)MimoSFX.play('confirm');});
+$('#reset').addEventListener('click',()=>{S.pan=0;S.area=180;S.tilt=25;S.sh=8;
+  $('#area').value=180;$('#tilt').value=25;$('#sh').value=8;panButtons();render();});
+addEventListener('resize',()=>render());
+panButtons(); render();
+})();
+</script>
+</body>
+</html>
