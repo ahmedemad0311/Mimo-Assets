@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo · مدرب سرعة القراءة | MIMOREAD</title>
+<meta name="description" content="بيقرا عليك نص كلمة كلمة بسرعة تختارها، وبيقيس كام كلمة في الدقيقة، وبعد ما تخلص بيسألك تلات أسئلة على اللي قريته عشان تعرف إنت بتقرا بسرعة ولا بتعدي.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8434f'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:root{--acc:#e8434f;--acc-soft:rgba(232,67,79,0.1);--acc-line:rgba(232,67,79,0.42)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>Mimo · القراءة والتحصيل
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>مدرب سرعة القراءة</span></h1>
+  <div class="en">MIMOREAD</div>
+  <p class="sub">بيقرا عليك نص كلمة كلمة بسرعة تختارها، وبيقيس كام كلمة في الدقيقة، وبعد ما تخلص بيسألك تلات أسئلة على اللي قريته عشان تعرف إنت بتقرا بسرعة ولا بتعدي.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>السرعة <small>كلمة في الدقيقة</small></h2>
+  <div class="ctl" style="margin-top:10px">
+    <div class="lb"><span>سرعة العرض</span><b id="vW">٢٤٠</b></div>
+    <input type="range" id="wpm" min="100" max="600" step="20" value="240" aria-label="سرعة القراءة">
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn pri" id="play" type="button">ابدأ</button>
+    <button class="btn gh" id="reset" type="button">من الأول</button>
+  </div>
+  <div class="ctl" style="margin-top:14px">
+    <div class="lb"><span>التقدم في النص</span><b id="vP">٠٪</b></div>
+    <div class="bar"><i id="pb" style="width:0"></i></div>
+  </div>
+  <p class="note">الكلمة اللي بتتعلّم عليها هي اللي بتقراها دلوقتي. جرّب سرعة واطية الأول وبعدين اطلع.</p>
+</section>
+
+<section class="card rv span2">
+  <h2>النص <small id="wc">—</small></h2>
+  <p id="txt" style="font-size:1.02rem;line-height:2.05;color:#dcdcdc;margin-top:6px"></p>
+</section>
+
+<section class="card rv">
+  <h2>القياس <small id="state">مستني تبدأ</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="verdict">ابدأ القراءة وبعد ما النص يخلص هتظهر أسئلة الفهم.</p>
+</section>
+
+<section class="card rv" id="qcard" style="display:none">
+  <h2>أسئلة الفهم <small>٣ أسئلة</small></h2>
+  <div id="qs" style="margin-top:8px"></div>
+  <button class="btn pri" id="grade" type="button" style="margin-top:12px">صحّح الإجابات</button>
+</section>
+</main>
+<footer class="ft"><span>Mimo · MIMOREAD</span><span>read-speed · batch-i</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sfx=n=>{if(window.MimoSFX)MimoSFX.play(n);};
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+const EN_AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+
+const PASSAGE='القراءة مش موهبة بتتولد معاك، هي مهارة بتتبني بالتمرين. أول حاجة بتفرق في القارئ السريع إنه بيقسم اللي بيقراه لأجزاء صغيرة: صفحة واحدة، فقرة واحدة، فكرة واحدة. الجزء الصغير بيخلي المخ يلاقي بداية ونهاية، فبيحس إنه خلص حاجة، وبيكمل. تاني حاجة إن التكرار اليومي القصير أقوى من جلسة طويلة مرة في الأسبوع. عشر دقايق كل يوم أحسن من ساعتين كل جمعة، لأن المخ بيبني الروابط بالرجوع اللي بيتكرر، مش بالكمية اللي بتضرب مرة واحدة. تالت حاجة إن السؤال قبل القراءة بيفرق. لو دخلت على النص وإنت بتدور على حاجة معينة، عينك بتمشي أسرع وعقلك بيفرز أسرع. وفيه حاجة كمان: لو وقفت أسبوع كامل عن التدريب، اللي اتعلمته بيهدى وبيضعف، فالرجوع بيكون أصعب من أول مرة. عشان كده الاستمرار أهم من الحماس اللي بييجي يوم ويروح.';
+const QS=[
+ {q:'حسب النص، أول حاجة بتفرق في القراءة السريعة إيه؟',o:['تقسيم اللي بتقراه لأجزاء صغيرة','إنك تقرا بصوت عالي','إنك تحفظ النص كله'],a:0},
+ {q:'التكرار اليومي القصير أحسن من إيه؟',o:['القراءة في الصباح','جلسة طويلة مرة في الأسبوع','قراءة أكتر من كتاب في نفس الوقت'],a:1},
+ {q:'إيه اللي بيحصل لو وقفت أسبوع عن التدريب؟',o:['المهارة بتثبت أكتر','مش بيحصل أي حاجة','اللي اتعلمته بيهدى وبيضعف'],a:2}
+];
+const words=PASSAGE.split(/\s+/).filter(Boolean);
+let idx=0,timer=null,playing=false,done=false,answers={};
+function render(){
+  const box=$('#txt');box.innerHTML='';
+  words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w+' ';s.dataset.i=i;box.appendChild(s);});
+  $('#wc').textContent=EN_AR(words.length)+' كلمة';
+  $('#vW').textContent=EN_AR(+$('#wpm').value);
+}
+function hl(){
+  const spans=$('#txt').children;
+  for(let i=0;i<spans.length;i++){
+    if(i===idx){spans[i].style.cssText='background:var(--acc);color:#fff;border-radius:5px;box-shadow:0 0 0 3px var(--acc-soft)';}
+    else if(i<idx){spans[i].style.cssText='color:#8b8b8b';}
+    else spans[i].style.cssText='';
+  }
+}
+function tick(){
+  if(idx>=words.length){finish();return;}
+  hl();
+  const pct=Math.round(idx/words.length*100);
+  $('#pb').style.width=pct+'%';$('#vP').textContent=EN_AR(pct)+'٪';
+  idx++;
+}
+function finish(){
+  clearInterval(timer);playing=false;done=true;
+  $('#play').textContent='ابدأ';$('#state').textContent='خلصت النص';
+  $('#pb').style.width='100%';$('#vP').textContent='١٠٠٪';
+  const wpm=+$('#wpm').value;
+  $('#kpis').innerHTML=[{v:EN_AR(wpm),s:'كلمة/دقيقة',c:'hot'},{v:EN_AR(Math.round(words.length/wpm*60)),s:'ثانية',c:''},{v:EN_AR(words.length),s:'كلمة',c:''},{v:'—',s:'نتيجة الفهم',c:''}]
+    .map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#verdict').textContent='قريت '+EN_AR(words.length)+' كلمة على '+EN_AR(wpm)+' كلمة في الدقيقة. جاوب على التلات أسئلة عشان تعرف فهمت ولا عديت بس.';
+  $('#qcard').style.display='';
+  $('#qcard').scrollIntoView({behavior:'smooth',block:'nearest'});
+  sfx('success');
+}
+function start(){
+  if(done)return;
+  if(playing){clearInterval(timer);playing=false;$('#play').textContent='كمّل';$('#state').textContent='واقف مؤقتًا';return;}
+  playing=true;$('#play').textContent='وقّف';$('#state').textContent='بيقرا';
+  const wpm=+$('#wpm').value;
+  tick();
+  timer=setInterval(tick,60000/wpm);
+  sfx('confirm');
+}
+function qs(){
+  const box=$('#qs');box.innerHTML='';
+  QS.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='margin-bottom:14px';
+    d.innerHTML='<div style="font-size:.88rem;font-weight:700;margin-bottom:8px">'+(i+1)+'. '+q.q+'</div>'
+      +q.o.map((o,j)=>'<label style="display:flex;align-items:center;gap:8px;min-height:40px;font-size:.84rem;color:var(--dim)">'
+        +'<input type="radio" name="q'+i+'" value="'+j+'" data-i="'+i+'"> '+o+'</label>').join('');
+    box.appendChild(d);
+  });
+  box.querySelectorAll('input').forEach(r=>r.addEventListener('change',e=>{answers[+e.target.dataset.i]=+e.target.value;sfx('tick');}));
+}
+$('#wpm').addEventListener('input',()=>{$('#vW').textContent=EN_AR(+$('#wpm').value);
+  if(playing){clearInterval(timer);const w=+$('#wpm').value;timer=setInterval(tick,60000/w);}});
+$('#play').addEventListener('click',start);
+$('#reset').addEventListener('click',()=>{
+  clearInterval(timer);playing=false;done=false;idx=0;answers={};
+  $('#play').textContent='ابدأ';$('#state').textContent='مستني تبدأ';
+  $('#pb').style.width='0';$('#vP').textContent='٠٪';$('#qcard').style.display='none';
+  $('#kpis').innerHTML='';$('#verdict').textContent='ابدأ القراءة وبعد ما النص يخلص هتظهر أسئلة الفهم.';
+  hl();sfx('pop');
+});
+$('#grade').addEventListener('click',()=>{
+  let ok=0;QS.forEach((q,i)=>{if(answers[i]===q.a)ok++;});
+  const pct=Math.round(ok/QS.length*100);
+  const wpm=+$('#wpm').value;
+  $('#kpis').innerHTML=[{v:EN_AR(wpm),s:'كلمة/دقيقة',c:'hot'},{v:EN_AR(Math.round(words.length/wpm*60)),s:'ثانية',c:''},{v:EN_AR(words.length),s:'كلمة',c:''},{v:EN_AR(pct)+'٪',s:'نتيجة الفهم',c:pct>=66?'ok':'warn'}]
+    .map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#verdict').textContent=ok===3?'فهم كامل على السرعة دي: التلاتة صح، تقدر تطلع ٤٠ كلمة كمان في الدقيقة.'
+    :ok===2?'اتنين من تلاتة. السرعة كويسة بس فيه تفصيلة فاتت، جرّب تنزل ٢٠ كلمة في الدقيقة وتشوف الفرق.'
+    :'السرعة عالية على الفهم دلوقتي. انزل لـ١٥٠ وأعد النص، وبعدين اطلع بالتدريج.';
+  $('#qcard').style.display='none';
+  sfx(ok===3?'success':'error');
+});
+render();hl();qs();
+
+})();
+</script>
+</body>
+</html>
