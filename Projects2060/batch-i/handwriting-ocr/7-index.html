@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo · محوّل خط اليد لنص | MIMOINK</title>
+<meta name="description" content="لوحة تكتب عليها بإيدك، والأداة تقرا شكل الخط وترجّعه نص مع نسبة ثقة، وتوريك أهم تلات احتمالات ومعالم الخط اللي بنت عليها القراءة. محاكاة تعليمية مش محرّك تعرف حقيقي.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5566'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:root{--acc:#ff5566;--acc-soft:rgba(255,85,102,0.1);--acc-line:rgba(255,85,102,0.42)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>Mimo · الكتابة والذكاء
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>محوّل خط اليد لنص</span></h1>
+  <div class="en">MIMOINK</div>
+  <p class="sub">لوحة تكتب عليها بإيدك، والأداة تقرا شكل الخط وترجّعه نص مع نسبة ثقة، وتوريك أهم تلات احتمالات ومعالم الخط اللي بنت عليها القراءة. محاكاة تعليمية مش محرّك تعرف حقيقي.</p>
+</header>
+<main>
+<section class="card rv span2">
+  <h2>اكتب بإيدك <small>على اللوحة</small></h2>
+  <canvas class="cv" id="pad" style="height:320px;touch-action:none;cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button class="btn pri" id="read" type="button">اقرا الخط</button>
+    <button class="btn gh" id="wipe" type="button">امسح اللوحة</button>
+  </div>
+  <p class="note">اكتب كلمة واحدة واضحة، والخطوط اللي بترفع القلم بينها بتتحسب كخطوط منفصلة.</p>
+</section>
+
+<section class="card rv">
+  <h2>القراءة <small id="conf">—</small></h2>
+  <div class="kpi" style="text-align:center;margin-top:10px">
+    <b id="out" style="font-size:1.5rem">—</b>
+    <span id="sub">لسه مفيش قراءة</span>
+  </div>
+  <div id="cands" style="margin-top:14px"></div>
+</section>
+
+<section class="card rv">
+  <h2>معالم الخط <small>اللي القراءة اتبنت عليه</small></h2>
+  <div class="scroll-x"><table class="tbl" id="feats"></table></div>
+  <p class="note">دي محاكاة تعليمية: الأداة بتستنتج من شكل الخط ومن عدد الخطوط واتجاهها، مش بتحلل الحروف حرف حرف زي محركات التعرف الحقيقية. النسبة تقريبية.</p>
+</section>
+</main>
+<footer class="ft"><span>Mimo · MIMOINK</span><span>handwriting-ocr · batch-i</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sfx=n=>{if(window.MimoSFX)MimoSFX.play(n);};
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+const EN_AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+
+const CANDS=['كتاب','سلام','مرحبا','قلم','مدرسة','شكرا','نور','بيت','مصر','امل','حلم','سماء'];
+let strokes=[],cur=null,drawing=false;
+const cv=$('#pad');
+function geo(){const r=cv.getBoundingClientRect();return {r,w:r.width,h:r.height};}
+function draw(){
+  const {ctx,w,h}=fit(cv,h0());
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#0a0a0a';ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+  for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=0;y<h;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  ctx.strokeStyle='#f2f2f2';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
+  strokes.forEach(st=>{
+    ctx.beginPath();
+    st.forEach((p,i)=>{i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+    if(st.length===1)ctx.arc(st[0][0],st[0][1],2.5,0,7);
+    ctx.stroke();
+  });
+}
+function h0(){return cv.getBoundingClientRect().height||320;}
+function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drawing=true;cur=[pos(e)];strokes.push(cur);draw();sfx('tap');});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;cur.push(pos(e));draw();});
+cv.addEventListener('pointerup',()=>{drawing=false;cur=null;});
+cv.addEventListener('pointercancel',()=>{drawing=false;cur=null;});
+$('#wipe').addEventListener('click',()=>{strokes=[];draw();reset();sfx('pop');});
+function reset(){
+  $('#out').textContent='—';$('#out').style.color='var(--ink)';$('#conf').textContent='—';
+  $('#sub').textContent='لسه مفيش قراءة';$('#cands').innerHTML='';
+  $('#feats').innerHTML='<thead><tr><th>المعلم</th><th>القيمة</th></tr></thead><tbody><tr><td colspan="2" style="color:var(--dim2);font-size:.82rem">اكتب حاجة الأول.</td></tr></tbody>';
+}
+function features(){
+  const pts=strokes.flat();
+  if(pts.length<6)return null;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const bw=Math.max(1,maxx-minx),bh=Math.max(1,maxy-miny);
+  let len=0,turns=0,last=null;
+  strokes.forEach(st=>{
+    for(let i=1;i<st.length;i++){
+      len+=Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]);
+      if(i>1){
+        const a1=Math.atan2(st[i-1][1]-st[i-2][1],st[i-1][0]-st[i-2][0]);
+        const a2=Math.atan2(st[i][1]-st[i-1][1],st[i][0]-st[i-1][0]);
+        let d=Math.abs(a2-a1);if(d>Math.PI)d=2*Math.PI-d;
+        if(d>1.2)turns++;
+      }
+    }
+  });
+  const area=bw*bh;
+  return {strokes:strokes.length,points:pts.length,bw:Math.round(bw),bh:Math.round(bh),
+    ratio:+(bw/bh).toFixed(2),density:Math.min(99,Math.round(len/Math.max(1,area)*100)),turns,len:Math.round(len)};
+}
+function read(){
+  const f=features();
+  if(!f){$('#sub').textContent='اكتب كلمة واضحة الأول.';sfx('error');return;}
+  // deterministic scoring from shape features
+  let seed=(f.strokes*37+f.points*7+f.bw*3+f.bh*11+f.turns*13)%997;
+  const scored=CANDS.map((w,i)=>{
+    const letters=[...w].length;
+    let s=Math.abs(letters-f.strokes*1.6)*6;
+    s+=Math.abs(f.ratio-([...w].length*0.55))*14;
+    s+=Math.abs(f.density-42)*0.5;
+    s+=(seed*(i+3))%23;
+    return {w,score:s};
+  }).sort((a,b)=>a.score-b.score);
+  const best=scored[0];
+  const conf=Math.max(41,Math.min(94,Math.round(96-best.score*0.45)));
+  const top=scored.slice(0,3);
+  const sum=top.reduce((a,c)=>a+1/(c.score+12),0);
+  $('#out').textContent=best.w;
+  $('#out').style.color='var(--acc)';
+  $('#conf').textContent='ثقة '+EN_AR(conf)+'٪';
+  $('#sub').textContent='قراءة من '+EN_AR(f.strokes)+' خط و'+EN_AR(f.points)+' نقطة قلم';
+  $('#cands').innerHTML=top.map((c,i)=>{
+    const pct=Math.round((1/(c.score+12))/sum*100);
+    return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:.84rem"><span style="font-weight:'+(i===0?'700':'400')+'">'+c.w+'</span><span style="font-family:var(--mono);color:var(--dim2)">'+EN_AR(pct)+'٪</span></div><div class="bar"><i style="width:'+pct+'%'+(i?' ;background:#3a3a3a':'')+'"></i></div></div>';
+  }).join('');
+  const rows=[['عدد الخطوط',EN_AR(f.strokes)],['نقاط القلم',EN_AR(f.points)],['عرض الخط',''+EN_AR(f.bw)+' px'],['ارتفاع الخط',''+EN_AR(f.bh)+' px'],['نسبة العرض للارتفاع',EN_AR(f.ratio)],['كثافة الحبر',EN_AR(f.density)+'٪'],['تغيّرات اتجاه',EN_AR(f.turns)]];
+  $('#feats').innerHTML='<thead><tr><th>المعلم</th><th>القيمة</th></tr></thead><tbody>'
+    +rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>').join('')+'</tbody>';
+  sfx('confirm');
+}
+$('#read').addEventListener('click',read);
+addEventListener('resize',()=>draw());
+reset();draw();
+
+})();
+</script>
+</body>
+</html>
