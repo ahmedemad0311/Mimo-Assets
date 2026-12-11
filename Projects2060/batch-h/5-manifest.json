@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "desal-plant",
+  "title_en": "DESAL",
+  "title_ar": "محطة تحلية",
+  "desc_ar": "تظبط ملوحة البحر وقدرة المحطة ونسبة الاستخلاص، وتشوف الطاقة والتكلفة والرجيع بيتحركوا قدامك قبل ما تفتح المحطة.",
+  "tags": [
+   "desalination",
+   "water",
+   "energy"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/desal-plant/"
+ },
+ {
+  "slug": "aquifer-drain",
+  "title_en": "AQUIFER",
+  "title_ar": "خريطة استنزاف المياه الجوفية",
+  "desc_ar": "تحرّك السنين ومعدل الضخ وتشوف منسوب المياه بينزل في المقطع، والأرض بتهبط معاه، والآبار بتجف واحدة ورا التانية.",
+  "tags": [
+   "groundwater",
+   "aquifer",
+   "subsidence"
+  ],
+  "accent": "#ff6b81",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/aquifer-drain/"
+ },
+ {
+  "slug": "roof-solar",
+  "title_en": "ROOFSUN",
+  "title_ar": "إمكانيات الطاقة الشمسية لسطح عمارة في القاهرة",
+  "desc_ar": "حدّد مساحة السطح وميل الألواح والظل، وتشوف إنتاج كل شهر في القاهرة، والفلوس اللي هترجع ومن امتى.",
+  "tags": [
+   "solar",
+   "cairo",
+   "rooftop"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/roof-solar/"
+ },
+ {
+  "slug": "delta-flood",
+  "title_en": "DELTARISK",
+  "title_ar": "مخاطر الغرق في قرية دلتا",
+  "desc_ar": "حرّك منسوب البحر والعاصفة والهبوط، وتشوف البيوت اللي بتغرق في القرية واحدة ورا التانية، وعدد الناس والأرض اللي بتضيع.",
+  "tags": [
+   "sea-level",
+   "delta",
+   "flood"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/delta-flood/"
+ },
+ {
+  "slug": "rotation-plan",
+  "title_en": "ROTATE",
+  "title_ar": "مخطط الدورة الزراعية",
+  "desc_ar": "تركّب دورة أربع مواسم بمحاصيل مختلفة وتشوف النيتروجين والآفات والمحصول بيتحركوا سنة ورا سنة قبل ما تزرع.",
+  "tags": [
+   "crops",
+   "rotation",
+   "soil"
+  ],
+  "accent": "#ff7a8a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/rotation-plan/"
+ },
+ {
+  "slug": "food-loss",
+  "title_en": "FARMLOSS",
+  "title_ar": "رحلة الغذاء من الأرض للرف",
+  "desc_ar": "حرّك نسبة الفقد في كل مرحلة من الحصاد للرف، وتشوف كام فعلاً بيوصل للأكل، وكام فلوس ومياه بيروحوا في الطريق.",
+  "tags": [
+   "food-loss",
+   "supply-chain",
+   "waste"
+  ],
+  "accent": "#ff8b9a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/food-loss/"
+ },
+ {
+  "slug": "cold-store",
+  "title_en": "COLDSTORE",
+  "title_ar": "حاسبة طاقة التخزين البارد",
+  "desc_ar": "حدّد حجم غرفة التبريد والعزل والحرارة برة وعدد مرات فتح الباب، وتشوف كام كيلوواط ساعة في اليوم والفاتورة الشهرية.",
+  "tags": [
+   "cold-chain",
+   "energy",
+   "food"
+  ],
+  "accent": "#ff4d5e",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/cold-store/"
+ },
+ {
+  "slug": "leak-detect",
+  "title_en": "LEAKFINDER",
+  "title_ar": "كاشف تسريب في شبكة مياه عمارة",
+  "desc_ar": "تقرا ضغط المياه في كل دور، وتحدد مكان التسريب من الفرق بين الأدوار، وتشوف كام متر مكعب بيروح في الشهر.",
+  "tags": [
+   "water",
+   "leak",
+   "building"
+  ],
+  "accent": "#ff5566",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/leak-detect/"
+ },
+ {
+  "slug": "school-air",
+  "title_en": "AIRWATCH",
+  "title_ar": "توقع جودة الهواء لمدرسة",
+  "desc_ar": "تحرّك سرعة الريح وكثافة المرور والموسم، وتشوف منحنى الجسيمات لـ٢٤ ساعة وحكم واضح: فسحة ولا مفيش فسحة.",
+  "tags": [
+   "air-quality",
+   "pm25",
+   "school"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/school-air/"
+ },
+ {
+  "slug": "street-trees",
+  "title_en": "TREECOOL",
+  "title_ar": "مخطط أشجار الشارع ضد الحرارة",
+  "desc_ar": "زوّد الأشجار وحرّك نصف قطر ظلها وشوف الأسفلت بينزل كام درجة، والتغطية بتوصل لكام في المية من الشارع.",
+  "tags": [
+   "trees",
+   "heat",
+   "street"
+  ],
+  "accent": "#ff7f50",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-h/street-trees/"
+ }
+]
