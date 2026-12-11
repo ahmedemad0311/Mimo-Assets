@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>مؤشر الأيض · Metabolic Index · Mimo</title>
-<meta name="description" content="يحسب عمرك الأيضي من نبض الراحة ووزنك وطولك ويقارنه بعمرك الحقيقي.">
+<title>تقدير العمر الأيضي · Metabolic Index · Mimo</title>
+<meta name="description" content="يعرض تقديرًا تعليميًا للعمر الأيضي من نبض الراحة والوزن والطول، للمقارنة الشكلية فقط.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='45' font-size='34' fill='%230d0d0d' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
 <style>
@@ -105,13 +105,13 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 <header>
   <a class="back" href="../../">← كل مشاريع Mimo</a>
   <div><span class="eyebrow"><i></i> Mimo · نظام حيوي</span></div>
-  <h1>مؤشر الأيض<span class="sh">.</span></h1>
+  <h1>تقدير العمر الأيضي<span class="sh">.</span></h1>
   <div class="en">Metabolic Index</div>
-  <p class="lead">أربعة أرقام تدخلها، ويخرج لك تقدير للعمر الذي يطابق قدرة جسمك الهوائية فعليًا، مع الفرق عن عمرك الحقيقي وسجل يتتبع التغيّر.</p>
+  <p class="lead">أربعة أرقام تدخلها، ويخرج لك تقديرًا حسابيًا من معادلة مركّبة، مش قياس للياقتك ولا تقييم لحالتك، مع الفرق عن عمرك الحقيقي وسجل للعرض.</p>
 </header>
 <main>
 <section class="panel rev">
-  <div class="phead"><h2>العمر الأيضي</h2><div class="line"></div><span class="idx">01</span></div>
+  <div class="phead"><h2>العمر الأيضي (تقدير توضيحي)</h2><div class="line"></div><span class="idx">01</span></div>
   <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
     <div class="big" id="mage">—<small>سنة</small></div>
     <div style="padding-bottom:6px"><span class="chip" id="delta">—</span></div>
@@ -145,11 +145,11 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
   <div class="phead"><h2>القراءات المشتقة</h2><div class="line"></div><span class="idx">03</span></div>
   <div class="mgrid">
     <div class="metric"><b id="bmr">—</b><span>سعر حراري/يوم</span><em>BMR</em></div>
-    <div class="metric"><b id="tdee">—</b><span>احتياجك اليومي</span><em>TDEE</em></div>
+    <div class="metric"><b id="tdee">—</b><span>حرق يومي تقديري</span><em>TDEE</em></div>
     <div class="metric"><b id="vo2">—</b><span>مل/كجم/دقيقة</span><em>VO₂max</em></div>
     <div class="metric"><b id="bmi">—</b><span>كتلة الجسم</span><em>BMI</em></div>
     <div class="metric"><b id="hrmax">—</b><span>أقصى نبض تقديري</span><em>HRmax</em></div>
-    <div class="metric"><b id="fit">—</b><span>التصنيف اللياقي</span><em>CLASS</em></div>
+    <div class="metric"><b id="fit">—</b><span>موقع النبض على منحنى العمر</span><em>CLASS</em></div>
   </div>
 </section>
 
@@ -174,8 +174,8 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 </section>
 </main>
 <footer>
-  <div>يحسب عمرك الأيضي من نبض الراحة ووزنك وطولك ويقارنه بعمرك الحقيقي.</div>
-  <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة قياس وتتبع، مش تشخيص ولا نصيحة طبية.</div>
+  <div>يعرض تقديرًا تعليميًا للعمر الأيضي من نبض الراحة والوزن والطول، للمقارنة الشكلية فقط.</div>
+  <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة عرض تعليمي، مش قياس ولا تشخيص ولا نصيحة طبية.</div>
   <div class="sig">MIMO</div>
 </footer>
 <script>
@@ -279,7 +279,7 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
   function klass(sex,age,vo2){
     var t=MED[sex],k=0;
     for(var i=0;i<t.length;i++){if(vo2>=t[i][1])k=i}
-    var names=['متفوق','جيد جدًا','جيد','مقبول','ضعيف','ضعيف جدًا'];
+    var names=['أعلى بكثير من المتوسط','أعلى من المتوسط','حوالين المتوسط','تحت المتوسط','تحت المتوسط بكتير','أقل من المتوسط بكثير'];
     return names[Math.min(5,Math.max(0,5-k))];
   }
   function paint(){
@@ -298,9 +298,9 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
     S('s5').textContent=M.fmt(a5.mage,0)+' سنة';
     S('s10').textContent=M.fmt(a10.mage,0)+' سنة';
     S('sBpm').textContent=M.fmt(Math.abs((r.mage-a5.mage)/5),1)+' سنة';
-    S('verdict').textContent = d<=-3 ? 'قدرتك الهوائية أعلى من المتوسط لعمرك بـ'+M.fmt(Math.abs(d),0)+' سنة، وده اللي بينزل بالمؤشر تحت عمرك الحقيقي.'
-      : d>=3 ? 'قدرتك الهوائية أقل من متوسط عمرك بـ'+M.fmt(d,0)+' سنة، وكل نبضة تنزل من نبض راحتك بتنزل المؤشر.'
-      : 'المؤشر مطابق لعمرك تقريبًا؛ الفرق داخل ±3 سنين وده نطاق طبيعي.';
+    S('verdict').textContent = d<=-3 ? 'الرقم أعلى من متوسط منحنى العمر بـ'+M.fmt(Math.abs(d),0)+' سنة في المعادلة، وده اللي بينزّل المؤشر تحت عمرك الحقيقي.'
+      : d>=3 ? 'الرقم أقل من متوسط منحنى العمر بـ'+M.fmt(d,0)+' سنة في المعادلة، وكل نبضة في نبض الراحة بتحرّك المؤشر.'
+      : 'الفرق داخل ±3 سنين، وده ناتج المعادلة مش حكم على لياقتك.';
     drawLog();
     // sliders
     S('ageV').textContent=st.age;S('htV').textContent=st.ht;S('wtV').textContent=st.wt;S('rhrV').textContent=st.rhr;

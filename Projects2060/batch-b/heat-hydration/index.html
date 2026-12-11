@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>حِمل الحرارة · Heat Load · Mimo</title>
-<meta name="description" content="يحسب إجهادك الحراري واحتياجك من المية والملح في جو القاهرة.">
+<title>تقدير الإجهاد الحراري · Heat Load · Mimo</title>
+<meta name="description" content="يوضّح تقديرًا تعليميًا للإجهاد الحراري وفقد العرق في جو القاهرة، للعرض فقط.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffa502'/%3E%3Ctext x='32' y='45' font-size='34' fill='%230d0d0d' text-anchor='middle' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E">
 <style>
@@ -105,13 +105,13 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 <header>
   <a class="back" href="../../">← كل مشاريع Mimo</a>
   <div><span class="eyebrow"><i></i> Mimo · نظام حيوي</span></div>
-  <h1>حِمل الحرارة<span class="sh">.</span></h1>
+  <h1>تقدير الإجهاد الحراري<span class="sh">.</span></h1>
   <div class="en">Heat Load</div>
-  <p class="lead">درجة الحرارة والرطوبة ومدة مجهودك، ويطلع لك مؤشر إجهاد حراري وتقدير للعرق والمية اللي لازم تشربها بالدقيقة.</p>
+  <p class="lead">درجة الحرارة والرطوبة ومدة مجهودك، ويوضّح تقديرًا تعليميًا للإجهاد الحراري وفقد العرق في الجلسة، من غير أي توصيات شرب أو راحة.</p>
 </header>
 <main>
 <section class="panel rev">
-  <div class="phead"><h2>مؤشر الإجهاد الحراري</h2><div class="line"></div><span class="idx">01</span></div>
+  <div class="phead"><h2>تقدير الإجهاد الحراري</h2><div class="line"></div><span class="idx">01</span></div>
   <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
     <div class="big" id="wbgt">—<small>°C</small></div>
     <div style="padding-bottom:6px"><span class="chip" id="band">—</span></div>
@@ -132,32 +132,32 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
 </section>
 
 <section class="panel rev">
-  <div class="phead"><h2>الاحتياج</h2><div class="line"></div><span class="idx">03</span></div>
+  <div class="phead"><h2>تقدير توضيحي</h2><div class="line"></div><span class="idx">03</span></div>
   <div class="mgrid">
-    <div class="metric"><b id="sweat">—</b><span>لتر عرق/ساعة</span><em>SWEAT</em></div>
-    <div class="metric"><b id="fluid">—</b><span>لتر للجلسة</span><em>FLUID</em></div>
-    <div class="metric"><b id="salt">—</b><span>مجم صوديوم</span><em>Na+</em></div>
+    <div class="metric"><b id="sweat">—</b><span>لتر عرق/ساعة (تقدير)</span><em>SWEAT</em></div>
+    <div class="metric"><b id="fluid">—</b><span>لتر فقد تقديري للجلسة</span><em>FLUID</em></div>
+    <div class="metric"><b id="salt">—</b><span>مجم صوديوم في العرق (تقدير)</span><em>Na+</em></div>
     <div class="metric"><b id="hi">—</b><span>حرارة محسوسة</span><em>HEAT IDX</em></div>
-    <div class="metric"><b id="ratio">—</b><span>مجهود/راحة</span><em>W:R</em></div>
-    <div class="metric"><b id="cup">—</b><span>كل ٢٠ دقيقة</span><em>ML</em></div>
+    <div class="metric"><b id="ratio">—</b><span>نسبة مجهود/راحة (عرض)</span><em>W:R</em></div>
+    <div class="metric"><b id="cup">—</b><span>لكل فاصل ٢٠ دقيقة (تقدير)</span><em>ML</em></div>
   </div>
 </section>
 
 <section class="panel rev">
-  <div class="phead"><h2>جدول الشرب</h2><div class="line"></div><span class="idx">04</span></div>
+  <div class="phead"><h2>توزيع تقديري</h2><div class="line"></div><span class="idx">04</span></div>
   <div id="sched" style="display:flex;flex-direction:column;gap:7px"></div>
-  <p class="note" style="margin-top:10px">الجدول بيقسّم الاحتياج على فترات متساوية؛ الشرب على دفعات صغيرة أفضل من جرعة كبيرة مرة واحدة.</p>
+  <p class="note" style="margin-top:10px">ده مجرد تقسيم حسابي للتقدير على فترات متساوية للتوضيح؛ الأداة مش بتوصي بكمية ولا بجدول شرب.</p>
 </section>
 
 <section class="panel rev">
-  <div class="phead"><h2>قراءة المؤشر</h2><div class="line"></div><span class="idx">05</span></div>
+  <div class="phead"><h2>قراءة الفئات</h2><div class="line"></div><span class="idx">05</span></div>
   <div id="bands" style="display:flex;flex-direction:column;gap:6px;font-size:.78rem"></div>
-  <p class="note" style="margin-top:10px">المؤشر تقديري ومبني على معادلات منشورة للرطوبة والحرارة. علامات مثل الدوخة أو الصداع أو توقف العرق إشارة توقف فوري وطلب مساعدة.</p>
+  <p class="note" style="margin-top:10px">الفئات دي توضيح للفئات المستخدمة في المعادلات المنشورة للرطوبة والحرارة، مش تقييم لحالتك ولا نصيحة.</p>
 </section>
 </main>
 <footer>
-  <div>يحسب إجهادك الحراري واحتياجك من المية والملح في جو القاهرة.</div>
-  <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة قياس وتتبع، مش تشخيص ولا نصيحة طبية.</div>
+  <div>يوضّح تقديرًا تعليميًا للإجهاد الحراري وفقد العرق في جو القاهرة، للعرض فقط.</div>
+  <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة عرض تعليمي، مش قياس ولا تشخيص ولا نصيحة طبية.</div>
   <div class="sig">MIMO</div>
 </footer>
 <script>
@@ -239,11 +239,11 @@ footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
   var M=window.M2060,S=id=>document.getElementById(id);
   var st=M.store('heat',{t:38,rh:45,dur:60,w:62,act:1,sun:0});
   var BANDS=[
-    {max:18,name:'منخفض',c:'#6f6f6f',note:'مجهود عادي بدون قيود تذكر.'},
-    {max:23,name:'متوسط',c:'#ffa502',note:'اشرب بانتظام وخد راحة قصيرة كل ساعة.'},
-    {max:26,name:'مرتفع',c:'#ffa502',note:'قلّل الشدة، راحة ١٥ دقيقة كل ٤٥ دقيقة مجهود.'},
-    {max:29,name:'مرتفع جدًا',c:'#ff4757',note:'مجهود طويل في الشمس خطر؛ راحة مساوية للمجهود أو أجّل الجلسة.'},
-    {max:99,name:'أقصى',c:'#e11d2e',note:'مش وقت مجهود خارجي. الظل أو الداخل أو تأجيل تام.'}
+    {max:18,name:'منخفض',c:'#6f6f6f',note:'الفئة دي في المعادلات المنشورة بتقابل ظروف عادية.'},
+    {max:23,name:'متوسط',c:'#ffa502',note:'الفئة دي بتقابل جو دافئ مع مجهود قصير.'},
+    {max:26,name:'مرتفع',c:'#ffa502',note:'الفئة دي بتقابل جو حار مع مجهود متوسط.'},
+    {max:29,name:'مرتفع جدًا',c:'#ff4757',note:'الفئة دي بتقابل شمس مباشرة مع مجهود طويل.'},
+    {max:99,name:'أقصى',c:'#e11d2e',note:'الفئة دي بتقابل أشد الظروف في الجداول المنشورة.'}
   ];
   function es(t,rh){return rh/100*6.105*Math.exp(17.27*t/(237.7+t))}
   function calc(s){
