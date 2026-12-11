@@ -49,7 +49,7 @@ body.danger #vig{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%
 #toast{position:fixed;left:0;right:0;top:26%;text-align:center;font-size:34px;font-weight:900;letter-spacing:1px;color:#fff;z-index:4;pointer-events:none;opacity:0;transform:scale(.7);transition:opacity .18s,transform .18s;text-shadow:0 4px 24px rgba(255,80,40,.85)}
 #toast.show{opacity:1;transform:scale(1)}
 #toast.near{font-size:22px;color:#7dd3fc;text-shadow:0 3px 16px rgba(60,160,255,.8)}
-#toast.big{background:linear-gradient(90deg,#ffd166,#ff7a45,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(255,80,40,.75))}
+#toast.big{background:linear-gradient(90deg,#ffd166,#ff7a45,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 4px 18px rgba(255,80,40,.85)}
 
 /* ---------- hint ---------- */
 body:not(.playing) #hint{display:none}
@@ -78,7 +78,8 @@ h1{font-size:clamp(34px,10.5vw,62px);line-height:1.05;letter-spacing:-1px;font-w
 .credit{font-weight:900;font-size:13.5px;letter-spacing:.3px;color:#fff}
 #over{justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px);background:linear-gradient(to top,rgba(8,4,16,.94),rgba(8,4,16,.35) 55%,rgba(8,4,16,.1))}
 #over h1{font-size:clamp(26px,7.6vw,40px);background:linear-gradient(96deg,#ff4d6d,#ff7a45);-webkit-background-clip:text;background-clip:text}
-body.danger canvas#c{filter:saturate(1.08)}
+#tint{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(120% 92% at 50% 58%,rgba(255,45,85,0) 42%,rgba(255,45,85,.44) 100%)}
+body.danger #tint{opacity:1}
 @media (max-height:560px){
   h1{font-size:clamp(26px,7vw,38px)}
   .sub{display:none}
@@ -88,6 +89,7 @@ body.danger canvas#c{filter:saturate(1.08)}
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="tint"></div>
 <div id="vig"></div>
 <div id="flash"></div>
 
@@ -159,9 +161,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    ============================================================ */
 
 var cv = document.getElementById('c');
-var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', alpha: false });
+var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance', alpha: false });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-var DPR = Math.min(window.devicePixelRatio || 1, 2);
+/* start well under 1.0: the art style survives it and it is the cheapest frame win we have */
+var DPR = 0.7;
 renderer.setPixelRatio(DPR);
 
 var scene = new THREE.Scene();
@@ -237,7 +240,7 @@ var envTex = (function(){
     return rt.texture;
   } catch (e){ return t; }
 })();
-scene.environment = envTex;
+var envReady = envTex; /* attached by the quality controller only when the frame budget allows */
 
 /* ---------- sky that moves through the night ---------- */
 var SKY_PHASES = [
@@ -2433,26 +2436,78 @@ function updateCamera(dt){
 }
 
 /* ---------- loop ---------- */
-var last = 0, frameAcc = 0, frameN = 0, downscaled = false, leanMode = false;
-function loop(now){
-  var dt = (now - last) / 1000;
-  last = now;
-  if (!isFinite(dt) || dt <= 0) dt = 0.016;
-  dt = Math.min(0.05, dt);
+var last = 0, frameAcc = 0, frameN = 0, leanMode = false;
+var qRatio = 0.7, qGood = 0, qSettled = 0;
+var perf = window.__perf = { fps: 0, ratio: 0.7, lean: false, frames: 0, worst: 0 };
 
-  frameAcc += dt; frameN++;
-  if (frameN >= 90){
-    var avg = frameAcc / frameN;
-    if (!downscaled && avg > 0.021 && renderer.getPixelRatio() > 1){
-      renderer.setPixelRatio(Math.min(1.25, renderer.getPixelRatio()));
-      downscaled = true;
-    } else if (downscaled && !leanMode && avg > 0.030){
-      // still slow: drop the expensive layers, keep the scene intact
-      leanMode = true;
-      refl.visible = false;
-      scene.environment = null;
-      if (typeof lampGlow !== 'undefined') lampGlow.visible = false;
+function dropExtras(){
+  /* last resort: thin the decoration, never the gameplay */
+  if (window.__extrasDropped) return;
+  window.__extrasDropped = true;
+  if (typeof streaks !== 'undefined' && streaks) streaks.visible = false;
+  if (typeof motes !== 'undefined' && motes) motes.visible = false;
+  if (typeof lampGlow !== 'undefined' && lampGlow) lampGlow.visible = false;
+  scene.fog.near = 34; scene.fog.far = 132;
+}
+function applyRatio(r){
+  qRatio = Math.max(0.45, Math.min(1.0, Math.round(r * 100) / 100));
+  renderer.setPixelRatio(qRatio);
+  perf.ratio = qRatio;
+  // the environment probe is the most expensive shader path: only pay for it at full resolution
+  scene.environment = (qRatio >= 0.95) ? envReady : null;
+}
+function setLean(on){
+  if (leanMode === on) return;
+  leanMode = on;
+  perf.lean = on;
+  if (typeof refl !== 'undefined') refl.visible = !on;
+  if (typeof lampGlow !== 'undefined') lampGlow.visible = !on;
+  if (on) scene.environment = null; else if (qRatio >= 0.95) scene.environment = envReady;
+}
+
+/* judge on the raw frame time, never on the clamped simulation step */
+function qualityTick(rawAvg){
+  perf.fps = Math.round(100 / (rawAvg * 1000) * 100) / 100;
+  qSettled += 1;
+  if (rawAvg > 0.028 && qRatio > 0.45){
+    qGood = 0;
+    applyRatio(qRatio - (rawAvg > 0.06 ? 0.15 : 0.1));
+  } else if (rawAvg > 0.030 && qRatio <= 0.45){
+    setLean(true);
+    if (rawAvg > 0.055) dropExtras();
+  } else if (rawAvg < 0.0168 && qSettled > 6){
+    qGood += 1;
+    if (qGood >= 3 && qRatio < 1.0){
+      applyRatio(qRatio + 0.1);
+      qGood = 0;
+      qSettled = 0;
     }
+  } else {
+    qGood = 0;
+  }
+}
+
+function loop(now){
+  var raw = (now - last) / 1000;
+  last = now;
+  var dt = raw;
+  if (!isFinite(dt) || dt <= 0) dt = 0.016;
+  if (dt > perf.worst) perf.worst = Math.round(dt * 1000);
+  dt = Math.min(0.05, dt);
+  perf.frames++;
+  if (perf.frames % 15 === 0 && location.hash === '#perf'){
+    var dbg = document.getElementById('perfdbg');
+    if (!dbg){ dbg = document.createElement('div'); dbg.id='perfdbg';
+      dbg.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99;font:700 11px monospace;color:#9ff;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:6px;pointer-events:none';
+      document.body.appendChild(dbg); }
+    dbg.textContent = Math.round(perf.fps) + ' fps  r' + perf.ratio.toFixed(2) + (perf.lean ? ' lean' : '');
+  }
+
+  frameAcc += raw; frameN++;
+  /* react inside the first half second, then every ~10 frames */
+  var win = perf.frames < 8 ? 4 : 10;
+  if (frameN >= win){
+    qualityTick(frameAcc / frameN);
     frameAcc = 0; frameN = 0;
   }
 
