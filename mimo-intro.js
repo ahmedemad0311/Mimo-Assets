@@ -120,7 +120,7 @@ ready(function(){
  tb.setAttribute('style','position:fixed!important;bottom:10px!important;left:56px!important;top:auto!important;right:auto!important;z-index:2147483000!important;width:38px;height:38px;box-sizing:border-box;border-radius:50%;border:1px solid #ffffff44;background:#000a;color:#fff;font-size:15px;line-height:1;padding:0;margin:0;display:block;opacity:.7');
  function tui(){var v=(window.MimoTheme&&window.MimoTheme.get)?window.MimoTheme.get():'dark';tb.textContent=v==='light'?'🌙':'☀️';tb.title=v==='light'?'الوضع الغامق':'الوضع الفاتح';tb.setAttribute('aria-label',tb.title)}tui();
  tb.addEventListener('click',function(e){e.stopPropagation();if(window.MimoTheme&&window.MimoTheme.toggle){window.MimoTheme.toggle();tui();S.tap()}});
- if(!skip&&ON)d.body.appendChild(tb);
+ if(!skip&&window.MIMO_THEME_ON===true)d.body.appendChild(tb);
 });
 }catch(e){}
 })();
