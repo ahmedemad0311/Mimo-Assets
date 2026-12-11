@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INVOICE 2060 · مولد الفواتير</title>
+<title>INVOICE · مولد الفواتير · Mimo</title>
 <style>
 :root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#e8434f;--ac2:#b31f2b;--acg:rgba(232,67,79,.17);--rad:16px}
 *{box-sizing:border-box}
@@ -53,7 +53,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 <body>
 <div class="wrap">
   <header class="hd">
-    <div class="kick"><b>2060</b><s>·</s><span>WORK / BILLING</span></div>
+    <div class="kick"><b>Mimo</b><s>·</s><span>WORK / BILLING</span></div>
     <h1>INVOICE <em>·</em> فاتورة</h1>
     <p class="sub">بتكتب البنود وتطلع فاتورة كاملة: خصم، ضريبة قيمة مضافة 14%، الإجمالي بالجنيه المصري، وتصدير نصي جاهز تبعته للعميل.</p>
   </header>
@@ -107,7 +107,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
     </div>
   </div>
 
-  <div class="ft">MIMO · 2060 · INVOICE</div>
+  <div class="ft">MIMO · INVOICE</div>
 </div>
 <script>
 (function(){
@@ -124,7 +124,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
     return {counter:1,saved:[],items:[{d:"تصميم صفحة هبوط",q:1,p:2500},{d:"مراجعة كود واختبار",q:3,p:350}]};}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
 
-  function nextNum(){return "INV-2060-"+String(DB.counter).padStart(4,"0");}
+  function nextNum(){return "INV-"+String(DB.counter).padStart(4,"0");}
   function drawItems(){
     var box=$("items");
     box.innerHTML=DB.items.map(function(it,i){

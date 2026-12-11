@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>طرفية 2060 · SHELL 2060</title>
+<title>طرفية SHELL · Mimo</title>
 <meta name="description" content="شل وهمي بـ١٥ أمر شغالة فعلاً على نظام ملفات داخلي، بتاريخ أوامر ومؤشر بيبرق زي الطرفية الحقيقية.">
 <meta name="theme-color" content="#0d0d0d">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6348'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6348'/%3E%3Ctext x='32' y='44' font-size='19' fill='white' text-anchor='middle' font-family='Arial'%3EMimo%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -151,9 +151,9 @@ main .span2{grid-column:1/-1}
 <div class="prog" id="prog"></div>
 <div class="wrap">
 <header class="hd">
-  <div class="kick"><i></i>2060 · سلسلة التقنية والأمن والذكاء</div>
-  <h1><span>طرفية 2060</span></h1>
-  <div class="en">SHELL 2060</div>
+  <div class="kick"><i></i>Mimo · سلسلة التقنية والأمن والذكاء</div>
+  <h1><span>طرفية Mimo</span></h1>
+  <div class="en">SHELL</div>
   <p class="sub">شل وهمي بـ١٥ أمر شغالة فعلاً على نظام ملفات داخلي، بتاريخ أوامر ومؤشر بيبرق زي الطرفية الحقيقية.</p>
 </header>
 <main>
@@ -196,7 +196,7 @@ background:#181818;color:var(--dim);cursor:pointer;direction:ltr;transition:.15s
 </section>
 
 <section class="card rv">
-  <h2>ahmed@mimo-2060 <small>جلسة طرفية</small></h2>
+  <h2>ahmed@mimo <small>جلسة طرفية</small></h2>
   <div class="term" id="term">
     <div id="out"></div>
     <div class="inrow"><span class="ps" id="ps1">ahmed@mimo:~$&nbsp;</span><span id="line"></span><span class="caret" id="caret"></span></div>
@@ -205,7 +205,7 @@ background:#181818;color:var(--dim);cursor:pointer;direction:ltr;transition:.15s
   <p class="note">اضغط على الشاشة السوداء واكتب. <b>Tab</b> بيكمّل أسماء الأوامر، وسهم فوق بيرجّع الأوامر القديمة.</p>
 </section>
 </main>
-<footer class="ft"><span>SHELL 2060</span><span>Projects 2060 · batch-g · shell-2060</span></footer>
+<footer class="ft"><span>SHELL</span><span>Mimo · batch-g · shell-2060</span></footer>
 </div>
 <script>
 const SLUG="shell-2060";
@@ -284,7 +284,7 @@ const FS = {
   '/home/ahmed/projects/batch-g.txt': { f: 'batch-g · 10 projects\n' + ['password-lab', 'phish-trainer', 'neural-play', 'packet-route', 'opening-explorer', 'skyhop', 'maze-lab', 'synth-pad', 'shell-2060', 'dataviz-studio'].map((s, i) => '  ' + String(i + 1).padStart(2, '0') + '  ' + s).join('\n') + '\n' },
   '/home/ahmed/projects/mimo-intro.js': { f: '// shared intro: dino + MimoSFX + persisted mute\nwindow.__mimoIntro = 1;\n' },
   '/home/ahmed/notes.txt': { f: 'بكرة: تيليجرام قبل 14.\nالهدف: 200 مشروع في البورتفوليو.\n' },
-  '/home/ahmed/README.md': { f: '# mimo-2060\nشل وهمي بيشتغل على نظام ملفات داخلي.\nجرب: ls / cat notes.txt / neofetch\n' },
+  '/home/ahmed/README.md': { f: '# mimo\nشل وهمي بيشتغل على نظام ملفات داخلي.\nجرب: ls / cat notes.txt / neofetch\n' },
   '/home/ahmed/secret.txt': { f: 'مفيش أسرار هنا. لو لقيت ملف اسمه كده في نظام حقيقي، متفتحوش من ترمينال مش بتاعك.\n' },
 };
 const CMDS = {
@@ -386,8 +386,8 @@ function run(raw) {
       break;
     case 'neofetch': {
       const up = Math.round((Date.now() - t0) / 1000);
-      print('<span class="ps">      /\\      </span>  <b>ahmed@mimo-2060</b>\n' +
-        '<span class="ps">     /  \\     </span>  OS: Mimo OS 2060 (web)\n' +
+      print('<span class="ps">      /\\      </span>  <b>ahmed@mimo</b>\n' +
+        '<span class="ps">     /  \\     </span>  OS: Mimo OS (web)\n' +
         '<span class="ps">    / /\\ \\    </span>  Shell: mimo-sh 1.0\n' +
         '<span class="ps">   / ____ \\   </span>  Terminal: ' + esc(navigator.vendor || 'Chrome') + '\n' +
         '<span class="ps">  /_/    \\_\\  </span>  Resolution: ' + window.innerWidth + 'x' + window.innerHeight + '\n' +
@@ -459,7 +459,7 @@ $('#fs').addEventListener('input', e => {
   term.style.fontSize = px + 'px';
   $('#vFs').textContent = (px / 16).toFixed(2) + ' rem';
 });
-print('<span class="dim">mimo-sh 1.0 · آخر تحديث 2060</span>');
+print('<span class="dim">mimo-sh 1.0</span>');
 print('<span class="dim">اكتب <b>help</b> تشوف الأوامر. الجلسة دي على نظام ملفات داخلي مش على جهازك.</span>');
 print('');
 $('#kCwd').innerHTML = '<b>~</b><span>المسار</span>';
