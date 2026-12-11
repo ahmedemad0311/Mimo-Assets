@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NightGuard · مخطط إضاءة يحمي سماء الليل</title>
+<meta name="description" content="يوازن إضاءة الشارع مع وهج السماء ويقترح تبديل الكشافات اللي يحافظ على الأمان ويقلل التلوث الضوئي.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b03060'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#b03060;--acc-soft:rgba(176,48,96,.10);--acc-line:rgba(176,48,96,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة المدن والنقل
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>مخطط إضاءة يحمي سماء الليل</span></h1>
+  <div class="en">NightGuard</div>
+  <p class="sub">يوازن إضاءة الشارع مع وهج السماء ويقترح تبديل الكشافات اللي يحافظ على الأمان ويقلل التلوث الضوئي.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>إضاءة الشارع <small>كشافات · ارتفاع · مسافة</small></h2>
+  <div class="ctl">
+    <div class="lb"><span>قوة الكشاف</span><b id="vLm">16,000 lm</b></div>
+    <input type="range" id="lm" min="40" max="300" value="160" aria-label="قوة الكشاف">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>ارتفاع العمود</span><b id="vH">8 م</b></div>
+    <input type="range" id="h" min="5" max="13" value="8" aria-label="ارتفاع العمود">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>المسافة بين الكشافات</span><b id="vSp">26 م</b></div>
+    <input type="range" id="sp" min="14" max="55" value="26" aria-label="المسافة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>نسبة الضوء الطالع لفوق</span><b id="vUlr">18٪</b></div>
+    <input type="range" id="ulr" min="2" max="30" value="18" aria-label="نسبة الضوء الطالع">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>حرارة اللون</span><b id="vCct">4000 K</b></div>
+    <input type="range" id="cct" min="2200" max="6500" value="4000" aria-label="حرارة اللون">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>أقل إضاءة مسموح بها</span><b id="vTg">6 lux</b></div>
+    <input type="range" id="tg" min="4" max="25" value="6" aria-label="أقل إضاءة">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="fix">طبّق خطة التبديل</button>
+    <button class="btn gh" id="reset">رجّع</button>
+  </div>
+  <p class="note">الإضاءة على الأرض = قوة الكشاف × 0.35 ÷ (π × المسافة²) × جيب تمام الزاوية، مجموع كل الكشافات. الوهج = مجموع (لومن × نسبة الطالع) ÷ مربع الارتفاع، وكل ما قلّ الضوء الطالع قلّ وهج السماء بنفس الإضاءة على الأرض.</p>
+</section>
+
+<section class="card rv">
+  <h2>مقطع الشارع <small>منحنى الإضاءة على الأرض</small></h2>
+  <canvas class="cv" id="view" style="aspect-ratio:3/2"></canvas>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card rv">
+  <h2>خطة التبديل <small id="planState">لسه ما اتنفذتش</small></h2>
+  <div id="plan" style="margin-top:10px;display:grid;gap:10px"></div>
+  <p class="note" id="planNote"></p>
+</section>
+
+<section class="card span2 rv">
+  <h2>حساب الوهج <small>مقارنة</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl">
+    <thead><tr><th>البند</th><th>الحالي</th><th>بعد التبديل</th><th>الفرق</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+
+
+<footer class="ft"><span>NightGuard</span><span>Projects 2060 · batch-a · skyglow-lighting</span></footer>
+</div>
+<script>
+const SLUG='skyglow-lighting';
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem('p2060.'+SLUG+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('p2060.'+SLUG+'.'+k,JSON.stringify(v))}catch(e){}}};
+function fit(cv){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w,h,c};}
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};
+ window.addEventListener('resize',run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.body);return fn;}
+(function(){const b=$('#prog');if(!b)return;const up=()=>{const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;b.style.width=(max>4?clamp(h.scrollTop/max*100,0,100):0)+'%'};
+ addEventListener('scroll',up,{passive:true});up();})();
+let AC=null,muted=store.get('mute',false);
+function beep(f,d,t='sine',v=.05){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+ o.connect(g);g.connect(AC.destination);const n=AC.currentTime;
+ g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start();o.stop(n+d+.02);}catch(e){}}
+(function(){const mb=document.getElementById('mute');if(!mb)return;
+ const paint=()=>{mb.classList.toggle('off',muted);mb.setAttribute('aria-pressed',muted?'true':'false');
+  mb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت');};
+ paint();mb.addEventListener('click',e=>{e.preventDefault();muted=!muted;store.set('mute',muted);paint();if(!muted)beep(880,.09,'sine',.06);});})();
+let lastTick=0;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,select,input,canvas,.tag');if(!el)return;
+ beep(el.tagName==='BUTTON'?520:400,.055,'triangle',.04);},{passive:true});
+document.addEventListener('input',e=>{const n=Date.now();if(n-lastTick<70)return;lastTick=n;beep(680,.028,'sine',.022);},{passive:true});
+(function(){const els=$$('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e));})();
+
+
+const STREET=400, EFF=0.35, LM_PER_W=120, HOURS=4200;
+const DEF={lm:16000,h:8,sp:26,ulr:18,cct:4000,tg:6};
+let S=Object.assign({},DEF,store.get('s',{}));
+
+function lamps(){const n=Math.floor(STREET/S.sp)+1;return Array.from({length:n},(_,i)=>i*S.sp);}
+function illum(ls,h){
+  const pts=[];
+  const x0=ls[0],x1=ls[ls.length-1];
+  for(let x=x0;x<=x1;x+=5){
+    let E=0;
+    for(const lx of ls){
+      const dx=x-lx, d=Math.hypot(dx,h);
+      const cos=h/d;
+      E+=S.lm*EFF/(Math.PI*d*d)*cos;
+    }
+    pts.push([x,E]);
+  }
+  return pts;
+}
+function glow(lm,ulr,h){return lamps().length*(lm*(ulr/100))/(h*h)/1000;}
+function bortle(g){return g<0.4?3:g<0.9?4:g<1.8?5:g<3.4?6:g<6?7:8;}
+function energy(lm){const ls=lamps();return ls.length*lm/LM_PER_W*HOURS/1000;}
+
+function plan(){
+  // shielded, warmer, dimmed as far as the target allows
+  const ls=lamps(), pts=illum(ls,S.h);
+  const minE=Math.min(...pts.map(p=>p[1]));
+  const k=clamp(S.tg/Math.max(minE,0.01),0.45,1);
+  const newLm=Math.round(S.lm*k);
+  return {newLm,ulr:2,cct:3000,k,minE};
+}
+function draw(pts){
+  const cv=$('#view'),{w,h,c}=fit(cv);
+  c.clearRect(0,0,w,h);
+  const ground=h*0.82, scale=(ground*0.45)/Math.max(S.h,1);
+  // sky band, brightness from glow
+  const g=glow(S.lm,S.ulr,S.h);
+  const sky=c.createLinearGradient(0,0,0,ground);
+  sky.addColorStop(0,`rgba(110,168,255,${clamp(0.05+g*0.09,0.05,0.45)})`);
+  sky.addColorStop(1,'rgba(13,13,13,0)');
+  c.fillStyle=sky;c.fillRect(0,0,w,ground);
+  // ground
+  c.fillStyle='#161616';c.fillRect(0,ground,w,h-ground);
+  c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(0,ground+.5);c.lineTo(w,ground+.5);c.stroke();
+  const X=x=>x/STREET*w;
+  // cones + posts
+  const ls=lamps();
+  for(const lx of ls){
+    const top=ground-S.h*scale, r=Math.min(S.h*0.75*scale, (S.sp/STREET*w)*0.62);
+    const grd=c.createLinearGradient(0,top,0,ground);
+    grd.addColorStop(0,'rgba(255,214,140,.30)');grd.addColorStop(1,'rgba(255,214,140,.02)');
+    c.fillStyle=grd;c.beginPath();c.moveTo(X(lx),top);c.lineTo(X(lx)-r,ground);c.lineTo(X(lx)+r,ground);c.closePath();c.fill();
+    c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1.6;
+    c.beginPath();c.moveTo(X(lx),ground);c.lineTo(X(lx),top);c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.arc(X(lx),top,2.6,0,7);c.fill();
+  }
+  // illuminance curve
+  const maxE=Math.max(...pts.map(p=>p[1]),1);
+  c.beginPath();
+  pts.forEach((p,i)=>{const px=X(p[0]), py=ground-(p[1]/maxE)*ground*0.32;
+    i?c.lineTo(px,py):c.moveTo(px,py);});
+  c.strokeStyle='#6ea8ff';c.lineWidth=1.8;c.stroke();
+  c.lineTo(w,ground);c.lineTo(0,ground);c.closePath();
+  c.fillStyle='rgba(110,168,255,.10)';c.fill();
+  c.fillStyle='rgba(255,255,255,.45)';c.font='9px ui-monospace,monospace';c.textAlign='left';
+  c.fillText(fmt(maxE,0)+' lux',6,ground-6);
+  c.textAlign='right';c.fillText('400 m',w-6,h-5);
+}
+function render(){
+  const pts=illum(lamps(),S.h);
+  draw(pts);
+  const maxE=Math.max(...pts.map(p=>p[1])), minE=Math.min(...pts.map(p=>p[1]));
+  const avg=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+  const g=glow(S.lm,S.ulr,S.h), b=bortle(g), en=energy(S.lm);
+  $('#kpis').innerHTML=`
+    <div class="kpi ${minE<S.tg?'hot':'ok'}"><b>${fmt(minE,1)}<small>lux</small></b><span>أقل إضاءة على الأرض</span></div>
+    <div class="kpi"><b>${fmt(avg,0)}<small>lux</small></b><span>متوسط الإضاءة</span></div>
+    <div class="kpi ${b>=7?'hot':b>=6?'warn':'ok'}"><b>${b}<small>bortle</small></b><span>تصنيف سماء الليل</span></div>
+    <div class="kpi"><b>${fmt(g,1)}</b><span>مؤشر الوهج</span></div>
+    <div class="kpi"><b>${fmt(en,0)}<small>kWh/سنة</small></b><span>كهرباء الإضاءة</span></div>
+    <div class="kpi"><b>${lamps().length}</b><span>عدد الكشافات</span></div>`;
+  // plan card
+  const p=plan();
+  const g2=glow(p.newLm,p.ulr,S.h), en2=energy(p.newLm);
+  const minE2=Math.min(...illum(lamps(),S.h).map(q=>q[1]))*(p.newLm/S.lm);
+  $('#plan').innerHTML=`
+    <div style="display:flex;justify-content:space-between;gap:8px;font-size:.85rem">
+      <span>كشاف محمي (ULR 2٪) بحرارة 3000K</span><b style="font-family:var(--mono)">${fmt(p.newLm,0)} lm</b></div>
+    <div class="bar"><i style="width:${clamp(100-g2/g*100,0,100)}%"></i></div>
+    <div style="font-size:.78rem;color:var(--dim)">وهج السماء −${fmt(Math.max(0,100-g2/g*100),0)}٪ · الكهرباء −${fmt(Math.max(0,100-en2/en*100),0)}٪ · أقل إضاءة ${fmt(minE2,1)} lux</div>`;
+  $('#tbl tbody').innerHTML=`
+    <tr><td>وهج السماء</td><td class="num">${fmt(g,1)}</td><td class="num">${fmt(g2,1)}</td><td class="num">${fmt(g2-g,1)}</td></tr>
+    <tr><td>تصنيف بورتل</td><td class="num">${b}</td><td class="num">${bortle(g2)}</td><td class="num">${bortle(g2)-b}</td></tr>
+    <tr><td>أقل إضاءة (lux)</td><td class="num">${fmt(minE,1)}</td><td class="num">${fmt(minE2,1)}</td><td class="num">${fmt(minE2-minE,1)}</td></tr>
+    <tr><td>كهرباء (kWh/سنة)</td><td class="num">${fmt(en,0)}</td><td class="num">${fmt(en2,0)}</td><td class="num">${fmt(en2-en,0)}</td></tr>`;
+  $('#planNote').textContent=minE<S.tg
+    ? 'الإضاءة الحالية أصلًا تحت الحد اللي اخترته، فالخطة بتحافظ على نفس القدرة وتشيل الضوء الطالع بس، من غير أي خفض زيادة.'
+    : 'الخطة بتحافظ على الإضاءة فوق الحد اللي اخترته، فمفيش تعارض بين الأمان وسماء الليل.';
+  sync();
+  store.set('s',S);
+}
+function sync(){
+  $('#vLm').textContent=fmt(S.lm,0)+' lm';
+  $('#vH').textContent=fmt(S.h,0)+' م';
+  $('#vSp').textContent=fmt(S.sp,0)+' م';
+  $('#vUlr').textContent=fmt(S.ulr,0)+'٪';
+  $('#vCct').textContent=fmt(S.cct,0)+' K';
+  $('#vTg').textContent=fmt(S.tg,0)+' lux';
+  $('#lm').value=S.lm/100;$('#h').value=S.h;$('#sp').value=S.sp;$('#ulr').value=S.ulr;
+  $('#cct').value=S.cct;$('#tg').value=S.tg;
+}
+const bind=(id,key,f)=>$('#'+id).addEventListener('input',e=>{S[key]=f(+e.target.value);render();});
+bind('lm','lm',v=>v*100);bind('h','h',v=>v);bind('sp','sp',v=>v);
+bind('ulr','ulr',v=>v);bind('cct','cct',v=>v);bind('tg','tg',v=>v);
+$('#fix').addEventListener('click',()=>{
+  const p=plan();
+  S.lm=p.newLm;S.ulr=p.ulr;S.cct=p.cct;
+  render();
+  $('#planState').textContent='اتنفذت على النموذج';
+});
+$('#reset').addEventListener('click',()=>{S=Object.assign({},DEF);render();$('#planState').textContent='لسه ما اتنفذتش';});
+onResize(render);
+render();
+
+</script>
+</body>
+</html>
