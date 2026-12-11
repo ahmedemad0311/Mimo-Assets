@@ -9,8 +9,7 @@
       "budget",
       "forecast"
     ],
-    "accent": "#ff4757",
-    "screenshot": "Projects2060/batch-c/shots/mizan.png"
+    "accent": "#ff4757"
   },
   {
     "slug": "savings-engine",
@@ -22,8 +21,7 @@
       "compounding",
       "planning"
     ],
-    "accent": "#ff6b81",
-    "screenshot": "Projects2060/batch-c/shots/savings-engine.png"
+    "accent": "#ff6b81"
   },
   {
     "slug": "freelance-rate",
@@ -35,8 +33,7 @@
       "pricing",
       "income"
     ],
-    "accent": "#ff5c6c",
-    "screenshot": "Projects2060/batch-c/shots/freelance-rate.png"
+    "accent": "#ff5c6c"
   },
   {
     "slug": "invoice-2060",
@@ -48,8 +45,7 @@
       "invoice",
       "business"
     ],
-    "accent": "#e8434f",
-    "screenshot": "Projects2060/batch-c/shots/invoice-2060.png"
+    "accent": "#e8434f"
   },
   {
     "slug": "shift-planner",
@@ -61,8 +57,7 @@
       "planning",
       "study"
     ],
-    "accent": "#ff7a8a",
-    "screenshot": "Projects2060/batch-c/shots/shift-planner.png"
+    "accent": "#ff7a8a"
   },
   {
     "slug": "focus-log",
@@ -74,8 +69,7 @@
       "timer",
       "habits"
     ],
-    "accent": "#ff4757",
-    "screenshot": "Projects2060/batch-c/shots/focus-log.png"
+    "accent": "#ff4757"
   },
   {
     "slug": "srs-deck",
@@ -87,8 +81,7 @@
       "study",
       "flashcards"
     ],
-    "accent": "#ff5566",
-    "screenshot": "Projects2060/batch-c/shots/srs-deck.png"
+    "accent": "#ff5566"
   },
   {
     "slug": "grade-tracker",
@@ -100,8 +93,7 @@
       "school",
       "projection"
     ],
-    "accent": "#ff8b9a",
-    "screenshot": "Projects2060/batch-c/shots/grade-tracker.png"
+    "accent": "#ff8b9a"
   },
   {
     "slug": "skills-map",
@@ -113,8 +105,7 @@
       "learning",
       "planning"
     ],
-    "accent": "#ff4d5e",
-    "screenshot": "Projects2060/batch-c/shots/skills-map.png"
+    "accent": "#ff4d5e"
   },
   {
     "slug": "press-cost",
@@ -126,7 +117,6 @@
       "print",
       "business"
     ],
-    "accent": "#ff6b81",
-    "screenshot": "Projects2060/batch-c/shots/press-cost.png"
+    "accent": "#ff6b81"
   }
 ]
