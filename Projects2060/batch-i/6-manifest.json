@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "amthal-dict",
+  "title_en": "MIMOAMTHAL",
+  "title_ar": "قاموس الأمثال المصرية",
+  "desc_ar": "بتبحث في أمثال مصرية شغالة لحد النهارده، وكل مثل معاه معناه الحقيقي و«استخدمها امتى» في موقف محدد، وكمان وسوم عشان تلاقي المثل اللي على لسانك.",
+  "tags": [
+   "egypt",
+   "proverbs",
+   "language"
+  ],
+  "accent": "#e11d2e",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/amthal-dict/"
+ },
+ {
+  "slug": "arud-scanner",
+  "title_en": "MIMOARUD",
+  "title_ar": "فاحص أوزان الشعر",
+  "desc_ar": "تلزق شطر من قصيدة، والأداة تقطعه لمتحرك وساكن، وتقارنه بأوزان البحور الستاشر وتقولك أقرب بحر ونسبة المطابقة وأنهي تفعيلة مكسورة.",
+  "tags": [
+   "poetry",
+   "arabic",
+   "prosody"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/arud-scanner/"
+ },
+ {
+  "slug": "exam-plan",
+  "title_en": "MIMOPLAN",
+  "title_ar": "عدّاد الامتحان",
+  "desc_ar": "بتحدد تاريخ الامتحان والمواد والساعات اللي تقدر تذاكرها في اليوم، فيطلعلك خطة يوم بيوم متوزعة على المواد بالوزن، مع شريط تقدم بيمشي معاك كل يوم تخلصه.",
+  "tags": [
+   "education",
+   "study-plan",
+   "school"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/exam-plan/"
+ },
+ {
+  "slug": "handwriting-ocr",
+  "title_en": "MIMOINK",
+  "title_ar": "محوّل خط اليد لنص",
+  "desc_ar": "لوحة تكتب عليها بإيدك، والأداة تقرا شكل الخط وترجّعه نص مع نسبة ثقة، وتوريك أهم تلات احتمالات ومعالم الخط اللي بنت عليها القراءة. محاكاة تعليمية مش محرّك تعرف حقيقي.",
+  "tags": [
+   "handwriting",
+   "canvas",
+   "simulation"
+  ],
+  "accent": "#ff5566",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/handwriting-ocr/"
+ },
+ {
+  "slug": "imlaa-trainer",
+  "title_en": "MIMOIMLAA",
+  "title_ar": "تدريب الإملاء",
+  "desc_ar": "بينطقلك كلمة كلمة، تكتبها على طول، وبيصححها حرف حرف ويوريك مكان الغلط بالظبط. كل غلطة بتتسجل في سجل الغلطات عشان تعرف إيه اللي محتاج ترجع له.",
+  "tags": [
+   "arabic",
+   "spelling",
+   "dictation"
+  ],
+  "accent": "#ff7a8a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/imlaa-trainer/"
+ },
+ {
+  "slug": "irab-tree",
+  "title_en": "MIMOTREE",
+  "title_ar": "شجرة الإعراب",
+  "desc_ar": "تختار تركيب الجملة فالشجرة بترسم نفسها فرع فرع، وكل كلمة بتظهر بموقعها الإعرابي وعلامة إعرابها، وتدوس على أي كلمة تشوف سبب الحكم بالتفصيل.",
+  "tags": [
+   "arabic",
+   "grammar",
+   "education"
+  ],
+  "accent": "#ff6b81",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/irab-tree/"
+ },
+ {
+  "slug": "khat-coach",
+  "title_en": "MIMOKHAT",
+  "title_ar": "مدرب الخط العربي",
+  "desc_ar": "تختار حرف، تشوف مسار القلم بتاعه، وترسم فوقه بإيدك. المدرب بيقيس تغطيتك للمسار ودقتك ويديك نتيجة من ١٠٠، وتقدر تعيد المحاولة على نفس الحرف.",
+  "tags": [
+   "arabic",
+   "handwriting",
+   "practice"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/khat-coach/"
+ },
+ {
+  "slug": "library-index",
+  "title_en": "MIMOSHELF",
+  "title_ar": "فهرس مكتبة مدرسة",
+  "desc_ar": "فهرس حقيقي لمكتبة المدرسة: تضيف كتاب وعدد نسخه، تبحث بالاسم أو المؤلف، تستعير وترجّع، والشارة بتقولك النسخ المتاحة دلوقتي. الفهرس بيتحفظ في المتصفح.",
+  "tags": [
+   "library",
+   "school",
+   "index"
+  ],
+  "accent": "#ff8b9a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/library-index/"
+ },
+ {
+  "slug": "read-speed",
+  "title_en": "MIMOREAD",
+  "title_ar": "مدرب سرعة القراءة",
+  "desc_ar": "بيقرا عليك نص كلمة كلمة بسرعة تختارها، وبيقيس كام كلمة في الدقيقة، وبعد ما تخلص بيسألك تلات أسئلة على اللي قريته عشان تعرف إنت بتقرا بسرعة ولا بتعدي.",
+  "tags": [
+   "reading",
+   "speed",
+   "comprehension"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/read-speed/"
+ },
+ {
+  "slug": "study-group",
+  "title_en": "MIMOPAIR",
+  "title_ar": "منسّق مجموعة مذاكرة",
+  "desc_ar": "تدخل قوة أربع طلبة في كل مادة، والأداة تجرب كل التوزيعات الممكنة وتختار التوزيع اللي بيطلع مجموع الفريقين متقارب وكل ثنائي فيه واحد قوي في المادة والتاني محتاجها.",
+  "tags": [
+   "study",
+   "group",
+   "education"
+  ],
+  "accent": "#ff4d5e",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-i/study-group/"
+ }
+]
