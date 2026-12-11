@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طرفية 2060 · SHELL 2060</title>
+<meta name="description" content="شل وهمي بـ١٥ أمر شغالة فعلاً على نظام ملفات داخلي، بتاريخ أوامر ومؤشر بيبرق زي الطرفية الحقيقية.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6348'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--acc:#ff6348;--acc-soft:rgba(255,99,72,0.1);--acc-line:rgba(255,99,72,0.42)}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة التقنية والأمن والذكاء</div>
+  <h1><span>طرفية 2060</span></h1>
+  <div class="en">SHELL 2060</div>
+  <p class="sub">شل وهمي بـ١٥ أمر شغالة فعلاً على نظام ملفات داخلي، بتاريخ أوامر ومؤشر بيبرق زي الطرفية الحقيقية.</p>
+</header>
+<main>
+<style>
+.term{direction:ltr;text-align:left;background:#080808;border:1px solid var(--ln2);border-radius:12px;
+padding:12px;font-family:var(--mono);font-size:.8rem;line-height:1.75;height:330px;overflow-y:auto;
+scrollbar-width:thin;cursor:text}
+.term::-webkit-scrollbar{width:7px}
+.term::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}
+.term .ln{white-space:pre-wrap;overflow-wrap:anywhere;color:#d8d8d8}
+.term .cmd{color:#f2f2f2}
+.term .ps{color:var(--acc)}
+.term .dim{color:#7d7d7d}
+.term .err{color:var(--acc)}
+.term .ok{color:#3ddc97}
+.term .warn{color:var(--amber)}
+.inrow{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
+#line{white-space:pre;color:#f2f2f2}
+.caret{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;
+animation:blink 1.05s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+.tin{position:fixed;left:0;top:0;opacity:0;width:1px;height:1px;border:0;padding:0;background:transparent;color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{font-family:var(--mono);font-size:.74rem;padding:9px 12px;min-height:34px;border-radius:8px;border:1px solid var(--ln2);
+background:#181818;color:var(--dim);cursor:pointer;direction:ltr;transition:.15s}
+.chips button:hover{border-color:var(--acc-line);color:var(--acc)}
+</style>
+<section class="card stick rv">
+  <h2>أوامر جاهزة <small>دوس بدل ما تكتب</small></h2>
+  <div class="chips" id="chips"></div>
+  <div class="ctl" style="margin-top:16px">
+    <div class="lb"><span>حجم الخط</span><b id="vFs">0.80 rem</b></div>
+    <input type="range" id="fs" min="11" max="18" value="13" aria-label="حجم الخط">
+  </div>
+  <p class="note">الشل ده شغال فعلاً على نظام ملفات داخلي: <b>ls</b> و<b>cd</b> و<b>cat</b> بيشتغلوا على مجلدات حقيقية، و<b>history</b> بيرجّع أوامرك، والأسهم فوق وتحت بتتنقل بينها. <b>help</b> بتطلع الـ١٥ أمر.</p>
+  <div class="kpis" style="margin-top:12px">
+    <div class="kpi" id="kCmd"><b>0</b><span>أوامر</span></div>
+    <div class="kpi" id="kCwd"><b>~</b><span>المسار</span></div>
+  </div>
+</section>
+
+<section class="card rv">
+  <h2>ahmed@mimo-2060 <small>جلسة طرفية</small></h2>
+  <div class="term" id="term">
+    <div id="out"></div>
+    <div class="inrow"><span class="ps" id="ps1">ahmed@mimo:~$&nbsp;</span><span id="line"></span><span class="caret" id="caret"></span></div>
+  </div>
+  <input class="tin" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="أدخل أمر">
+  <p class="note">اضغط على الشاشة السوداء واكتب. <b>Tab</b> بيكمّل أسماء الأوامر، وسهم فوق بيرجّع الأوامر القديمة.</p>
+</section>
+</main>
+<footer class="ft"><span>SHELL 2060</span><span>Projects 2060 · batch-g · shell-2060</span></footer>
+</div>
+<script>
+const SLUG="shell-2060";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('p2060.' + SLUG + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('p2060.' + SLUG + '.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+function sfxOn() { try { return localStorage.getItem('mimo_sfx') !== '0'; } catch (e) { return true; } }
+let AC = null;
+function beep(f = 520, d = 0.06, t = 'triangle', v = 0.05) {
+  if (!sfxOn()) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = t; o.frequency.value = f; g.gain.value = v;
+    o.connect(g); g.connect(AC.destination);
+    const n = AC.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, n + d);
+    o.start(); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+function sfx(name) { try { if (window.MimoSFX && window.MimoSFX.play) window.MimoSFX.play(name); } catch (e) {} }
+function fit(cv) {
+  const r = cv.getBoundingClientRect();
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0);
+  return { w, h, c };
+}
+function onResize(fn) {
+  let t;
+  const run = () => { clearTimeout(t); t = setTimeout(fn, 90); };
+  window.addEventListener('resize', run);
+  if (window.ResizeObserver) new ResizeObserver(run).observe(document.body);
+  return fn;
+}
+function dur(sec) {
+  if (!isFinite(sec)) return 'أبدي';
+  if (sec < 1) return 'أقل من ثانية';
+  const u = [[60, 'ثانية'], [60, 'دقيقة'], [24, 'ساعة'], [365, 'يوم'], [1000, 'سنة'], [1000, 'ألف سنة'], [1000, 'مليون سنة']];
+  let v = sec, i = 0;
+  while (i < u.length && v >= u[i][0]) { v /= u[i][0]; i++; }
+  if (i === 0) return fmt(v) + ' ثانية';
+  const names = ['ثانية', 'دقيقة', 'ساعة', 'يوم', 'سنة', 'ألف سنة', 'مليون سنة', 'مليار سنة'];
+  if (i >= 7) return 'أكثر من مليار سنة';
+  return fmt(v, v < 10 ? 1 : 0) + ' ' + names[i];
+}
+(function () {
+  const b = $('#prog'); if (!b) return;
+  const up = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; b.style.width = (max > 4 ? clamp(h.scrollTop / max * 100, 0, 100) : 0) + '%'; };
+  addEventListener('scroll', up, { passive: true }); up();
+})();
+(function () {
+  const els = $$('.rv'); if (!els.length) return;
+  if (!window.IntersectionObserver) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.06 });
+  els.forEach(e => io.observe(e));
+  setTimeout(() => els.forEach(e => e.classList.add('in')), 1400);
+})();
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.btn,select,input[type=range],input[type=checkbox],.pad,.cell,.swatch,.msgcard')) beep(500, 0.045, 'triangle', 0.035);
+}, { passive: true });
+
+const FS = {
+  '/': { d: ['home'] },
+  '/home': { d: ['ahmed'] },
+  '/home/ahmed': { d: ['projects', 'notes.txt', 'README.md', 'secret.txt'] },
+  '/home/ahmed/projects': { d: ['batch-g.txt', 'mimo-intro.js'] },
+  '/home/ahmed/projects/batch-g.txt': { f: 'batch-g · 10 projects\n' + ['password-lab', 'phish-trainer', 'neural-play', 'packet-route', 'opening-explorer', 'skyhop', 'maze-lab', 'synth-pad', 'shell-2060', 'dataviz-studio'].map((s, i) => '  ' + String(i + 1).padStart(2, '0') + '  ' + s).join('\n') + '\n' },
+  '/home/ahmed/projects/mimo-intro.js': { f: '// shared intro: dino + MimoSFX + persisted mute\nwindow.__mimoIntro = 1;\n' },
+  '/home/ahmed/notes.txt': { f: 'بكرة: تيليجرام قبل 14.\nالهدف: 200 مشروع في البورتفوليو.\n' },
+  '/home/ahmed/README.md': { f: '# mimo-2060\nشل وهمي بيشتغل على نظام ملفات داخلي.\nجرب: ls / cat notes.txt / neofetch\n' },
+  '/home/ahmed/secret.txt': { f: 'مفيش أسرار هنا. لو لقيت ملف اسمه كده في نظام حقيقي، متفتحوش من ترمينال مش بتاعك.\n' },
+};
+const CMDS = {
+  help: 'الأوامر المتاحة',
+  ls: 'اسرد محتويات المجلد',
+  cd: 'غيّر المجلد',
+  pwd: 'اطبع المسار الحالي',
+  cat: 'اطبع محتوى ملف',
+  echo: 'اطبع النص',
+  whoami: 'اسم المستخدم',
+  date: 'التاريخ والوقت',
+  clear: 'امسح الشاشة',
+  history: 'أوامر الجلسة',
+  neofetch: 'معلومات النظام',
+  calc: 'احسب تعبير حسابي',
+  uptime: 'مدة الجلسة',
+  sudo: 'تنفيذ كمدير',
+  fortune: 'حكمة عشوائية',
+};
+const FORTUNE = [
+  'الكود اللي مش هتقدر تشرحه بعد شهر، اكتبه تاني.',
+  'أسرع حل مش دايماً أسرع حل.',
+  'لو الأرقام مش مظبوطة، المشكلة في المدخلات قبل الخوارزمية.',
+  'احفظ اللي بتعمله قبل ما تجرب.',
+  'أي حد يقدر يكتب كود الكمبيوتر بيفهمه. الكويس بيكتبه حد تاني يفهمه.',
+  'النسخة الاحتياطية اللي مجربتهاش = مفيش نسخة احتياطية.',
+];
+const out = $('#out'), term = $('#term'), tin = $('#tin'), lineEl = $('#line');
+let cwd = '/home/ahmed', hist = [], hi = -1, typed = '', cmdCount = 0, t0 = Date.now();
+
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function ps() { return 'ahmed@mimo:' + (cwd === '/home/ahmed' ? '~' : cwd.replace('/home/ahmed', '~')) + '$ '; }
+function print(html, cls) {
+  const d = document.createElement('div');
+  d.className = 'ln ' + (cls || '');
+  d.innerHTML = html;
+  out.appendChild(d);
+  term.scrollTop = term.scrollHeight;
+}
+function promptLine(cmd) { print('<span class="ps">' + esc(ps()) + '</span><span class="cmd">' + esc(cmd) + '</span>'); }
+function resolve(p) {
+  if (!p || p === '~') return '/home/ahmed';
+  let base = p.startsWith('/') ? '' : cwd;
+  const parts = (base + '/' + p).split('/');
+  const st = [];
+  for (const s of parts) {
+    if (!s || s === '.') continue;
+    if (s === '..') st.pop(); else st.push(s);
+  }
+  return '/' + st.join('/');
+}
+function run(raw) {
+  const input = raw.trim();
+  promptLine(raw);
+  if (!input) return;
+  hist.push(input); hi = -1; cmdCount++;
+  const [cmd, ...args] = input.split(/\s+/);
+  const arg = args.join(' ');
+  const P = CMDS[cmd] ? cmd : null;
+  if (!P) { print('bash: ' + esc(cmd) + ': command not found. جرب <b>help</b>.', 'err'); return; }
+  switch (cmd) {
+    case 'help':
+      print('الأوامر المتاحة:', 'dim');
+      print(Object.entries(CMDS).map(([k, v]) => '  <span class="ps">' + k.padEnd(9) + '</span> ' + v).join('\n'));
+      break;
+    case 'ls': {
+      const p = resolve(arg);
+      const n = FS[p];
+      if (!n) { print('ls: cannot access \'' + esc(arg || p) + '\': No such file or directory', 'err'); break; }
+      if (n.f) { print(esc(p.split('/').pop())); break; }
+      print(n.d.map(x => FS[p + '/' + x] && FS[p + '/' + x].d ? '<span class="ps">' + esc(x) + '/</span>' : esc(x)).join('   '));
+      break;
+    }
+    case 'cd': {
+      const p = resolve(arg);
+      const n = FS[p];
+      if (!n || !n.d) { print('cd: ' + esc(arg || p) + ': No such directory', 'err'); break; }
+      cwd = p;
+      break;
+    }
+    case 'pwd': print(esc(cwd)); break;
+    case 'cat': {
+      if (!arg) { print('usage: cat <file>', 'err'); break; }
+      const n = FS[resolve(arg)];
+      if (!n || !n.f) { print('cat: ' + esc(arg) + ': No such file', 'err'); break; }
+      print(esc(n.f).replace(/\n/g, '\n'));
+      break;
+    }
+    case 'echo': print(esc(arg) || '&nbsp;'); break;
+    case 'whoami': print('ahmed'); break;
+    case 'date': {
+      const d = new Date();
+      print(d.toLocaleString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      break;
+    }
+    case 'clear': out.innerHTML = ''; break;
+    case 'history':
+      print(hist.map((h, i) => String(i + 1).padStart(3) + '  ' + esc(h)).join('\n'));
+      break;
+    case 'neofetch': {
+      const up = Math.round((Date.now() - t0) / 1000);
+      print('<span class="ps">      /\\      </span>  <b>ahmed@mimo-2060</b>\n' +
+        '<span class="ps">     /  \\     </span>  OS: Mimo OS 2060 (web)\n' +
+        '<span class="ps">    / /\\ \\    </span>  Shell: mimo-sh 1.0\n' +
+        '<span class="ps">   / ____ \\   </span>  Terminal: ' + esc(navigator.vendor || 'Chrome') + '\n' +
+        '<span class="ps">  /_/    \\_\\  </span>  Resolution: ' + window.innerWidth + 'x' + window.innerHeight + '\n' +
+        '<span class="ps">              </span>  Uptime: ' + up + 's\n' +
+        '<span class="ps">              </span>  Projects: 174\n' +
+        '<span class="ps">              </span>  Theme: red / dark');
+      break;
+    }
+    case 'calc': {
+      if (!/^[-+*/%().\d\s]+$/.test(arg)) { print('calc: أرقام وعمليات بس (+ - * / % و أقواس)', 'err'); break; }
+      try {
+        const v = Function('"use strict";return (' + arg + ')')();
+        print(esc(arg) + ' = <b>' + fmt(v, Number.isInteger(v) ? 0 : 4) + '</b>', 'ok');
+      } catch (e) { print('calc: تعبير غلط', 'err'); }
+      break;
+    }
+    case 'uptime': {
+      const up = Math.round((Date.now() - t0) / 1000);
+      print(' ' + new Date().toLocaleTimeString('en-GB') + ' up ' + Math.floor(up / 60) + ' min, 1 user, load average: 0.12, 0.08, 0.04');
+      break;
+    }
+    case 'sudo':
+      print('ahmed is not in the sudoers file. This incident has been reported. (بمزاج)', 'warn');
+      break;
+    case 'fortune':
+      print(esc(FORTUNE[Math.floor(Math.random() * FORTUNE.length)]));
+      break;
+  }
+  $('#kCmd').innerHTML = '<b>' + cmdCount + '</b><span>أوامر</span>';
+  $('#kCwd').innerHTML = '<b>' + esc(ps().replace('ahmed@mimo:', '').replace('$ ', '')) + '</b><span>المسار</span>';
+  $('#ps1').textContent = ps();
+}
+function draw() { lineEl.textContent = typed; term.scrollTop = term.scrollHeight; }
+term.addEventListener('click', () => tin.focus());
+tin.addEventListener('input', () => { typed = tin.value; draw(); });
+tin.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    run(typed);
+    typed = ''; tin.value = ''; draw();
+    beep(620, 0.05, 'square', 0.04);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!hist.length) return;
+    hi = hi < 0 ? hist.length - 1 : Math.max(0, hi - 1);
+    typed = hist[hi]; tin.value = typed; draw();
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (hi < 0) return;
+    hi = Math.min(hist.length - 1, hi + 1);
+    typed = hist[hi]; tin.value = typed; draw();
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    const m = Object.keys(CMDS).filter(c => c.startsWith(typed));
+    if (m.length === 1) { typed = m[0] + ' '; tin.value = typed; draw(); }
+    else if (m.length) print(m.join('   '), 'dim');
+  } else if (e.key === 'l' && e.ctrlKey) {
+    e.preventDefault(); out.innerHTML = '';
+  }
+});
+const CHIPS = ['help', 'ls', 'neofetch', 'cat notes.txt', 'calc 1460*8/12', 'fortune', 'history', 'sudo rm -rf /'];
+$('#chips').innerHTML = CHIPS.map(c => '<button data-c="' + c + '">' + c + '</button>').join('');
+$$('#chips button').forEach(b => b.addEventListener('click', () => {
+  run(b.dataset.c);
+  tin.focus();
+}));
+$('#fs').addEventListener('input', e => {
+  const px = +e.target.value;
+  term.style.fontSize = px + 'px';
+  $('#vFs').textContent = (px / 16).toFixed(2) + ' rem';
+});
+print('<span class="dim">mimo-sh 1.0 · آخر تحديث 2060</span>');
+print('<span class="dim">اكتب <b>help</b> تشوف الأوامر. الجلسة دي على نظام ملفات داخلي مش على جهازك.</span>');
+print('');
+$('#kCwd').innerHTML = '<b>~</b><span>المسار</span>';
+setTimeout(() => tin.focus(), 400);
+
+</script>
+</body>
+</html>
