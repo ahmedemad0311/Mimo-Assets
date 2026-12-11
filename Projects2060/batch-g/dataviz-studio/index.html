@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استوديو البيانات · CHARTROOM 2060</title>
+<meta name="description" content="تلصق أرقام CSV أو أعمدة من إكسل، تختار شكل الرسم، وتشوفه بيترسم بحركة مع إحصاءات محسوبة على طول.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b81'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--acc:#ff6b81;--acc-soft:rgba(255,107,129,0.1);--acc-line:rgba(255,107,129,0.42)}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة التقنية والأمن والذكاء</div>
+  <h1><span>استوديو البيانات</span></h1>
+  <div class="en">CHARTROOM 2060</div>
+  <p class="sub">تلصق أرقام CSV أو أعمدة من إكسل، تختار شكل الرسم، وتشوفه بيترسم بحركة مع إحصاءات محسوبة على طول.</p>
+</header>
+<main>
+<style>
+#csv{width:100%;min-height:150px;font-family:var(--mono);font-size:.78rem;line-height:1.6;padding:10px 11px;
+border-radius:11px;background:#0a0a0a;border:1px solid var(--ln2);color:var(--ink);direction:ltr;text-align:left;resize:vertical}
+#csv:focus{outline:0;border-color:var(--acc)}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.kinds button{min-height:44px;border-radius:10px;border:1px solid var(--ln2);background:#181818;color:var(--dim);
+font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.15s}
+.kinds button.on{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc)}
+#chart{height:330px;background:#0a0a0a;margin-top:12px}
+</style>
+<section class="card stick rv">
+  <h2>البيانات <small>CSV · سطر لكل نقطة</small></h2>
+  <div class="ctl">
+    <div class="lb"><span>الصق الأرقام</span><b id="vRows">0 سطر</b></div>
+    <textarea id="csv" spellcheck="false" aria-label="بيانات CSV"></textarea>
+  </div>
+  <div class="kinds" id="kinds">
+    <button data-k="bar" class="on">أعمدة</button>
+    <button data-k="line">خط</button>
+    <button data-k="area">مساحة</button>
+    <button data-k="donut">دونات</button>
+    <button data-k="scatter">نقاط</button>
+    <button data-k="hbar">أفقي</button>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn gh" id="sample">بيانات تجريبية</button>
+    <button class="btn gh" id="redraw">أعد الرسم</button>
+  </div>
+  <p class="note">كل سطر: <b>اسم, رقم</b> — أو رقم لوحده. يقبل فاصلة أو تاب أو فاصلة منقوطة. سطر العناوين بيتجاهل تلقائياً.</p>
+</section>
+
+<section class="card rv">
+  <h2>الرسم <small id="hint">أعمدة · ٦ نقطة</small></h2>
+  <div class="kpis">
+    <div class="kpi" id="kSum"><b>0</b><span>المجموع</span></div>
+    <div class="kpi" id="kAvg"><b>0</b><span>المتوسط</span></div>
+    <div class="kpi" id="kMax"><b>0</b><span>أقصى قيمة</span></div>
+    <div class="kpi" id="kMin"><b>0</b><span>أقل قيمة</span></div>
+  </div>
+  <canvas class="cv" id="chart" aria-label="الرسم البياني"></canvas>
+  <p class="note" id="note">الرسم بيترسم من الصفر كل ما تغيّر البيانات، والإحصاءات بتتحسب على نفس الأرقام اللي في المربع.</p>
+</section>
+</main>
+<footer class="ft"><span>CHARTROOM 2060</span><span>Projects 2060 · batch-g · dataviz-studio</span></footer>
+</div>
+<script>
+const SLUG="dataviz-studio";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('p2060.' + SLUG + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('p2060.' + SLUG + '.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+function sfxOn() { try { return localStorage.getItem('mimo_sfx') !== '0'; } catch (e) { return true; } }
+let AC = null;
+function beep(f = 520, d = 0.06, t = 'triangle', v = 0.05) {
+  if (!sfxOn()) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = t; o.frequency.value = f; g.gain.value = v;
+    o.connect(g); g.connect(AC.destination);
+    const n = AC.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, n + d);
+    o.start(); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+function sfx(name) { try { if (window.MimoSFX && window.MimoSFX.play) window.MimoSFX.play(name); } catch (e) {} }
+function fit(cv) {
+  const r = cv.getBoundingClientRect();
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0);
+  return { w, h, c };
+}
+function onResize(fn) {
+  let t;
+  const run = () => { clearTimeout(t); t = setTimeout(fn, 90); };
+  window.addEventListener('resize', run);
+  if (window.ResizeObserver) new ResizeObserver(run).observe(document.body);
+  return fn;
+}
+function dur(sec) {
+  if (!isFinite(sec)) return 'أبدي';
+  if (sec < 1) return 'أقل من ثانية';
+  const u = [[60, 'ثانية'], [60, 'دقيقة'], [24, 'ساعة'], [365, 'يوم'], [1000, 'سنة'], [1000, 'ألف سنة'], [1000, 'مليون سنة']];
+  let v = sec, i = 0;
+  while (i < u.length && v >= u[i][0]) { v /= u[i][0]; i++; }
+  if (i === 0) return fmt(v) + ' ثانية';
+  const names = ['ثانية', 'دقيقة', 'ساعة', 'يوم', 'سنة', 'ألف سنة', 'مليون سنة', 'مليار سنة'];
+  if (i >= 7) return 'أكثر من مليار سنة';
+  return fmt(v, v < 10 ? 1 : 0) + ' ' + names[i];
+}
+(function () {
+  const b = $('#prog'); if (!b) return;
+  const up = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; b.style.width = (max > 4 ? clamp(h.scrollTop / max * 100, 0, 100) : 0) + '%'; };
+  addEventListener('scroll', up, { passive: true }); up();
+})();
+(function () {
+  const els = $$('.rv'); if (!els.length) return;
+  if (!window.IntersectionObserver) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.06 });
+  els.forEach(e => io.observe(e));
+  setTimeout(() => els.forEach(e => e.classList.add('in')), 1400);
+})();
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.btn,select,input[type=range],input[type=checkbox],.pad,.cell,.swatch,.msgcard')) beep(500, 0.045, 'triangle', 0.035);
+}, { passive: true });
+
+const chart = $('#chart'), csvEl = $('#csv');
+const SAMPLES = [
+  'Jan,42\nFeb,58\nMar,31\nApr,77\nMay,64\nJun,90',
+  'Cairo,9.5\nAlexandria,6.2\nGiza,4.8\nMansoura,3.1\nAswan,1.7',
+  '12\n18\n9\n24\n31\n27\n15\n22',
+];
+let kind = 'bar', data = [], prog = 0, raf = 0, lastKey = '';
+
+function parse(txt) {
+  const rows = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [];
+  for (const l of rows) {
+    const parts = l.split(/[,;\t]+|\s{2,}/).map(s => s.trim()).filter(Boolean);
+    if (!parts.length) continue;
+    const v = parseFloat(String(parts[parts.length - 1]).replace(/[^\d.eE+-]/g, ''));
+    if (!isFinite(v)) continue;
+    out.push({ label: parts.length > 1 ? parts.slice(0, -1).join(' ') : '#' + (out.length + 1), value: v });
+  }
+  return out;
+}
+function niceMax(v) {
+  if (v <= 0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  const n = v / p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+}
+const ease = t => 1 - Math.pow(1 - t, 3);
+
+function draw() {
+  const { w, h, c } = fit(chart);
+  c.clearRect(0, 0, w, h);
+  const vals = data.map(d => d.value);
+  const maxV = Math.max(...vals, 0), minV = Math.min(...vals, 0);
+  const top = niceMax(maxV), bot = minV < 0 ? -niceMax(-minV) : 0;
+  const e = ease(clamp(prog, 0, 1));
+  const ml = 34, mr = 12, mt = 16, mb = 30;
+  const pw = w - ml - mr, ph = h - mt - mb;
+
+  if (kind === 'donut') {
+    const total = vals.reduce((a, b) => a + b, 0) || 1;
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 18, r = R * 0.58;
+    let a0 = -Math.PI / 2;
+    data.forEach((d, i) => {
+      const frac = d.value / total;
+      const a1 = a0 + frac * Math.PI * 2 * e;
+      const shade = 0.35 + 0.65 * (1 - i / Math.max(1, data.length));
+      c.beginPath();
+      c.arc(cx, cy, R, a0, a1);
+      c.arc(cx, cy, r, a1, a0, true);
+      c.closePath();
+      c.fillStyle = 'rgba(255,71,87,' + (0.25 + shade * 0.7) + ')';
+      c.fill();
+      c.strokeStyle = '#0a0a0a'; c.lineWidth = 2; c.stroke();
+      if (frac > 0.06) {
+        const mid = (a0 + a1) / 2, rr = (R + r) / 2;
+        c.fillStyle = '#0d0d0d';
+        c.font = '700 11px ui-monospace,monospace';
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(Math.round(frac * 100) + '%', cx + Math.cos(mid) * rr, cy + Math.sin(mid) * rr);
+      }
+      a0 = a1;
+    });
+    c.fillStyle = '#f2f2f2'; c.font = '900 20px ui-monospace,monospace';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(fmt(total * e, total < 100 ? 1 : 0), cx, cy - 6);
+    c.fillStyle = '#8b8b8b'; c.font = '600 10px ui-monospace,monospace';
+    c.fillText('TOTAL', cx, cy + 12);
+    return;
+  }
+
+  const n = Math.max(1, data.length);
+  const yOf = v => mt + ph - (v - bot) / (top - bot) * ph;
+  // grid
+  c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1;
+  c.font = '600 9px ui-monospace,monospace'; c.fillStyle = 'rgba(255,255,255,.35)'; c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (let i = 0; i <= 4; i++) {
+    const v = bot + (top - bot) * i / 4;
+    const y = yOf(v);
+    c.beginPath(); c.moveTo(ml, y); c.lineTo(w - mr, y); c.stroke();
+    c.fillText(fmt(v, Math.abs(v) < 10 && v % 1 !== 0 ? 1 : 0), ml - 5, y);
+  }
+  if (!data.length) {
+    c.fillStyle = 'rgba(255,255,255,.3)'; c.font = '600 12px system-ui';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('الصق أرقام في المربع على الشمال', w / 2, h / 2);
+    return;
+  }
+  if (kind === 'bar' || kind === 'hbar') {
+    if (kind === 'bar') {
+      const step = pw / n, bw = Math.min(46, step * 0.66);
+      data.forEach((d, i) => {
+        const x = ml + step * i + (step - bw) / 2;
+        const y0 = yOf(0), y1 = yOf(d.value * e);
+        const g = c.createLinearGradient(0, Math.min(y0, y1), 0, Math.max(y0, y1));
+        g.addColorStop(0, '#ff4757'); g.addColorStop(1, 'rgba(255,71,87,.35)');
+        c.fillStyle = g;
+        const hh = Math.max(1, Math.abs(y0 - y1));
+        if (c.roundRect) { c.beginPath(); c.roundRect(x, Math.min(y0, y1), bw, hh, 4); c.fill(); }
+        else c.fillRect(x, Math.min(y0, y1), bw, hh);
+        if (n <= 12) {
+          c.fillStyle = 'rgba(255,255,255,.72)'; c.font = '700 9px ui-monospace,monospace';
+          c.textAlign = 'center'; c.textBaseline = 'bottom';
+          c.fillText(fmt(d.value * e, d.value % 1 ? 1 : 0), x + bw / 2, Math.min(y0, y1) - 3);
+        }
+      });
+      drawLabels(c, ml, pw, n, h, mb);
+    } else {
+      const step = ph / n, bh = Math.min(26, step * 0.66);
+      const zeroX = ml + (bot < 0 ? pw * (-bot / (top - bot)) : 0);
+      data.forEach((d, i) => {
+        const y = mt + step * i + (step - bh) / 2;
+        const len = Math.abs((d.value * e) / (top - bot) * pw);
+        const g = c.createLinearGradient(ml, 0, ml + pw, 0);
+        g.addColorStop(0, 'rgba(255,71,87,.35)'); g.addColorStop(1, '#ff4757');
+        c.fillStyle = g;
+        if (c.roundRect) { c.beginPath(); c.roundRect(zeroX, y, len, bh, 4); c.fill(); }
+        else c.fillRect(zeroX, y, len, bh);
+        c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '600 9px system-ui';
+        c.textAlign = 'right'; c.textBaseline = 'middle';
+        c.fillText(d.label.slice(0, 14), zeroX - 6, y + bh / 2);
+        c.textAlign = 'left';
+        c.fillStyle = 'rgba(255,255,255,.6)';
+        c.fillText(fmt(d.value * e, d.value % 1 ? 1 : 0), zeroX + len + 5, y + bh / 2);
+      });
+    }
+    return;
+  }
+  // line / area / scatter
+  const X = i => ml + (n === 1 ? pw / 2 : pw * i / (n - 1));
+  if (kind === 'area') {
+    c.beginPath();
+    c.moveTo(X(0), yOf(0));
+    data.forEach((d, i) => c.lineTo(X(i), yOf(d.value * e)));
+    c.lineTo(X(n - 1), yOf(0));
+    c.closePath();
+    const g = c.createLinearGradient(0, mt, 0, mt + ph);
+    g.addColorStop(0, 'rgba(255,71,87,.42)'); g.addColorStop(1, 'rgba(255,71,87,.02)');
+    c.fillStyle = g; c.fill();
+  }
+  if (kind !== 'scatter') {
+    c.beginPath();
+    data.forEach((d, i) => { const x = X(i), y = yOf(d.value * e); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+    c.strokeStyle = '#ff4757'; c.lineWidth = 2.4; c.lineJoin = 'round'; c.stroke();
+  }
+  data.forEach((d, i) => {
+    const x = X(i), y = yOf(d.value * e);
+    c.beginPath(); c.arc(x, y, kind === 'scatter' ? 4 : 3.4, 0, 7);
+    c.fillStyle = '#ff4757'; c.fill();
+    c.strokeStyle = '#0a0a0a'; c.lineWidth = 1.6; c.stroke();
+  });
+  drawLabels(c, ml, pw, n, h, mb);
+}
+function drawLabels(c, ml, pw, n, h, mb) {
+  if (n > 10) return;
+  c.fillStyle = 'rgba(255,255,255,.45)'; c.font = '600 9px system-ui';
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  data.forEach((d, i) => {
+    const x = kind === 'hbar' ? 0 : ml + pw * (i + 0.5) / n;
+    if (kind === 'hbar') return;
+    c.fillText(String(d.label).slice(0, 9), x, h - mb + 7);
+  });
+}
+function stats() {
+  const v = data.map(d => d.value);
+  const sum = v.reduce((a, b) => a + b, 0);
+  $('#vRows').textContent = data.length + ' سطر';
+  $('#kSum').innerHTML = '<b>' + fmt(sum, sum % 1 ? 2 : 0) + '</b><span>المجموع</span>';
+  $('#kAvg').innerHTML = '<b>' + fmt(v.length ? sum / v.length : 0, 1) + '</b><span>المتوسط</span>';
+  $('#kMax').innerHTML = '<b>' + fmt(v.length ? Math.max(...v) : 0, 1) + '</b><span>أقصى قيمة</span>';
+  $('#kMin').innerHTML = '<b>' + fmt(v.length ? Math.min(...v) : 0, 1) + '</b><span>أقل قيمة</span>';
+  $('#hint').textContent = { bar: 'أعمدة', line: 'خط', area: 'مساحة', donut: 'دونات', scatter: 'نقاط', hbar: 'أفقي' }[kind] + ' · ' + data.length + ' نقطة';
+}
+function animate() {
+  prog = 0;
+  cancelAnimationFrame(raf);
+  const t0 = performance.now();
+  const tick = ts => {
+    prog = clamp((ts - t0) / 620, 0, 1);
+    draw();
+    if (prog < 1) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function update(anim) {
+  data = parse(csvEl.value);
+  stats();
+  if (anim) animate(); else { prog = 1; draw(); }
+}
+$$('#kinds button').forEach(b => b.addEventListener('click', () => {
+  kind = b.dataset.k;
+  $$('#kinds button').forEach(x => x.classList.toggle('on', x === b));
+  stats(); animate(); beep(640, 0.05, 'triangle', 0.04);
+}));
+let deb = 0;
+csvEl.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => update(false), 220); });
+$('#sample').addEventListener('click', () => {
+  csvEl.value = SAMPLES[Math.floor(Math.random() * SAMPLES.length)];
+  update(true);
+});
+$('#redraw').addEventListener('click', () => animate());
+$('#csv').addEventListener('input', () => { if (kind === 'donut') animate(); });
+onResize(() => { prog = 1; draw(); });
+csvEl.value = SAMPLES[0];
+update(true);
+
+</script>
+</body>
+</html>
