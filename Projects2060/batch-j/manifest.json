@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "symptom-triage",
+  "title_en": "MIMOCHECK",
+  "title_ar": "فرز الأعراض",
+  "desc_ar": "تعلّم أعراضك، مدة الشكوى، شدتها وسنّك، والتطبيق يحسبلك درجة استعجال بثلاث مستويات ويعرض علامات الخطر اللي لازم تروح بيها الطوارئ فوراً. مش تشخيص، بس ترتيب للأولوية.",
+  "tags": [
+   "medicine",
+   "triage",
+   "symptoms"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/symptom-triage/"
+ },
+ {
+  "slug": "med-schedule",
+  "title_en": "MIMODOSE",
+  "title_ar": "جدول الأدوية",
+  "desc_ar": "تحط أدويتك وجرعاتها في اليوم، فتشوف جدول الجرعات على مدار ٢٤ ساعة، وتنبيه لتداخل خطر بين أي دوائين، ونسبة التزام أسبوعية بتتحسب من الشبكة اللي بتعلّم عليها.",
+  "tags": [
+   "medicine",
+   "medication",
+   "adherence"
+  ],
+  "accent": "#ff6b81",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/med-schedule/"
+ },
+ {
+  "slug": "first-aid-cards",
+  "title_en": "MIMOAID",
+  "title_ar": "بطاقات الإسعافات الأولية",
+  "desc_ar": "تمان بطاقات لكل موقف طوارئ شائع، كل واحدة بخطوات مرقّمة ومؤقّت بيشتغل معاك: عدّاد تنازلي للتبريد والضغط، وعدّاد تصاعدي لتسجيل مدة التشنج أو الإغماء.",
+  "tags": [
+   "first-aid",
+   "emergency",
+   "health"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/first-aid-cards/"
+ },
+ {
+  "slug": "eye-chart",
+  "title_en": "MIMOVISION",
+  "title_ar": "لوحة فحص النظر",
+  "desc_ar": "لوحة حروف E بمقاسات محسوبة بالمليمتر على أساس بعدك عن الشاشة، بتعلّم على آخر سطر قدرت تقراه فيطلعلك حدة النظر، ومعاها اختبار اتجاه الحرف ومسطرة المسافة.",
+  "tags": [
+   "vision",
+   "optometry",
+   "screen-test"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/eye-chart/"
+ },
+ {
+  "slug": "posture-trainer",
+  "title_en": "MIMOPOSTURE",
+  "title_ar": "مدرب الوقفة",
+  "desc_ar": "ست نقاط فحص في جسمك من الجنب: راسك، كتافك، ظهرك، حوضك، ركبك ووزنك. تعلّم على اللي عندك، والمجسّم بيتحرك معاك، ويطلعلك سكور وتمرين تصحيح لكل نقطة.",
+  "tags": [
+   "posture",
+   "body",
+   "checklist"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/posture-trainer/"
+ },
+ {
+  "slug": "breath-trainer",
+  "title_en": "MIMOBREATHE",
+  "title_ar": "مدرب التنفس",
+  "desc_ar": "دايرة بتكبر وانت بتشهق وبتصغر وانت بتزفر، على نمط ٤-٧-٨ أو الصندوق ٤-٤-٤-٤، مع عدّاد للدورات والدقايق اللي قعدتها تتنفس بنظام.",
+  "tags": [
+   "breathing",
+   "calm",
+   "animation"
+  ],
+  "accent": "#ff4d5e",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/breath-trainer/"
+ },
+ {
+  "slug": "hearing-test",
+  "title_en": "MIMOHEAR",
+  "title_ar": "اختبار السمع (محاكاة)",
+  "desc_ar": "نغمات حقيقية بتتولّد في المتصفح على ترددات من ٢٥٠ لـ ٨٠٠٠ هرتز. ترفع الصوت لحد ما تسمع، تدوس «سمعتها»، والأداة بترسم لك رسم سمعي على المحور الصح.",
+  "tags": [
+   "hearing",
+   "audio",
+   "audiogram"
+  ],
+  "accent": "#f5455c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/hearing-test/"
+ },
+ {
+  "slug": "reaction-test",
+  "title_en": "MIMOREFLEX",
+  "title_ar": "اختبار سرعة الرد",
+  "desc_ar": "خمس محاولات: تستنى إشارة حمرا تظهر وتدوس بأسرع ما تقدر. الأداة بتقيس بالملي ثانية، وبتطلع متوسطك وأسرع محاولة، وبتفضح أي دوسة بدري.",
+  "tags": [
+   "reaction",
+   "reflex",
+   "benchmark"
+  ],
+  "accent": "#ff7675",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/reaction-test/"
+ },
+ {
+  "slug": "sleep-noise",
+  "title_en": "MIMONIGHT",
+  "title_ar": "محلل ضوضاء النوم",
+  "desc_ar": "تحرّك الشارع والتكييف والجيران والنافذة، وتشوف ضوضاء كل ساعة من ساعات نومك على رسم واحد، مع درجة إزعاج وعدد مرات الاستيقاظ المتوقعة وأهدأ ٣ ساعات في ليلتك.",
+  "tags": [
+   "sleep",
+   "noise",
+   "simulation"
+  ],
+  "accent": "#eb4d5c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/sleep-noise/"
+ },
+ {
+  "slug": "mood-log",
+  "title_en": "MIMOMOD",
+  "title_ar": "مفكرة المزاج",
+  "desc_ar": "سبع أيام، وكل يوم فيه مزاجك وساعات نومك وطاقتك. علّم على اليوم من الشمال، ظبّط الأرقام، والرسم بيرسملك الاتجاه، ويطلعلك أقوى يوم وعلاقة النوم بالمزاج بالأرقام.",
+  "tags": [
+   "mood",
+   "sleep",
+   "tracking"
+  ],
+  "accent": "#ff5252",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-j/mood-log/"
+ }
+]
