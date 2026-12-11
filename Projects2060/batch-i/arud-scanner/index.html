@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo · عدّاد الامتحان | MIMOPLAN</title>
-<meta name="description" content="بتحدد تاريخ الامتحان والمواد والساعات اللي تقدر تذاكرها في اليوم، فيطلعلك خطة يوم بيوم متوزعة على المواد بالوزن، مع شريط تقدم بيمشي معاك كل يوم تخلصه.">
+<title>Mimo · فاحص أوزان الشعر | MIMOARUD</title>
+<meta name="description" content="تلزق شطر من قصيدة، والأداة تقطعه لمتحرك وساكن، وتقارنه بأوزان البحور الستاشر وتقولك أقرب بحر ونسبة المطابقة وأنهي تفعيلة مكسورة.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6348'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -141,60 +141,50 @@ main .span2{grid-column:1/-1}
 .kpi b{font-size:1.28rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-:root{--acc:#ff4757;--acc-soft:rgba(255,71,87,0.1);--acc-line:rgba(255,71,87,0.42)}
+:root{--acc:#ff6348;--acc-soft:rgba(255,99,72,0.1);--acc-line:rgba(255,99,72,0.42)}
 </style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
 <div class="wrap">
 <header class="hd">
-  <div class="kick"><i></i>Mimo · التعليم والتخطيط
+  <div class="kick"><i></i>Mimo · الشعر والعروض
     <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
   </div>
-  <h1><span>عدّاد الامتحان</span></h1>
-  <div class="en">MIMOPLAN</div>
-  <p class="sub">بتحدد تاريخ الامتحان والمواد والساعات اللي تقدر تذاكرها في اليوم، فيطلعلك خطة يوم بيوم متوزعة على المواد بالوزن، مع شريط تقدم بيمشي معاك كل يوم تخلصه.</p>
+  <h1><span>فاحص أوزان الشعر</span></h1>
+  <div class="en">MIMOARUD</div>
+  <p class="sub">تلزق شطر من قصيدة، والأداة تقطعه لمتحرك وساكن، وتقارنه بأوزان البحور الستاشر وتقولك أقرب بحر ونسبة المطابقة وأنهي تفعيلة مكسورة.</p>
 </header>
 <main>
-<section class="card stick rv">
-  <h2>الإعداد <small>ظبط الخطة</small></h2>
-  <div class="ctl" style="margin-top:10px">
-    <div class="lb"><span>تاريخ الامتحان</span></div>
-    <input type="date" id="dt" aria-label="تاريخ الامتحان">
+<section class="card rv span2">
+  <h2>الشطر <small>سطر واحد</small></h2>
+  <textarea id="inp" rows="3" style="min-height:92px;font-size:1rem;line-height:1.9" placeholder="الصق شطر البيت هنا">ألا ليت الشباب يعود يوما</textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="btn pri" id="scan" type="button">افحص الوزن</button>
+    <button class="btn gh" id="ex1" type="button">مثال تاني</button>
+    <button class="btn gh" id="ex2" type="button">مثال تالت</button>
   </div>
-  <div class="ctl">
-    <div class="lb"><span>ساعات المذاكرة في اليوم</span><b id="vH">3</b></div>
-    <input type="range" id="hrs" min="1" max="8" value="3" aria-label="ساعات المذاكرة">
-  </div>
-  <div class="ctl">
-    <div class="lb"><span>أيام راحة في الأسبوع</span><b id="vR">1</b></div>
-    <input type="range" id="rest" min="0" max="3" value="1" aria-label="أيام الراحة">
-  </div>
-  <h2 style="margin-top:18px">المواد <small>وزن كل مادة</small></h2>
-  <div id="subs" style="margin-top:10px"></div>
-  <div class="row" style="margin-top:14px">
-    <button class="btn pri" id="build" type="button">ابنِ الخطة</button>
-    <button class="btn gh" id="reset" type="button">رجّع الافتراضي</button>
-  </div>
-  <p class="note">الخطة بتتقسم على أيام المذاكرة المتاحة قبل الامتحان، والوزن بيحدد نصيب كل مادة من إجمالي الساعات.</p>
+  <p class="note">لو الشطر فيه تشكيل الأداة بتستخدمه، ولو من غير تشكيل بتقدّر الحركات من الحروف. التقدير تقريبي، مش بديل عن أذن العروضي.</p>
 </section>
 
 <section class="card rv">
-  <h2>العداد <small id="dtName">—</small></h2>
+  <h2>النتيجة <small id="state">—</small></h2>
   <div class="kpis" id="kpis"></div>
-  <p class="note" id="verdict"></p>
+  <p class="note" id="verdict">لسه مفيش فحص.</p>
+</section>
+
+<section class="card rv">
+  <h2>التقطيع <small>متحرك وساكن</small></h2>
+  <div id="taqti" style="direction:ltr;text-align:left;font-family:var(--mono);font-size:.9rem;line-height:2;word-break:break-all;color:var(--dim)">—</div>
+  <p class="note">/ معناها حرف متحرك، و«ه» معناها حرف ساكن. من الاتنين دول بيتبني وزن الشطر.</p>
 </section>
 
 <section class="card rv span2">
-  <h2>الخطة يوم بيوم <small>علّم اليوم اللي خلصته</small></h2>
-  <div class="scroll-x"><table class="tbl" id="plan"></table></div>
-  <div class="ctl" style="margin-top:16px">
-    <div class="lb"><span>التقدم في الخطة</span><b id="vProg">٠٪</b></div>
-    <div class="bar"><i id="pbar" style="width:0"></i></div>
-  </div>
+  <h2>التفعيلات <small id="feetname">—</small></h2>
+  <div class="scroll-x"><table class="tbl" id="feet"></table></div>
 </section>
 </main>
-<footer class="ft"><span>Mimo · MIMOPLAN</span><span>exam-plan · batch-i</span></footer>
+<footer class="ft"><span>Mimo · MIMOARUD</span><span>arud-scanner · batch-i</span></footer>
 </div>
 <script>
 (function(){
@@ -215,119 +205,165 @@ cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*d
 const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
 const EN_AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 
-const SUBJ=[['رياضيات',5],['علوم',4],['لغة عربية',4],['إنجليزي',4],['دراسات اجتماعية',3],['تربية دينية',2]];
-const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const KEY='mimo-exam-plan-done';
-function iso(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-const today=(()=>{const d=new Date();d.setHours(0,0,0,0);return d;})();
-const defDate=(()=>{const d=new Date(today);d.setDate(d.getDate()+21);return iso(d);})();
-const S={date:defDate,hrs:3,rest:1,on:[true,true,true,true,true,false],w:[5,4,4,4,3,2]};
-let done=new Set();
-try{const raw=localStorage.getItem(KEY);if(raw)done=new Set(JSON.parse(raw));}catch(e){}
-const saveDone=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(e){}};
-
-function subsUI(){
-  const box=$('#subs');box.innerHTML='';
-  SUBJ.forEach((s,i)=>{
-    const row=document.createElement('div');
-    row.style.cssText='display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--ln)';
-    row.innerHTML='<input type="checkbox" class="sw" id="s'+i+'" '+(S.on[i]?'checked':'')+'>'
-      +'<label for="s'+i+'" style="font-size:.85rem;flex:1 1 auto;min-width:0">'+s[0]+'</label>'
-      +'<input type="range" id="w'+i+'" min="1" max="5" value="'+S.w[i]+'" style="width:104px;flex:0 0 auto" aria-label="وزن '+s[0]+'">'
-      +'<b id="wn'+i+'" style="font-family:var(--mono);font-size:.78rem;color:var(--dim);min-width:14px">'+S.w[i]+'</b>';
-    box.appendChild(row);
-    row.querySelector('#s'+i).addEventListener('change',e=>{S.on[i]=e.target.checked;sfx('tap');render();});
-    row.querySelector('#w'+i).addEventListener('input',e=>{S.w[i]=+e.target.value;row.querySelector('#wn'+i).textContent=S.w[i];render();});
-  });
-}
-
-function plan(){
-  const exam=new Date(S.date+'T00:00:00');
-  const daysLeft=Math.round((exam-today)/86400000);
-  const idx=S.on.map((v,i)=>i).filter(i=>S.on[i]);
-  const out={daysLeft,rows:[],total:0,studyDays:0,empty:false};
-  if(daysLeft<=0||!idx.length){out.empty=true;return out;}
-  const span=Math.min(daysLeft,120);
-  const study=[];
-  for(let i=0;i<span;i++){const pos=i%7;if(S.rest>0&&pos>=7-S.rest)continue;study.push(new Date(today.getTime()+i*86400000));}
-  out.studyDays=study.length;
-  const total=study.length*S.hrs;out.total=total;
-  const sumW=idx.reduce((a,i)=>a+S.w[i],0);
-  const rem={};idx.forEach(i=>{rem[i]=total*S.w[i]/sumW;});
-  const rows=[];
-  study.forEach(d=>{
-    let budget=S.hrs;
-    const items=[];
-    while(budget>0.01){
-      let best=null;
-      idx.forEach(i=>{if(rem[i]>0.01&&(!best||rem[i]>rem[best]))best=i;});
-      if(best===null)break;
-      const h=Math.min(budget,rem[best]);
-      items.push({i:best,h});
-      rem[best]-=h;budget-=h;
+const HAR=/[\u064B-\u0650\u0652-\u0655\u0670]/;
+const SHADDA='\u0651';
+const LONG='اويى';
+const SUN='تثدذرزسشصضطظلن';
+const hasTashkeel=t=>/[\u064B-\u0650\u0652]/.test(String(t));
+function wordPattern(chars,wasl){
+  const out=[];
+  let i=0;
+  const rest=chars.slice();
+  if(wasl&&rest[0]==='ل'&&rest[1]&&SUN.includes(rest[1])){rest.shift();}
+  const isAL=(k)=>rest[k]==='ا'&&rest[k+1]==='ل';
+  if(isAL(0)||('وفبكل'.includes(rest[0]||'')&&isAL(1))){
+    const k=isAL(0)?0:1;
+    for(let q=0;q<k;q++)out.push('/');
+    const next=rest[k+2];
+    if(next&&SUN.includes(next)){ out.push('/'); }
+    else { out.push('/','ه'); }
+    i=k+2;
+  }
+  let prevTanween=false;
+  for(;i<rest.length;i++){
+    const c=rest[i];
+    if(c===SHADDA||HAR.test(c))continue;
+    if(prevTanween&&c==='ا'){prevTanween=false;continue;}
+    prevTanween=false;
+    if(LONG.includes(c)&&out.length&&out[out.length-1]==='/'){out.push('ه');continue;}
+    let j=i+1,shadda=false,sukun=false,tanween=false;
+    while(j<rest.length&&(HAR.test(rest[j])||rest[j]===SHADDA)){
+      const h=rest[j];
+      if(h===SHADDA)shadda=true;
+      else if(h==='\u0652')sukun=true;
+      else if('\u064B\u064C\u064D'.includes(h))tanween=true;
+      j++;
     }
-    if(items.length)rows.push({d,items});
-  });
-  out.rows=rows;
-  out.perSubject=idx.map(i=>({i,h:total*S.w[i]/sumW}));
+    if(shadda)out.push('ه','/');
+    else if(sukun)out.push('ه');
+    else out.push('/');
+    if(tanween){out.push('ه');prevTanween=true;}
+    i=j-1;
+  }
   return out;
 }
-
-function render(){
-  const P=plan();
-  $('#vH').textContent=S.hrs;$('#vR').textContent=S.rest;
-  const exam=new Date(S.date+'T00:00:00');
-  $('#dtName').textContent=DAYS[exam.getDay()]+' '+exam.getDate()+' '+MON[exam.getMonth()];
-  const kp=[];
-  kp.push({v:P.empty?'—':EN_AR(P.daysLeft),s:'يوم متبقي',c:P.daysLeft<=7?'warn':''});
-  kp.push({v:P.empty?'—':EN_AR(P.studyDays),s:'يوم مذاكرة',c:''});
-  kp.push({v:P.empty?'—':EN_AR(P.total),s:'ساعة في الخطة',c:'hot'});
-  let big={n:'—',h:0};
-  if(P.perSubject)P.perSubject.forEach(p=>{if(p.h>big.h)big={n:SUBJ[p.i][0],h:p.h};});
-  kp.push({v:P.empty?'—':EN_AR(Math.round(big.h)),s:'ساعة '+big.n,c:''});
-  $('#kpis').innerHTML=kp.map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
-
-  const tbl=$('#plan');
-  if(P.empty){
-    $('#verdict').textContent='محتاج تاريخ بعد النهارده ومادة واحدة على الأقل عشان الخطة تتوزع.';
-    tbl.innerHTML='<tr><td style="color:var(--dim2);font-size:.84rem">مفيش خطة لحد ما تظبط التاريخ والمواد.</td></tr>';
-    $('#pbar').style.width='0%';$('#vProg').textContent='٠٪';
-    return;
-  }
-  const worst=P.perSubject.slice().sort((a,b)=>b.h-a.h)[0];
-  $('#verdict').textContent='عندك '+EN_AR(P.daysLeft)+' يوم قبل الامتحان، منهم '+EN_AR(P.studyDays)+' يوم مذاكرة بعد الراحة، يعني '+EN_AR(P.total)+' ساعة. أكتر مادة واخدة وقت هي '+SUBJ[worst.i][0]+' بـ'+EN_AR(Math.round(worst.h))+' ساعة.';
-  let html='<thead><tr><th>اليوم</th><th>التاريخ</th><th>المادة</th><th class="num">ساعات</th><th>خلصت</th></tr></thead><tbody>';
-  let doneH=0;
-  P.rows.forEach(r=>{
-    r.items.forEach((it,j)=>{
-      const key=iso(r.d)+'|'+SUBJ[it.i][0];
-      const on=done.has(key);if(on)doneH+=it.h;
-      html+='<tr'+(on?' class="sel"':'')+'>'
-        +(j===0?'<td style="font-weight:600">'+DAYS[r.d.getDay()]+'</td><td class="num" style="font-size:.78rem">'+r.d.getDate()+' '+MON[r.d.getMonth()]+'</td>':'<td></td><td></td>')
-        +'<td>'+SUBJ[it.i][0]+'</td><td class="num">'+EN_AR(+it.h.toFixed(1))+'</td>'
-        +'<td><input type="checkbox" class="sw" data-k="'+key+'" '+(on?'checked':'')+'></td></tr>';
-    });
+function patternOf(text){
+  const words=String(text).replace(/[^\u0621-\u064A\u064B-\u0652\s]/g,' ').split(/\s+/).filter(Boolean);
+  let out=[];
+  words.forEach((wd,wi)=>{
+    let chars=[...wd],wasl=false;
+    if(wi>0&&chars[0]==='ا'&&chars[1]==='ل'){chars=chars.slice(1);wasl=true;}
+    out=out.concat(wordPattern(chars,wasl));
   });
-  html+='</tbody>';
-  tbl.innerHTML=html;
-  tbl.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',e=>{
-    const k=e.target.dataset.k;
-    if(e.target.checked){done.add(k);sfx('success');}else{done.delete(k);sfx('tap');}
-    saveDone();render();
-  }));
-  const pct=P.total?Math.round(doneH/P.total*100):0;
-  $('#pbar').style.width=pct+'%';
-  $('#vProg').textContent=EN_AR(pct)+'٪';
+  if(out.length&&out[out.length-1]==='/')out.push('ه');
+  return out.join('');
 }
+const FEET={
+ 'فعولن':['//ه/ه','//ه/'],
+ 'مفاعيلن':['//ه/ه/ه','//ه/ه','//ه//ه'],
+ 'مفاعلتن':['//ه///ه','//ه//ه','//ه/ه'],
+ 'متفاعلن':['///ه//ه','//ه//ه','///ه/'],
+ 'فاعلاتن':['/ه//ه/ه','/ه//ه','/ه/ه/ه'],
+ 'مستفعلن':['/ه/ه//ه','/ه/ه/','/ه//ه'],
+ 'فاعلن':['/ه//ه','/ه/ه','//ه'],
+ 'مفعولات':['/ه/ه/ه/','/ه/ه/ه','/ه/ه/']
+};
+const BOHUR=[
+ {n:'الطويل',f:['فعولن','مفاعيلن','فعولن','مفاعيلن']},
+ {n:'المديد',f:['فاعلاتن','فاعلن','فاعلاتن']},
+ {n:'البسيط',f:['مستفعلن','فاعلن','مستفعلن','فاعلن']},
+ {n:'الوافر',f:['مفاعلتن','مفاعلتن','فعولن']},
+ {n:'الكامل',f:['متفاعلن','متفاعلن','متفاعلن']},
+ {n:'الهزج',f:['مفاعيلن','مفاعيلن']},
+ {n:'الرجز',f:['مستفعلن','مستفعلن','مستفعلن']},
+ {n:'الرمل',f:['فاعلاتن','فاعلاتن','فاعلاتن']},
+ {n:'السريع',f:['مستفعلن','مستفعلن','مفعولات']},
+ {n:'المنسرح',f:['مستفعلن','مفعولات','مستفعلن']},
+ {n:'الخفيف',f:['فاعلاتن','مستفعلن','فاعلاتن']},
+ {n:'المضارع',f:['مفاعيلن','فاعلاتن']},
+ {n:'المقتضب',f:['مفعولات','مستفعلن']},
+ {n:'المجتث',f:['مستفعلن','فاعلاتن']},
+ {n:'المتقارب',f:['فعولن','فعولن','فعولن','فعولن']},
+ {n:'المتدارك',f:['فاعلن','فاعلن','فاعلن','فاعلن']}
+];
+function mism(a,b){let m=0;const L=Math.max(a.length,b.length);for(let i=0;i<L;i++){if(a[i]!==b[i])m++;}return m;}
+function scanBahr(P,bahr){
+  const L=P.length,NF=bahr.f.length,NEG=1e9;
+  const dp=[];
+  for(let i=0;i<=L;i++){dp.push(new Array(NF).fill(null));}
+  dp[0][0]={c:0,feet:[]};
+  let fin=null;
+  for(let i=0;i<=L;i++){
+    for(let fi=0;fi<NF;fi++){
+      const st=dp[i][fi];
+      if(!st)continue;
+      const foot=bahr.f[fi];
+      for(const v of FEET[foot]){
+        const end=i+v.length;
+        if(end<L){
+          const c=st.c+mism(P.slice(i,end),v);
+          const nf=(fi+1)%NF;
+          if(!dp[end][nf]||c<dp[end][nf].c)dp[end][nf]={c,feet:st.feet.concat([{foot,got:P.slice(i,end),cost:mism(P.slice(i,end),v)}])};
+        }else{
+          const got=P.slice(i);
+          const c=st.c+mism(got,v)+(v.length-got.length)*0.6;
+          const feet=st.feet.concat([{foot,got,cost:mism(got,v)+(v.length-got.length)}]);
+          if(!fin||c<fin.c)fin={c,feet};
+        }
+      }
+    }
+  }
+  if(!fin)fin={c:L,feet:[]};
+  const pct=Math.max(0,Math.round(100*(1-fin.c/Math.max(1,L))));
+  return {pct,cost:fin.c,feet:fin.feet};
+}
+function analyse(text){
+  const P=patternOf(text);
+  const res=BOHUR.map(b=>{const r=scanBahr(P,b);return {n:b.n,f:b.f,pct:r.pct,cost:r.cost,feet:r.feet};})
+    .sort((a,b)=>b.pct-a.pct||a.cost-b.cost);
+  return {P,best:res[0],all:res.slice(0,6),tashkeel:hasTashkeel(text)};
+}
+/*DOM*/
 
-$('#dt').value=S.date;
-$('#dt').addEventListener('change',e=>{S.date=e.target.value||defDate;render();});
-$('#hrs').addEventListener('input',e=>{S.hrs=+e.target.value;render();});
-$('#rest').addEventListener('input',e=>{S.rest=+e.target.value;render();});
-$('#build').addEventListener('click',()=>{render();sfx('confirm');});
-$('#reset').addEventListener('click',()=>{S.date=defDate;S.hrs=3;S.rest=1;S.on=[true,true,true,true,true,false];S.w=[5,4,4,4,3,2];done=new Set();saveDone();$('#dt').value=S.date;$('#hrs').value=3;$('#rest').value=1;subsUI();render();sfx('pop');});
-subsUI();render();
+const EX=[
+ 'أَلَا لَيْتَ الشَّبَابَ يَعُودُ يَوْمًا',
+ 'قُمْ لِلْمُعَلِّمِ وَفِّهِ التَّبْجِيلَا',
+ 'إِنَّمَا الْمَرْءُ حَدِيثُهُ فَإِذَا كُنْتَ حَدِيثًا فَاخْتَرِ الْحُسْنَا'
+];
+function scan(){
+  const txt=($('#inp').value||'').trim();
+  if(txt.replace(/\s/g,'').length<8){$('#verdict').textContent='اكتب شطر أطول من كده.';sfx('error');return;}
+  const r=analyse(txt);
+  const L=r.P.length;
+  const strong=r.best.pct>=85&&(r.best.pct-r.all[1].pct)>=10;
+  $('#state').textContent=r.tashkeel?'فيه تشكيل — تقطيع أدق':'من غير تشكيل — تقدير';
+  const kp=[
+    {v:strong?r.best.n:'مش محسوم',s:'أقرب وزن',c:strong?'hot':'warn'},
+    {v:EN_AR(r.best.pct)+'٪',s:'نسبة المطابقة',c:r.best.pct>=85?'ok':r.best.pct>=70?'warn':'hot'},
+    {v:EN_AR(L),s:'متحرك وساكن',c:''},
+    {v:EN_AR(r.best.feet.filter(f=>f.cost>0).length),s:'تفعيلة فيها كسر',c:r.best.feet.some(f=>f.cost>0)?'warn':'ok'}
+  ];
+  $('#kpis').innerHTML=kp.map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#verdict').textContent=strong
+    ? 'الشطر قريب من '+r.best.n+' بنسبة '+EN_AR(r.best.pct)+'٪. الفرق عن اللي بعده '+EN_AR(r.best.pct-r.all[1].pct)+' نقطة، وده اللي بيخلي الترشيح واضح.'
+    : 'الشطر مايل لأكتر من وزن في نفس الوقت ('+r.all.slice(0,3).map(x=>x.n+' '+EN_AR(x.pct)+'٪').join(' · ')+'). جرّب تكتب الشطر بالتشكيل كامل، ده بيوضح التقطيع جدًا.';
+  $('#taqti').innerHTML=[...r.P].map((c,i)=>'<span style="display:inline-block;padding:0 1px;color:'+(c==='/'?'var(--acc)':'var(--dim2)')+'">'+c+'</span>').join('');
+  $('#feetname').textContent=r.best.n;
+  let h='<thead><tr><th>التفعيلة</th><th>اللي في الشطر</th><th class="num">فرق</th><th>الحالة</th></tr></thead><tbody>';
+  r.best.feet.forEach(f=>{
+    h+='<tr'+(f.cost>0?' class="hl"':'')+'><td style="font-weight:700">'+f.foot+'</td>'
+      +'<td class="num" style="font-family:var(--mono)">'+f.got+'</td>'
+      +'<td class="num">'+EN_AR(f.cost)+'</td>'
+      +'<td>'+(f.cost===0?'<span class="tag g">مضبوطة</span>':'<span class="tag w">فيها كسر</span>')+'</td></tr>';
+  });
+  h+='</tbody>';
+  $('#feet').innerHTML=h;
+  sfx('confirm');
+}
+$('#scan').addEventListener('click',scan);
+$('#ex1').addEventListener('click',()=>{$('#inp').value=EX[1];scan();});
+$('#ex2').addEventListener('click',()=>{$('#inp').value=EX[2];scan();});
+scan();
 
 })();
 </script>
