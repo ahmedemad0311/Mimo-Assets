@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خط سير القضية · CaseLine 2060</title>
+<meta name="description" content="كل مذكرة وجلسة وميعاد قانوني في خط زمني واحد، بيتحرك لوحده وبيعلّم المتأخر بالأحمر عشان مايفوتكش ميعاد.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5566'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff5566;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+textarea{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;width:100%;font-family:inherit;resize:vertical;line-height:1.9}textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}.btn.pri{color:#fff}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة الفلوس والقانون والحياة المدنية
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>خط سير القضية</span></h1>
+  <div class="en">CaseLine 2060</div>
+  <p class="sub">كل مذكرة وجلسة وميعاد قانوني في خط زمني واحد، بيتحرك لوحده وبيعلّم المتأخر بالأحمر عشان مايفوتكش ميعاد.</p>
+</header>
+<main>
+
+<section class="card stick rv">
+  <h2>أضف بند <small>مذكرة · جلسة · موعد</small></h2>
+  <div class="ctl" style="margin-top:0"><div class="lb"><span>العنوان</span></div>
+    <input type="text" id="tTitle" placeholder="مثال: مذكرة دفاع بالتزوير" style="margin-top:6px"></div>
+  <div class="ctl"><div class="lb"><span>النوع</span></div>
+    <select id="tType" style="margin-top:6px">
+      <option value="جلسة">جلسة</option><option value="مذكرة">مذكرة</option>
+      <option value="إخطار">إخطار</option><option value="خبير">تقرير خبير</option>
+      <option value="حكم">حكم</option><option value="ميعاد قانوني">ميعاد قانوني</option>
+    </select></div>
+  <div class="ctl"><div class="lb"><span>التاريخ</span></div>
+    <input type="date" id="tDate" style="margin-top:6px"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="add">أضف للخط الزمني</button>
+    <button class="btn gh" id="reset">رجّع القضية النموذجية</button>
+  </div>
+  <p class="note">الخط الزمني بيتحرك لوحده: أي بند تاريخه فات ولسه مش متعلّم عليه بيظهر <b>متأخر</b> بالأحمر، والقادم بيعدّ الأيام الباقية.</p>
+</section>
+
+<section class="card rv">
+  <h2>خط سير القضية <small id="caseNo">قضية نموذجية · ٢٠٢٦</small></h2>
+  <div class="kpis">
+    <div class="kpi hot"><b id="k_next">—</b><span>الجلسة الجاية</span></div>
+    <div class="kpi warn"><b id="k_late">—</b><span>بنود متأخرة</span></div>
+    <div class="kpi"><b id="k_done">—</b><span>بنود تمّت</span></div>
+    <div class="kpi"><b id="k_total">—</b><span>إجمالي البنود</span></div>
+  </div>
+  <div class="bar" style="margin-top:14px"><i id="prog2" style="width:0%"></i></div>
+  <p class="note" style="margin-top:6px" id="progTxt"></p>
+  <div id="tl" style="margin-top:16px;position:relative;padding-inline-start:22px"></div>
+</section>
+
+</main>
+<footer class="ft"><span>CaseLine 2060 · 2060</span><span>Mimo · Ahmed Qunana</span></footer>
+</div>
+<script>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const store={get(k,d){try{const v=localStorage.getItem('bf6_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bf6_'+k,JSON.stringify(v))}catch(e){}}};
+const num=n=>(isFinite(n)?n:0).toLocaleString('en-US',{maximumFractionDigits:0});
+const money=n=>num(Math.round(n))+' ج.م';
+const sfx=n=>{try{window.MimoSFX&&MimoSFX.play(n)}catch(e){}};
+let AC=null,muted=store.get('mute',false);
+function beep(f,d,t,v){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+(function(){const mb=document.getElementById('mute');if(!mb)return;
+ const paint=()=>{mb.classList.toggle('off',muted);mb.setAttribute('aria-pressed',muted?'true':'false');mb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت')};
+ paint();mb.addEventListener('click',e=>{e.preventDefault();muted=!muted;store.set('mute',muted);paint();
+  try{window.MimoSFX&&MimoSFX.mute(muted)}catch(err){}if(!muted)beep(880,.09,'sine',.06)});})();
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};addEventListener('resize',run);addEventListener('orientationchange',run)}
+function fit(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,r.width,r.height);return{c,w:r.width,h:r.height}}
+function axis(c,w,h,pad,xl,yl,grid){c.save();c.strokeStyle='#242424';c.fillStyle='#8b8b8b';c.lineWidth=1;
+ c.font='10px ui-monospace,monospace';c.textAlign='left';c.textBaseline='middle';c.direction='ltr';
+ for(let i=0;i<=grid;i++){const y=pad.t+(h-pad.t-pad.b)*i/grid;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke();
+  const val=yl.max-(yl.max-yl.min)*i/grid;c.fillText(fmtAxis(val),w-pad.r+4,y)}
+ for(let i=0;i<=4;i++){const x=pad.l+(w-pad.l-pad.r)*i/4;c.beginPath();c.moveTo(x,pad.t);c.lineTo(x,h-pad.b);c.strokeStyle='#1b1b1b';c.stroke();c.strokeStyle='#242424';
+  c.textAlign='center';c.fillText(Math.round(xl.min+(xl.max-xl.min)*i/4),x,h-pad.b+12)}
+ c.restore()}
+function fmtAxis(v){const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(1)+'M';if(a>=1000)return Math.round(v/1000)+'k';return Math.round(v)}
+(function(){const els=$$('.rv');if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e))})();
+(function(){const p=document.getElementById('prog');if(!p)return;
+ const f=()=>{const h=document.documentElement;p.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%'};
+ addEventListener('scroll',f,{passive:true});f()})();
+function aria(t){return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+
+const DAY=864e5, today=new Date();today.setHours(0,0,0,0);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function d(off){return iso(new Date(today.getTime()+off*DAY))}
+const DEMO=[
+ {t:'إيداع صحيفة الدعوى',k:'مذكرة',d:d(-96),done:true},
+ {t:'إعلان المدعى عليه بالجلسة',k:'إخطار',d:d(-84),done:true},
+ {t:'أول جلسة — نظر الشكل',k:'جلسة',d:d(-60),done:true},
+ {t:'تقديم مذكرة بالدفاع',k:'مذكرة',d:d(-31),done:true},
+ {t:'حجز القضية للحكم',k:'جلسة',d:d(-14),done:false},
+ {t:'إيداع مذكرة بالطلبات الختامية',k:'مذكرة',d:d(-6),done:false},
+ {t:'تسليم تقرير الخبير',k:'خبير',d:d(4),done:false},
+ {t:'جلسة المرافعة الختامية',k:'جلسة',d:d(11),done:false},
+ {t:'ميعاد الطعن بالنقض (٤٠ يوم من الإعلان)',k:'ميعاد قانوني',d:d(38),done:false}
+];
+let EV=store.get('ev',DEMO);
+const KCOL={'جلسة':'a','مذكرة':'','إخطار':'w','خبير':'','حكم':'g','ميعاد قانوني':'w'};
+function days(x){return Math.round((new Date(x+'T00:00:00')-today)/DAY)}
+function render(){
+  EV.sort((a,b)=>a.d<b.d?-1:1);
+  store.set('ev',EV);
+  const late=EV.filter(e=>!e.done&&days(e.d)<0), next=EV.filter(e=>!e.done&&days(e.d)>=0)[0];
+  $('#k_next').textContent=next?('بعد '+days(next.d)+' يوم'):'مفيش';
+  $('#k_late').textContent=late.length;
+  $('#k_late').parentElement.className='kpi '+(late.length?'warn':'ok');
+  $('#k_done').textContent=EV.filter(e=>e.done).length;
+  $('#k_total').textContent=EV.length;
+  const pct=Math.round(EV.filter(e=>e.done).length/EV.length*100);
+  $('#prog2').style.width=pct+'%';
+  $('#progTxt').innerHTML='تم <b>'+pct+'%</b> من بنود القضية · '+(late.length?('فيه <b>'+late.length+'</b> بند محتاج متابعة النهارده'):'مفيش حاجة متأخرة');
+  $('#tl').innerHTML=EV.map((e,i)=>{
+    const dd=days(e.d), st=e.done?'تم':(dd<0?'متأخر':(dd===0?'النهارده':'قادم'));
+    const col=e.done?'#3ddc97':dd<0?'var(--acc)':'var(--dim2)';
+    const bg=e.done?'rgba(61,220,151,.12)':dd<0?'var(--acc-soft)':'#181818';
+    const lab=e.done?'g':dd<0?'a':'';
+    return '<div class="ev" data-i="'+i+'" style="position:relative;padding:0 0 18px 0;cursor:pointer">'+
+      '<span style="position:absolute;inset-inline-start:-22px;top:6px;width:11px;height:11px;border-radius:50%;background:'+col+';box-shadow:0 0 0 4px '+bg+'"></span>'+
+      '<div style="display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap">'+
+      '<b style="font-size:.9rem;'+(dd<0&&!e.done?'color:var(--acc)':'')+'">'+aria(e.t)+'</b>'+
+      '<span class="tag '+lab+'">'+st+(e.done?'':' · '+Math.abs(dd)+' يوم')+'</span></div>'+
+      '<div class="note" style="margin-top:2px;display:flex;gap:10px;align-items:center">'+
+      '<span class="tag '+(KCOL[e.k]||'')+'">'+e.k+'</span>'+
+      '<span style="font-family:var(--mono);direction:ltr">'+e.d+'</span></div></div>';
+  }).join('');
+  $$('#tl .ev').forEach(el=>el.addEventListener('click',()=>{
+    const i=+el.dataset.i;EV[i].done=!EV[i].done;render();sfx(EV[i].done?'confirm':'tick');}));
+}
+$('#add').addEventListener('click',()=>{
+  const t=$('#tTitle').value.trim(), k=$('#tType').value, dv=$('#tDate').value;
+  if(!t||!dv){sfx('error');$('#tTitle').focus();return}
+  EV.push({t,k,d:dv,done:false});$('#tTitle').value='';render();sfx('pop');
+});
+$('#reset').addEventListener('click',()=>{EV=JSON.parse(JSON.stringify(DEMO));render()});
+$('#tDate').value=iso(new Date(today.getTime()+7*DAY));
+render();
+
+</script>
+</body>
+</html>
