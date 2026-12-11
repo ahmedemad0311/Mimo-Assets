@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLDLINE2060 2060 · مراقب سلسلة التبريد</title>
+<meta name="description" content="تتابع شحنة لقاح من المصنع للقرية، وتشوف كل ساعة عدّت برة المدى المسموح ٢–٨ درجات، وكل اختراق بياخد من فعالية الجرعات.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · العلوم والأحياء
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>مراقب سلسلة التبريد</span></h1>
+  <div class="en">COLDLINE2060</div>
+  <p class="sub">تتابع شحنة لقاح من المصنع للقرية، وتشوف كل ساعة عدّت برة المدى المسموح ٢–٨ درجات، وكل اختراق بياخد من فعالية الجرعات.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>الشحنة <small>ظروف الرحلة</small></h2>
+  <div class="ctl" style="margin-top:8px">
+    <div class="lb"><span>حرارة الجو</span><b id="vA">34 °C</b></div>
+    <input type="range" id="amb" min="8" max="48" value="34" aria-label="حرارة الجو">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>جودة التبريد</span><b id="vQ">78٪</b></div>
+    <input type="range" id="q" min="30" max="100" value="78" aria-label="جودة التبريد">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>طول الرحلة</span><b id="vH">36 س</b></div>
+    <input type="range" id="hr" min="6" max="72" value="36" aria-label="طول الرحلة">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="run">شغّل الشحنة</button>
+    <button class="btn gh" id="reset">رجّع</button>
+  </div>
+  <p class="note">المدى المسموح <b>٢–٨°</b>. فوق ٨ الضعف بيقل شوية كل ساعة، وتحت الصفر التجميد بيكسر الأمبولات وبيقتل اللقاح على طول.</p>
+</section>
+
+<section class="card rv">
+  <h2>القراءة <small>حالة الشحنة</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="note"></p>
+</section>
+
+<section class="card rv">
+  <h2>المسار <small>٦ محطات</small></h2>
+  <canvas class="cv" id="map" style="height:250px"></canvas>
+</section>
+
+<section class="card rv span2">
+  <h2>حرارة الصندوق <small>ساعة بساعة</small></h2>
+  <canvas class="cv" id="chart" style="height:200px"></canvas>
+</section>
+</main>
+<footer class="ft"><span>2060 · COLDLINE2060</span><span>vaccine-cold-chain · batch-e</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+const STOPS=['المصنع','مركز التجميع','المطار','المخزن الإقليمي','عيادة المدينة','القرية'];
+const S={amb:34,q:78,hours:36,now:36,timer:null,series:null};
+function simulate(){
+  const n=S.hours;
+  const series=[];
+  let seed=987654321;
+  const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+  for(let h=0;h<=n;h++){
+    const door = (h%6===0)?1:0;              // فتح باب كل ٦ ساعات
+    const leak = (1-S.q/100);
+    let t=5 + leak*(S.amb-5)*0.55 + door*leak*(S.amb-5)*0.8;
+    if(S.q>=98) t=5+ (rnd()-0.5)*0.4;
+    t += (rnd()-0.5)*1.2;
+    series.push(clamp(t,-6,50));
+  }
+  let breach=0, frozen=0, potency=1, worst=0, worstLen=0, run=0, peak=-99;
+  series.forEach(t=>{
+    peak=Math.max(peak,t);
+    const bad = t>8 || t<2;
+    if(bad){breach++; run++; worstLen=Math.max(worstLen,run);} else run=0;
+    if(t>8) potency*=Math.pow(0.965,(t-8));
+    if(t<2){ frozen++; potency*=0.85; }
+  });
+  potency=clamp(potency,0,1);
+  return {series,breach,frozen,potency,worstLen,peak};
+}
+function drawMap(){
+  const cv=$('#map'), H=cv.getBoundingClientRect().height||250;
+  const {ctx,w}=fit(cv,H);
+  ctx.clearRect(0,0,w,H);
+  ctx.fillStyle='#0f0f12'; ctx.fillRect(0,0,w,H);
+  ctx.strokeStyle='#1c1c22';
+  for(let x=0;x<w;x+=26){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=26){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  const pts=STOPS.map((s,i)=>{
+    const t=i/(STOPS.length-1);
+    return {x:w*0.12+w*0.76*t, y:H*0.3+Math.sin(t*Math.PI*1.6)*H*0.34, name:s};
+  });
+  ctx.strokeStyle='rgba(255,71,87,.45)'; ctx.lineWidth=2.4; ctx.setLineDash([6,5]);
+  ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
+  ctx.setLineDash([]);
+  const n=S.series.length-1;
+  const progress=n?S.now/n:0;
+  const segIdx=Math.min(STOPS.length-2,Math.floor(progress*(STOPS.length-1)));
+  const segT=progress*(STOPS.length-1)-segIdx;
+  const px=pts[segIdx].x+(pts[segIdx+1].x-pts[segIdx].x)*segT;
+  const py=pts[segIdx].y+(pts[segIdx+1].y-pts[segIdx].y)*segT;
+  pts.forEach((p,i)=>{
+    const hAt=Math.round(i/(STOPS.length-1)*n);
+    const t=S.series[Math.min(hAt,n)];
+    const bad=t>8||t<2;
+    ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);
+    ctx.fillStyle=bad?'#ff4757':'#3ddc97';ctx.fill();
+    ctx.strokeStyle='#0d0d0d';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#a4b0be';ctx.font='10px Cairo,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.fillText(p.name,p.x,p.y+11);
+    ctx.fillStyle='#6f6f6f';ctx.fillText(fmt(t,1)+'°',p.x,p.y+23);
+  });
+  ctx.beginPath();ctx.arc(px,py,9,0,7);ctx.fillStyle='#fff';ctx.fill();
+  ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fillStyle='#e11d2e';ctx.fill();
+  ctx.fillStyle='#6f6f6f';ctx.font='11px Cairo,sans-serif';ctx.textAlign='left';ctx.textBaseline='bottom';
+  ctx.fillText('الساعة '+S.now,w-10,H-8);
+}
+function drawChart(){
+  const cv=$('#chart'), H=cv.getBoundingClientRect().height||200;
+  const {ctx,w}=fit(cv,H);
+  ctx.clearRect(0,0,w,H);
+  const L=32,Rr=8,T=10,B=18;
+  const n=S.series.length-1;
+  const X=h=>L+(h/n)*(w-L-Rr);
+  const Y=t=>T+(1-(t+5)/55)*(H-T-B);
+  ctx.fillStyle='rgba(61,220,151,.10)';
+  ctx.fillRect(L,Y(8),w-L-Rr,Y(2)-Y(8));
+  ctx.strokeStyle='rgba(61,220,151,.35)';
+  ctx.beginPath();ctx.moveTo(L,Y(8));ctx.lineTo(w-Rr,Y(8));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(L,Y(2));ctx.lineTo(w-Rr,Y(2));ctx.stroke();
+  ctx.strokeStyle='#e11d2e';ctx.lineWidth=2;ctx.beginPath();
+  S.series.forEach((t,i)=>{const x=X(i),y=Y(t);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+  const xc=X(S.now);
+  ctx.strokeStyle='rgba(255,255,255,.3)';ctx.setLineDash([3,4]);
+  ctx.beginPath();ctx.moveTo(xc,T);ctx.lineTo(xc,H-B);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#6f6f6f';ctx.font='10px ui-monospace,monospace';ctx.textAlign='right';ctx.textBaseline='middle';
+  [40,20,8,2,-5].forEach(t=>ctx.fillText(t+'°',L-4,Y(t)));
+  ctx.textAlign='center';ctx.textBaseline='top';
+  [0,Math.round(n/2),n].forEach(h=>ctx.fillText(h+' س',X(h),H-B+4));
+}
+function readout(){
+  const st=S.series?simulate():null;
+  if(!st)return;
+  const viable=Math.round(st.potency*100);
+  const kp=[
+    {v:viable+'٪',s:'جرعات صالحة',c:viable<85?'hot':'ok'},
+    {v:st.breach,s:'ساعة اختراق',c:st.breach>0?'hot':'ok'},
+    {v:st.worstLen+' س',s:'أطول اختراق متصل',c:st.worstLen>4?'hot':''},
+    {v:fmt(st.peak,1)+'°',s:'أعلى حرارة',c:st.peak>8?'hot':''}
+  ];
+  $('#kpis').innerHTML=kp.map(x=>'<div class="kpi '+x.c+'"><b>'+x.v+'</b><span>'+x.s+'</span></div>').join('');
+  $('#note').textContent = viable>92
+    ? 'السلسلة سليمة: الحرارة فضلت في المدى، والجرعات كلها فعّالة. المحطات استلمت شحنة تقدر تحقن بيها.'
+    : viable>70
+      ? 'الشحنة اتأثرت بس لسه تنفع: '+st.breach+' ساعة برة المدى خسّرت '+fmt(100-viable,0)+'٪ من الفعالية. محتاجة أولوية في الاستخدام.'
+      : 'الشحنة بايظة عمليًا: '+fmt(100-viable,0)+'٪ من الفعالية راحت. الحقن بيها بيدّي مناعة وهمية، والأفضل ترجع للمخزن.';
+  $('#vA').textContent=S.amb+' °C';
+  $('#vQ').textContent=S.q+'٪';
+  $('#vH').textContent=S.hours+' س';
+}
+function render(){S.series=simulate().series;readout();drawMap();drawChart();}
+$('#amb').addEventListener('input',e=>{S.amb=+e.target.value;render();});
+$('#q').addEventListener('input',e=>{S.q=+e.target.value;render();});
+$('#hr').addEventListener('input',e=>{S.hours=+e.target.value;S.now=S.hours;render();});
+$('#run').addEventListener('click',()=>{
+  if(S.timer){clearInterval(S.timer);S.timer=null;$('#run').textContent='شغّل الشحنة';return;}
+  $('#run').textContent='إيقاف';
+  S.now=0;
+  S.timer=setInterval(()=>{
+    S.now=Math.min(S.series.length-1,S.now+1);
+    drawMap();drawChart();
+    if(S.now>=S.series.length-1){clearInterval(S.timer);S.timer=null;$('#run').textContent='شغّل الشحنة';}
+  },70);
+});
+$('#reset').addEventListener('click',()=>{if(S.timer){clearInterval(S.timer);S.timer=null;$('#run').textContent='شغّل الشحنة';}S.amb=34;S.q=78;S.hours=36;S.now=36;$('#amb').value=34;$('#q').value=78;$('#hr').value=36;render();});
+addEventListener('resize',()=>{drawMap();drawChart();});
+render();
+})();
+</script>
+</body>
+</html>
