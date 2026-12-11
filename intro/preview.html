@@ -60,7 +60,8 @@ code{background:#1c1c20;border-radius:6px;padding:2px 6px;font-size:.85rem;direc
 (function(){
   function seenKeys(){
     try{
-      for(var k=Object.keys(sessionStorage)){if(k.indexOf('mimo-seen-')===0)sessionStorage.removeItem(k)}
+      var ks=Object.keys(sessionStorage);
+      for(var n=0;n<ks.length;n++){if(ks[n].indexOf('mimo-seen-')===0)sessionStorage.removeItem(ks[n])}
     }catch(e){}
   }
   function play(){
