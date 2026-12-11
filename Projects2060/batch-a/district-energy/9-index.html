@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>District 24 · ميزانية طاقة الحي</title>
+<meta name="description" content="يحاكي كل ساعة في اليوم: حمل الكهرباء، توليد الشمس، وشغل البطارية، ويطلع نسبة الاكتفاء الذاتي وتكلفة الشبكة.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d2e'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#e11d2e;--acc-soft:rgba(225,29,46,.10);--acc-line:rgba(225,29,46,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة المدن والنقل
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>ميزانية طاقة الحي</span></h1>
+  <div class="en">District 24</div>
+  <p class="sub">يحاكي كل ساعة في اليوم: حمل الكهرباء، توليد الشمس، وشغل البطارية، ويطلع نسبة الاكتفاء الذاتي وتكلفة الشبكة.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>إعدادات الحي <small>مبنى · شمس · بطارية</small></h2>
+
+  <div class="ctl">
+    <div class="lb"><span>مساحة الأرضي المبنية</span><b id="vArea">42,000 م²</b></div>
+    <input type="range" id="area" min="5" max="120" value="42" aria-label="المساحة المبنية">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>نوع الاستخدام</span><b id="vType">سكني</b></div>
+    <input type="range" id="type" min="0" max="2" value="0" aria-label="نوع الاستخدام">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>جودة العزل</span><b id="vIns">متوسط</b></div>
+    <input type="range" id="ins" min="70" max="130" value="100" aria-label="جودة العزل">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>متوسط حرارة اليوم</span><b id="vT">33 °C</b></div>
+    <input type="range" id="tmean" min="14" max="42" value="33" aria-label="متوسط الحرارة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>قدرة الشمس المركّبة</span><b id="vPv">2,400 kWp</b></div>
+    <input type="range" id="pv" min="0" max="80" value="24" aria-label="قدرة الشمس">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سعة البطارية</span><b id="vBat">3,000 kWh</b></div>
+    <input type="range" id="bat" min="0" max="120" value="30" aria-label="سعة البطارية">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>تعرفة الشبكة</span><b id="vTar">2.30 ج/ك.و.س</b></div>
+    <input type="range" id="tar" min="100" max="600" value="230" aria-label="التعرفة">
+  </div>
+
+  <div class="row" style="margin-top:14px">
+    <button class="btn sm gh" data-preset="none">بلا بطارية</button>
+    <button class="btn sm gh" data-preset="big">بطارية ضخمة</button>
+    <button class="btn sm gh" data-preset="dark">بلا شمس</button>
+    <button class="btn sm pri" id="reset">الوضع الافتراضي</button>
+  </div>
+  <p class="note">المحاكاة ساعة بساعة على 24 ساعة: حمل المبنى من الحرارة والعزل، توليد الشمس من زاوية الشمس، ثم شحن وتفريغ البطارية بقدرة محدودة وكفاءة 95٪.</p>
+</section>
+
+<section class="card rv">
+  <h2>منحنى اليوم <small>ك.و.س لكل ساعة</small></h2>
+  <canvas class="cv" id="chart" style="aspect-ratio:4/3"></canvas>
+  <div class="row" style="margin-top:10px;gap:14px;font-size:.75rem;color:var(--dim)">
+    <span><i style="display:inline-block;width:14px;height:3px;background:var(--acc);vertical-align:middle;border-radius:2px"></i> الحمل</span>
+    <span><i style="display:inline-block;width:14px;height:3px;background:var(--amber);vertical-align:middle;border-radius:2px"></i> الشمس</span>
+    <span><i style="display:inline-block;width:14px;height:3px;background:#3ddc97;vertical-align:middle;border-radius:2px"></i> البطارية</span>
+    <span><i style="display:inline-block;width:14px;height:3px;background:#5a5a5a;vertical-align:middle;border-radius:2px"></i> الشبكة</span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card span2 rv">
+  <h2>الساعات الحرجة <small>أعلى طلب على الشبكة</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl">
+    <thead><tr><th>الساعة</th><th>الحمل</th><th>الشمس</th><th>بطارية</th><th>شبكة</th><th>الحرارة</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">الحمل = قاعدة المبنى + تكييف يتناسب مع فرق الحرارة عن 22° ومع سوء العزل. الشمس تُحسب من ارتفاع الشمس فوق الأفق. البطارية تتفضّل بالشمس أولًا، وما يزيد يتصدّر للشبكة بسعر بيع أقل من الشراء، عشان كده الفائض مش مجاني في الحساب.</p>
+</section>
+</main>
+
+
+<footer class="ft"><span>District 24</span><span>Projects 2060 · batch-a · district-energy</span></footer>
+</div>
+<script>
+const SLUG='district-energy';
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem('p2060.'+SLUG+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('p2060.'+SLUG+'.'+k,JSON.stringify(v))}catch(e){}}};
+function fit(cv){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w,h,c};}
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};
+ window.addEventListener('resize',run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.body);return fn;}
+(function(){const b=$('#prog');if(!b)return;const up=()=>{const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;b.style.width=(max>4?clamp(h.scrollTop/max*100,0,100):0)+'%'};
+ addEventListener('scroll',up,{passive:true});up();})();
+let AC=null,muted=store.get('mute',false);
+function beep(f,d,t='sine',v=.05){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+ o.connect(g);g.connect(AC.destination);const n=AC.currentTime;
+ g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start();o.stop(n+d+.02);}catch(e){}}
+(function(){const mb=document.getElementById('mute');if(!mb)return;
+ const paint=()=>{mb.classList.toggle('off',muted);mb.setAttribute('aria-pressed',muted?'true':'false');
+  mb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت');};
+ paint();mb.addEventListener('click',e=>{e.preventDefault();muted=!muted;store.set('mute',muted);paint();if(!muted)beep(880,.09,'sine',.06);});})();
+let lastTick=0;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,select,input,canvas,.tag');if(!el)return;
+ beep(el.tagName==='BUTTON'?520:400,.055,'triangle',.04);},{passive:true});
+document.addEventListener('input',e=>{const n=Date.now();if(n-lastTick<70)return;lastTick=n;beep(680,.028,'sine',.022);},{passive:true});
+(function(){const els=$$('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e));})();
+
+
+const DEF={area:42,type:0,ins:100,tmean:33,pv:24,bat:30,tar:2.30};
+let S=Object.assign({},DEF,store.get('s',{}));
+const TYPES=[{n:'سكني',w:34,night:1.0},{n:'مكاتب',w:48,night:0.35},{n:'مختلط',w:41,night:0.7}];
+const TYPE_NAMES=TYPES.map(t=>t.n);
+const PRICE_SELL=0.9;      // EGP per kWh exported
+const CO2_GRID=0.42;       // kg per kWh
+const ETA=0.95;
+
+function simulate(){
+  const t=TYPES[S.type], area=S.area*1000, ins=S.ins/100;
+  const hours=[];
+  let soc=S.bat*100*0.5;                 // start half full
+  const batCap=S.bat*100, batP=Math.max(0,S.bat*100*0.35);
+  for(let h=0;h<24;h++){
+    const temp=S.tmean+5*Math.sin(2*Math.PI*(h-9)/24);
+    const base=area*t.w*(0.55+0.45*(h>=7&&h<=23?1:t.night))/1000;   // kW
+    const hvac=area*0.055*Math.max(0,Math.abs(temp-22)-2)*ins/1000;  // kW
+    const load=base+hvac;
+    const elev=Math.sin(Math.PI*(h-6)/12);
+    const irr=elev>0?1000*Math.pow(elev,1.2):0;
+    const pv=S.pv*100*irr/1000*0.82;
+    let net=load-pv, bat=0, imp=0, exp=0;
+    if(net>0&&batCap>0&&soc>batCap*0.1){
+      const avail=Math.min(batP,net,(soc-batCap*0.1)*ETA);
+      bat=avail; soc-=avail/ETA; net-=avail;
+    }else if(net<0&&batCap>0&&soc<batCap*0.95){
+      const room=Math.min(batP,-net,(batCap*0.95-soc)/ETA);
+      bat=-room; soc+=room*ETA; net+=room;
+    }
+    if(net>0)imp=net; else exp=-net;
+    hours.push({h,load,pv,bat,imp,exp,temp,soc});
+  }
+  let load=0,pvT=0,impT=0,expT=0,batT=0;
+  hours.forEach(o=>{load+=o.load;pvT+=o.pv;impT+=o.imp;expT+=o.exp;batT+=Math.max(0,o.bat);});
+  const served=load-impT;
+  return {hours,load,pvT,impT,expT,batT,
+    peak:Math.max(...hours.map(o=>o.load)),
+    selfSuff:load>0?served/load*100:0,
+    cost:impT*S.tar-expT*PRICE_SELL,
+    co2:impT*CO2_GRID,
+    socEnd:hours[23].soc};
+}
+function draw(sim){
+  const cv=$('#chart'), {w,h,c}=fit(cv);
+  c.clearRect(0,0,w,h);
+  const padL=34,padB=20,padT=12,padR=8;
+  const gw=w-padL-padR, gh=h-padB-padT;
+  const max=Math.max(...sim.hours.map(o=>Math.max(o.load,o.pv)))*1.12||1;
+  const x=i=>padL+gw*(i/23), y=v=>padT+gh*(1-v/max);
+  // grid
+  c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=1;
+  for(let k=0;k<=4;k++){const yy=padT+gh*k/4;c.beginPath();c.moveTo(padL,yy);c.lineTo(w-padR,yy);c.stroke();
+    c.fillStyle='rgba(255,255,255,.35)';c.font='9px ui-monospace,monospace';c.textAlign='right';
+    c.fillText(fmt(max*(1-k/4),0),padL-5,yy+3);}
+  // night shading
+  c.fillStyle='rgba(255,255,255,.02)';
+  c.fillRect(x(0),padT,gw*(6/23),gh); c.fillRect(x(19),padT,gw*(4/23),gh);
+  // load area
+  const area=(key,color,fill)=>{
+    c.beginPath();c.moveTo(x(0),y(0));
+    sim.hours.forEach((o,i)=>c.lineTo(x(i),y(o[key])));
+    c.lineTo(x(23),y(0));c.closePath();c.fillStyle=fill;c.fill();
+    c.beginPath();sim.hours.forEach((o,i)=>i?c.lineTo(x(i),y(o[key])):c.moveTo(x(i),y(o[key])));
+    c.strokeStyle=color;c.lineWidth=1.8;c.stroke();
+  };
+  area('load','#ff4757','rgba(255,71,87,.16)');
+  area('pv','#ffa502','rgba(255,165,2,.14)');
+  // grid import as dashes
+  c.setLineDash([3,3]);c.beginPath();
+  sim.hours.forEach((o,i)=>i?c.lineTo(x(i),y(o.imp)):c.moveTo(x(i),y(o.imp)));
+  c.strokeStyle='#8b8b8b';c.lineWidth=1.2;c.stroke();c.setLineDash([]);
+  // battery discharge dots
+  c.fillStyle='#3ddc97';
+  sim.hours.forEach((o,i)=>{if(o.bat>0.5){c.beginPath();c.arc(x(i),y(o.bat),1.8,0,7);c.fill();}});
+  // axis
+  c.fillStyle='rgba(255,255,255,.4)';c.font='9px ui-monospace,monospace';c.textAlign='center';
+  [0,6,12,18,23].forEach(i=>c.fillText((i<10?'0':'')+i+':00',x(i),h-6));
+}
+function render(){
+  const sim=simulate();
+  draw(sim);
+  const k=$('#kpis');
+  k.innerHTML=`
+    <div class="kpi"><b>${fmt(sim.load,0)}<small>kWh</small></b><span>طلب الحي في اليوم</span></div>
+    <div class="kpi"><b>${fmt(sim.pvT,0)}<small>kWh</small></b><span>توليد الشمس</span></div>
+    <div class="kpi ${sim.selfSuff>60?'ok':sim.selfSuff>30?'warn':'hot'}"><b>${fmt(sim.selfSuff,0)}<small>%</small></b><span>اكتفاء ذاتي</span></div>
+    <div class="kpi"><b>${fmt(sim.peak,0)}<small>kW</small></b><span>أعلى حمل</span></div>
+    <div class="kpi ${sim.cost<0?'ok':''}"><b>${fmt(sim.cost,0)}<small>ج.م</small></b><span>فاتورة الشبكة اليومية</span></div>
+    <div class="kpi"><b>${fmt(sim.co2,0)}<small>kg</small></b><span>كربون الشبكة</span></div>`;
+  const worst=[...sim.hours].sort((a,b)=>b.imp-a.imp).slice(0,4);
+  $('#tbl tbody').innerHTML=worst.map(o=>`<tr>
+    <td class="num">${(o.h<10?'0':'')+o.h}:00</td>
+    <td class="num">${fmt(o.load,0)}</td>
+    <td class="num">${fmt(o.pv,0)}</td>
+    <td class="num">${fmt(o.bat,0)}</td>
+    <td class="num">${fmt(o.imp,0)}</td>
+    <td class="num">${fmt(o.temp,0)}°</td></tr>`).join('');
+  sync();
+  store.set('s',S);
+}
+function sync(){
+  $('#vArea').textContent=fmt(S.area,0)+' ألف م²';
+  $('#vType').textContent=TYPE_NAMES[S.type];
+  $('#vIns').textContent=S.ins<88?'عزل ضعيف':S.ins>112?'عزل ممتاز':'متوسط';
+  $('#vT').textContent=fmt(S.tmean,0)+' °C';
+  $('#vPv').textContent=fmt(S.pv*100,0)+' kWp';
+  $('#vBat').textContent=fmt(S.bat*100,0)+' kWh';
+  $('#vTar').textContent=fmt(S.tar,2)+' ج/ك.و.س';
+  $('#area').value=S.area;$('#type').value=S.type;$('#ins').value=S.ins;
+  $('#tmean').value=S.tmean;$('#pv').value=S.pv;$('#bat').value=S.bat;$('#tar').value=Math.round(S.tar*100);
+}
+const bind=(id,key,f)=>$('#'+id).addEventListener('input',e=>{S[key]=f(+e.target.value);render();});
+bind('area','area',v=>v);
+bind('type','type',v=>v);
+bind('ins','ins',v=>v);
+bind('tmean','tmean',v=>v);
+bind('pv','pv',v=>v);
+bind('bat','bat',v=>v);
+bind('tar','tar',v=>v/100);
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.preset;
+  if(p==='none'){S.bat=0;}
+  if(p==='big'){S.bat=120;S.pv=Math.max(S.pv,45);}
+  if(p==='dark'){S.pv=0;}
+  render();
+}));
+$('#reset').addEventListener('click',()=>{S=Object.assign({},DEF);render();});
+onResize(render);
+render();
+
+</script>
+</body>
+</html>
