@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "notes-local",
+  "title_en": "NOTES",
+  "title_ar": "ملاحظاتي",
+  "desc_ar": "بتكتب ملاحظة وتلاقيها مستنياك بعد ما تقفل الصفحة وتفتحها تاني، وكل حاجة بتتخزن في المتصفح نفسه.",
+  "tags": [
+   "notes",
+   "localstorage",
+   "writing"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/notes-local/"
+ },
+ {
+  "slug": "todo-local",
+  "title_en": "TASKS",
+  "title_ar": "مهام اليوم",
+  "desc_ar": "تكتب المهمة، تعلّم عليها لما تخلص، وتشوف نسبة الإنجاز قدامك، وكل ده محفوظ بعد الريفريش.",
+  "tags": [
+   "tasks",
+   "productivity",
+   "localstorage"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/todo-local/"
+ },
+ {
+  "slug": "budget-tracker",
+  "title_en": "BUDGET",
+  "title_ar": "ميزانيتي",
+  "desc_ar": "تسجّل الدخل والمصروف، وتشوف الباقي ونسبة اللي اتصرف من مرتبك، والحركات كلها محفوظة في المتصفح.",
+  "tags": [
+   "budget",
+   "money",
+   "tracker"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/budget-tracker/"
+ },
+ {
+  "slug": "habit-grid",
+  "title_en": "HABITS",
+  "title_ar": "شبكة العادات",
+  "desc_ar": "تضيف العادة وتعلّم كل يوم بتعمله، والشبكة بتفضل محفوظة، وتشوف الستريك بتاعك كام يوم ورا بعض.",
+  "tags": [
+   "habits",
+   "streak",
+   "tracker"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/habit-grid/"
+ },
+ {
+  "slug": "flashcards",
+  "title_en": "CARDS",
+  "title_ar": "بطاقات مراجعة",
+  "desc_ar": "تكتب السؤال والجواب، وبعدها تذاكر من البطاقات واحد ورا التاني، وتقلب كل بطاقة تشوف الجواب.",
+  "tags": [
+   "flashcards",
+   "study",
+   "memory"
+  ],
+  "accent": "#ff6b81",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/flashcards/"
+ },
+ {
+  "slug": "pomodoro",
+  "title_en": "POMO",
+  "title_ar": "مؤقت بومودورو",
+  "desc_ar": "٢٥ دقيقة شغل و٥ دقايق راحة، والجلسات اللي خلصتها بتتعد وتتحفظ عشان تشوف شغل النهاردة كله.",
+  "tags": [
+   "timer",
+   "focus",
+   "study"
+  ],
+  "accent": "#ff7f50",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/pomodoro/"
+ },
+ {
+  "slug": "water-tracker",
+  "title_en": "WATER",
+  "title_ar": "تتبع المية",
+  "desc_ar": "تعلّم كل كباية مية بتشربها، وتشوف وصلت لكام من هدفك، والتاريخ بيفضل محفوظ لكل يوم.",
+  "tags": [
+   "water",
+   "health",
+   "tracker"
+  ],
+  "accent": "#ff8b9a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/water-tracker/"
+ },
+ {
+  "slug": "expense-split",
+  "title_en": "SPLIT",
+  "title_ar": "تقسيم الحساب",
+  "desc_ar": "تحط إجمالي الفاتورة وأسماء اللي معاك، والتطبيق يقسّم عليهم بالتساوي ويقول كل واحد عليه كام بالجنيه.",
+  "tags": [
+   "split",
+   "money",
+   "sharing"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/expense-split/"
+ },
+ {
+  "slug": "recipe-box",
+  "title_en": "RECIPES",
+  "title_ar": "صندوق وصفات",
+  "desc_ar": "بتكتب الوصفة بمكوناتها وخطواتها، وتلاقيها محفوظة في المتصفح جاهزة كل مرة تدخل المطبخ.",
+  "tags": [
+   "recipes",
+   "food",
+   "notes"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/recipe-box/"
+ },
+ {
+  "slug": "study-planner",
+  "title_en": "PLAN",
+  "title_ar": "خطة مذاكرة",
+  "desc_ar": "توزّع المواد على أيام الأسبوع بالساعات، وتشوف كل يوم شايل كام ساعة وإجمالي الأسبوع كله.",
+  "tags": [
+   "planner",
+   "study",
+   "week"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-o/study-planner/"
+ }
+]
