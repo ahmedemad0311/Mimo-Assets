@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ساعة الجسم · Body Clock | 2060</title>
+<meta name="description" content="يحسب مواقيت الصلاة للقاهرة ويرتّب يومك حوالين المدرسة والصلاة والأكل والنوم.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='45' font-size='34' fill='%230d0d0d' text-anchor='middle' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Segoe UI',Tahoma,system-ui,'Noto Sans Arabic',sans-serif}
+:root{--a:#ff4757;--as:rgba(255,71,87,.15);--am:rgba(255,71,87,.45);--bg:#0d0d0d;--pnl:#151515;--pnl2:#131317;--ln:#222;--ln2:#262626;--tx:#fff;--tx2:#a4b0be;--tx3:#9a9aa2}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);padding-bottom:54px;color:var(--tx);min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;align-items:center}
+body>*:not(#bg):not(#bar){position:relative;z-index:1}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),#d63031);z-index:9;transition:width .1s linear}
+header{padding:54px 16px 4px;text-align:center;width:100%;max-width:980px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#6f6f6f;text-decoration:none;font-size:.74rem;margin-bottom:18px;transition:.2s}
+.back:hover{color:var(--a)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.64rem;letter-spacing:.2em;color:var(--tx3);border:1px solid var(--ln2);border-radius:99px;padding:5px 12px;text-transform:uppercase}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(1.5rem,7vw,2.7rem);font-weight:900;line-height:1.3;margin:13px 0 5px;animation:rise .8s both}
+h1 .sh{background:linear-gradient(90deg,var(--a),#fff,var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.en{font-size:clamp(.7rem,3vw,.92rem);letter-spacing:.3em;color:var(--a);font-weight:700;text-transform:uppercase;animation:rise .8s .1s both}
+.lead{color:var(--tx2);font-size:.9rem;line-height:1.9;margin:12px auto 0;max-width:540px;animation:rise .8s .2s both}
+main{width:100%;max-width:980px;padding:18px 13px 30px;display:flex;flex-direction:column;gap:13px}
+.panel{background:linear-gradient(180deg,#161618,#111113);border:1px solid var(--ln);border-radius:14px;padding:15px;position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.panel:before{content:'';position:absolute;inset:0;background:radial-gradient(130% 90% at 100% 0,var(--as),transparent 62%);pointer-events:none}
+.panel>*{position:relative}
+.panel:hover{border-color:var(--am);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.phead h2{font-size:.95rem;font-weight:700;white-space:nowrap}
+.phead .line{flex:1;height:1px;background:var(--ln2)}
+.phead .idx{font-size:.64rem;color:#6f6f6f;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--tx2);margin-bottom:5px;gap:10px}
+.field label b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums;font-size:.88rem}
+.field label b u{text-decoration:none;color:var(--tx3);font-size:.7rem;font-weight:400;margin-right:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2b2b2b}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--a);margin-top:-7px;box-shadow:0 0 12px var(--as)}
+input[type=range]::-moz-range-track{height:3px;border-radius:99px;background:#2b2b2b}
+input[type=range]::-moz-range-progress{height:3px;background:var(--a)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(--a);border-radius:50%;background:#fff}
+.seg{display:flex;gap:5px;background:#0e0e10;border:1px solid var(--ln2);border-radius:10px;padding:4px}
+.seg button{flex:1;min-width:0;background:transparent;border:0;color:var(--tx2);font-family:inherit;font-size:.78rem;padding:9px 3px;border-radius:7px;cursor:pointer;transition:.2s;line-height:1.25}
+.seg button.on{background:var(--as);color:#fff;box-shadow:inset 0 0 0 1px var(--am)}
+.seg button:active{transform:scale(.97)}
+.inp{width:100%;background:#0e0e10;border:1px solid var(--ln2);border-radius:9px;color:var(--tx);font-family:inherit;font-size:.92rem;padding:10px 11px;transition:.2s;font-variant-numeric:tabular-nums}
+.inp:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--as)}
+.inp::placeholder{color:#5a5a5f}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#777 50%),linear-gradient(135deg,#777 50%,transparent 50%);background-position:calc(0% + 14px) 50%,calc(0% + 19px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
+.big{font-size:clamp(2.9rem,15vw,4.6rem);font-weight:900;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:.26em;font-weight:700;color:var(--tx3);letter-spacing:0;margin-right:6px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.metric{background:#0f0f11;border:1px solid var(--ln2);border-radius:11px;padding:10px 7px;text-align:center;transition:.25s}
+.metric:hover{border-color:var(--am);transform:translateY(-2px)}
+.metric b{display:block;font-size:1.12rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.metric span{display:block;font-size:.66rem;color:var(--tx3);margin-top:4px;line-height:1.35}
+.metric em{display:block;font-style:normal;font-size:.6rem;color:#6f6f6f;margin-top:2px;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;padding:5px 10px;border-radius:99px;background:var(--as);color:var(--tx);border:1px solid var(--am);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--a);color:#0d0d0d;border:0;border-radius:9px;font-family:inherit;font-weight:700;font-size:.86rem;padding:12px 16px;cursor:pointer;transition:.2s;min-height:44px}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--ln2)}
+.btn.ghost:hover{border-color:var(--a);color:#fff;filter:none}
+.bar{height:6px;border-radius:99px;background:#1d1d20;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--am));width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.note{color:#6f6f6f;font-size:.7rem;line-height:1.8}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.rev.in{opacity:1;transform:none}
+footer{width:100%;max-width:980px;padding:4px 18px 44px;color:#5f5f63;font-size:.7rem;line-height:1.9;text-align:center}
+footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
+#open{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0d0d0d;transition:opacity .4s ease}
+#open.gone{opacity:0;pointer-events:none}
+#open .oc{width:min(420px,84vw);background:linear-gradient(180deg,#171719,#111113);border:1px solid var(--ln2);border-radius:14px;padding:24px 20px;position:relative;overflow:hidden;animation:ocard .85s cubic-bezier(.2,.8,.2,1) both}
+#open .oc:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,var(--as),transparent 65%)}
+#open .oc>*{position:relative}
+#open .oe{font-size:.62rem;letter-spacing:.24em;color:var(--tx3);text-transform:uppercase}
+#open .ot{font-size:1.42rem;font-weight:900;margin:9px 0 3px;line-height:1.3}
+#open .on{font-size:.68rem;letter-spacing:.3em;color:var(--a);font-weight:700;text-transform:uppercase}
+#open .od{color:var(--tx2);font-size:.78rem;line-height:1.75;margin-top:9px}
+#open .ob{height:2px;background:#222;border-radius:99px;margin-top:16px;overflow:hidden}
+#open .ob>i{display:block;height:100%;width:0;background:var(--a);animation:fill 1.05s .15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fill{to{width:100%}}
+@keyframes ocard{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes omorph{to{transform:scale(1.4);border-radius:0;opacity:0}}
+#open.morph .oc{animation:omorph .5s cubic-bezier(.4,0,1,1) forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}#open{display:none}}
+@media (max-width:400px){main{padding:16px 11px 28px}.panel{padding:13px}h1{font-size:1.42rem}}
+
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="bar"></div>
+<header>
+  <a class="back" href="../../">← كل مشاريع 2060</a>
+  <div><span class="eyebrow"><i></i> 2060 · نظام حيوي</span></div>
+  <h1>ساعة الجسم<span class="sh">.</span></h1>
+  <div class="en">Body Clock</div>
+  <p class="lead">مواقيت الصلاة بتتحسب فلكيًا لإحداثيات القاهرة، وبعدها يومك بيترتّب حوالينها مع المدرسة والوجبات والحركة، مع عدّاد للبلوك الجاي.</p>
+</header>
+<main>
+<section class="panel rev">
+  <div class="phead"><h2>البلوك الجاي</h2><div class="line"></div><span class="idx">01</span></div>
+  <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
+    <div class="big" id="nextT">—</div>
+    <div style="padding-bottom:6px"><span class="chip" id="nextN">—</span></div>
+  </div>
+  <div class="bar" style="margin:14px 0 8px"><i id="pbar"></i></div>
+  <p class="note" id="nowLine" style="margin-top:6px"></p>
+</section>
+
+<section class="panel rev">
+  <div class="phead"><h2>مواقيت اليوم</h2><div class="line"></div><span class="idx">02</span></div>
+  <div class="mgrid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="metric"><b id="pFajr">—</b><span>الفجر</span><em>FAJR</em></div>
+    <div class="metric"><b id="pShuruq">—</b><span>الشروق</span><em>SUNRISE</em></div>
+    <div class="metric"><b id="pDhuhr">—</b><span>الظهر</span><em>DHUHR</em></div>
+    <div class="metric"><b id="pAsr">—</b><span>العصر</span><em>ASR</em></div>
+    <div class="metric"><b id="pMaghrib">—</b><span>المغرب</span><em>MAGHRIB</em></div>
+    <div class="metric"><b id="pIsha">—</b><span>العشاء</span><em>ISHA</em></div>
+  </div>
+  <p class="note" style="margin-top:10px">حساب فلكي لإحداثيات القاهرة (٣٠.٠٤° شمال، ٣١.٢٤° شرق) بزوايا ١٩.٥° للفجر و١٧.٥° للعشاء. المسجد المحلي ممكن يفرق دقيقة أو دقيقتين.</p>
+</section>
+
+<section class="panel rev">
+  <div class="phead"><h2>يومك</h2><div class="line"></div><span class="idx">03</span></div>
+  <div id="timeline" style="position:relative;margin-bottom:6px"></div>
+  <div id="blocks" style="display:flex;flex-direction:column;gap:6px;margin-top:10px"></div>
+</section>
+
+<section class="panel rev">
+  <div class="phead"><h2>ظروفك</h2><div class="line"></div><span class="idx">04</span></div>
+  <div class="field"><label>وقت الاستيقاظ <b id="wkV">06:00</b></label><input type="range" id="wk" min="4" max="9" step="0.25" value="6"></div>
+  <div class="field"><label>بداية المدرسة <b id="ssV">07:30</b></label><input type="range" id="ss" min="6" max="10" step="0.25" value="7.5"></div>
+  <div class="field"><label>آخر المدرسة <b id="seV">14:30</b></label><input type="range" id="se" min="12" max="18" step="0.25" value="14.5"></div>
+  <div class="field"><label>وقت النوم <b id="slV">22:30</b></label><input type="range" id="sl" min="20" max="26" step="0.25" value="22.5"></div>
+  <div class="field"><label>مدة المذاكرة <b><span id="stV">2</span> <u>ساعة</u></b></label><input type="range" id="st" min="0" max="5" step="0.5" value="2"></div>
+</section>
+</main>
+<footer>
+  <div>يحسب مواقيت الصلاة للقاهرة ويرتّب يومك حوالين المدرسة والصلاة والأكل والنوم.</div>
+  <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة قياس وتتبع، مش تشخيص ولا نصيحة طبية.</div>
+  <div class="sig">MIMO · 2060</div>
+</footer>
+<script>
+(function(){
+  var seen=false;try{seen=sessionStorage.getItem('m2060b')==='1'}catch(e){}
+  var op=document.getElementById('open');
+  if(op){
+    if(seen){op.parentNode.removeChild(op)}
+    else{
+      try{sessionStorage.setItem('m2060b','1')}catch(e){}
+      setTimeout(function(){op.classList.add('morph')},1000);
+      setTimeout(function(){op.classList.add('gone')},1320);
+      setTimeout(function(){if(op.parentNode)op.parentNode.removeChild(op)},1850);
+    }
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  document.querySelectorAll('.rev').forEach(function(x,i){x.style.transitionDelay=(i%4)*60+'ms';io.observe(x)});
+  var bar=document.getElementById('bar');
+  function onscroll(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+  addEventListener('scroll',onscroll,{passive:true});onscroll();
+  var cv=document.getElementById('bg');
+  if(cv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var g=cv.getContext('2d'),W,H,P=[],A=getComputedStyle(document.documentElement).getPropertyValue('--a').trim()||'#ff4757';
+    var rgb=(function(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]})(A);
+    function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs,{passive:true});
+    var N=innerWidth<600?22:40;
+    for(var n=0;n<N;n++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32});
+    (function d(){g.clearRect(0,0,W,H);
+      for(var a=0;a<P.length;a++){var p=P[a];p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        g.fillStyle='rgba('+rgb.join(',')+',.55)';g.fillRect(p.x,p.y,2,2);
+        for(var b=a+1;b<P.length;b++){var q=P[b],dx=p.x-q.x,dy=p.y-q.y,s=dx*dx+dy*dy;
+          if(s<13000){g.strokeStyle='rgba('+rgb.join(',')+','+((1-s/13000)*.22).toFixed(3)+')';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}}
+      requestAnimationFrame(d)})();
+  }
+  window.M2060={
+    store:function(k,f){try{var v=JSON.parse(localStorage.getItem('m2060b.'+k));return v==null?f:v}catch(e){return f}},
+    save:function(k,v){try{localStorage.setItem('m2060b.'+k,JSON.stringify(v))}catch(e){}},
+    fmt:function(n,d){if(!isFinite(n))return '—';return Number(n).toFixed(d==null?0:d)},
+    clamp:function(v,a,b){return Math.max(a,Math.min(b,v))},
+    // count a number up on first paint
+    count:function(el,to,dec,suf){
+      var from=0,t0=0,dur=700;
+      function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),v=from+(to-from)*e;
+        el.textContent=(dec?v.toFixed(dec):Math.round(v))+(suf||'');if(k<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    },
+    // simple polyline chart in an svg element
+    line:function(svg,vals,opt){
+      opt=opt||{};var w=svg.viewBox.baseVal.width||300,h=svg.viewBox.baseVal.height||90;
+      svg.innerHTML='';
+      if(!vals||!vals.length)return;
+      var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+      if(mx===mn){mx+=1;mn-=1}
+      var pad=opt.pad==null?10:opt.pad;
+      var X=function(i){return vals.length<2?w/2:pad+i*(w-pad*2)/(vals.length-1)};
+      var Y=function(v){return h-pad-(v-mn)/(mx-mn)*(h-pad*2)};
+      var ns='http://www.w3.org/2000/svg';
+      for(var i=0;i<3;i++){var ln=document.createElementNS(ns,'line');
+        ln.setAttribute('x1',pad);ln.setAttribute('x2',w-pad);ln.setAttribute('y1',pad+i*(h-pad*2)/2);ln.setAttribute('y2',pad+i*(h-pad*2)/2);
+        ln.setAttribute('stroke','#232326');ln.setAttribute('stroke-width','1');svg.appendChild(ln)}
+      var d='';for(var j=0;j<vals.length;j++)d+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(vals[j]).toFixed(1)+' ';
+      var area=document.createElementNS(ns,'path');
+      area.setAttribute('d',d+'L'+X(vals.length-1)+' '+(h-pad)+' L'+X(0)+' '+(h-pad)+' Z');
+      area.setAttribute('fill','var(--as)');svg.appendChild(area);
+      var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');
+      p.setAttribute('stroke','var(--a)');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linejoin','round');
+      p.setAttribute('stroke-linecap','round');svg.appendChild(p);
+      for(var k2=0;k2<vals.length;k2++){var c=document.createElementNS(ns,'circle');
+        c.setAttribute('cx',X(k2));c.setAttribute('cy',Y(vals[k2]));c.setAttribute('r',2.6);
+        c.setAttribute('fill','#0d0d0d');c.setAttribute('stroke','var(--a)');c.setAttribute('stroke-width','2');svg.appendChild(c)}
+    }
+  };
+})();
+
+</script>
+<script>
+(function(){
+  var M=window.M2060,S=id=>document.getElementById(id);
+  var st=M.store('clock',{wk:6,ss:7.5,se:14.5,sl:22.5,st:2});
+  var LAT=30.0444,LON=31.2357;
+  function dsin(d){return Math.sin(d*Math.PI/180)}function dcos(d){return Math.cos(d*Math.PI/180)}
+  function pray(day){
+    var y=day.getFullYear(),mo=day.getMonth()+1,dd=day.getDate();
+    var N=Math.floor(275*mo/9)-Math.floor((mo+9)/12)*(1+Math.floor((y-4*Math.floor(y/4)+2)/3))+dd-30;
+    var g=2*Math.PI/365*(N-1+0.5);
+    var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+    var dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+    var tz=-day.getTimezoneOffset()/60;
+    var noon=12+tz-LON/15-eq/60;
+    function ang(a){
+      var c=(dsin(a)-dsin(LAT)*Math.sin(dec))/(dcos(LAT)*Math.cos(dec));
+      if(c>1||c<-1)return null;
+      return Math.acos(c)*180/Math.PI/15;
+    }
+    var f=ang(-19.5),s=ang(-0.833),i=ang(-17.5);
+    var asrA=Math.atan(1/(1+Math.tan(Math.abs(LAT-dec*180/Math.PI)*Math.PI/180)))*180/Math.PI;
+    var as=ang(asrA);
+    return {fajr:noon-f,shuruq:noon-s,dhuhr:noon,asr:noon+as,maghrib:noon+s,isha:noon+i};
+  }
+  function hm(x){if(x==null)return '—';x=((x%24)+24)%24;var h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h=(h+1)%24;m=0}return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+  function paint(){
+    var now=new Date(),p=pray(now),nh=now.getHours()+now.getMinutes()/60;
+    S('pFajr').textContent=hm(p.fajr);S('pShuruq').textContent=hm(p.shuruq);S('pDhuhr').textContent=hm(p.dhuhr);
+    S('pAsr').textContent=hm(p.asr);S('pMaghrib').textContent=hm(p.maghrib);S('pIsha').textContent=hm(p.isha);
+    S('wkV').textContent=hm(st.wk);S('ssV').textContent=hm(st.ss);S('seV').textContent=hm(st.se);
+    S('slV').textContent=hm(st.sl);S('stV').textContent=st.st;
+    var blocks=[
+      {a:st.wk,b:st.wk+0.5,n:'استيقاظ وفطار',d:'بروتين + مية',c:'#ffa502'},
+      {a:st.ss-0.5,b:st.ss,n:'الطريق للمدرسة',d:'مشي قصير لو ممكن',c:'#6f6f6f'},
+      {a:st.ss,b:st.se,n:'المدرسة',d:'مية في الشنطة',c:'#9a9aa2'},
+      {a:st.se,b:st.se+0.5,n:'غدا بعد المدرسة',d:'أكبر وجبة بروتين في اليوم',c:'#ff4757'},
+      {a:st.se+0.5,b:st.se+0.5+st.st,n:'مذاكرة',d:'بلوك مركّز من غير موبايل',c:'#c084fc'},
+      {a:st.se+1+st.st,b:st.se+1.5+st.st,n:'حركة',d:'٢٠–٣٠ دقيقة مشي أو تمرين',c:'#7dd3fc'},
+      {a:p.maghrib,b:p.maghrib+0.75,n:'المغرب والعشا',d:'وجبة أخيرة خفيفة',c:'#ffa502'},
+      {a:st.sl,b:24,n:'نوم',d:'نفس الوقت كل يوم',c:'#333'}
+    ];
+    ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){
+      var t=p[k];if(t==null)return;
+      blocks.push({a:t,b:t+0.25,n:'صلاة '+({fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'})[k],d:'',c:'var(--a)',pray:1});
+    });
+    blocks=blocks.filter(b=>b.b>b.a).sort((x,y)=>x.a-y.a);
+    // timeline bar
+    var html='<div style="position:relative;height:26px;border-radius:8px;overflow:hidden;background:#141416;border:1px solid #222">';
+    blocks.forEach(function(b){
+      var l=M.clamp(b.a/24*100,0,100),w=M.clamp((b.b-b.a)/24*100,0,100-l);
+      html+='<div style="position:absolute;top:0;bottom:0;right:'+l+'%;width:'+w+'%;background:'+b.c+';opacity:.8"></div>';
+    });
+    html+='<div style="position:absolute;top:0;bottom:0;right:'+(nh/24*100)+'%;width:2px;background:#fff;box-shadow:0 0 8px #fff"></div></div>';
+    S('timeline').innerHTML=html;
+    // next block
+    var nxt=blocks.filter(b=>b.a>nh)[0];
+    if(nxt){S('nextT').innerHTML=hm(nxt.a)+'<small>بعد '+M.fmt((nxt.a-nh)*60,0)+' دقيقة</small>';S('nextN').textContent=nxt.n}
+    else{S('nextT').innerHTML='—<small>خلص اليوم</small>';S('nextN').textContent='نوم'}
+    var cur=blocks.filter(b=>nh>=b.a&&nh<b.b)[0];
+    S('nowLine').textContent='دلوقتي '+hm(nh)+(cur?' · انت في: '+cur.n:' · مفيش بلوك مسجّل في الوقت ده')+'.';
+    var dayLen=st.sl-st.wk;
+    S('pbar').style.width=M.clamp((nh-st.wk)/Math.max(1,dayLen)*100,0,100)+'%';
+    S('blocks').innerHTML=blocks.map(function(b){
+      var past=b.b<nh,on=nh>=b.a&&nh<b.b;
+      return '<div style="display:flex;gap:9px;align-items:center;opacity:'+(past?.4:1)+';border-bottom:1px solid #1c1c1f;padding-bottom:6px">'
+        +'<b style="font-variant-numeric:tabular-nums;color:'+(on?'var(--a)':'#9a9aa2')+';min-width:44px;font-size:.76rem">'+hm(b.a)+'</b>'
+        +'<div style="flex:1;min-width:0"><div style="font-size:.8rem;'+(on?'color:#fff;font-weight:700':'')+'">'+b.n+'</div>'
+        +(b.d?'<div style="font-size:.66rem;color:#6f6f6f">'+b.d+'</div>':'')+'</div>'
+        +(on?'<span style="font-size:.6rem;color:var(--a);border:1px solid var(--am);padding:2px 7px;border-radius:99px">الآن</span>':'')+'</div>';
+    }).join('');
+  }
+  ['wk','ss','se','sl','st'].forEach(function(k){
+    S(k).value=st[k];
+    S(k).addEventListener('input',function(){st[k]=parseFloat(this.value);M.save('clock',st);paint()});
+  });
+  paint();
+  setInterval(paint,60000);
+})();
+</script>
+</body>
+</html>
