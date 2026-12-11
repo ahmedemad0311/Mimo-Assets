@@ -165,7 +165,7 @@ main .span2{grid-column:1/-1}
 
   <div class="ctl" style="margin-top:16px">
     <div class="lb"><span>السنة</span><b id="vYr">2026</b></div>
-    <input type="range" id="yr" min="1990" max="2060" step="1" value="2026" aria-label="السنة">
+    <input type="range" id="yr" min="1990" max="2050" step="1" value="2026" aria-label="السنة">
   </div>
   <div class="ctl">
     <div class="lb"><span>الضخ مقارنة بالحد الآمن</span><b id="vPump">165٪</b></div>
@@ -190,7 +190,7 @@ main .span2{grid-column:1/-1}
 </section>
 
 <section class="card rv span2">
-  <h2>الهبوط عبر السنين <small>1990 → 2060</small></h2>
+  <h2>الهبوط عبر السنين <small>1990 → 2050</small></h2>
   <canvas class="cv" id="trend" style="height:200px"></canvas>
   <div class="row" style="margin-top:8px;justify-content:space-between;font-size:.72rem;color:var(--dim2)">
     <span>الخط الأحمر: منسوب المياه · المتقطع: قاع الخزان</span>
@@ -314,7 +314,7 @@ function drawTrend(){
   ctx.clearRect(0,0,w,H);
   const pad={t:14,r:16,b:22,l:40};
   const pw=w-pad.l-pad.r, ph=H-pad.t-pad.b;
-  const X=y=>pad.l+(y-1990)/(2060-1990)*pw;
+  const X=y=>pad.l+(y-1990)/(2050-1990)*pw;
   const Y=v=>pad.t+ph-(v-START)/(BOTTOM-START)*ph;
   ctx.strokeStyle='#242424';ctx.lineWidth=1;
   for(let i=0;i<=4;i++){const y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+pw,y);ctx.stroke();
@@ -322,7 +322,7 @@ function drawTrend(){
     ctx.fillText(fmt(BOTTOM-(BOTTOM-START)*i/4,0),4,y+3);}
   ctx.strokeStyle='rgba(255,71,87,.5)';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(pad.l,Y(BOTTOM));ctx.lineTo(pad.l+pw,Y(BOTTOM));ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle='#ff4757';ctx.lineWidth=2.5;ctx.beginPath();
-  for(let y=1990;y<=2060;y++){const x=X(y),yy=Y(level(y,S.pump));y===1990?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}
+  for(let y=1990;y<=2050;y++){const x=X(y),yy=Y(level(y,S.pump));y===1990?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}
   ctx.stroke();
   const cx=X(S.year),cy=Y(level(S.year,S.pump));
   ctx.fillStyle='rgba(255,71,87,.18)';ctx.beginPath();ctx.arc(cx,cy,10,0,7);ctx.fill();
