@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIZAN · ميزان المصروف</title>
+<style>
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#ff4757;--ac2:#d63031;--acg:rgba(255,71,87,.16);--rad:16px;--ok:#2ed573;--wr:#ffa502}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(255,71,87,.07),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:20px 15px 56px}
+@keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+.hd{padding:10px 0 16px;animation:rise .7s both}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--mut);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.kick b{color:var(--ac);font-weight:700}
+.kick s{text-decoration:none;opacity:.45}
+h1{font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:-1px;margin:6px 0 4px;line-height:1.06}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mut);font-size:14px;margin:0;max-width:56ch}
+.card{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:var(--rad);padding:16px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}
+.rev{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+input,select{width:100%;background:#0d0d11;border:1px solid var(--ln);color:var(--tx);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--acg)}
+.btn:active{transform:scale(.98)}
+.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.gh:hover{border-color:var(--ac);box-shadow:none}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:12.5px;border-radius:9px}
+.grid{display:grid;gap:14px}
+.kpi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:14px}
+.kpi>div{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:14px;padding:13px 14px;transition:border-color .3s,transform .3s}
+.kpi>div:hover{border-color:var(--ac);transform:translateY(-3px)}
+.kpi .l{font-size:11.5px;color:var(--mut);display:block;margin-bottom:2px}
+.kpi .v{font-size:clamp(15px,4.4vw,25px);font-weight:900;letter-spacing:-.4px;line-height:1.15;display:block}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:0}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #2e2e35;border-radius:99px;padding:4px 11px;font-size:11.5px;color:var(--mut);transition:.2s}
+.pill.on{border-color:var(--ac);color:var(--tx)}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row>*{flex:1}
+.bill{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1d1d22;font-size:13.5px}
+.bill:last-child{border-bottom:0}
+.bill b{font-weight:700}
+.bill .d{margin-inline-start:auto;color:var(--mut);font-size:12px}
+.x{width:34px;height:34px;min-height:34px;flex:none;border-radius:9px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer;font-size:15px;line-height:1;transition:.2s}
+.x:hover{border-color:var(--ac);color:var(--ac)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl td:not(:first-child),.tbl th:not(:first-child){white-space:nowrap}
+.tbl th{text-align:right;color:var(--mut);font-weight:600;font-size:11.5px;padding:0 0 8px}
+.tbl td{padding:8px 0;border-top:1px solid #1d1d22}
+.tbl td:last-child,.tbl th:last-child{text-align:left;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.flag{display:flex;gap:9px;align-items:flex-start;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid #33261a;background:rgba(255,165,2,.07);color:#ffd08a}
+.flag.ok{border-color:#1e3326;background:rgba(46,213,115,.07);color:#a8f0c6}
+.flag.bad{border-color:#3a1d21;background:rgba(255,71,87,.08);color:#ffb3ba}
+.ft{margin-top:28px;text-align:center;color:#55555f;font-size:11px;letter-spacing:.16em}
+@media(min-width:700px){.kpi{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="kick"><b>2060</b><s>·</s><span>MONEY / CASHFLOW</span></div>
+    <h1>MIZAN <em>·</em> ميزان</h1>
+    <p class="sub">ياخد رصيدك ومصروفك اليومي ودخلك الثابت، ويمشي الشهر يوم بيوم عشان يقولك قبل ما تصرف: هتوصل لكام، وأمتى الخزنة تفضى.</p>
+  </header>
+
+  <div class="two">
+    <section class="card rev">
+      <h2><i></i>بيانات الشهر</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div><label for="bal">الرصيد الحالي (ج.م)</label><input id="bal" type="number" min="0" step="10" inputmode="decimal"></div>
+        <div><label for="daily">مصروفك اليومي (ج.م)</label><input id="daily" type="number" min="0" step="5" inputmode="decimal"></div>
+        <div><label for="week">مصروف الجيب الأسبوعي (ج.م)</label><input id="week" type="number" min="0" step="10" inputmode="decimal"></div>
+        <div><label for="allowDay">يوم نزول المصروف</label><select id="allowDay"></select></div>
+        <div><label for="wknd">معامل الويكند (الجمعة والسبت)</label><input id="wknd" type="number" min="0" max="4" step="0.1" inputmode="decimal"></div>
+        <div><label for="days">مدة التوقع</label><select id="days"><option value="30">30 يوم</option><option value="45">45 يوم</option><option value="60">60 يوم</option><option value="90">90 يوم</option></select></div>
+      </div>
+      <div class="kpi">
+        <div><span class="l">آخر الشهر</span><span class="v" id="kEnd">—</span></div>
+        <div><span class="l">أقل رصيد</span><span class="v" id="kMin">—</span></div>
+        <div><span class="l">أيام الأمان</span><span class="v" id="kSafe">—</span></div>
+        <div><span class="l">إجمالي الداخل</span><span class="v" id="kIn">—</span></div>
+      </div>
+      <div id="alert" class="flag ok" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card rev">
+      <h2><i></i>المصاريف الثابتة</h2>
+      <div class="row">
+        <div style="flex:1.4"><label for="bn">الاسم</label><input id="bn" type="text" placeholder="باقة النت" maxlength="24"></div>
+        <div style="flex:.8"><label for="ba">المبلغ</label><input id="ba" type="number" min="0" step="5" inputmode="decimal"></div>
+        <div style="flex:.7"><label for="bd">اليوم</label><input id="bd" type="number" min="1" max="31" step="1" inputmode="numeric"></div>
+        <button class="btn" id="bAdd" style="flex:none;width:44px;padding:0" aria-label="إضافة مصروف ثابت">+</button>
+      </div>
+      <div id="bills" style="margin-top:8px"></div>
+      <p class="note">أي مصروف ثابت بينزل في يوم محدد من الشهر، زي الباقة أو المواصلات.</p>
+      <button class="btn gh sm" id="reset" style="margin-top:12px">رجّع الأرقام الافتراضية</button>
+    </section>
+  </div>
+
+  <section class="card rev" style="margin-top:14px">
+    <h2><i></i>خط الرصيد يوم بيوم</h2>
+    <div id="chart" style="width:100%"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <span class="pill" id="pDays">—</span><span class="pill" id="pOut">—</span><span class="pill" id="pLow">—</span>
+    </div>
+  </section>
+
+  <section class="card rev" style="margin-top:14px">
+    <h2><i></i>أسبوع بأسبوع</h2>
+    <table class="tbl"><thead><tr><th>الأسبوع</th><th>داخل</th><th>مصروف</th><th>آخر رصيد</th></tr></thead><tbody id="weeks"></tbody></table>
+  </section>
+
+  <div class="ft">MIMO · 2060 · MIZAN</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var DEF={bal:1200,daily:45,week:300,allowDay:6,wknd:1.2,days:30,
+    bills:[{n:"باقة النت",a:180,d:1},{n:"المواصلات",a:240,d:15},{n:"الكشك",a:120,d:25}]};
+  var KEY="mizan.v2";
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.bills)return v;}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  var st=load(), fmt=new Intl.NumberFormat("en-US",{maximumFractionDigits:0}), fmt1=new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
+
+  var $=function(id){return document.getElementById(id);};
+  var sel=$("allowDay");
+  for(var i=0;i<7;i++){var o=document.createElement("option");o.value=i;o.textContent=DAYS[i];sel.appendChild(o);}
+
+  function fill(){
+    $("bal").value=st.bal;$("daily").value=st.daily;$("week").value=st.week;
+    $("allowDay").value=st.allowDay;$("wknd").value=st.wknd;$("days").value=st.days;
+  }
+  function read(){
+    st.bal=+$("bal").value||0;st.daily=+$("daily").value||0;st.week=+$("week").value||0;
+    st.allowDay=+$("allowDay").value;st.wknd=+$("wknd").value||0;st.days=+$("days").value||30;
+  }
+
+  function project(){
+    var start=new Date();start.setHours(0,0,0,0);
+    var rows=[],b=st.bal,mn={b:st.bal,i:0},inSum=0,zeroAt=-1;
+    for(var i=0;i<=st.days;i++){
+      var d=new Date(start);d.setDate(d.getDate()+i);
+      var inc=0;
+      if(i>0){
+        var wd=d.getDay(), mult=(wd===5||wd===6)?st.wknd:1;
+        b-=st.daily*mult;
+        if(st.week>0&&wd===st.allowDay){b+=st.week;inc+=st.week;inSum+=st.week;}
+        for(var k=0;k<st.bills.length;k++){if(+st.bills[k].d===d.getDate())b-=+st.bills[k].a;}
+      }
+      rows.push({i:i,b:b,d:d,inc:inc});
+      if(b<mn.b)mn={b:b,i:i,d:d};
+      if(b<0&&zeroAt<0)zeroAt=i;
+    }
+    return {rows:rows,min:mn,inSum:inSum,zeroAt:zeroAt};
+  }
+
+  function chart(rows){
+    var w=620,h=200,p=10,vals=rows.map(function(r){return r.b;});
+    var mx=Math.max.apply(null,vals.concat([0])), mn=Math.min.apply(null,vals.concat([0]));
+    var span=(mx-mn)||1;
+    var X=function(i){return p+(w-2*p)*(i/(rows.length-1));};
+    var Y=function(v){return p+(h-2*p)*(1-(v-mn)/span);};
+    var pts=rows.map(function(r,i){return X(i).toFixed(1)+","+Y(r.b).toFixed(1);}).join(" ");
+    var area=p+","+Y(0).toFixed(1)+" "+pts+" "+(w-p)+","+Y(0).toFixed(1);
+    var zero=Y(0).toFixed(1);
+    var svg='<svg viewBox="0 0 '+w+" "+h+'" style="width:100%;height:auto;display:block" role="img" aria-label="خط توقع الرصيد">';
+    svg+='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs>';
+    svg+='<line x1="'+p+'" y1="'+zero+'" x2="'+(w-p)+'" y2="'+zero+'" style="stroke:#3a3a42;stroke-width:1;stroke-dasharray:4 5"/>';
+    svg+='<polygon points="'+area+'" fill="url(#ga)"/>';
+    svg+='<polyline points="'+pts+'" style="fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round"/>';
+    svg+='<circle cx="'+X(rows.length-1).toFixed(1)+'" cy="'+Y(rows[rows.length-1].b).toFixed(1)+'" r="4" style="fill:var(--ac)"/>';
+    svg+='</svg>';
+    $("chart").innerHTML=svg;
+  }
+
+  function money(n){return fmt.format(Math.round(n))+" ج.م";}
+
+  function render(){
+    read();save(st);
+    var pr=project(),rows=pr.rows,last=rows[rows.length-1];
+    $("kEnd").innerHTML=money(last.b);
+    $("kMin").innerHTML=money(pr.min.b)+' <small>'+(pr.min.i===0?"النهارده":"بعد "+pr.min.i+" يوم")+'</small>';
+    var safe=pr.zeroAt<0?st.days:pr.zeroAt;
+    $("kSafe").innerHTML=safe+' <small>يوم</small>';
+    $("kIn").innerHTML=money(pr.inSum);
+    var al=$("alert");
+    if(pr.zeroAt>=0){
+      al.className="flag bad";
+      al.innerHTML='<span>!</span><span>الرصيد بيخلص بعد <b>'+pr.zeroAt+' يوم</b> من النهارده. قلل المصروف اليومي بحوالي <b>'+money(Math.abs(pr.min.b)/Math.max(1,pr.zeroAt))+'</b> في اليوم، أو قدّم مصروف الجيب.</span>';
+    }else if(pr.min.b<150){
+      al.className="flag";
+      al.innerHTML='<span>!</span><span>الرصيد بيكمل الشهر، بس أقل نقطة <b>'+money(pr.min.b)+'</b> يوم '+pr.min.d.getDate()+' — قريبة من الصفر.</span>';
+    }else{
+      al.className="flag ok";
+      al.innerHTML='<span>✓</span><span>الشهر بيكمل بأمان. أقل رصيد <b>'+money(pr.min.b)+'</b> وأكبر احتياطي عندك <b>'+money(pr.min.b)+'</b>.</span>';
+    }
+    $("pDays").textContent="توقع "+st.days+" يوم";
+    $("pOut").textContent="مصروف متوقع "+money(st.bal+pr.inSum-last.b);
+    $("pLow").textContent="أقل نقطة يوم "+pr.min.d.getDate()+"/"+(pr.min.d.getMonth()+1);
+
+    var wk=[],cur=null;
+    rows.forEach(function(r){
+      var wi=Math.floor(r.i/7);
+      if(!cur||cur.i!==wi){cur={i:wi,end:r.b,inc:0,start:r.b};wk.push(cur);}
+      cur.end=r.b;cur.inc+=r.inc;
+    });
+    var html="";
+    wk.forEach(function(w){
+      var spend=w.start+w.inc-w.end;
+      html+='<tr><td>الأسبوع '+(w.i+1)+'</td><td>'+money(w.inc)+'</td><td>'+money(spend)+'</td><td>'+money(w.end)+'</td></tr>';
+    });
+    $("weeks").innerHTML=html||'<tr><td colspan="4">—</td></tr>';
+    chart(rows);
+  }
+
+  function billsUI(){
+    var box=$("bills");
+    if(!st.bills.length){box.innerHTML='<p class="note">مفيش مصاريف ثابتة. ضيف اللي بينزل كل شهر.</p>';return;}
+    box.innerHTML=st.bills.map(function(b,i){
+      return '<div class="bill"><b>'+esc(b.n)+'</b><span class="d">'+fmt.format(b.a)+' ج.م · يوم '+b.d+'</span><button class="x" data-i="'+i+'" aria-label="حذف">×</button></div>';
+    }).join("");
+  }
+  function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c];});}
+
+  $("bAdd").addEventListener("click",function(){
+    var n=$("bn").value.trim()||"مصروف",a=+$("ba").value||0,d=Math.min(31,Math.max(1,+$("bd").value||1));
+    if(a<=0)return;
+    st.bills.push({n:n,a:a,d:d});$("bn").value="";$("ba").value="";$("bd").value="";
+    billsUI();render();
+  });
+  $("bills").addEventListener("click",function(e){
+    var t=e.target.closest(".x");if(!t)return;
+    st.bills.splice(+t.dataset.i,1);billsUI();render();
+  });
+  $("reset").addEventListener("click",function(){st=JSON.parse(JSON.stringify(DEF));fill();billsUI();render();});
+  ["bal","daily","week","wknd"].forEach(function(id){$(id).addEventListener("input",render);});
+  ["allowDay","days"].forEach(function(id){$(id).addEventListener("change",render);});
+
+  fill();billsUI();render();
+  document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
+})();
+</script>
+</body>
+</html>
