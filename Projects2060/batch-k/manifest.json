@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "palette-forge",
+  "title_en": "Palette Forge",
+  "title_ar": "لوحة الألوان",
+  "desc_ar": "لون أساس واحد يطلع منه خمس ألوان بتناغم محسوب على عجلة HSL، مع نسبة تباين WCAG لكل لون مقابل الأبيض والأسود.",
+  "tags": [
+   "لون",
+   "تصميم",
+   "أدوات"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/palette-forge/index.html"
+ },
+ {
+  "slug": "poster-lab",
+  "title_en": "Poster Lab",
+  "title_ar": "مؤلف البوسترات",
+  "desc_ar": "عنوان وسطر توضيحي وقالب تكوين، والكانفس يبني بوستر ١٠٨٠×١٣٥٠ بشبكة أعمدة وتنزّله PNG.",
+  "tags": [
+   "تصميم",
+   "بوستر",
+   "أدوات"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/poster-lab/index.html"
+ },
+ {
+  "slug": "drum-machine",
+  "title_en": "Drum Machine",
+  "title_ar": "الدرم ماشين",
+  "desc_ar": "سيكوينسر ستاشر خطوة بأربع آلات، أصواتها متولّدة في WebAudio: كيك وسنير وهاي هات وكلاب، مع سوينج وأنماط جاهزة.",
+  "tags": [
+   "صوت",
+   "موسيقى",
+   "أدوات"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/drum-machine/index.html"
+ },
+ {
+  "slug": "piano-roll",
+  "title_en": "Piano Roll",
+  "title_ar": "بيانو رول",
+  "desc_ar": "شبكة أوكتاف كامل بستاشر خطوة، تركّب النغمات بالضغط وتشغّلها بمذبذب مثلثي، مع مقامات وسرعة متغيرة.",
+  "tags": [
+   "موسيقى",
+   "تأليف",
+   "أدوات"
+  ],
+  "accent": "#ff6b6b",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/piano-roll/index.html"
+ },
+ {
+  "slug": "shot-planner",
+  "title_en": "Shot Planner",
+  "title_ar": "مخطط المشاهد",
+  "desc_ar": "قائمة مشاهد بنوع وعدسة ومدة، والمخطط يحسب زمن التصوير وأيامه ويرسم تايم لاين بالألوان.",
+  "tags": [
+   "فيلم",
+   "تخطيط",
+   "أدوات"
+  ],
+  "accent": "#ff5e57",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/shot-planner/index.html"
+ },
+ {
+  "slug": "storyboard",
+  "title_en": "Storyboard",
+  "title_ar": "ستوري بورد",
+  "desc_ar": "كل كادر كانفس ترسم فيه بإيدك، تضيف وترتّب الكوادر، والشريط بيحمّل مصغّرات حقيقية مرقّمة.",
+  "tags": [
+   "فيلم",
+   "رسم",
+   "أدوات"
+  ],
+  "accent": "#d63031",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/storyboard/index.html"
+ },
+ {
+  "slug": "font-pairer",
+  "title_en": "Font Pairing",
+  "title_ar": "بار الخطوط العربية",
+  "desc_ar": "تختار خط عنوان وخط نص من Google Fonts، والمعاينة تتغير فورًا مع قراءة توافق مبنية على فئة الخط ووزنه.",
+  "tags": [
+   "تايبوغرافي",
+   "خطوط",
+   "تصميم"
+  ],
+  "accent": "#ff4d6d",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/font-pairer/index.html"
+ },
+ {
+  "slug": "logo-grid",
+  "title_en": "Mark Grid",
+  "title_ar": "شبكة الشعار",
+  "desc_ar": "شبكة بمقاس متغير وأدلة مركز ومحاذاة، تركّب علامة من دوائر ومربعات ومثلثات وتحرّكها بالسحب.",
+  "tags": [
+   "تصميم",
+   "شعار",
+   "أدوات"
+  ],
+  "accent": "#e85d3d",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/logo-grid/index.html"
+ },
+ {
+  "slug": "image-crop",
+  "title_en": "Image Crop",
+  "title_ar": "أداة قص الصور",
+  "desc_ar": "قص بنسبة محددة: اسحب الإطار، كبّره من الأركان، قاعدة التلتات فوق الصورة، ومعاينة الناتج قبل التنزيل.",
+  "tags": [
+   "صور",
+   "قص",
+   "أدوات"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/image-crop/index.html"
+ },
+ {
+  "slug": "frame-animator",
+  "title_en": "Frame Animator",
+  "title_ar": "صانع أنيميشن الإطارات",
+  "desc_ar": "ارسم إطار ورا إطار، الإطار السابق يظهر كشبح، وشغّل الحركة بسرعة من ٢ لـ٢٤ إطار في الثانية.",
+  "tags": [
+   "حركة",
+   "رسم",
+   "أدوات"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-k/frame-animator/index.html"
+ }
+]
