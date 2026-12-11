@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نافذة الإطلاق | Mimo Launch Window</title>
@@ -8,10 +9,10 @@
 <meta name="theme-color" content="#0d0d0d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ffa502;--ac2:#ff4757;--glow:rgba(255,165,2,.18)}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ff6b6b;--ac2:#ff4757;--glow:rgba(255,107,107,0.19)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(255,165,2,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.06),transparent 70%)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(255,71,87,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.06),transparent 70%)}
 #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
 header{padding:34px 2px 16px;text-align:center}
@@ -38,7 +39,7 @@ h2:after{content:'';flex:1;height:1px;background:#232323}
 .win{display:grid;gap:8px;margin-top:4px}
 .wrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#131317;border:1px solid #262626;border-radius:12px;padding:11px 12px;transition:.25s}
 .wrow:hover{border-color:var(--ac);transform:translateY(-2px)}
-.wrow.next{border-color:rgba(255,165,2,.55);box-shadow:0 6px 20px var(--glow)}
+.wrow.next{border-color:rgba(255,71,87,.55);box-shadow:0 6px 20px var(--glow)}
 .wrow .n{font-size:.7rem;color:#8d97a1;border:1px solid #2b2b2b;border-radius:7px;padding:2px 7px}
 .wrow .d{font-weight:700;font-size:.95rem}
 .wrow .d small{display:block;color:#8d97a1;font-weight:400;font-size:.74rem;margin-top:2px}
@@ -97,10 +98,10 @@ footer a:hover{color:var(--ac);border-color:var(--ac)}
 var AU=149597870.7, MU=2.959122082855911e-4, D2R=Math.PI/180, R2D=180/Math.PI;
 var J2000=Date.UTC(2000,0,1,12,0,0);
 var PL={
-  Venus:{ar:'الزهرة',a:0.72333566,L0:181.97909950,n:1.60213034,c:'#ffd166'},
-  Earth:{ar:'الأرض',a:1.00000011,L0:100.46457166,n:0.98560912,c:'#7dd3fc'},
+  Venus:{ar:'الزهرة',a:0.72333566,L0:181.97909950,n:1.60213034,c:'#ff4757'},
+  Earth:{ar:'الأرض',a:1.00000011,L0:100.46457166,n:0.98560912,c:'#ff6b6b'},
   Mars:{ar:'المريخ',a:1.52371034,L0:355.44665012,n:0.52402078,c:'#ff6b4a'},
-  Jupiter:{ar:'المشتري',a:5.20288700,L0:34.39644051,n:0.08308529,c:'#ffa502'}
+  Jupiter:{ar:'المشتري',a:5.20288700,L0:34.39644051,n:0.08308529,c:'#ff4757'}
 };
 var target='Mars';
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
@@ -149,8 +150,8 @@ function draw(){
     ctx.beginPath(); ctx.arc(cx,cy,r*scale,0,Math.PI*2);
     ctx.strokeStyle=c; ctx.lineWidth=1.2; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]);
   }
-  orbit(e.a,'rgba(125,211,252,.28)');
-  orbit(t.a,'rgba(255,165,2,.30)',[5,5]);
+  orbit(e.a,'rgba(255,107,107,.28)');
+  orbit(t.a,'rgba(255,71,87,.30)',[5,5]);
   // sun
   var sg=ctx.createRadialGradient(cx,cy,2,cx,cy,16);
   sg.addColorStop(0,'#fff6d6'); sg.addColorStop(.45,'#ffb020'); sg.addColorStop(1,'rgba(255,120,0,0)');
@@ -169,13 +170,13 @@ function draw(){
     var q=P(rr,th);
     if(i===0)ctx.moveTo(q[0],q[1]); else ctx.lineTo(q[0],q[1]);
   }
-  ctx.strokeStyle='rgba(255,165,2,.9)'; ctx.lineWidth=2; ctx.setLineDash([6,4]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(255,71,87,.9)'; ctx.lineWidth=2; ctx.setLineDash([6,4]); ctx.stroke(); ctx.setLineDash([]);
   // phase arc at sun
   var dth=((thT-thE)%360+360)%360;
   ctx.beginPath(); ctx.arc(cx,cy,34,0,Math.PI*2);
   ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=6; ctx.stroke();
   ctx.beginPath(); ctx.arc(cx,cy,34,-thE*D2R,-(thE+dth)*D2R,true);
-  ctx.strokeStyle='rgba(125,211,252,.75)'; ctx.lineWidth=6; ctx.stroke();
+  ctx.strokeStyle='rgba(255,107,107,.75)'; ctx.lineWidth=6; ctx.stroke();
   // planets
   function dot(p,c,label){
     ctx.beginPath(); ctx.arc(p[0],p[1],6,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,.10)'; ctx.fill();
