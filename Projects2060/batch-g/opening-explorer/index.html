@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مستكشف الافتتاحيات · OPENING 2060</title>
+<meta name="description" content="تختار افتتاحية شطرنج وتشوف نقلاتها بتتلعب على الرقعة نقلة نقلة، مع خطة اللعب والأفكار الأساسية لكل دور.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a8a'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--acc:#ff7a8a;--acc-soft:rgba(255,122,138,0.1);--acc-line:rgba(255,122,138,0.42)}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة التقنية والأمن والذكاء</div>
+  <h1><span>مستكشف الافتتاحيات</span></h1>
+  <div class="en">OPENING 2060</div>
+  <p class="sub">تختار افتتاحية شطرنج وتشوف نقلاتها بتتلعب على الرقعة نقلة نقلة، مع خطة اللعب والأفكار الأساسية لكل دور.</p>
+</header>
+<main>
+<style>
+.oplist{display:grid;gap:7px;margin-top:12px}
+.oplist button{text-align:right;border:1px solid var(--ln2);background:#181818;color:var(--dim);border-radius:11px;
+padding:9px 11px;font:inherit;font-size:.84rem;cursor:pointer;transition:.16s;min-height:44px;display:block;width:100%}
+.oplist button b{display:block;color:var(--ink);font-size:.88rem;font-weight:700}
+.oplist button small{font-size:.72rem;color:var(--dim2);direction:ltr;display:block}
+.oplist button.on{border-color:var(--acc-line);background:var(--acc-soft)}
+.oplist button.on b{color:var(--acc)}
+.boardwrap{display:flex;justify-content:center;margin-top:12px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:430px;aspect-ratio:1/1;
+border-radius:10px;overflow:hidden;border:1px solid var(--ln2);direction:ltr;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(19px,6.2vw,30px);line-height:1;
+user-select:none;transition:background .25s}
+.sq.l{background:#232323}
+.sq.d{background:#161616}
+.sq.last{box-shadow:inset 0 0 0 2px rgba(255,71,87,.75);background:#2a1416}
+.sq.from{background:#2a1a1c}
+.sq .p{filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));transition:transform .18s}
+.sq .p.w{color:#f2f2f2}
+.sq .p.b{color:#ff4757}
+.sq .co{position:absolute;bottom:1px;left:2px;font:600 7px var(--mono);color:rgba(255,255,255,.28);direction:ltr}
+.movelist{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.mv{font-family:var(--mono);font-size:.78rem;padding:4px 9px;border-radius:8px;background:var(--p2);
+border:1px solid var(--ln);color:var(--dim);direction:ltr;transition:.2s}
+.mv.now{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft);transform:translateY(-1px)}
+.mv.past{color:var(--ink)}
+.ideas{list-style:none;display:grid;gap:8px;margin-top:12px}
+.ideas li{display:flex;gap:9px;font-size:.85rem;line-height:1.6;color:var(--dim)}
+.ideas li i{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:0 0 auto;margin-top:8px}
+.plan{font-size:.88rem;line-height:1.85;color:#d6d6d6;margin-top:10px;padding:12px;background:var(--p2);
+border:1px solid var(--ln);border-radius:11px;border-inline-start:3px solid var(--acc)}
+</style>
+<section class="card stick rv">
+  <h2>الافتتاحية <small>5 افتتاحيات كاملة</small></h2>
+  <div class="oplist" id="list"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn pri" id="play">شغّل النقلات</button>
+    <button class="btn gh" id="step">نقلة واحدة</button>
+    <button class="btn gh" id="reset">من الأول</button>
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سرعة العرض</span><b id="vSpd">0.9 ث</b></div>
+    <input type="range" id="spd" min="2" max="20" value="9" aria-label="سرعة العرض">
+  </div>
+</section>
+
+<section class="card rv">
+  <h2>الرقعة <small id="cur">—</small></h2>
+  <div class="boardwrap"><div class="board" id="board" role="img" aria-label="رقعة شطرنج"></div></div>
+  <div class="movelist" id="moves"></div>
+  <p class="note" id="note">النقلات بتتلعب بالترتيب الرسمي للافتتاحية. النقلة الحالية ملوّنة، ومربعات النقلة الأخيرة محددة بالأحمر.</p>
+</section>
+
+<section class="card span2 rv">
+  <h2>خطة اللعب <small id="planName">—</small></h2>
+  <div class="plan" id="plan"></div>
+  <ul class="ideas" id="ideas"></ul>
+</section>
+</main>
+<footer class="ft"><span>OPENING 2060</span><span>Projects 2060 · batch-g · opening-explorer</span></footer>
+</div>
+<script>
+const SLUG="opening-explorer";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('p2060.' + SLUG + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('p2060.' + SLUG + '.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+function sfxOn() { try { return localStorage.getItem('mimo_sfx') !== '0'; } catch (e) { return true; } }
+let AC = null;
+function beep(f = 520, d = 0.06, t = 'triangle', v = 0.05) {
+  if (!sfxOn()) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = t; o.frequency.value = f; g.gain.value = v;
+    o.connect(g); g.connect(AC.destination);
+    const n = AC.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, n + d);
+    o.start(); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+function sfx(name) { try { if (window.MimoSFX && window.MimoSFX.play) window.MimoSFX.play(name); } catch (e) {} }
+function fit(cv) {
+  const r = cv.getBoundingClientRect();
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0);
+  return { w, h, c };
+}
+function onResize(fn) {
+  let t;
+  const run = () => { clearTimeout(t); t = setTimeout(fn, 90); };
+  window.addEventListener('resize', run);
+  if (window.ResizeObserver) new ResizeObserver(run).observe(document.body);
+  return fn;
+}
+function dur(sec) {
+  if (!isFinite(sec)) return 'أبدي';
+  if (sec < 1) return 'أقل من ثانية';
+  const u = [[60, 'ثانية'], [60, 'دقيقة'], [24, 'ساعة'], [365, 'يوم'], [1000, 'سنة'], [1000, 'ألف سنة'], [1000, 'مليون سنة']];
+  let v = sec, i = 0;
+  while (i < u.length && v >= u[i][0]) { v /= u[i][0]; i++; }
+  if (i === 0) return fmt(v) + ' ثانية';
+  const names = ['ثانية', 'دقيقة', 'ساعة', 'يوم', 'سنة', 'ألف سنة', 'مليون سنة', 'مليار سنة'];
+  if (i >= 7) return 'أكثر من مليار سنة';
+  return fmt(v, v < 10 ? 1 : 0) + ' ' + names[i];
+}
+(function () {
+  const b = $('#prog'); if (!b) return;
+  const up = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; b.style.width = (max > 4 ? clamp(h.scrollTop / max * 100, 0, 100) : 0) + '%'; };
+  addEventListener('scroll', up, { passive: true }); up();
+})();
+(function () {
+  const els = $$('.rv'); if (!els.length) return;
+  if (!window.IntersectionObserver) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.06 });
+  els.forEach(e => io.observe(e));
+  setTimeout(() => els.forEach(e => e.classList.add('in')), 1400);
+})();
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.btn,select,input[type=range],input[type=checkbox],.pad,.cell,.swatch,.msgcard')) beep(500, 0.045, 'triangle', 0.035);
+}, { passive: true });
+
+const GLYPH = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
+const START = ['bR', 'bN', 'bB', 'bQ', 'bK', 'bB', 'bN', 'bR',
+  ...Array(8).fill('bP'), ...Array(32).fill(null), ...Array(8).fill('wP'),
+  'wR', 'wN', 'wB', 'wQ', 'wK', 'wB', 'wN', 'wR'];
+const OPENINGS = [
+  {
+    ar: 'الإيطالية', en: 'Italian Game', line: '1.e4 e5 2.Nf3 Nc6 3.Bc4',
+    moves: [['e2', 'e4', 'e4'], ['e7', 'e5', 'e5'], ['g1', 'f3', 'Nf3'], ['b8', 'c6', 'Nc6'],
+      ['f1', 'c4', 'Bc4'], ['f8', 'c5', 'Bc5'], ['c2', 'c3', 'c3'], ['g8', 'f6', 'Nf6'], ['d2', 'd3', 'd3']],
+    plan: 'البيض بيطوّر الفيل على c4 عشان يضغط على f7 — أضعف نقطة في معسكر الأسود، لأن البيدق اللي بيحميها هو الملك نفسه. بعد كده البيض بيبني مركز صلب بـ c3 و d3 وبيجهّز قلعة صغيرة، واللعب بيتحوّل لضغط هادي على المركز بدل هجوم مباشر.',
+    ideas: ['f7 هو الهدف الحقيقي: الفيل على c4 بيحاصرها، وأي نقلة زي Ng5 أو Bxf7+ بتبقى تهديد محسوب.',
+      'الأسود بيرد عادة بـ ...Nf6 و ...d6 وبعدها ...O-O، فمفتاح اللعب هو مين يخلّص تطوير الأول.',
+      'لو البيض لعب d4 متأخر، الأسود بيرد بـ ...exd4 و ...Bb6 عشان يفضّي المركز من الضغط.'],
+  },
+  {
+    ar: 'الصقلية النجدورف', en: 'Sicilian Najdorf', line: '1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6',
+    moves: [['e2', 'e4', 'e4'], ['c7', 'c5', 'c5'], ['g1', 'f3', 'Nf3'], ['d7', 'd6', 'd6'],
+      ['d2', 'd4', 'd4'], ['c5', 'd4', 'cxd4'], ['f3', 'd4', 'Nxd4'], ['g8', 'f6', 'Nf6'],
+      ['b1', 'c3', 'Nc3'], ['a7', 'a6', 'a6']],
+    plan: 'أشهر رد على 1.e4 في تاريخ الشطرنج الحديث. الأسود بيدّي البيض مركز في المقابل مساحة على جناح الوزير: ...a6 بتمنع أي قطعة بيضاء من الوصول لـ b5، وبتجهّز ...e5 أو ...b5 بعد كده. البيض بيحاول يهجم على الجناح ده بسرعة قبل ما الأسود يخلّص توسعه.',
+    ideas: ['...a6 هي النقلة المميزة: بتمنع Nb5 وBb5 وبتفتح الطريق لـ ...b5.',
+      'الأسود بيستهدف البيدق e4 بـ ...e5 أو ...Nxe4 لو البيض اتسرّع.',
+      'البيض عنده خطة هجومية مباشرة: Be3 و f3 و g4 على جناح الملك — سباق بين الهجومين.'],
+  },
+  {
+    ar: 'غامبيت الوزير', en: "Queen's Gambit", line: '1.d4 d5 2.c4',
+    moves: [['d2', 'd4', 'd4'], ['d7', 'd5', 'd5'], ['c2', 'c4', 'c4'], ['e7', 'e6', 'e6'],
+      ['b1', 'c3', 'Nc3'], ['g8', 'f6', 'Nf6'], ['c1', 'g5', 'Bg5'], ['f8', 'e7', 'Be7']],
+    plan: 'البيض بيقدّم بيدق c4 كتضحية شكلية (مش حقيقية) عشان يشدّ بيدق d5 بعيد عن المركز. لو الأسود أخد البيدق (...dxc4) هيدافع عنه لسنين، فمعظم اللاعبين بيردوا بـ ...e6 أو ...c6 ويسيبوا المركز. النتيجة: البيض بيكسب مساحة وسيطرة على e4 و c5.',
+    ideas: ['الهدف مش كسب بيدق، الهدف تفريغ المركز والسيطرة على المربعات الوسطى.',
+      'لو الأسود أخد ...dxc4، البيض بيرجّع البيدق بـ e3 و Bxc4 وبيكسب وقت في التطوير.',
+      'الردّ ...e6 بيسدّ الفيل الأسود على c8، ودي مشكلة بتحتاج خطة واعية زي ...b6 و ...Bb7.'],
+  },
+  {
+    ar: 'نظام لندن', en: 'London System', line: '1.d4 d5 2.Bf4 Nf6 3.e3',
+    moves: [['d2', 'd4', 'd4'], ['d7', 'd5', 'd5'], ['c1', 'f4', 'Bf4'], ['g8', 'f6', 'Nf6'],
+      ['e2', 'e3', 'e3'], ['e7', 'e6', 'e6'], ['g1', 'f3', 'Nf3'], ['c7', 'c5', 'c5'], ['c2', 'c3', 'c3']],
+    plan: 'افتتاحية بناء مش هجوم: البيض بيرتّب نفس الشكل في كل مباراة — فيل بره السلسلة على f4 قبل ما يقفل بـ e3، حصان على f3، وبيادق على d4 و e3 و c3. الشكل ده صعب يتكسر وقليل النظرية، وبيخلّي اللاعب يلعب على الخطة مش على الحفظ.',
+    ideas: ['الفيل على f4 بره السلسلة قبل e3 — لو خرج بعد e3 كان هيتقفل للأبد.',
+      'الخطة الجاية: Bd3 و Nbd2 و O-O، وبعدها هجوم على جناح الملك بـ Ne5 و Qf3.',
+      'عيب الشكل إنه بطيء: الأسود لو عرف يلعب ...c5 و ...Nc6 بسرعة بياخد المبادرة.'],
+  },
+  {
+    ar: 'الهندي الملكي', en: "King's Indian Defence", line: '1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6',
+    moves: [['d2', 'd4', 'd4'], ['g8', 'f6', 'Nf6'], ['c2', 'c4', 'c4'], ['g7', 'g6', 'g6'],
+      ['b1', 'c3', 'Nc3'], ['f8', 'g7', 'Bg7'], ['e2', 'e4', 'e4'], ['d7', 'd6', 'd6'], ['g1', 'f3', 'Nf3']],
+    plan: 'الأسود بيسيب البيض يبني مركز كبير في النص، وبعدين يضربه من بعيد. الفيل على g7 بيبقى أقوى قطعة على الرقعة بعد ما المركز يتفتح، والخطة النموذجية: ...e5 وبعدها هجوم على جناح الملك بـ ...f5. دي افتتاحية بتاعة صبر وحساب، مش سرعة.',
+    ideas: ['الفيل على g7 بيشتغل على القطر الطويل اللي بيعدّي في قلب معسكر البيض.',
+      'الضربة الأساسية ...e5 أو ...c5 بتحدّد شكل المباراة قبل أي نقلة تانية.',
+      'لو البيض قفل المركز، الأسود بيلعب على الجناح: ...f5 و ...g5 وضغط مباشر على الملك.'],
+  },
+];
+const boardEl = $('#board'), movesEl = $('#moves'), listEl = $('#list');
+let st = { oi: 0, idx: 0, playing: false, board: START.slice(), last: null, timer: 0, speed: 900 };
+
+function sqIdx(a) { const f = a.charCodeAt(0) - 97, r = 8 - +a[1]; return r * 8 + f; }
+function applyMove(b, m) {
+  const from = sqIdx(m[0]), to = sqIdx(m[1]);
+  b[to] = b[from]; b[from] = null;
+  if (m[0] === 'e1' && m[1] === 'g1') { b[sqIdx('f1')] = b[sqIdx('h1')]; b[sqIdx('h1')] = null; }
+  if (m[0] === 'e8' && m[1] === 'g8') { b[sqIdx('f8')] = b[sqIdx('h8')]; b[sqIdx('h8')] = null; }
+}
+function positionAt(oi, n) {
+  let b = START.slice();
+  for (let i = 0; i < n; i++) applyMove(b, OPENINGS[oi].moves[i]);
+  return b;
+}
+function drawBoard() {
+  const o = OPENINGS[st.oi];
+  const lastSet = st.last ? [sqIdx(st.last[0]), sqIdx(st.last[1])] : [];
+  let html = '';
+  for (let i = 0; i < 64; i++) {
+    const row = Math.floor(i / 8), col = i % 8;
+    const light = (row + col) % 2 === 0;
+    const pc = st.board[i];
+    const isLast = lastSet.includes(i);
+    const cls = 'sq ' + (light ? 'l' : 'd') + (isLast ? ' last' : '');
+    const file = String.fromCharCode(97 + col), rank = 8 - row;
+    html += '<div class="' + cls + '">' + (pc ? '<span class="p ' + pc[0] + '">' + GLYPH[pc[1]] + '</span>' : '') +
+      (row === 7 ? '<span class="co">' + file + '</span>' : '') + (col === 0 ? '<span class="co" style="left:auto;right:2px;top:1px;bottom:auto">' + rank + '</span>' : '') + '</div>';
+  }
+  boardEl.innerHTML = html;
+  movesEl.innerHTML = o.moves.map((m, i) => '<span class="mv ' + (i === st.idx - 1 ? 'now' : i < st.idx ? 'past' : '') + '">' + (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + m[2] + '</span>').join('');
+  $('#cur').textContent = o.ar + ' · نقلة ' + st.idx + ' من ' + o.moves.length;
+  $('#planName').textContent = o.en + ' — ' + o.line;
+  $('#plan').textContent = o.plan;
+  $('#ideas').innerHTML = o.ideas.map(t => '<li><i></i><div>' + t + '</div></li>').join('');
+}
+function advance() {
+  const o = OPENINGS[st.oi];
+  if (st.idx >= o.moves.length) { stop(); return false; }
+  applyMove(st.board, o.moves[st.idx]);
+  st.last = o.moves[st.idx];
+  st.idx++;
+  beep(440 + st.idx * 30, 0.05, 'triangle', 0.04);
+  drawBoard();
+  if (st.idx >= o.moves.length) { stop(); sfx('success'); }
+  return true;
+}
+function stop() { st.playing = false; clearInterval(st.timer); $('#play').textContent = 'شغّل النقلات'; $('#play').classList.add('pri'); }
+function play() {
+  if (st.playing) { stop(); return; }
+  if (st.idx >= OPENINGS[st.oi].moves.length) { st.idx = 0; st.board = START.slice(); st.last = null; drawBoard(); }
+  st.playing = true;
+  $('#play').textContent = 'وقّف';
+  st.timer = setInterval(advance, st.speed);
+}
+function select(oi) {
+  stop();
+  st.oi = oi; st.idx = 0; st.board = START.slice(); st.last = null;
+  $$('#list button').forEach((b, i) => b.classList.toggle('on', i === oi));
+  drawBoard();
+  beep(560, 0.06);
+}
+listEl.innerHTML = OPENINGS.map((o, i) => '<button data-i="' + i + '"><b>' + o.ar + '</b><small>' + o.en + '</small></button>').join('');
+$$('#list button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
+$('#play').addEventListener('click', play);
+$('#step').addEventListener('click', () => { stop(); advance(); });
+$('#reset').addEventListener('click', () => { stop(); st.idx = 0; st.board = START.slice(); st.last = null; drawBoard(); });
+$('#spd').addEventListener('input', e => {
+  st.speed = 2100 - +e.target.value * 100;
+  $('#vSpd').textContent = (st.speed / 1000).toFixed(1) + ' ث';
+  if (st.playing) { clearInterval(st.timer); st.timer = setInterval(advance, st.speed); }
+});
+select(0);
+
+</script>
+</body>
+</html>
