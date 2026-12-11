@@ -27,11 +27,11 @@ body.danger #vig{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%
 /* ---------- hud ---------- */
 .hud{position:fixed;inset:0;pointer-events:none;z-index:3;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.pill{background:rgba(11,13,26,.62);border:1px solid rgba(120,110,190,.35);border-radius:14px;padding:6px 11px;font-size:13px;line-height:1.45;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pill{background:rgba(11,13,26,.78);border:1px solid rgba(120,110,190,.35);border-radius:14px;padding:6px 11px;font-size:13px;line-height:1.45;}
 .pill b{color:#ffd166;font-variant-numeric:tabular-nums;font-size:15px}
 .pill .lbl{color:#9aa4c8;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
 .pill .coin{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff3c4,#ffb703 62%,#c47a00);vertical-align:-1px;box-shadow:0 0 8px rgba(255,183,3,.6);margin-right:2px}
-#mute{pointer-events:auto;background:rgba(11,13,26,.62);border:1px solid rgba(120,110,190,.35);color:#fff;border-radius:14px;width:42px;height:42px;font-size:17px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#mute{pointer-events:auto;background:rgba(11,13,26,.78);border:1px solid rgba(120,110,190,.35);color:#fff;border-radius:14px;width:42px;height:42px;font-size:17px;cursor:pointer;}
 #mute:active{transform:scale(.94)}
 #dangerwrap{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 58px);height:5px;border-radius:3px;background:rgba(255,255,255,.10);overflow:hidden;opacity:.85;transition:opacity .3s}
 #danger{height:100%;width:5%;border-radius:3px;background:linear-gradient(90deg,#ffd166,#ff7a45 55%,#ff2d55);transition:width .12s linear}
@@ -44,9 +44,6 @@ body.danger #vig{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%
 .buff::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:var(--p,0%);background:#66e0ff;transition:width .12s linear}
 #b-magnet::after{background:#ff6ad5}
 #b-boost::after{background:#ffa53a}
-#boards{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 74px);display:flex;gap:4px}
-#boards i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.16)}
-#boards i.on{background:linear-gradient(90deg,#7dff9b,#2effa0);box-shadow:0 0 8px rgba(125,255,155,.7)}
 
 /* ---------- toast ---------- */
 #toast{position:fixed;left:0;right:0;top:26%;text-align:center;font-size:34px;font-weight:900;letter-spacing:1px;color:#fff;z-index:4;pointer-events:none;opacity:0;transform:scale(.7);transition:opacity .18s,transform .18s;text-shadow:0 4px 24px rgba(255,80,40,.85)}
@@ -108,7 +105,6 @@ body.danger canvas#c{filter:saturate(1.08)}
     <div class="buff" id="b-magnet">Magnet</div>
     <div class="buff" id="b-boost">Boost</div>
   </div>
-  <div id="boards"><i></i><i></i><i></i></div>
 </div>
 
 <div id="toast"></div>
@@ -121,7 +117,7 @@ body.danger canvas#c{filter:saturate(1.08)}
   </div>
   <div class="mid"></div>
   <div class="botblock">
-    <div class="sub">Grab the oranges. Jump the barriers, slide the beams, dodge the trains.<br>Shield, magnet, boost and a spare board are out on the road. Don't let it reach you.</div>
+    <div class="sub">Grab the oranges. Jump the barriers, slide the beams, dodge the trains.<br>Shield, magnet and boost are out on the road. One hit and it is over. Don't let it reach you.</div>
     <div class="keys"><span>Swipe ← → : lane</span><span>Swipe ↑ : jump</span><span>Swipe ↓ : slide</span><span>Keys: arrows / WASD</span></div>
     <button class="btn" id="play">Start running</button>
     <div class="footer"><span class="credit">Ahmed Qunana - Mimo</span><br>with all hate ☺️☺️</div>
@@ -460,78 +456,72 @@ scene.add(refl);
   scene.add(spill);
 });
 
-/* ---------- buildings ---------- */
+/* ---------- buildings (instanced: 4 draw calls for the whole skyline) ---------- */
+var B_COUNT = 26;
 var buildings = [];
 var bGeo = new THREE.BoxGeometry(1, 1, 1);
 var bMatA = new THREE.MeshLambertMaterial({ color: 0x221838, map: winTex, emissive: 0x2a1c44, emissiveMap: winTex, emissiveIntensity: 1.15 });
 var bMatB = new THREE.MeshLambertMaterial({ color: 0x1c1530, map: winTex2, emissive: 0x1d3a52, emissiveMap: winTex2, emissiveIntensity: 1.0 });
+var roofMat = new THREE.MeshLambertMaterial({ color: 0x1a1230 });
+var NEON_HEX = [0x7dd3fc, 0xff2d55, 0xffd166];
 var neonA = new THREE.MeshBasicMaterial({ color: 0x7dd3fc });
 var neonB = new THREE.MeshBasicMaterial({ color: 0xff2d55 });
 var neonC = new THREE.MeshBasicMaterial({ color: 0xffd166 });
-var neonMats = [neonA, neonB, neonC];
-var roofMat = new THREE.MeshLambertMaterial({ color: 0x1a1230 });
 
-function makeBuilding(){
-  var g = new THREE.Group();
-  var mass = new THREE.Group(); g.add(mass);
-  var props = new THREE.Group(); g.add(props);
+var bBase = [new THREE.InstancedMesh(bGeo, bMatA, B_COUNT), new THREE.InstancedMesh(bGeo, bMatB, B_COUNT)];
+var bTier = [new THREE.InstancedMesh(bGeo, bMatA, B_COUNT), new THREE.InstancedMesh(bGeo, bMatB, B_COUNT)];
+var bAnt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.035, 0.34, 5), roofMat, B_COUNT);
+var bStrip = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 1, 0.04), new THREE.MeshBasicMaterial({ color: 0xffffff }), B_COUNT);
+var bAll = [bBase[0], bBase[1], bTier[0], bTier[1], bAnt, bStrip];
+bAll.forEach(function(m){
+  m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  m.frustumCulled = false;
+  scene.add(m);
+});
 
-  var mat = Math.random() < 0.65 ? bMatA : bMatB;
-  var base = new THREE.Mesh(bGeo, mat);
-  base.position.y = 0.34; base.scale.set(1, 0.68, 1);
-  mass.add(base);
-
-  var tier = new THREE.Mesh(bGeo, mat);
-  tier.position.y = 0.68 + 0.16; tier.scale.set(0.74, 0.32, 0.8);
-  mass.add(tier);
-
-  var cap = new THREE.Mesh(bGeo, roofMat);
-  cap.position.y = 0.99; cap.scale.set(0.80, 0.03, 0.86);
-  mass.add(cap);
-
-  // rooftop gear
-  var antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.30, 5), roofMat);
-  antenna.position.set(0.10, 1.16, 0);
-  props.add(antenna);
-  var beacon = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 5), neonB);
-  beacon.position.set(0.10, 1.31, 0);
-  props.add(beacon);
-
-  var tank = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.16, 8), roofMat);
-  tank.position.set(-0.18, 1.09, 0.02);
-  props.add(tank);
-
-  // glowing vertical strip down the facade
-  var strip = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.62, 0.035), neonA);
-  strip.position.set(0.5, 0.36, -0.505);
-  props.add(strip);
-
-  g.userData = { mass: mass, props: props, strip: strip, beacon: beacon, tank: tank, antenna: antenna };
-  scene.add(g);
-  return g;
+function dressBuilding(b){
+  b.h = 5 + Math.random() * 16;
+  b.w = 3 + Math.random() * 4.5;
+  b.mat = Math.random() < 0.62 ? 0 : 1;
+  b.strip = Math.random() < 0.55;
+  b.stripH = 0.45 + Math.random() * 0.6;
+  b.ant = Math.random() < 0.7;
+  b.col = (Math.random() * 3) | 0;
 }
 
-for (var bi = 0; bi < 26; bi++){
-  var b = makeBuilding();
-  b.userData.side = bi % 2 ? 1 : -1;
-  dressBuilding(b, 5 + Math.random() * 16);
-  b.position.z = -Math.random() * 170;
-  buildings.push(b);
+for (var bi = 0; bi < B_COUNT; bi++){
+  var bb = { side: bi % 2 ? 1 : -1, z: -Math.random() * 170, x: 0, h: 0, w: 0, mat: 0, strip: false, ant: false, col: 0, stripH: 0.5 };
+  dressBuilding(bb);
+  bb.x = bb.side * (9 + Math.random() * 9);
+  buildings.push(bb);
 }
 
-function dressBuilding(g, h){
-  var u = g.userData;
-  var w = 3 + Math.random() * 4.5;
-  u.mass.scale.set(w, h, w * 0.9);
-  g.position.y = 0;
-  u.strip.material = neonMats[(Math.random() * 3) | 0];
-  u.strip.visible = Math.random() < 0.55;
-  u.tank.visible = Math.random() < 0.45;
-  u.antenna.visible = Math.random() < 0.7;
-  u.beacon.visible = u.antenna.visible;
-  u.strip.scale.y = 0.6 + Math.random() * 0.7;
-  g.userData.h = h;
+var _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v3 = new THREE.Vector3(), _s3 = new THREE.Vector3(), _c3 = new THREE.Color();
+function updateBuildings(){
+  var n = [0, 0];
+  for (var i = 0; i < B_COUNT; i++){
+    var b = buildings[i];
+    var mi = b.mat, k = n[mi]++;
+    _q.identity();
+    _m4.compose(_v3.set(b.x, b.h * 0.34, b.z), _q, _s3.set(b.w, b.h * 0.68, b.w * 0.9));
+    bBase[mi].setMatrixAt(k, _m4);
+    _m4.compose(_v3.set(b.x, b.h * 0.84, b.z), _q, _s3.set(b.w * 0.74, b.h * 0.32, b.w * 0.8));
+    bTier[mi].setMatrixAt(k, _m4);
+    _m4.compose(_v3.set(b.x + b.w * 0.2, b.h + 0.15, b.z), _q, _s3.set(1, b.ant ? 1 : 0.0001, 1));
+    bAnt.setMatrixAt(i, _m4);
+    _m4.compose(_v3.set(b.x, b.h * 0.38, b.z - b.w * 0.45 - 0.03), _q, _s3.set(1, b.strip ? b.h * b.stripH : 0.0001, 1));
+    bStrip.setMatrixAt(i, _m4);
+    bStrip.setColorAt(i, _c3.setHex(NEON_HEX[b.col]));
+  }
+  bBase[0].count = n[0]; bBase[1].count = n[1];
+  bTier[0].count = n[0]; bTier[1].count = n[1];
+  bBase[0].instanceMatrix.needsUpdate = true; bBase[1].instanceMatrix.needsUpdate = true;
+  bTier[0].instanceMatrix.needsUpdate = true; bTier[1].instanceMatrix.needsUpdate = true;
+  bAnt.instanceMatrix.needsUpdate = true;
+  bStrip.instanceMatrix.needsUpdate = true;
+  if (bStrip.instanceColor) bStrip.instanceColor.needsUpdate = true;
 }
+updateBuildings();
 
 /* ---------- deep skyline ---------- */
 var skylines = [];
@@ -547,25 +537,53 @@ var skylines = [];
   skylines.push({ mesh: m, tex: tex, sp: cfg.sp });
 });
 
-/* ---------- street lamps ---------- */
+/* ---------- street lamps (instanced) ---------- */
+var LAMP_N = 12;
 var lamps = [];
 var poleGeo = new THREE.CylinderGeometry(0.07, 0.09, 5.2, 6);
 var bulbGeo = new THREE.SphereGeometry(0.19, 8, 8);
 var poleMat = new THREE.MeshLambertMaterial({ color: 0x1b1329 });
 var bulbMat = new THREE.MeshBasicMaterial({ color: 0xffd8a0 });
-var glowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0xffc98a, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
-for (var li = 0; li < 12; li++){
-  var s2 = li % 2 ? 1 : -1;
-  var grp = new THREE.Group();
-  var pole = new THREE.Mesh(poleGeo, poleMat); pole.position.y = 2.6;
-  var arm = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.09, 0.09), poleMat); arm.position.set(-s2 * 0.45, 5.1, 0);
-  var bulb = new THREE.Mesh(bulbGeo, bulbMat); bulb.position.set(-s2 * 0.85, 5.0, 0);
-  var halo = new THREE.Sprite(glowMat); halo.scale.set(2.4, 2.4, 1); halo.position.set(-s2 * 0.85, 5.0, 0);
-  grp.add(pole, arm, bulb, halo);
-  grp.position.set(s2 * (ROAD_W / 2 + 0.75), 0, -li * 15 - 6);
-  scene.add(grp);
-  lamps.push(grp);
+var lampPole = new THREE.InstancedMesh(poleGeo, poleMat, LAMP_N);
+var lampArm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.09, 0.09), poleMat, LAMP_N);
+var lampBulb = new THREE.InstancedMesh(bulbGeo, bulbMat, LAMP_N);
+var lampGlowPos = new Float32Array(LAMP_N * 3);
+var lampGlowGeo = new THREE.BufferGeometry();
+lampGlowGeo.setAttribute('position', new THREE.BufferAttribute(lampGlowPos, 3));
+var lampGlow = new THREE.Points(lampGlowGeo, new THREE.PointsMaterial({ map: glowTex, color: 0xffc98a, size: 2.6, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+lampGlow.frustumCulled = false;
+[lampPole, lampArm, lampBulb].forEach(function(m){
+  m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  m.frustumCulled = false;
+  scene.add(m);
+});
+scene.add(lampGlow);
+
+for (var li = 0; li < LAMP_N; li++){
+  var sl = li % 2 ? 1 : -1;
+  lamps.push({ side: sl, z: -li * 15 - 6, x: sl * (ROAD_W / 2 + 0.75) });
 }
+
+function updateLamps(){
+  for (var i = 0; i < LAMP_N; i++){
+    var l = lamps[i];
+    _q.identity();
+    _m4.compose(_v3.set(l.x, 2.6, l.z), _q, _s3.set(1, 1, 1));
+    lampPole.setMatrixAt(i, _m4);
+    _m4.compose(_v3.set(l.x - l.side * 0.45, 5.1, l.z), _q, _s3.set(1, 1, 1));
+    lampArm.setMatrixAt(i, _m4);
+    _m4.compose(_v3.set(l.x - l.side * 0.85, 5.0, l.z), _q, _s3.set(1, 1, 1));
+    lampBulb.setMatrixAt(i, _m4);
+    lampGlowPos[i*3] = l.x - l.side * 0.85;
+    lampGlowPos[i*3+1] = 5.0;
+    lampGlowPos[i*3+2] = l.z;
+  }
+  lampPole.instanceMatrix.needsUpdate = true;
+  lampArm.instanceMatrix.needsUpdate = true;
+  lampBulb.instanceMatrix.needsUpdate = true;
+  lampGlowGeo.attributes.position.needsUpdate = true;
+}
+updateLamps();
 
 /* ---------- distant moon ---------- */
 var moonMat = new THREE.MeshBasicMaterial({ color: 0xfff0d0, fog: false });
@@ -681,18 +699,22 @@ function scrollScenery(dt, rate){
   roadTex.offset.y -= rate * dt / (ROAD_LEN / 15);
   reflTex.offset.y -= rate * dt / (ROAD_LEN / 9);
 
-  buildings.forEach(function(b){
-    b.position.z += rate * dt * 0.95;
-    if (b.position.z > 16){
-      b.position.z = -170 - Math.random() * 20;
-      dressBuilding(b, 5 + Math.random() * 16);
-      b.position.x = b.userData.side * (9 + Math.random() * 9);
+  for (var bi3 = 0; bi3 < buildings.length; bi3++){
+    var bd = buildings[bi3];
+    bd.z += rate * dt * 0.95;
+    if (bd.z > 16){
+      bd.z = -170 - Math.random() * 20;
+      dressBuilding(bd);
+      bd.x = bd.side * (9 + Math.random() * 9);
     }
-  });
-  lamps.forEach(function(l){
-    l.position.z += rate * dt;
-    if (l.position.z > 14) l.position.z -= 180;
-  });
+  }
+  updateBuildings();
+  for (var li3 = 0; li3 < lamps.length; li3++){
+    var lp = lamps[li3];
+    lp.z += rate * dt;
+    if (lp.z > 14) lp.z -= 180;
+  }
+  updateLamps();
   skylines.forEach(function(s){ s.tex.offset.x -= s.sp * dt; });
 
   // blimp drifts across the sky
@@ -746,12 +768,15 @@ function scrollScenery(dt, rate){
 }
 
 function resetWorld(){
-  buildings.forEach(function(b){
-    b.position.z = -Math.random() * 170;
-    b.position.x = b.userData.side * (9 + Math.random() * 9);
-    dressBuilding(b, 5 + Math.random() * 16);
-  });
-  lamps.forEach(function(l, i){ l.position.z = -i * 15 - 6; });
+  for (var i = 0; i < buildings.length; i++){
+    var b = buildings[i];
+    b.z = -Math.random() * 170;
+    b.x = b.side * (9 + Math.random() * 9);
+    dressBuilding(b);
+  }
+  updateBuildings();
+  for (var j = 0; j < lamps.length; j++){ lamps[j].z = -j * 15 - 6; }
+  updateLamps();
   car.position.set(-44, 0, -66);
   car.userData.wait = 2 + Math.random() * 4;
 }
@@ -1410,7 +1435,6 @@ var barrierGeo = new THREE.BoxGeometry(1.5, 0.75, 0.75);
 var postGeo = new THREE.BoxGeometry(0.16, 2.05, 0.5);
 var beamGeo = new THREE.BoxGeometry(1.6, 0.72, 0.6);
 var blockGeo = new THREE.BoxGeometry(1.5, 1.95, 0.85);
-var coinGeo = new THREE.CylinderGeometry(0.23, 0.23, 0.06, 14);
 
 function makeObstacleMesh(kind){
   var g = new THREE.Group();
@@ -1421,19 +1445,12 @@ function makeObstacleMesh(kind){
     var strip = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.07, 0.77), neonMat);
     strip.position.y = 0.75;
     g.add(strip);
-    [-0.55, 0.55].forEach(function(sx){
-      var leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.2, 0.14), darkMat);
-      leg.position.set(sx, 0.1, 0);
-      g.add(leg);
-    });
   } else if (kind === 'high'){
     var pl = new THREE.Mesh(postGeo, darkMat); pl.position.set(-0.68, 1.02, 0);
     var pr = new THREE.Mesh(postGeo, darkMat); pr.position.set(0.68, 1.02, 0);
     var beam = new THREE.Mesh(beamGeo, stripeMat); beam.position.y = 1.68;
     var glow = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.08, 0.62), neonMat); glow.position.y = 1.31;
-    var capL = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), cyanMat); capL.position.set(-0.68, 2.05, 0);
-    var capR = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), cyanMat); capR.position.set(0.68, 2.05, 0);
-    g.add(pl, pr, beam, glow, capL, capR);
+    g.add(pl, pr, beam, glow);
   } else if (kind === 'train'){
     var L = 10.5;
     var body = new THREE.Mesh(new THREE.BoxGeometry(1.84, 2.42, L), Math.random() < 0.5 ? trainMat : trainMat2);
@@ -1446,9 +1463,6 @@ function makeObstacleMesh(kind){
       var win = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.60, L - 1.4), glassMat);
       win.position.set(s * 0.93, 1.70, 0);
       g.add(win);
-      var skirt = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, L - 0.6), deckDark);
-      skirt.position.set(s * 0.92, 0.30, 0);
-      g.add(skirt);
     });
     var face = new THREE.Mesh(new THREE.BoxGeometry(1.78, 1.7, 0.10), deckDark);
     face.position.set(0, 1.30, -L / 2 - 0.03);
@@ -1457,17 +1471,6 @@ function makeObstacleMesh(kind){
     lampL.position.set(-0.55, 0.95, -L / 2 - 0.10);
     var lampR = lampL.clone(); lampR.position.x = 0.55;
     g.add(lampL, lampR);
-    var flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xfff0c0, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
-    flare.scale.set(2.6, 2.6, 1);
-    flare.position.set(0, 0.95, -L / 2 - 0.2);
-    g.add(flare);
-    [-1, 1].forEach(function(s){
-      [-1, 1].forEach(function(t){
-        var w = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.46, 1.2), deckDark);
-        w.position.set(s * 0.90, 0.24, t * L * 0.26);
-        g.add(w);
-      });
-    });
   } else {
     var blk = new THREE.Mesh(blockGeo, darkMat); blk.position.y = 0.975;
     g.add(blk);
@@ -1487,13 +1490,10 @@ function makeRamp(){
   var g = new THREE.Group();
   var W2 = 2.3, L2 = 5.4, H2 = ROOF_Y;
   var v = [
-    // top slope (two triangles)
     -W2/2,0, L2/2,   W2/2,0, L2/2,   W2/2,H2,-L2/2,
     -W2/2,0, L2/2,   W2/2,H2,-L2/2, -W2/2,H2,-L2/2,
-    // back wall
     -W2/2,H2,-L2/2,   W2/2,H2,-L2/2,  W2/2,0,-L2/2,
     -W2/2,H2,-L2/2,   W2/2,0,-L2/2,  -W2/2,0,-L2/2,
-    // sides
     -W2/2,0,L2/2,    -W2/2,H2,-L2/2, -W2/2,0,-L2/2,
      W2/2,0,L2/2,     W2/2,0,-L2/2,   W2/2,H2,-L2/2
   ];
@@ -1502,18 +1502,9 @@ function makeRamp(){
   geo.computeVertexNormals();
   var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x6b5c93, roughness: 0.48, metalness: 0.40, envMapIntensity: 1.0, side: THREE.DoubleSide }));
   g.add(m);
-  // side rails on the ramp
-  [-1, 1].forEach(function(s){
-    var rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, Math.sqrt(L2 * L2 + H2 * H2)), goldMat);
-    rail.position.set(s * (W2 / 2 - 0.04), H2 / 2, 0);
-    rail.rotation.x = -Math.atan2(H2, L2);
-    g.add(rail);
-  });
-  // glowing lip where you leave the ramp
   var lip = new THREE.Mesh(new THREE.BoxGeometry(W2, 0.10, 0.24), goldMat);
   lip.position.set(0, H2 - 0.05, -L2/2 + 0.12);
   g.add(lip);
-  // chevrons up the face
   for (var i = 0; i < 5; i++){
     var ch = new THREE.Mesh(new THREE.BoxGeometry(W2 * 0.74, 0.05, 0.14), cyanMat);
     ch.position.set(0, 0.28 + i * 0.52, L2/2 - 0.7 - i * 0.95);
@@ -1539,36 +1530,66 @@ function freeObstacle(kind, m){
   else scene.remove(m);
 }
 
-/* ---------- coins ---------- */
-var coinPool = [];
-var coinActive = [];
+/* ---------- oranges: one instanced draw call for all of them ---------- */
+var COIN_MAX = 96;
+function mergeGeos(list){
+  var pos = [], nor = [];
+  list.forEach(function(g){
+    var ng = g.index ? g.toNonIndexed() : g;
+    var p = ng.attributes.position.array, n = ng.attributes.normal.array;
+    for (var i = 0; i < p.length; i++) pos.push(p[i]);
+    for (var j = 0; j < n.length; j++) nor.push(n[j]);
+  });
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  return geo;
+}
+var coinGeoM = (function(){
+  var d = new THREE.CylinderGeometry(0.23, 0.23, 0.07, 12);
+  d.rotateX(Math.PI / 2);
+  var r = new THREE.TorusGeometry(0.238, 0.032, 5, 14);
+  return mergeGeos([d, r]);
+})();
 var coinMat = new THREE.MeshStandardMaterial({ color: 0xffb703, roughness: 0.26, metalness: 0.90, emissive: 0x8a4b00, emissiveIntensity: 0.6 });
-var coinEdgeMat = new THREE.MeshStandardMaterial({ color: 0xffe9a3, roughness: 0.28, metalness: 0.92 });
+var coinInst = new THREE.InstancedMesh(coinGeoM, coinMat, COIN_MAX);
+coinInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+coinInst.frustumCulled = false;
+scene.add(coinInst);
+var coinFree = [];
+for (var ci0 = 0; ci0 < COIN_MAX; ci0++) coinFree.push(ci0);
+var coinActive = [];
 
 function takeCoin(){
-  var c = coinPool.pop();
-  if (!c){
-    c = new THREE.Group();
-    var disc = new THREE.Mesh(coinGeo, coinMat);
-    disc.rotation.x = Math.PI / 2;
-    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.03, 6, 16), coinEdgeMat);
-    c.add(disc, ring);
-    scene.add(c);
-  }
-  c.visible = true;
-  return c;
+  var slot = coinFree.pop();
+  if (slot === undefined) return null;
+  return { slot: slot, x: 0, y: 0.9, baseY: 0.9, z: 0, spin: 0, lane: 0, got: false, live: true };
 }
 function freeCoin(c){
-  c.visible = false;
-  if (coinPool.length < 60) coinPool.push(c); else scene.remove(c);
+  if (!c || !c.live) return;
+  c.live = false;
+  coinFree.push(c.slot);
+}
+var _cm = new THREE.Matrix4(), _cq = new THREE.Quaternion(), _cv = new THREE.Vector3(), _cs = new THREE.Vector3(), _ce = new THREE.Euler();
+function syncCoins(){
+  _cm.makeScale(0, 0, 0);
+  for (var i = 0; i < COIN_MAX; i++) coinInst.setMatrixAt(i, _cm);
+  for (var j = 0; j < coinActive.length; j++){
+    var c = coinActive[j];
+    if (!c.live) continue;
+    _ce.set(0, c.spin, 0);
+    _cq.setFromEuler(_ce);
+    _cm.compose(_cv.set(c.x, c.y, c.z), _cq, _cs.set(1, 1, 1));
+    coinInst.setMatrixAt(c.slot, _cm);
+  }
+  coinInst.instanceMatrix.needsUpdate = true;
 }
 
 /* ---------- power-ups ---------- */
 var POWERS = {
   shield: { col: 0x66e0ff, label: 'Shield' },
   magnet: { col: 0xff6ad5, label: 'Magnet' },
-  boost:  { col: 0xffa53a, label: 'Boost' },
-  board:  { col: 0x7dff9b, label: 'Board' }
+  boost:  { col: 0xffa53a, label: 'Boost' }
 };
 var powerActive = [];
 var powerGeo = new THREE.IcosahedronGeometry(0.24, 0);
@@ -1580,16 +1601,14 @@ function makePowerup(type){
   var core = new THREE.Mesh(powerGeo, new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.1, roughness: 0.25, metalness: 0.5 }));
   var ring = new THREE.Mesh(powerRingGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85 }));
   ring.rotation.x = Math.PI / 2;
-  var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }));
-  halo.scale.set(2.0, 2.0, 1);
-  g.add(core, ring, halo);
-  g.userData = { core: core, ring: ring, halo: halo, type: type };
+  g.add(core, ring);
+  g.userData = { core: core, ring: ring, type: type };
   scene.add(g);
   return g;
 }
 
 /* ---------- particles ---------- */
-var P_MAX = 150;
+var P_MAX = 120;
 var pPos = new Float32Array(P_MAX * 3);
 var pVel = new Float32Array(P_MAX * 3);
 var pLife = new Float32Array(P_MAX);
@@ -1687,10 +1706,13 @@ function spawnObstacle(kind, lane, z, level){
 function spawnCoinLine(lane, z, n, arc, level){
   for (var k = 0; k < n; k++){
     var c = takeCoin();
-    var cz = z - k * 2.3;
-    var cy = (level || 0) + (arc ? 0.9 + Math.sin(k / Math.max(1, n - 1) * Math.PI) * 1.45 : 0.9);
-    c.position.set(LANES[lane], cy, cz);
-    coinActive.push({ lane: lane, z: cz, y: cy, mesh: c, got: false });
+    if (!c) break;
+    c.lane = lane;
+    c.z = z - k * 2.3;
+    c.y = (level || 0) + (arc ? 0.9 + Math.sin(k / Math.max(1, n - 1) * Math.PI) * 1.45 : 0.9);
+    c.baseY = c.y;
+    c.x = LANES[lane];
+    coinActive.push(c);
   }
 }
 
@@ -1726,17 +1748,15 @@ function buildStreet(z0, z1){
           spawnObstacle('train', lane, z, 0);
           usedTrain = true;
         } else {
-          kind = 'tall';
-          spawnObstacle(kind, lane, z, 0);
+          spawnObstacle('tall', lane, z, 0);
         }
       } else {
         spawnObstacle(kind, lane, z, 0);
       }
     }
-    // a coin line in the lane that is open, guiding the run
     spawnCoinLine(free, z - 2, 3 + ((Math.random() * 3) | 0), Math.random() < 0.30, 0);
     if (Math.random() < 0.16 + diff * 0.05){
-      var types = ['shield', 'magnet', 'boost', 'board'];
+      var types = ['shield', 'magnet', 'boost'];
       spawnPowerup(types[(Math.random() * types.length) | 0], free, z - 8, 0);
     }
     z -= step + (usedTrain ? 11 : 0);
@@ -1758,24 +1778,16 @@ function buildRoof(z0, z1){
   under.position.set(0, ROOF_Y - 0.48, (z0 + z1) / 2);
   g.add(under);
   [-1, 1].forEach(function(s){
-    var rail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.10, len), goldMat);
+    var rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, len), goldMat);
     rail.position.set(s * 3.5, ROOF_Y + 0.46, (z0 + z1) / 2);
     g.add(rail);
-    for (var zz = z0 - 4; zz > z1 + 2; zz -= 7){
-      var post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.46, 0.08), deckDark);
-      post.position.set(s * 3.5, ROOF_Y + 0.23, zz);
-      g.add(post);
-    }
-    for (var pz = z0 - 8; pz > z1 + 4; pz -= 15){
-      var pil = new THREE.Mesh(new THREE.BoxGeometry(0.5, ROOF_Y, 0.5), deckDark);
-      pil.position.set(s * 3.1, ROOF_Y / 2, pz);
-      g.add(pil);
-    }
+    var band = new THREE.Mesh(new THREE.BoxGeometry(0.10, ROOF_Y * 0.9, 0.6), deckDark);
+    band.position.set(s * 3.4, ROOF_Y / 2, z0 - 2);
+    g.add(band);
   });
   scene.add(g);
   roofs.push({ z0: z0, z1: z1, mesh: g });
 
-  // a ramp in every lane so the climb is always on offer
   for (var rl = 0; rl < 3; rl++){
     var ramp = makeRamp();
     ramp.position.set(LANES[rl], 0, z0 + 2.6);
@@ -1783,14 +1795,13 @@ function buildRoof(z0, z1){
     ramps.push({ z: z0 + 2.6, mesh: ramp, used: false, lane: rl });
   }
 
-  // content on top
   var z = z0 - 12;
   while (z > z1 + 10){
     var free = (Math.random() * 3) | 0;
     var l = (Math.random() * 3) | 0;
     if (l !== free) spawnObstacle(Math.random() < 0.55 ? 'low' : 'high', l, z, ROOF_Y);
     spawnCoinLine(free, z - 3, 4, Math.random() < 0.45, ROOF_Y);
-    if (Math.random() < 0.30) spawnPowerup('board', free, z - 12, ROOF_Y);
+    if (Math.random() < 0.30) spawnPowerup('shield', free, z - 12, ROOF_Y);
     z -= 21 + Math.random() * 9;
   }
 }
@@ -1818,8 +1829,7 @@ function scrollLevel(dz){
   for (i = coinActive.length - 1; i >= 0; i--){
     o = coinActive[i];
     o.z += dz;
-    o.mesh.position.z = o.z;
-    if (o.z > 12 || o.got){ freeCoin(o.mesh); coinActive.splice(i, 1); }
+    if (o.z > 12 || o.got){ freeCoin(o); coinActive.splice(i, 1); }
   }
   for (i = powerActive.length - 1; i >= 0; i--){
     o = powerActive[i];
@@ -1854,7 +1864,7 @@ function roofUnder(){
 function resetSpawns(){
   active.forEach(function(o){ freeObstacle(o.kind, o.mesh); });
   active.length = 0;
-  coinActive.forEach(function(c){ freeCoin(c.mesh); });
+  coinActive.forEach(function(c){ freeCoin(c); });
   coinActive.length = 0;
   powerActive.forEach(function(p){ scene.remove(p.mesh); });
   powerActive.length = 0;
@@ -1864,6 +1874,7 @@ function resetSpawns(){
   roofs.length = 0;
   segEnd = -16; segIdx = 0;
   planLevel();
+  syncCoins();
   ringActive.forEach(function(r){ r.m.visible = false; });
   ringActive.length = 0;
   for (var i = 0; i < P_MAX; i++){ pLife[i] = 0; pPos[i*3+1] = -100; }
@@ -1900,12 +1911,14 @@ dove.add(boardMesh);
 
 // speed streaks near the camera
 var streakMat = new THREE.MeshBasicMaterial({ color: 0xdff0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+var STREAK_N = 16;
+var streakInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.015, 0.015, 1.8), streakMat, STREAK_N);
+streakInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+streakInst.frustumCulled = false;
+scene.add(streakInst);
 var streaks = [];
-for (var sti = 0; sti < 16; sti++){
-  var sm = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.015, 1.8), streakMat);
-  sm.position.set((Math.random() - 0.5) * 7.5, 0.5 + Math.random() * 3.6, -Math.random() * 24);
-  scene.add(sm);
-  streaks.push(sm);
+for (var sti = 0; sti < STREAK_N; sti++){
+  streaks.push({ x: (Math.random() - 0.5) * 7.5, y: 0.5 + Math.random() * 3.6, z: -Math.random() * 24 });
 }
 
 var S = {
@@ -1918,7 +1931,7 @@ var S = {
   muted: localStorage.getItem('dorange3_mute') === '1',
   shake: 0, hurt: 0, landT: 0, slow: 0,
   clawT: 3.4, claw: 0, heartT: 0, nearT: 0,
-  shield: 0, magnet: 0, boost: 0, boards: 1, boardT: 0,
+  shield: 0, magnet: 0, boost: 0, boards: 0, boardT: 0, dieT: 0,
   milestone: 0, flashT: 0, camMode: 'run', overT: 0, newBest: false
 };
 
@@ -2035,7 +2048,7 @@ function startGame(){
   S.chase = 0.34; S.coins = 0; S.score = 0; S.scoreShown = 0; S.mult = 1; S.multDist = 0;
   S.shake = 0; S.hurt = 0; S.landT = 0; S.slow = 0;
   S.clawT = 3.4; S.claw = 0; S.heartT = 0; S.nearT = 0;
-  S.shield = 0; S.magnet = 0; S.boost = 0; S.boards = 1; S.boardT = 0;
+  S.shield = 0; S.magnet = 0; S.boost = 0; S.boards = 0; S.boardT = 0; S.dieT = 0;
   S.milestone = 0; S.camMode = 'run'; S.overT = 0; S.newBest = false;
   elFlash.className = '';
   lastLaughAt = -99;
@@ -2050,7 +2063,7 @@ function startGame(){
   setTimeout(function(){ elHint.classList.add('fade'); }, 4200);
 }
 function gameOver(){
-  if (S.state !== 'play') return;
+  if (S.state !== 'play' && S.state !== 'dying') return;
   S.state = 'over'; S.camMode = 'over'; S.overT = 0;
   S.slow = 0.6; S.shake = 1.5; S.hurt = 1;
   S.newBest = S.score > S.best;
@@ -2102,6 +2115,15 @@ function nearMiss(o){
 function protectedNow(){
   return S.shield > 0 || S.boost > 0 || S.boardT > 0;
 }
+function die(){
+  if (S.state !== 'play') return;
+  S.state = 'dying'; S.dieT = 0.55;
+  S.hurt = 1; S.shake = 1.3; S.claw = 0;
+  elFlash.className = 'hit';
+  setTimeout(function(){ if (elFlash.className === 'hit') elFlash.className = ''; }, 400);
+  document.body.classList.add('shake');
+  setTimeout(function(){ document.body.classList.remove('shake'); }, 320);
+}
 function hitObstacle(o){
   o.hit = true;
   if (protectedNow()){
@@ -2113,18 +2135,11 @@ function hitObstacle(o){
     sfxBreak();
     return;
   }
-  S.chase = Math.min(1, S.chase + 0.24);
-  S.shake = 1.15; S.hurt = 0.8; S.slow = 0.30;
-  S.mult = 1; S.multDist = 0;
-  S.dist = Math.max(0, S.dist - 8);
   burst(dove.position.x, S.groundY + 1.0, 0.2, 22, 0xff4d6d, 1.3);
   burst(dove.position.x, S.groundY + 0.55, 0.2, 10, 0xffd166, 0.9);
   spawnRing(dove.position.x, S.groundY + 0.06, 0.2, 0xff2d55, true, true);
-  elFlash.className = 'hit';
-  setTimeout(function(){ if (elFlash.className === 'hit') elFlash.className = ''; }, 320);
-  document.body.classList.add('shake');
-  setTimeout(function(){ document.body.classList.remove('shake'); }, 300);
   sfxHit();
+  die();
 }
 function applyPower(type){
   if (type === 'shield'){ S.shield = 8; toast('SHIELD', 'near'); }
@@ -2185,7 +2200,8 @@ function update(dt){
     if (S.magnet > 0) S.magnet = Math.max(0, S.magnet - dt);
     if (S.boost > 0) S.boost = Math.max(0, S.boost - dt);
     if (S.boardT > 0) S.boardT = Math.max(0, S.boardT - dt);
-    S.chase = Math.max(0, S.chase - dt * (boosting ? 0.16 : 0.05));
+    var sp01 = Math.min(1, Math.max(0, (S.speed - 18) / 38));
+    S.chase = 0.22 + sp01 * 0.58 - (boosting ? 0.18 : 0);
     S.hurt = Math.max(0, S.hurt - dt * 1.6);
     S.shake = Math.max(0, S.shake - dt * 3.2);
     S.landT = Math.max(0, S.landT - dt * 5.5);
@@ -2211,22 +2227,23 @@ function update(dt){
     // oranges
     for (var j = coinActive.length - 1; j >= 0; j--){
       var c = coinActive[j];
-      if (c.got) continue;
-      c.mesh.rotation.y += dt * 5;
+      if (!c.live || c.got) continue;
+      c.spin += dt * 5;
       if (S.magnet > 0 && Math.abs(c.z) < 7){
-        c.mesh.position.x += (S.laneX - c.mesh.position.x) * Math.min(1, dt * 5);
-        c.mesh.position.y += (S.y + 0.9 - c.mesh.position.y) * Math.min(1, dt * 5);
+        c.x += (S.laneX - c.x) * Math.min(1, dt * 5);
+        c.y += (S.y + 0.9 - c.y) * Math.min(1, dt * 5);
       } else {
-        c.mesh.position.y = c.y + Math.sin(S.t * 3 + c.z) * 0.05;
+        c.y = c.baseY + Math.sin(S.t * 3 + c.z) * 0.05;
       }
-      var dxp = Math.abs(c.mesh.position.x - S.laneX);
-      var dyp = Math.abs(c.mesh.position.y - (S.y + 0.85));
+      var dxp = Math.abs(c.x - S.laneX);
+      var dyp = Math.abs(c.y - (S.y + 0.85));
       if (Math.abs(c.z) < 1.3 && dxp < 0.9 && dyp < 1.2){
         c.got = true; S.coins++; sfxCoin();
-        burst(c.mesh.position.x, c.mesh.position.y, c.z, 8, 0xffd166, 0.8);
-        spawnRing(c.mesh.position.x, c.mesh.position.y, c.z, 0xffd166, true, false);
+        burst(c.x, c.y, c.z, 8, 0xffd166, 0.8);
+        spawnRing(c.x, c.y, c.z, 0xffd166, true, false);
       }
     }
+    syncCoins();
 
     // power-ups
     for (var pj = powerActive.length - 1; pj >= 0; pj--){
@@ -2263,18 +2280,6 @@ function update(dt){
     }
     S.flashT = Math.max(0, S.flashT - dt);
 
-    // the board catches her once before the orange does
-    if (S.chase >= 1){
-      if (S.boards > 0){
-        S.boards--; S.boardT = 2.6; S.chase = 0.42; S.hurt = 0;
-        toast('BOARD SAVE!', 'big'); sfxPower();
-        burst(dove.position.x, S.groundY + 0.4, 0.2, 20, 0x7dff9b, 1.3);
-        spawnRing(dove.position.x, S.groundY + 0.5, 0.2, 0x7dff9b, true, true);
-      } else {
-        gameOver();
-      }
-    }
-
     // Dorange claws at the air once it is close
     if (S.chase > 0.42){
       S.clawT -= dt;
@@ -2293,6 +2298,12 @@ function update(dt){
     }
     if (S.nearT > 0){ S.nearT -= dt; if (S.nearT <= 0 && elFlash.className === 'near') elFlash.className = ''; }
     ui();
+  } else if (S.state === 'dying'){
+    S.dieT -= dt;
+    scrollLevel(S.speed * dt * 0.35);
+    S.hurt = Math.max(0, S.hurt - dt * 0.7);
+    S.shake = Math.max(0, S.shake - dt * 2.2);
+    if (S.dieT <= 0) gameOver();
   } else {
     var slowRate = S.state === 'over' ? 0 : 3.5;
     if (slowRate > 0) scrollLevel(slowRate * dt);
@@ -2333,7 +2344,7 @@ function update(dt){
   }
 
   var chase = S.state === 'over' ? Math.min(1, S.chase + S.overT * 2) : S.chase;
-  var dx = -2.35 + Math.sin(S.t * 0.7) * 0.10;
+  var dx = -2.45 + (S.laneX || 0) * 0.42 + Math.sin(S.t * 0.7) * 0.10;
   var dzp = 1.55 + chase * 0.85;
   if (S.state === 'ready'){ dx = -1.45 + Math.sin(S.t * 0.7) * 0.08; dzp = 0.55; }
   if (S.state === 'over'){
@@ -2342,7 +2353,10 @@ function update(dt){
     dove.position.x += (0.62 - dove.position.x) * Math.min(1, S.overT * 2.2);
     dove.position.z += (0.15 - dove.position.z) * Math.min(1, S.overT * 2.2);
   }
-  dorange.position.set(dx, S.state === 'ready' ? 0 : Math.max(0.08, 0.08 + chase * 0.35), dzp);
+  var dgy = S.state === 'ready' ? 0 : (S.groundY || 0);
+  if (S.dorY === undefined) S.dorY = dgy;
+  S.dorY += (dgy - S.dorY) * Math.min(1, dt * 6);
+  dorange.position.set(dx, S.dorY + (S.state === 'ready' ? 0 : Math.max(0.08, 0.08 + chase * 0.35)), dzp);
   var camYaw = Math.atan2(-(camera.position.x - dx), -(camera.position.z - dzp));
   dorange.rotation.y = camYaw + Math.sin(S.t * 1.3) * 0.12;
   animateDorange(dorange, S.t, S.state === 'ready' ? 0.55 : chase, S.claw);
@@ -2352,7 +2366,7 @@ function update(dt){
   var hgt = Math.min(1, Math.max(0, (S.y - S.groundY) / 2.4));
   doveShadow.scale.setScalar(1 - hgt * 0.45);
   doveShadow.material.opacity = 0.9 - hgt * 0.5;
-  dorangeShadow.position.set(dorange.position.x, 0.03, dorange.position.z);
+  dorangeShadow.position.set(dorange.position.x, (S.dorY || 0) + 0.03, dorange.position.z);
   dorangeShadow.scale.setScalar(dorange.scale.x);
 
   updateStreaks(dt);
@@ -2361,19 +2375,24 @@ function update(dt){
   updateCamera(dt);
 }
 
+var _sm4 = new THREE.Matrix4(), _sv = new THREE.Vector3(), _sq = new THREE.Quaternion(), _ss = new THREE.Vector3(1, 1, 1);
 function updateStreaks(dt){
   var k = Math.max(0, Math.min(1, (S.speed - 22) / 30)) + (S.boost > 0 ? 0.35 : 0);
   streakMat.opacity = Math.min(0.72, k * 0.7);
-  if (streakMat.opacity < 0.02) return;
+  streakInst.visible = streakMat.opacity > 0.02;
+  if (!streakInst.visible) return;
   for (var i = 0; i < streaks.length; i++){
     var m = streaks[i];
-    m.position.z += S.speed * dt * 2.6;
-    if (m.position.z > 6){
-      m.position.z = -26;
-      m.position.x = (Math.random() - 0.5) * 7.5;
-      m.position.y = 0.5 + Math.random() * 3.6;
+    m.z += S.speed * dt * 2.6;
+    if (m.z > 6){
+      m.z = -26;
+      m.x = (Math.random() - 0.5) * 7.5;
+      m.y = 0.5 + Math.random() * 3.6;
     }
+    _sm4.compose(_sv.set(m.x, m.y, m.z), _sq, _ss);
+    streakInst.setMatrixAt(i, _sm4);
   }
+  streakInst.instanceMatrix.needsUpdate = true;
 }
 
 /* ---------- camera ---------- */
@@ -2414,7 +2433,7 @@ function updateCamera(dt){
 }
 
 /* ---------- loop ---------- */
-var last = 0, frameAcc = 0, frameN = 0, downscaled = false;
+var last = 0, frameAcc = 0, frameN = 0, downscaled = false, leanMode = false;
 function loop(now){
   var dt = (now - last) / 1000;
   last = now;
@@ -2422,9 +2441,17 @@ function loop(now){
   dt = Math.min(0.05, dt);
 
   frameAcc += dt; frameN++;
-  if (!downscaled && frameN >= 90){
-    if (frameAcc / frameN > 0.021 && renderer.getPixelRatio() > 1){
-      renderer.setPixelRatio(1); downscaled = true;
+  if (frameN >= 90){
+    var avg = frameAcc / frameN;
+    if (!downscaled && avg > 0.021 && renderer.getPixelRatio() > 1){
+      renderer.setPixelRatio(Math.min(1.25, renderer.getPixelRatio()));
+      downscaled = true;
+    } else if (downscaled && !leanMode && avg > 0.030){
+      // still slow: drop the expensive layers, keep the scene intact
+      leanMode = true;
+      refl.visible = false;
+      scene.environment = null;
+      if (typeof lampGlow !== 'undefined') lampGlow.visible = false;
     }
     frameAcc = 0; frameN = 0;
   }
