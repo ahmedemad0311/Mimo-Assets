@@ -143,18 +143,19 @@ function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
   cv.width=W*DPR; cv.height=H*DPR; cv.style.height=H+'px';
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.direction='ltr';
 }
 function draw(){
   var d=model(), m=d.m;
   ctx.clearRect(0,0,W,H);
-  var globeH=Math.min(H*0.58,W*0.62);
+  var globeH=Math.min(H*0.55,W*0.60);
   var cx=W/2, cy=globeH/2+8, R=Math.min(W*0.30,globeH*0.42);
   // haze halo
-  var halo=ctx.createRadialGradient(cx,cy,R*0.9,cx,cy,R*2.1);
+  var halo=ctx.createRadialGradient(cx,cy,R*0.9,cx,cy,R*1.75);
   var haze=Math.min(0.75,tau/6);
   halo.addColorStop(0,'rgba(232,93,61,'+(0.05+haze*0.55)+')');
   halo.addColorStop(1,'rgba(232,93,61,0)');
-  ctx.beginPath(); ctx.arc(cx,cy,R*2.1,0,Math.PI*2); ctx.fillStyle=halo; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,R*1.75,0,Math.PI*2); ctx.fillStyle=halo; ctx.fill();
   // planet body
   var g=ctx.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R);
   g.addColorStop(0,'#c4633a'); g.addColorStop(.55,'#8d3f27'); g.addColorStop(1,'#33150d');
@@ -181,8 +182,8 @@ function draw(){
   // site marker
   var sy=cy-R*Math.sin(latS*D2R)*0.98, sx=cx-R*0.05;
   ctx.beginPath(); ctx.arc(sx,sy,4,0,Math.PI*2); ctx.fillStyle='#ffd166'; ctx.fill();
-  ctx.font='10px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(255,209,102,.95)'; ctx.textAlign='start';
-  ctx.fillText('الموقع',sx+7,sy+3);
+  ctx.font='10px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(255,209,102,.95)'; ctx.textAlign='left';
+  ctx.fillText('الموقع',sx+9,sy+3);
   // sun rays
   ctx.strokeStyle='rgba(255,165,2,'+(0.25+haze*0.35)+')'; ctx.lineWidth=1.4;
   for(var k=-2;k<=2;k++){
@@ -193,28 +194,32 @@ function draw(){
   }
   ctx.fillStyle='rgba(255,165,2,.9)'; ctx.beginPath(); ctx.arc(cx+R*1.7,cy,R*0.09,0,Math.PI*2); ctx.fill();
 
+  // opaque panel for the chart so the globe glow cannot wash it out
+  ctx.fillStyle='#0a0a0d'; ctx.fillRect(0,globeH+2,W,H-globeH-2);
   // curve panel
-  var bx=14, by=globeH+16, bw=W-28, bh=H-by-26;
-  var maxY=m.S*1.05;
+  var bx=14, by=globeH+14, bw=W-28, bh=H-by-26;
+  var zEdge=(90-d.elev)*D2R;
+  var am0=1/(Math.cos(zEdge)+0.50572*Math.pow(Math.max(3,93.885-(90-d.elev)),-1.6364));
+  var maxY=Math.max(60,(m.S*Math.exp(-0.01*am0)*Math.cos(zEdge)+0.5*m.S*Math.cos(zEdge)*(1-Math.exp(-0.01*am0)))*1.15);
   function X(t){return bx+bw*(t/6);}
   function Y(v){return by+bh*(1-v/maxY);}
   ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.lineWidth=1;
   for(var q=0;q<=3;q++){var yy=by+bh*q/3;ctx.beginPath();ctx.moveTo(bx,yy);ctx.lineTo(bx+bw,yy);ctx.stroke();}
   ctx.beginPath();
   for(var t=0;t<=6;t+=0.1){
-    var amT=1/(Math.cos((90-m.elev)*D2R)+0.50572*Math.pow(Math.max(3,93.885-(90-m.elev)),-1.6364));
+    var amT=1/(Math.cos((90-d.elev)*D2R)+0.50572*Math.pow(Math.max(3,93.885-(90-d.elev)),-1.6364));
     var trT=Math.exp(-t*amT), scT=1-trT;
-    var ghiT=m.elev>0?m.S*trT*Math.cos((90-m.elev)*D2R)+0.5*m.S*Math.cos((90-m.elev)*D2R)*scT:0;
+    var ghiT=d.elev>0?m.S*trT*Math.cos((90-d.elev)*D2R)+0.5*m.S*Math.cos((90-d.elev)*D2R)*scT:0;
     var px=X(t), py=Y(ghiT);
     if(t===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);
   }
-  ctx.strokeStyle='#ffa502'; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle='#ffa502'; ctx.lineWidth=2.6; ctx.stroke();
   // marker
   ctx.beginPath(); ctx.arc(X(tau),Y(d.ghi),5,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
   ctx.strokeStyle='#e85d3d'; ctx.lineWidth=2; ctx.stroke();
   ctx.font='9.5px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(164,176,190,.7)'; ctx.textAlign='center';
   for(var t2=0;t2<=6;t2+=2) ctx.fillText('τ '+t2,X(t2),H-8);
-  ctx.textAlign='start'; ctx.fillStyle='rgba(255,165,2,.9)'; ctx.fillText('الضوء على السطح (واط/م²)',bx,by-6);
+  ctx.textAlign='left'; ctx.fillStyle='rgba(255,165,2,.9)'; ctx.fillText('الضوء على السطح (واط/م²)',bx,by-6);
 
   el('sS').textContent=Math.round(m.S)+' W/m²';
   el('sGhi').textContent=Math.round(d.ghi)+' W/m²';
