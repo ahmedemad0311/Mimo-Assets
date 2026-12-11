@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#e85d3d;--ac2:#ff4757;--glow:rgba(232,93,61,0.19)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(232,93,61,.12),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
+header{padding:34px 2px 16px;text-align:center}
+.kick{display:inline-flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.06em;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;background:#111}
+.kick b{color:var(--ac)}
+h1{font-size:clamp(1.7rem,6.2vw,2.7rem);font-weight:900;margin:14px 0 4px;animation:rise .8s both}
+h1 em{font-style:normal;display:inline-block;direction:ltr;margin-inline-start:.3em;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.sub{color:var(--mu);font-size:.94rem;max-width:560px;margin:0 auto;animation:rise .8s .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;transition:border-color .3s,box-shadow .3s}
+.panel:hover{border-color:var(--ln2);box-shadow:0 10px 26px var(--glow)}
+main{display:grid;gap:12px;margin-top:8px}
+.stage{padding:8px;animation:open .7s cubic-bezier(.2,1.15,.3,1) both}
+@keyframes open{from{opacity:0;transform:scale(.94) rotateX(9deg)}to{opacity:1;transform:none}}
+canvas{display:block;width:100%;border-radius:10px;background:#0a0a0a}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+h2{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:#eaeaea}
+h2:after{content:'';flex:1;height:1px;background:#232323}
+.ctl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
+.row label{font-size:.84rem;color:#cfd3d7}
+.row .val{font-size:.83rem;color:var(--ac);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;grid-column:1/-1;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2c2c2c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:var(--ac);border:2px solid #0d0d0d;box-shadow:0 0 0 1px var(--ac),0 2px 10px var(--glow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #0d0d0d;border-radius:50%;background:var(--ac)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:99px;padding:9px 14px;cursor:pointer;border:1px solid #2b2b2b;background:#131317;color:#cfd3d7;transition:.2s;min-height:42px}
+button:hover{border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.stat{background:#131317;border:1px solid #262626;border-radius:12px;padding:11px 10px;transition:.25s}
+.stat:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.stat b{display:block;font-size:1.02rem;font-weight:900;color:var(--ac);line-height:1.3}
+.stat span{display:block;font-size:.7rem;color:#8d97a1;margin-top:3px}
+.state{margin-top:11px;border:1px solid #262626;border-radius:12px;padding:11px 13px;background:#131317;font-size:.87rem}
+.state b{color:var(--ac)}
+.note{color:#8d97a1;font-size:.76rem;line-height:1.8;margin-top:10px}
+footer{margin-top:26px;text-align:center;color:#6f7883;font-size:.78rem}
+footer a{color:#9aa4ae;text-decoration:none;border-bottom:1px solid #2b2b2b}
+footer a:hover{color:var(--ac);border-color:var(--ac)}
+@media(min-width:820px){main{grid-template-columns:1.2fr .8fr;align-items:start}.stage{grid-row:span 2}.stats{grid-column:1/-1;grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<title>بار الخطوط العربية | Mimo Arabic Font Pair</title>
+<meta name="description" content="اختر خطين عربيين من Google Fonts، شوف عنوان ونص بيهم، وخد قراءة في التوافق مبنية على فئة الخط وأوزانه.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+:root{--ac:#ff4d6d;--ac2:#ff8a75;--glow:rgba(255,77,109,.18)}
+select{width:100%;background:#0f0f12;border:1px solid #2b2b2b;border-radius:9px;color:#cfd3d7;padding:9px 10px;font-family:inherit;font-size:.85rem;min-height:42px}
+.prev{background:#0f0f12;border:1px solid #262626;border-radius:12px;padding:16px;margin-top:10px}
+.prev h3{font-size:1.6rem;line-height:1.35;font-weight:900;margin-bottom:10px;color:#fff}
+.prev p{font-size:.95rem;line-height:1.95;color:#b9c2cb}
+.bars{display:grid;gap:9px;margin-top:12px}
+.bl{display:grid;grid-template-columns:1fr auto;font-size:.74rem;color:#a4b0be;gap:4px}
+.bar{grid-column:1/-1;height:6px;border-radius:99px;background:#1d1d22;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.score{font-size:2.1rem;font-weight:900;color:var(--ac);line-height:1.1}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<header>
+  <span class="kick"><b>2060</b> · تايبوغرافي</span>
+  <h1>بار الخطوط <em>PAIRING</em></h1>
+  <p class="sub">خط للعنوان وخط للنص. الاتنين بيتحمّلوا من Google Fonts لحظيًا، والمعاينة بتتغير فورًا مع قراءة في التوافق مبنية على فئة كل خط ووزنه.</p>
+</header>
+<main>
+  <section class="panel stage">
+    <div class="prev" id="prev">
+      <h3 id="h3">الكلام الكبير بيفرق</h3>
+      <p id="pp">لما تجمع خط عنوان جسور مع خط نص هادي، العين تعرف تبدأ منين وتكمل فين. الجملة دي مكتوبة بخط النص المختار، وممكن تغيّرها من تحت وتشوف الفرق فورًا.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>الخطان</h2>
+    <div class="ctl">
+      <div class="row"><label for="fh">خط العنوان</label></div>
+      <select id="fh"></select>
+      <div class="row"><label for="fb">خط النص</label></div>
+      <select id="fb"></select>
+      <div class="row"><label for="sample">نص المعاينة</label></div>
+      <input id="sample" value="الكلام الكبير بيفرق" maxlength="48" style="width:100%;background:#0f0f12;border:1px solid #2b2b2b;border-radius:9px;color:#fff;padding:9px 10px;font-family:inherit;font-size:.88rem;min-height:42px">
+      <div class="presets"><button id="swap">بدّل الخطين</button><button id="rnd">اختيار عشوائي</button></div>
+    </div>
+    <div class="state" id="st">القراءة من فئة الخط وأوزانه، مش من الذوق.</div>
+  </section>
+  <section class="panel">
+    <h2>القراءة</h2>
+    <div class="score mono" id="score">0</div>
+    <div class="bars">
+      <div class="bl"><span>تباين الشكل</span><span class="mono" id="n1">0</span><div class="bar"><i id="b1" style="width:0%"></i></div></div>
+      <div class="bl"><span>توازن الوزن</span><span class="mono" id="n2">0</span><div class="bar"><i id="b2" style="width:0%"></i></div></div>
+      <div class="bl"><span>سهولة القراءة</span><span class="mono" id="n3">0</span><div class="bar"><i id="b3" style="width:0%"></i></div></div>
+      <div class="bl"><span>التميّز</span><span class="mono" id="n4">0</span><div class="bar"><i id="b4" style="width:0%"></i></div></div>
+    </div>
+  </section>
+  <section class="panel stats">
+    <div class="stat"><b id="sHead">Cairo</b><span>خط العنوان</span></div>
+    <div class="stat"><b id="sBody">Amiri</b><span>خط النص</span></div>
+    <div class="stat"><b id="sCat">كوفي + نسخ</b><span>الفئتان</span></div>
+    <div class="stat"><b class="mono" id="sScore">0</b><span>التقييم</span></div>
+    <div class="stat"><b class="mono" id="sFam">2</b><span>عائلات محمّلة</span></div>
+    <div class="stat"><b id="sVerd">—</b><span>الحكم</span></div>
+  </section>
+</main>
+<footer>من معرض <a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">Mimo</a> · الخطوط من Google Fonts</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var FONTS={
+  cairo:{n:'Cairo',cat:'sans',w:900},
+  tajawal:{n:'Tajawal',cat:'sans',w:800},
+  almarai:{n:'Almarai',cat:'sans',w:800},
+  messiri:{n:'El Messiri',cat:'display',w:700},
+  reem:{n:'Reem Kufi',cat:'kufi',w:700},
+  notokufi:{n:'Noto Kufi Arabic',cat:'kufi',w:700},
+  aref:{n:'Aref Ruqaa',cat:'display',w:700},
+  amiri:{n:'Amiri',cat:'naskh',w:700},
+  lateef:{n:'Lateef',cat:'naskh',w:700},
+  harmattan:{n:'Harmattan',cat:'naskh',w:700},
+  marhey:{n:'Marhey',cat:'display',w:700},
+  rakkas:{n:'Rakkas',cat:'display',w:400}
+};
+var CATNAME={sans:'سانس',display:'دِسبلاي',kufi:'كوفي',naskh:'نسخ'};
+// pair table: how well the two categories sit together (0-40)
+var PAIR={
+  'sans+kufi':38,'kufi+sans':38,'sans+naskh':36,'naskh+sans':36,
+  'display+naskh':34,'naskh+display':34,'kufi+naskh':32,'naskh+kufi':32,
+  'sans+sans':26,'kufi+kufi':22,'display+display':18,'display+kufi':20,
+  'kufi+display':20,'display+sans':28,'sans+display':28,'naskh+naskh':24
+};
+var keys=Object.keys(FONTS);
+function el(i){return document.getElementById(i);}
+var fh='cairo', fb='amiri', loaded={};
+function fill(){
+  var a=el('fh'),b=el('fb');
+  a.innerHTML='';b.innerHTML='';
+  keys.forEach(function(k){
+    var o1=document.createElement('option');o1.value=k;o1.textContent=FONTS[k].n+' · '+CATNAME[FONTS[k].cat];a.appendChild(o1);
+    var o2=document.createElement('option');o2.value=k;o2.textContent=FONTS[k].n+' · '+CATNAME[FONTS[k].cat];b.appendChild(o2);
+  });
+  a.value=fh;b.value=fb;
+}
+function load(fam){
+  if(loaded[fam])return;
+  loaded[fam]=1;
+  var l=document.createElement('link');
+  l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+fam.replace(/ /g,'+')+':wght@400;700;800;900&display=swap';
+  document.head.appendChild(l);
+}
+function score(){
+  var H=FONTS[fh],B=FONTS[fb];
+  var cat=PAIR[H.cat+'+'+B.cat]||20;
+  var wdiff=Math.min(20,Math.abs((H.w||700)-(B.w||400))/25);
+  var read=(B.cat==='naskh'?26:B.cat==='sans'?22:B.cat==='kufi'?18:12);
+  var dist=H.cat!==B.cat?22:8;
+  var total=Math.round(cat*0.55+wdiff*0.5+read*0.6+dist*0.4);
+  total=Math.max(18,Math.min(97,total));
+  el('score').textContent=total;
+  var rows=[[cat*2.2,1],[wdiff*4.6,2],[read*3.4,3],[dist*3.9,4]];
+  rows.forEach(function(r){
+    var v=Math.max(6,Math.min(100,Math.round(r[0])));
+    el('b'+r[1]).style.width=v+'%';
+    el('n'+r[1]).textContent=v;
+  });
+  el('sScore').textContent=total;
+  el('sHead').textContent=H.n; el('sBody').textContent=B.n;
+  el('sCat').textContent=CATNAME[H.cat]+' + '+CATNAME[B.cat];
+  el('sFam').textContent=Object.keys(loaded).length;
+  var verdict=total>=78?'توافق قوي':total>=60?'توافق مقبول':total>=42?'محتاج ضبط':'متضارب';
+  el('sVerd').textContent=verdict;
+  return total;
+}
+function apply(){
+  var H=FONTS[fh],B=FONTS[fb];
+  load(H.n); load(B.n);
+  el('h3').style.fontFamily='"'+H.n+'", Cairo, sans-serif';
+  el('h3').style.fontWeight=H.w>=800?'900':'700';
+  el('pp').style.fontFamily='"'+B.n+'", Cairo, sans-serif';
+  el('prev').setAttribute('data-h',H.n);
+  score();
+  el('st').innerHTML='عنوان <b>'+H.n+'</b> ونص <b>'+B.n+'</b>.';
+}
+el('fh').addEventListener('change',function(){fh=this.value;apply();});
+el('fb').addEventListener('change',function(){fb=this.value;apply();});
+el('sample').addEventListener('input',function(){el('h3').textContent=this.value||'بدون نص';});
+el('swap').addEventListener('click',function(){
+  var t=fh; fh=fb; fb=t; el('fh').value=fh; el('fb').value=fb; apply();
+});
+el('rnd').addEventListener('click',function(){
+  fh=keys[Math.floor(Math.random()*keys.length)];
+  do{fb=keys[Math.floor(Math.random()*keys.length)];}while(fb===fh);
+  el('fh').value=fh; el('fb').value=fb; apply();
+  if(window.MimoSFX)MimoSFX.play('tick');
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  el('bar').style.width=(h>0?(window.scrollY/h*100):0)+'%';
+},{passive:true});
+fill(); apply();
+})();
+</script>
+</body>
+</html>
