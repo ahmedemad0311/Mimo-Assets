@@ -164,7 +164,7 @@ var cv = document.getElementById('c');
 var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance', alpha: false });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 /* start well under 1.0: the art style survives it and it is the cheapest frame win we have */
-var DPR = 0.7;
+var DPR = 0.6;
 renderer.setPixelRatio(DPR);
 
 var scene = new THREE.Scene();
@@ -2437,9 +2437,9 @@ function updateCamera(dt){
 
 /* ---------- loop ---------- */
 var last = 0, frameAcc = 0, frameN = 0, leanMode = false;
-var qRatio = 0.7, qGood = 0, bootT = 0, bootN = 0, bootDone = false;
-var runClock = 0, runDowns = 0, wasPlaying = false;
-var perf = window.__perf = { fps: 0, ratio: 0.7, lean: false, frames: 0, worst: 0 };
+var qRatio = 0.6, bootT = 0, bootN = 0, bootDone = false;
+var runClock = 0, wasPlaying = false, slowT = 0, fastT = 0, slowLean = 0, verySlow = 0;
+var perf = window.__perf = { fps: 0, ratio: 0.6, lean: false, frames: 0, worst: 0 };
 
 function dropExtras(){
   /* last resort: thin the decoration, never the gameplay */
@@ -2471,39 +2471,34 @@ function setLean(on){
    Health band: below 22 fps we buy frames with resolution, above 50 we give
    resolution back. In between we hold, so a machine sitting at 35 fps keeps
    the picture it can afford instead of being pinned to the floor. */
-function qualityTick(rawAvg){
+/* Steady-state controller. A run start always dips for a few frames, so single
+   windows mean nothing: only sustained conditions move the resolution.
+   below 22 fps for 3 continuous seconds -> one step down
+   32 fps or better for 8 continuous seconds -> one step up
+   anything in between changes nothing. The value carries across runs. */
+function qualityTick(rawAvg, dur){
   var fps = 1 / rawAvg;
   perf.fps = Math.round(fps * 10) / 10;
-  /* the first seconds of a run get one step down at most, so a compile hitch
-     can never permanently cost resolution */
-  var early = runClock < 3.0;
-  if (fps < 26 && qRatio > 0.45){
-    qGood = 0;
-    if (early && runDowns >= 1) return;
-    if (early) runDowns += 1;
-    applyRatio(qRatio - (fps < 16 ? 0.15 : 0.1));
-    return;
-  }
-  if (fps < 18){
-    if (!leanMode) setLean(true);
-    if (fps < 13) dropExtras();
-    return;
-  }
-  if (fps >= 34 && qRatio < 1.0){
-    qGood += 1;
-    if (qGood >= 3){
-      qGood = 0;
+  if (fps < 22){
+    slowT += dur; fastT = 0;
+    if (slowT >= 3.0 && qRatio > 0.45){
+      slowT = 0;
+      applyRatio(qRatio - (fps < 14 ? 0.15 : 0.1));
+    }
+  } else if (fps >= 32){
+    fastT += dur; slowT = 0;
+    if (fastT >= 8.0 && qRatio < 1.0){
+      fastT = 0;
       if (leanMode) setLean(false);
       applyRatio(qRatio + 0.1);
     }
-    return;
+  } else {
+    slowT = 0; fastT = 0;
   }
-  if (fps >= 36 && leanMode){
-    qGood += 1;
-    if (qGood >= 2){ qGood = 0; setLean(false); }
-    return;
-  }
-  qGood = 0;
+  if (fps < 18){ slowLean += dur; if (slowLean >= 2.0 && !leanMode) setLean(true); }
+  else if (fps >= 30){ slowLean = 0; if (leanMode) setLean(false); }
+  if (fps < 13){ verySlow += dur; if (verySlow >= 3.0) dropExtras(); }
+  else verySlow = 0;
 }
 
 function loop(now){
@@ -2527,12 +2522,11 @@ function loop(now){
   if (bootN < 6 || bootT < 0.6){ bootN += 1; }
   else if (!bootDone){ bootDone = true; perf.worst = 0; }
   else if (S.state === 'play'){
-    if (!wasPlaying){ wasPlaying = true; runClock = 0; runDowns = 0; }
-    runClock += raw;
+    wasPlaying = true;
     frameAcc += raw; frameN++;
     /* a time-based window: ~0.35s, or 20 frames, whichever comes first */
     if ((frameAcc >= 0.35 && frameN >= 2) || frameN >= 20){
-      qualityTick(frameAcc / frameN);
+      qualityTick(frameAcc / frameN, frameAcc);
       frameAcc = 0; frameN = 0;
     }
   } else {
