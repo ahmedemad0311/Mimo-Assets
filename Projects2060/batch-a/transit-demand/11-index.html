@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand Model · نموذج الطلب على النقل</title>
+<meta name="description" content="يوزّع رحلات السكان على المناطق بجاذبية الوظائف، ويطلع عدد الركاب على كل خط ومستوى الزحمة في الذروة.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b81'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff6b81;--acc-soft:rgba(255,107,129,.10);--acc-line:rgba(255,107,129,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة المدن والنقل
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>نموذج الطلب على النقل</span></h1>
+  <div class="en">Demand Model</div>
+  <p class="sub">يوزّع رحلات السكان على المناطق بجاذبية الوظائف، ويطلع عدد الركاب على كل خط ومستوى الزحمة في الذروة.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>إعدادات النموذج <small>سكان · أجرة · خدمة</small></h2>
+  <div class="ctl">
+    <div class="lb"><span>رحلات الفرد في اليوم</span><b id="vTrip">2.6</b></div>
+    <input type="range" id="trip" min="10" max="45" value="26" aria-label="رحلات الفرد">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>أجرة المواصلات</span><b id="vFare">8 ج.م</b></div>
+    <input type="range" id="fare" min="2" max="20" value="8" aria-label="الأجرة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>تقاطر الأتوبيس</span><b id="vHead">10 دقائق</b></div>
+    <input type="range" id="head" min="3" max="30" value="8" aria-label="التقاطر">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>تكلفة ركن العربية</span><b id="vPark">18 ج.م</b></div>
+    <input type="range" id="park" min="0" max="60" value="12" aria-label="تكلفة الركن">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>تشتت المسافات β</span><b id="vBeta">0.11</b></div>
+    <input type="range" id="beta" min="3" max="30" value="11" aria-label="معامل التشتت">
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn sm gh" data-preset="car">مدينة للعربيات</button>
+    <button class="btn sm gh" data-preset="transit">مدينة للمواصلات</button>
+    <button class="btn sm pri" id="reset">الافتراضي</button>
+  </div>
+  <p class="note">التوزيع بجاذبية مزدوجة القيد (Furness) على 6 مناطق، ثم تقسيم وسيلة النقل بنموذج لوجت بين العربية والمواصلات، ثم تحميل الرحلات على قطاعات الخط وحساب معامل الزحمة.</p>
+</section>
+
+<section class="card rv">
+  <h2>مصفوفة الرحلات <small>بالمواصلات · رحلة/يوم</small></h2>
+  <canvas class="cv" id="od" style="aspect-ratio:1/1"></canvas>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card rv">
+  <h2>الطلب على القطاعات <small>ذروة ساعة واحدة</small></h2>
+  <div id="segs" style="margin-top:12px;display:grid;gap:11px"></div>
+</section>
+
+<section class="card span2 rv">
+  <h2>المناطق <small>سكان ووظائف</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl">
+    <thead><tr><th>المنطقة</th><th>سكان</th><th>وظائف</th><th>رحلات خارجة</th><th>نصيب المواصلات</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+
+
+<footer class="ft"><span>Demand Model</span><span>Projects 2060 · batch-a · transit-demand</span></footer>
+</div>
+<script>
+const SLUG='transit-demand';
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem('p2060.'+SLUG+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('p2060.'+SLUG+'.'+k,JSON.stringify(v))}catch(e){}}};
+function fit(cv){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w,h,c};}
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};
+ window.addEventListener('resize',run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.body);return fn;}
+(function(){const b=$('#prog');if(!b)return;const up=()=>{const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;b.style.width=(max>4?clamp(h.scrollTop/max*100,0,100):0)+'%'};
+ addEventListener('scroll',up,{passive:true});up();})();
+let AC=null,muted=store.get('mute',false);
+function beep(f,d,t='sine',v=.05){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+ o.connect(g);g.connect(AC.destination);const n=AC.currentTime;
+ g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start();o.stop(n+d+.02);}catch(e){}}
+(function(){const mb=document.getElementById('mute');if(!mb)return;
+ const paint=()=>{mb.classList.toggle('off',muted);mb.setAttribute('aria-pressed',muted?'true':'false');
+  mb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت');};
+ paint();mb.addEventListener('click',e=>{e.preventDefault();muted=!muted;store.set('mute',muted);paint();if(!muted)beep(880,.09,'sine',.06);});})();
+let lastTick=0;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,select,input,canvas,.tag');if(!el)return;
+ beep(el.tagName==='BUTTON'?520:400,.055,'triangle',.04);},{passive:true});
+document.addEventListener('input',e=>{const n=Date.now();if(n-lastTick<70)return;lastTick=n;beep(680,.028,'sine',.022);},{passive:true});
+(function(){const els=$$('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e));})();
+
+
+const ZONES=[
+  {n:'العبور الشمالي',pop:42000,jobs:8000,x:1.0,y:9.0},
+  {n:'العبور الجنوبي',pop:38000,jobs:6000,x:3.5,y:7.5},
+  {n:'الحي الصناعي',pop:9000,jobs:26000,x:6.0,y:5.0},
+  {n:'وسط المدينة',pop:15000,jobs:34000,x:8.0,y:6.0},
+  {n:'الجامعة',pop:6000,jobs:18000,x:9.5,y:3.5},
+  {n:'الأحياء الجديدة',pop:30000,jobs:4000,x:2.0,y:2.0}
+];
+const SHORT=['ش1','ش2','صن','وسط','جام','جدي'];
+const SEGS=[['ش1','ش2',1],['ش2','صن',1],['صن','وسط',1],['وسط','جام',1],['جدي','ش2',1]];
+const DEF={trip:2.6,fare:8,head:8,park:12,beta:0.11};
+let S=Object.assign({},DEF,store.get('s',{}));
+
+const dist=(i,j)=>{
+  const a=ZONES[i],b=ZONES[j];
+  return Math.hypot(a.x-b.x,a.y-b.y)*1.35;
+};
+function times(i,j){
+  const d=dist(i,j);
+  const car=6+1.0*d+(S.park>40?2:0);
+  const tr=12+2.6*d+S.head/2;
+  const carCost=d*1.7+S.park;
+  return {d,car,tr,carCost,fare:S.fare};
+}
+function model(){
+  const O=ZONES.map(z=>z.pop*S.trip);
+  const sumO=O.reduce((a,b)=>a+b,0);
+  const rawD=ZONES.map(z=>z.jobs*1.15);
+  const sumD=rawD.reduce((a,b)=>a+b,0);
+  const D=rawD.map(v=>v*sumO/sumD);   // doubly-constrained IPF needs equal totals
+  const f=[],c=[];
+  for(let i=0;i<6;i++){f.push([]);c.push([]);
+    for(let j=0;j<6;j++){const t=times(i,j);c[i][j]=t;f[i][j]=Math.exp(-S.beta*t.tr);}}
+  let A=new Array(6).fill(1),B=new Array(6).fill(1);
+  for(let it=0;it<18;it++){
+    for(let i=0;i<6;i++){let s=0;for(let j=0;j<6;j++)s+=B[j]*D[j]*f[i][j];A[i]=s>0?1/s:0;}
+    for(let j=0;j<6;j++){let s=0;for(let i=0;i<6;i++)s+=A[i]*O[i]*f[i][j];B[j]=s>0?1/s:0;}
+  }
+  const T=[],P=[];
+  for(let i=0;i<6;i++){T.push([]);P.push([]);
+    for(let j=0;j<6;j++){
+      const t=A[i]*O[i]*B[j]*D[j]*f[i][j];
+      T[i].push(i===j?0:t);
+      const uTr=-0.06*c[i][j].tr-0.12*S.fare;
+      const uCar=-0.06*c[i][j].car-0.12*c[i][j].carCost;
+      P[i].push(i===j?0:1/(1+Math.exp(uCar-uTr)));
+    }}
+  return {O,D,T,P,c};
+}
+function segLoads(P,T){
+  const load=new Array(SEGS.length).fill(0);
+  const idx={}; ZONES.forEach((z,i)=>idx[SHORT[i]]=i);
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+    if(i===j)continue;
+    const riders=T[i][j]*P[i][j];
+    if(!riders)continue;
+    // path on the corridor: zone5 -> seg4 -> zone1 -> seg0 -> zone0 ...
+    const order={0:0,1:1,2:2,3:3,4:4};
+    let path=[];
+    if(i===5){path.push(4); path.push(...range(1,j));}
+    else if(j===5){path.push(4); path.push(...range(i,1));}
+    else path=range(i,j);
+    path.forEach(k=>{if(load[k]!==undefined)load[k]+=riders;});
+  }
+  return load;
+}
+function range(a,b){
+  const out=[];
+  const lo=Math.min(a,b),hi=Math.max(a,b);
+  for(let k=lo;k<hi;k++)out.push(k);
+  return out;
+}
+function drawOD(m){
+  const cv=$('#od'),{w,h,c}=fit(cv);
+  c.clearRect(0,0,w,h);
+  const pad=26, g=(Math.min(w,h)-pad*2)/6;
+  const max=Math.max(...m.T.flat().map((v,i)=>v),1);
+  c.font='9px ui-monospace,monospace';
+  for(let i=0;i<6;i++){
+    c.fillStyle='rgba(255,255,255,.45)';c.textAlign='center';
+    c.fillText(SHORT[i],pad+g*(i+0.5),pad-9);
+    c.textAlign='right';c.fillText(SHORT[i],pad-6,pad+g*(i+0.55));
+  }
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+    const v=m.T[i][j]*m.P[i][j];
+    const t=Math.pow(v/max,0.55);
+    c.fillStyle=i===j?'#151515':`rgba(74,168,255,${0.06+t*0.85})`;
+    c.fillRect(pad+g*j+1,pad+g*i+1,g-2,g-2);
+    if(v>0){
+      c.fillStyle=t>0.55?'#0a0a0a':'rgba(255,255,255,.8)';
+      c.textAlign='center';
+      c.fillText(v>=1000?fmt(v/1000,1)+'k':fmt(v,0),pad+g*(j+0.5),pad+g*(i+0.55));
+    }
+  }
+}
+function render(){
+  const m=model();
+  drawOD(m);
+  const totalT=m.T.flat().reduce((a,b)=>a+b,0);
+  let riders=0; for(let i=0;i<6;i++)for(let j=0;j<6;j++)riders+=m.T[i][j]*m.P[i][j];
+  const load=segLoads(m.P,m.T);
+  const capPerHour=Math.max(1,(60/S.head)*1500);   // 1500 per train/direction
+  const peak=load.map(v=>v*0.12*0.5);   // 12% of daily riders in the peak hour, one direction
+  const worst=Math.max(...peak);
+  const lf=worst/capPerHour;
+  $('#kpis').innerHTML=`
+    <div class="kpi"><b>${fmt(totalT,0)}</b><span>رحلة داخلية في اليوم</span></div>
+    <div class="kpi ${riders/totalT>0.5?'ok':'warn'}"><b>${fmt(riders/totalT*100,0)}<small>%</small></b><span>نصيب المواصلات</span></div>
+    <div class="kpi"><b>${fmt(riders,0)}</b><span>راكب مواصلات/يوم</span></div>
+    <div class="kpi ${lf>1?'hot':lf>0.85?'warn':'ok'}"><b>${fmt(lf*100,0)}<small>%</small></b><span>أسوأ معامل زحمة</span></div>
+    <div class="kpi"><b>${fmt(capPerHour,0)}</b><span>سعة القطاع/ساعة/اتجاه</span></div>`;
+  const el=$('#segs');
+  el.innerHTML=SEGS.map((s,i)=>{
+    const p=peak[i], r=Math.min(1,p/capPerHour);
+    const st=r>1?'<span class="tag w">مزدحم فوق السعة</span>':r>0.85?'<span class="tag w">قريب من السعة</span>':'<span class="tag g">داخل السعة</span>';
+    return `<div>
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:.82rem;align-items:baseline">
+        <b>${s[0]} ← ${s[1]}</b><span style="color:var(--dim2);font-family:var(--mono);font-size:.75rem">${fmt(p,0)} راكب/ساعة</span>
+      </div>
+      <div class="bar"><i style="width:${clamp(r*100,0,100)}%;background:${r>1?'#ff4757':r>0.85?'#ffa502':'linear-gradient(90deg,#4aa8ff,#3ddc97)'}"></i></div>
+      <div style="margin-top:4px">${st}</div>
+    </div>`;
+  }).join('');
+  $('#tbl tbody').innerHTML=ZONES.map((z,i)=>{
+    let out=0,tr=0;
+    for(let j=0;j<6;j++){out+=m.T[i][j];tr+=m.T[i][j]*m.P[i][j];}
+    return `<tr><td>${z.n}</td><td class="num">${fmt(z.pop,0)}</td><td class="num">${fmt(z.jobs,0)}</td>
+      <td class="num">${fmt(out,0)}</td><td class="num">${fmt(out>0?tr/out*100:0,0)}%</td></tr>`;
+  }).join('');
+  sync();
+  store.set('s',S);
+}
+function sync(){
+  $('#vTrip').textContent=fmt(S.trip,1);
+  $('#vFare').textContent=fmt(S.fare,0)+' ج.م';
+  $('#vHead').textContent=fmt(S.head,0)+' دقائق';
+  $('#vPark').textContent=fmt(S.park,0)+' ج.م';
+  $('#vBeta').textContent=fmt(S.beta,2);
+  $('#trip').value=Math.round(S.trip*10);$('#fare').value=S.fare;$('#head').value=S.head;
+  $('#park').value=S.park;$('#beta').value=Math.round(S.beta*100);
+}
+const bind=(id,key,f)=>$('#'+id).addEventListener('input',e=>{S[key]=f(+e.target.value);render();});
+bind('trip','trip',v=>v/10);bind('fare','fare',v=>v);bind('head','head',v=>v);
+bind('park','park',v=>v);bind('beta','beta',v=>v/100);
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.preset==='car'){S.park=4;S.fare=12;S.head=22;S.trip=2.9;}
+  else {S.park=45;S.fare=6;S.head=5;S.trip=2.4;}
+  render();
+}));
+$('#reset').addEventListener('click',()=>{S=Object.assign({},DEF);render();});
+onResize(render);
+render();
+
+</script>
+</body>
+</html>
