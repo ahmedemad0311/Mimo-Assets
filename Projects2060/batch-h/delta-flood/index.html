@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مخاطر الغرق في قرية دلتا · Mimo DELTARISK</title>
+<meta name="description" content="حرّك منسوب البحر والعاصفة والهبوط، وتشوف البيوت اللي بتغرق في القرية واحدة ورا التانية، وعدد الناس والأرض اللي بتضيع.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8434f'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#e8434f;--acc-soft:rgba(232,67,79,.10);--acc-line:rgba(232,67,79,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>Mimo · المناخ والمياه
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>مخاطر الغرق في قرية دلتا</span></h1>
+  <div class="en">DELTARISK</div>
+  <p class="sub">حرّك منسوب البحر والعاصفة والهبوط، وتشوف البيوت اللي بتغرق في القرية واحدة ورا التانية، وعدد الناس والأرض اللي بتضيع.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>البحر <small>ارتفاع ومَد</small></h2>
+  <div class="row" id="sc" style="gap:6px;margin-top:10px"></div>
+
+  <div class="ctl" style="margin-top:16px">
+    <div class="lb"><span>ارتفاع سطح البحر (سم)</span><b id="vSlr">45</b></div>
+    <input type="range" id="slr" min="0" max="150" step="5" value="45" aria-label="ارتفاع البحر">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>عاصفة ومَد مرتفع (سم)</span><b id="vSur">60</b></div>
+    <input type="range" id="sur" min="0" max="200" step="5" value="60" aria-label="العاصفة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>هبوط الأرض (سم)</span><b id="vSub">15</b></div>
+    <input type="range" id="sub" min="0" max="40" step="1" value="15" aria-label="الهبوط">
+  </div>
+
+  <div class="row" style="margin-top:14px">
+    <button class="btn pri" id="run">ارسم الفيضان</button>
+    <button class="btn gh" id="reset">رجّع الافتراضي</button>
+  </div>
+  <p class="note">القرية ٦٠ بيت على مناسيب من ٠٫٤ لـ ٤٫٢ متر. المياه بتغرق أي بيت منسوبه أقل من (البحر + العاصفة − الهبوط).</p>
+</section>
+
+<section class="card rv">
+  <h2>الخسارة <small id="lvName">منسوب +1.05 م</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="verdict"></p>
+</section>
+
+<section class="card rv span2">
+  <h2>القرية من فوق <small>البيوت اللي تحت المياه</small></h2>
+  <canvas class="cv" id="map" style="height:270px"></canvas>
+</section>
+
+<section class="card rv span2">
+  <h2>توزيع البيوت على المناسيب <small>كل عمود = شريط منسوب</small></h2>
+  <canvas class="cv" id="hist" style="height:190px"></canvas>
+</section>
+</main>
+<footer class="ft"><span>Mimo · DELTARISK</span><span>delta-flood · batch-h</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,h/2,w/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+const S={slr:45,sur:60,sub:15};
+const SC=[
+ {k:'now',n:'اليوم',s:45,r:60,u:15},
+ {k:'2050',n:'٢٠٥٠',s:75,r:85,u:25},
+ {k:'2100',n:'٢١٠٠',s:130,r:130,u:35}
+];
+const ROWS=6, COLS=10;
+const HOUSES=(function(){
+  let seed=20261211; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+  const out=[];
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const base=0.35+r*0.72;
+    out.push({r,c,e:base+(rnd()-0.5)*0.34});
+  }
+  return out;
+})();
+const PPL=7;
+
+function water(){ return (S.slr+S.sur-S.sub)/100; }
+
+function scButtons(){
+  $('#sc').innerHTML=SC.map(s=>'<button class="btn sm '+(S.slr===s.s&&S.sur===s.r&&S.sub===s.u?'pri':'gh')+'" data-s="'+s.k+'">'+s.n+'</button>').join('');
+  $$('#sc button').forEach(b=>b.addEventListener('click',()=>{
+    const s=SC.find(x=>x.k===b.dataset.s); S.slr=s.s;S.sur=s.r;S.sub=s.u;
+    $('#slr').value=S.slr;$('#sur').value=S.sur;$('#sub').value=S.sub;
+    if(window.MimoSFX)MimoSFX.play('tap'); scButtons(); render();
+  }));
+}
+
+function render(){
+  const wl=water();
+  const flooded=HOUSES.filter(h=>h.e<wl);
+  const n=flooded.length;
+  const pct=n/HOUSES.length*100;
+  const land=clamp(pct*1.15,0,100);
+  const kp=[
+    {v:n+' / 60',s:'بيت تحت المياه',c:n?'hot':'ok'},
+    {v:fmt(n*PPL),s:'نسمة متأثرة',c:''},
+    {v:fmt(pct,0)+'٪',s:'من بيوت القرية',c:pct>30?'warn':''},
+    {v:fmt(wl*100,0),s:'سم فوق الأرض',c:''},
+    {v:fmt(land,0)+'٪',s:'أرض زراعية غرقت',c:''}
+  ];
+  $('#kpis').innerHTML=kp.map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#vSlr').textContent=S.slr; $('#vSur').textContent=S.sur; $('#vSub').textContent=S.sub;
+  $('#lvName').textContent='منسوب +'+fmt(wl,2)+' م';
+  const vd = n===0
+    ? 'المياه لسه تحت أقل بيت في القرية. أي عاصفة أقوى ٤٠ سم هتغرق أول صف على طول.'
+    : (pct>50 ? 'أكتر من نص القرية تحت المياه: الطريق والمدخل بيغرقوا قبل كده، والإخلاء لازم يبدأ بالصفوف اللي واطية.'
+              : 'المياه دخلت '+n+' بيت. البيت اللي منسوبه أقل من '+fmt(wl,2)+' متر مش محتاج عاصفة، محتاج بس مَد عالي.');
+  $('#verdict').textContent=vd;
+  drawMap(wl); drawHist(wl);
+}
+
+function drawMap(wl){
+  const H=270,{ctx,w}=fit($('#map'),H);
+  ctx.clearRect(0,0,w,H);
+  const pad=10, mw=w-pad*2, mh=H-pad*2;
+  const maxE=4.6;
+  const g=ctx.createLinearGradient(0,pad,0,pad+mh);
+  g.addColorStop(0,'#16211a');g.addColorStop(1,'#101810');
+  ctx.fillStyle=g;ctx.fillRect(pad,pad,mw,mh);
+  const yW=pad+mh-(wl/maxE)*mh;
+  if(wl>0){
+    ctx.fillStyle='rgba(45,120,220,.30)';
+    ctx.beginPath();ctx.moveTo(pad,pad+mh);
+    for(let x=pad;x<=pad+mw;x+=6){ctx.lineTo(x,yW+Math.sin(x/22)*2.5);}
+    ctx.lineTo(pad+mw,pad+mh);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(90,170,255,.75)';ctx.lineWidth=2;ctx.beginPath();
+    for(let x=pad;x<=pad+mw;x+=6){const y=yW+Math.sin(x/22)*2.5;x===pad?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();
+  }
+  const cw=mw/COLS, ch=mh/ROWS, sz=Math.min(cw,ch)*0.52;
+  HOUSES.forEach(h=>{
+    const x=pad+h.c*cw+cw/2-sz/2, y=pad+(ROWS-1-h.r)*ch+ch/2-sz/2;
+    const under=h.e<wl;
+    ctx.fillStyle=under?'#2b4a6b':'#3a3a3a';
+    rr(ctx,x,y,sz,sz,3);ctx.fill();
+    ctx.strokeStyle=under?'#5aa0ff':(h.e<wl+0.5?'#ffa502':'#5a5a5a');
+    ctx.lineWidth=under?1.6:1;ctx.stroke();
+    if(under){
+      ctx.strokeStyle='rgba(90,160,255,.85)';ctx.lineWidth=1.4;ctx.beginPath();
+      ctx.moveTo(x+3,y+sz*0.62);ctx.lineTo(x+sz-3,y+sz*0.62);ctx.stroke();
+    }
+  });
+  ctx.font='600 11px Cairo,system-ui,sans-serif';ctx.textAlign='right';
+  ctx.fillStyle='#5aa0ff';ctx.fillText('المياه +'+fmt(wl,2)+' م',pad+mw-4,Math.max(yW-6,pad+12));
+  ctx.fillStyle='#6f6f6f';ctx.fillText('أرض أعلى',pad+mw-4,pad+12);
+  ctx.fillStyle='#ffa502';ctx.fillText('الساحل',pad+mw-4,pad+mh-6);
+}
+
+function drawHist(wl){
+  const H=190,{ctx,w}=fit($('#hist'),H);
+  ctx.clearRect(0,0,w,H);
+  const pad={t:14,r:12,b:24,l:36};
+  const pw=w-pad.l-pad.r, ph=H-pad.t-pad.b;
+  const bands=[0.4,1.2,2.0,2.8,3.6,4.4];
+  const counts=bands.map(b=>HOUSES.filter(h=>h.e>=b-0.4&&h.e<b+0.4).length);
+  const fl=bands.map(b=>HOUSES.filter(h=>h.e>=b-0.4&&h.e<b+0.4&&h.e<wl).length);
+  const max=Math.max(...counts,1);
+  const bw=pw/bands.length*0.6, step=pw/bands.length;
+  counts.forEach((v,i)=>{
+    const x=pad.l+step*i+step/2-bw/2;
+    const h=v/max*ph;
+    ctx.fillStyle='#242424'; rr(ctx,x,pad.t+ph-h,bw,h,3); ctx.fill();
+    if(fl[i]>0){const fh=fl[i]/max*ph; ctx.fillStyle='#2d78dc'; rr(ctx,x,pad.t+ph-fh,bw,fh,3); ctx.fill();}
+    ctx.fillStyle='#8b8b8b';ctx.font='10px Cairo,sans-serif';ctx.textAlign='center';
+    ctx.fillText(fmt(bands[i],1),x+bw/2,H-7);
+  });
+  const xw=pad.l+clamp((wl-0.2)/4.6,0,1)*pw;
+  ctx.strokeStyle='#5aa0ff';ctx.setLineDash([5,4]);ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(xw,pad.t);ctx.lineTo(xw,pad.t+ph);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#6f6f6f';ctx.font='10px ui-monospace,monospace';ctx.textAlign='left';
+  ctx.fillText('60',4,pad.t+6);
+}
+
+$('#slr').addEventListener('input',e=>{S.slr=+e.target.value;scButtons();render();});
+$('#sur').addEventListener('input',e=>{S.sur=+e.target.value;scButtons();render();});
+$('#sub').addEventListener('input',e=>{S.sub=+e.target.value;scButtons();render();});
+$('#run').addEventListener('click',()=>{render();if(window.MimoSFX)MimoSFX.play('confirm');});
+$('#reset').addEventListener('click',()=>{S.slr=45;S.sur=60;S.sub=15;
+  $('#slr').value=45;$('#sur').value=60;$('#sub').value=15;scButtons();render();});
+addEventListener('resize',()=>render());
+scButtons(); render();
+})();
+</script>
+</body>
+</html>
