@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>محرك الشطرنج | Mimo Chess Engine</title>
@@ -8,7 +9,7 @@
 <meta name="theme-color" content="#0d0d0d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#d9a13b;--ac2:#ffa502;--glow:rgba(217,161,59,.18)}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#c0392b;--ac2:#ff4757;--glow:rgba(192,57,43,0.19)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
 body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(217,161,59,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
@@ -46,7 +47,7 @@ h2:after{content:'';flex:1;height:1px;background:#232323}
 button{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid #2b2b2b;background:#1a1a1a;color:#dfe3e7;transition:.2s;min-height:44px}
 button:hover{border-color:var(--ac);color:#fff;transform:translateY(-1px)}
 button:active{transform:scale(.97)}
-button.primary{background:#b8862c;border-color:#b8862c;color:#171203}
+button.primary{background:#c0392b;border-color:#c0392b;color:#171203}
 button.primary:hover{background:var(--ac);border-color:var(--ac);transform:scale(1.03)}
 button.on{background:var(--ac);border-color:var(--ac);color:#171203}
 .status{width:100%;max-width:430px;background:#131317;border:1px solid #262626;border-radius:12px;padding:10px 12px;font-size:.85rem;text-align:center}
@@ -415,7 +416,7 @@ el('board').addEventListener('click',function(ev){
     if(mv){
       stack.push({st:st,last:lastMv,len:history.length});
       var note=notation(mv,st);
-      st=make(st,mv); lastMv=mv; history.push(note);
+      st=make(st,mv); lastMv=mv; history.push(note); if(window.MimoSFX)MimoSFX.play('tick');
       el('lastmove').textContent=history[history.length-1];
       el('log').textContent=history.join(' ');
       sel=-1; legalForSel=[]; render();
