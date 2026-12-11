@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INVOICE 2060 · مولد الفواتير</title>
+<style>
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#1e90ff;--ac2:#0b6fd4;--acg:rgba(30,144,255,.16);--rad:16px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(30,144,255,.06),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:20px 15px 56px}
+@keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+.hd{padding:10px 0 16px;animation:rise .7s both}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--mut);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.kick b{color:var(--ac);font-weight:700}.kick s{text-decoration:none;opacity:.45}
+h1{font-size:clamp(28px,8.6vw,42px);font-weight:900;letter-spacing:-1px;margin:6px 0 4px;line-height:1.06}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mut);font-size:14px;margin:0;max-width:56ch}
+.card{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:var(--rad);padding:16px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}
+.rev{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+input,select,textarea{width:100%;background:#0d0d11;border:1px solid var(--ln);color:var(--tx);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--acg)}.btn:active{transform:scale(.98)}
+.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:700}.btn.gh:hover{border-color:var(--ac)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:12.5px;border-radius:9px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.item{display:grid;grid-template-columns:64px 1fr 92px 34px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #1d1d22}
+.item .dwrap{grid-column:1/-1}
+.item .d{font-size:13.5px;font-weight:700}
+.item .m{font-size:11.5px;color:var(--mut)}
+.item input{min-height:38px;padding:6px 8px;font-size:13.5px;text-align:center}
+.item .lt{font-size:12.5px;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+.x{width:34px;height:34px;min-height:34px;border-radius:9px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer;font-size:15px;line-height:1;transition:.2s}
+.x:hover{border-color:var(--ac);color:var(--ac)}
+.tot{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:14px;border-top:1px solid #1d1d22}
+.tot.g{font-size:clamp(19px,5.4vw,25px);font-weight:900;letter-spacing:-.4px;border-top:1px solid var(--ac);padding-top:11px;margin-top:4px}
+.tot span:last-child{font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.saved{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #1d1d22;font-size:13px}
+.saved b{font-weight:700}.saved .d{margin-inline-start:auto;color:var(--mut);font-size:12px}
+.ft{margin-top:28px;text-align:center;color:#55555f;font-size:11px;letter-spacing:.16em}
+@media(min-width:760px){.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="kick"><b>2060</b><s>·</s><span>WORK / BILLING</span></div>
+    <h1>INVOICE <em>·</em> فاتورة</h1>
+    <p class="sub">بتكتب البنود وتطلع فاتورة كاملة: خصم، ضريبة قيمة مضافة 14%، الإجمالي بالجنيه المصري، وتصدير نصي جاهز تبعته للعميل.</p>
+  </header>
+
+  <div class="two">
+    <div>
+      <section class="card rev">
+        <h2><i></i>بيانات الفاتورة</h2>
+        <div class="grid">
+          <div><label for="num">رقم الفاتورة</label><input id="num" type="text" readonly></div>
+          <div><label for="date">التاريخ</label><input id="date" type="date"></div>
+          <div><label for="client">اسم العميل</label><input id="client" type="text" maxlength="40" placeholder="اسم الشركة أو الشخص"></div>
+          <div><label for="phone">تليفون / إيميل</label><input id="phone" type="text" maxlength="40" placeholder="اختياري"></div>
+        </div>
+      </section>
+
+      <section class="card rev" style="margin-top:14px">
+        <h2><i></i>البنود</h2>
+        <div id="items"></div>
+        <button class="btn gh sm" id="addItem" style="margin-top:10px">+ بند جديد</button>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+          <div><label for="disc">خصم على الإجمالي %</label><input id="disc" type="number" min="0" max="90" step="1" inputmode="decimal"></div>
+          <div><label for="vat">ضريبة القيمة المضافة %</label><input id="vat" type="number" min="0" max="30" step="1" inputmode="decimal"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px;color:var(--tx)">
+          <input id="vatOn" type="checkbox" style="width:20px;min-height:20px;accent-color:var(--ac)"> إضافة الضريبة على الفاتورة
+        </label>
+      </section>
+    </div>
+
+    <div>
+      <section class="card rev">
+        <h2><i></i>الإجمالي</h2>
+        <div class="tot"><span>المجموع</span><span id="tSub">0 ج.م</span></div>
+        <div class="tot"><span>الخصم</span><span id="tDisc">0 ج.م</span></div>
+        <div class="tot"><span>الصافي قبل الضريبة</span><span id="tNet">0 ج.م</span></div>
+        <div class="tot" id="vatRow"><span>ضريبة القيمة المضافة</span><span id="tVat">0 ج.م</span></div>
+        <div class="tot g"><span>الإجمالي</span><span id="tTotal">0 ج.م</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" id="saveBtn" style="flex:1">حفظ الفاتورة</button>
+          <button class="btn gh" id="exportBtn">تصدير نص</button>
+        </div>
+        <p class="note" id="msg">الفاتورة بتتحفظ في المتصفح، والتصدير بينزل ملف نصي بالمبلغ النهائي.</p>
+      </section>
+
+      <section class="card rev" style="margin-top:14px">
+        <h2><i></i>فواتير محفوظة</h2>
+        <div id="saved"><p class="note">مفيش فواتير محفوظة بعد.</p></div>
+        <button class="btn gh sm" id="newBtn" style="margin-top:12px">فاتورة جديدة</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="ft">MIMO · 2060 · INVOICE</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY="invoice2060.v1", $=function(i){return document.getElementById(i);};
+  var f2=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function r2(n){return Math.round((n+Number.EPSILON)*100)/100;}
+  function money(n){return f2.format(r2(n))+" ج.م";}
+  function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c];});}
+  function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+  var DB=load();
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.counter!==undefined)return v;}catch(e){}
+    return {counter:1,saved:[],items:[{d:"تصميم صفحة هبوط",q:1,p:2500},{d:"مراجعة كود واختبار",q:3,p:350}]};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+
+  function nextNum(){return "INV-2060-"+String(DB.counter).padStart(4,"0");}
+  function drawItems(){
+    var box=$("items");
+    box.innerHTML=DB.items.map(function(it,i){
+      return '<div class="item"><div class="dwrap"><input data-k="d" data-i="'+i+'" type="text" value="'+esc(it.d)+'" maxlength="48" aria-label="وصف البند"><div class="m">بند '+(i+1)+'</div></div>'+
+        '<input data-k="q" data-i="'+i+'" type="number" min="0" step="1" value="'+it.q+'" aria-label="الكمية">'+
+        '<input data-k="p" data-i="'+i+'" type="number" min="0" step="50" value="'+it.p+'" aria-label="سعر الوحدة">'+
+        '<span class="lt" data-lt="'+i+'">'+money(it.q*it.p)+'</span>'+
+        '<button class="x" data-del="'+i+'" aria-label="حذف البند">×</button></div>';
+    }).join("");
+  }
+
+  function calc(){
+    var sub=0;
+    DB.items.forEach(function(it){sub=r2(sub+r2((+it.q||0)*(+it.p||0)));});
+    var discPct=Math.min(90,Math.max(0,+$("disc").value||0));
+    var disc=r2(sub*discPct/100);
+    var net=r2(sub-disc);
+    var vatPct=Math.max(0,+$("vat").value||0);
+    var vatOn=$("vatOn").checked;
+    var vat=vatOn?r2(net*vatPct/100):0;
+    return {sub:sub,disc:disc,net:net,vat:vat,total:r2(net+vat),discPct:discPct,vatPct:vatPct,vatOn:vatOn};
+  }
+
+  function render(){
+    var c=calc();
+    $("tSub").textContent=money(c.sub);
+    $("tDisc").textContent="− "+money(c.disc);
+    $("tNet").textContent=money(c.net);
+    $("tVat").textContent=money(c.vat);
+    $("vatRow").style.opacity=c.vatOn?1:.45;
+    $("tTotal").textContent=money(c.total);
+    DB.items.forEach(function(it,i){
+      var el=document.querySelector('[data-lt="'+i+'"]');
+      if(el)el.textContent=money((+it.q||0)*(+it.p||0));
+    });
+    save();
+  }
+
+  function drawSaved(){
+    var box=$("saved");
+    if(!DB.saved.length){box.innerHTML='<p class="note">مفيش فواتير محفوظة بعد.</p>';return;}
+    box.innerHTML=DB.saved.map(function(inv,i){
+      return '<div class="saved"><b>'+esc(inv.num)+'</b><span>'+esc(inv.client||"بدون اسم")+'</span><span class="d">'+money(inv.total)+'</span>'+
+        '<button class="x" data-load="'+i+'" aria-label="فتح">↺</button><button class="x" data-rm="'+i+'" aria-label="حذف">×</button></div>';
+    }).join("");
+  }
+
+  $("items").addEventListener("input",function(e){
+    var t=e.target,k=t.dataset.k;
+    if(!k)return;
+    var i=+t.dataset.i;
+    DB.items[i][k]=(k==="d")?t.value:(+t.value||0);
+    render();
+  });
+  $("items").addEventListener("click",function(e){
+    var d=e.target.dataset;
+    if(d.del!==undefined){DB.items.splice(+d.del,1);if(!DB.items.length)DB.items.push({d:"",q:1,p:0});drawItems();render();}
+  });
+  $("addItem").addEventListener("click",function(){DB.items.push({d:"",q:1,p:0});drawItems();render();});
+  ["disc","vat","vatOn"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+
+  $("saveBtn").addEventListener("click",function(){
+    var c=calc();
+    var client=$("client").value.trim();
+    if(!DB.items.length||c.sub<=0){$("msg").textContent="ضيف بند بسعر قبل الحفظ.";return;}
+    DB.saved.unshift({num:$("num").value,client:client,date:$("date").value,total:c.total,items:JSON.parse(JSON.stringify(DB.items)),disc:c.discPct,vat:c.vatPct,vatOn:c.vatOn});
+    DB.counter++;
+    $("num").value=nextNum();
+    save();drawSaved();
+    $("msg").textContent="اتحفظت الفاتورة بإجمالي "+money(c.total)+". رقم الفاتورة الجاي: "+$("num").value+".";
+  });
+
+  $("saved").addEventListener("click",function(e){
+    var d=e.target.dataset;
+    if(d.load!==undefined){
+      var inv=DB.saved[+d.load];
+      $("num").value=inv.num;$("client").value=inv.client;$("date").value=inv.date;
+      $("disc").value=inv.disc;$("vat").value=inv.vat;$("vatOn").checked=inv.vatOn;
+      DB.items=JSON.parse(JSON.stringify(inv.items));drawItems();render();
+      $("msg").textContent="فتحت الفاتورة "+inv.num+" للتعديل.";
+    }
+    if(d.rm!==undefined){DB.saved.splice(+d.rm,1);save();drawSaved();}
+  });
+
+  $("newBtn").addEventListener("click",function(){
+    $("num").value=nextNum();$("client").value="";$("phone").value="";$("date").value=today();
+    DB.items=[{d:"",q:1,p:0}];drawItems();render();$("msg").textContent="فاتورة جديدة جاهزة.";
+  });
+
+  $("exportBtn").addEventListener("click",function(){
+    var c=calc(),client=$("client").value.trim()||"العميل";
+    var L=[];
+    L.push("فاتورة ضريبية — INVOICE 2060");
+    L.push("رقم الفاتورة: "+$("num").value);
+    L.push("التاريخ: "+$("date").value);
+    L.push("العميل: "+client+($("phone").value?" ("+$("phone").value+")":""));
+    L.push("--------------------------------");
+    DB.items.forEach(function(it,i){
+      L.push((i+1)+") "+it.d+" | كمية "+it.q+" × "+f2.format(+it.p||0)+" = "+f2.format((+it.q||0)*(+it.p||0))+" ج.م");
+    });
+    L.push("--------------------------------");
+    L.push("المجموع: "+f2.format(c.sub)+" ج.م");
+    L.push("الخصم ("+c.discPct+"%): -"+f2.format(c.disc)+" ج.م");
+    L.push("الصافي: "+f2.format(c.net)+" ج.م");
+    if(c.vatOn)L.push("ضريبة القيمة المضافة ("+c.vatPct+"%): "+f2.format(c.vat)+" ج.م");
+    L.push("الإجمالي المستحق: "+f2.format(c.total)+" ج.م");
+    L.push("");
+    L.push("شكراً لتعاملك معنا.");
+    var blob=new Blob(["\ufeff"+L.join("\r\n")],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=$("num").value+".txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    $("msg").textContent="الملف نزل: "+$("num").value+".txt بإجمالي "+money(c.total)+".";
+  });
+
+  $("num").value=nextNum();$("date").value=today();
+  $("disc").value=0;$("vat").value=14;$("vatOn").checked=true;
+  drawItems();drawSaved();render();
+  document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
+})();
+</script>
+</body>
+</html>
