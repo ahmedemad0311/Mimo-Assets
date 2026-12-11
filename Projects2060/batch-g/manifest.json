@@ -1,0 +1,121 @@
+[
+  {
+    "slug": "password-lab",
+    "title_en": "KEYSTRENGTH 2060",
+    "title_ar": "مختبر كلمات السر",
+    "desc_ar": "يحسب عشوائية كلمة السر بالبت ويقدّر زمن كسرها على ثلاث سرعات هجوم مختلفة، وبعدها يقول لك بالظبط إيه اللي لازم يتغير فيها.",
+    "tags": [
+      "أمن",
+      "أدوات"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/password-lab/"
+  },
+  {
+    "slug": "phish-trainer",
+    "title_en": "HOOKLINE 2060",
+    "title_ar": "مدرب كشف التصيّد",
+    "desc_ar": "ثمان رسائل بشكل حقيقي، تقرر حقيقي ولا احتيال، وفي الآخر تشوف العلامات اللي فاتتك ودرجتك في الدقة والسرعة.",
+    "tags": [
+      "أمن",
+      "تعليم"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/phish-trainer/"
+  },
+  {
+    "slug": "neural-play",
+    "title_en": "NEURON 2060",
+    "title_ar": "ملعب الشبكة العصبية",
+    "desc_ar": "ترسم نقط على اللوحة والتصنيف الصغير بيتدرّب قدامك، وحد الفصل بين الفئتين بيتحرك مع كل جولة تدريب.",
+    "tags": [
+      "ذكاء اصطناعي",
+      "تجارب"
+    ],
+    "accent": "#ff5c6c",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/neural-play/"
+  },
+  {
+    "slug": "packet-route",
+    "title_en": "HOPTRACE 2060",
+    "title_ar": "رحلة الحزمة",
+    "desc_ar": "تتبع الطلب من الموبايل للسيرفر قفزة قفزة: زمن كل قفزة، نسبة فقد الحزم، إعادة الإرسال، وإجمالي زمن الاستجابة.",
+    "tags": [
+      "شبكات",
+      "أدوات"
+    ],
+    "accent": "#e8434f",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/packet-route/"
+  },
+  {
+    "slug": "opening-explorer",
+    "title_en": "OPENING 2060",
+    "title_ar": "مستكشف الافتتاحيات",
+    "desc_ar": "تختار افتتاحية شطرنج وتشوف نقلاتها بتتلعب على الرقعة نقلة نقلة، مع خطة اللعب والأفكار الأساسية لكل دور.",
+    "tags": [
+      "شطرنج",
+      "ألعاب"
+    ],
+    "accent": "#ff7a8a",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/opening-explorer/"
+  },
+  {
+    "slug": "skyhop",
+    "title_en": "SKYHOP 2060",
+    "title_ar": "منصة 2060",
+    "desc_ar": "لعبة منصة كاملة بمستوى واحد: اقفز على المنصات، اجمع العملات، اوصل العلم، والوقت والقمم بتتحسب.",
+    "tags": [
+      "ألعاب"
+    ],
+    "accent": "#ff5566",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/skyhop/"
+  },
+  {
+    "slug": "maze-lab",
+    "title_en": "LABYRINTH 2060",
+    "title_ar": "مختبر المتاهات",
+    "desc_ar": "تولّد متاهة بأي حجم وتشوف خوارزمية البحث بتلف فيها خطوة بخطوة قبل ما ترسم أقصر طريق للمخرج.",
+    "tags": [
+      "خوارزميات",
+      "تجارب"
+    ],
+    "accent": "#ff8b9a",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/maze-lab/"
+  },
+  {
+    "slug": "synth-pad",
+    "title_en": "REDPAD 2060",
+    "title_ar": "لوحة السينث",
+    "desc_ar": "١٢ باد بولي فونيك بفلتر وموجة قابلة للتغيير وراسم إشارة حي، تشتغل باللمس والماوس والكيبورد.",
+    "tags": [
+      "صوت",
+      "إبداعي"
+    ],
+    "accent": "#ff375f",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/synth-pad/"
+  },
+  {
+    "slug": "shell-2060",
+    "title_en": "SHELL 2060",
+    "title_ar": "طرفية 2060",
+    "desc_ar": "شل وهمي بـ١٥ أمر شغالة فعلاً على نظام ملفات داخلي، بتاريخ أوامر ومؤشر بيبرق زي الطرفية الحقيقية.",
+    "tags": [
+      "أدوات",
+      "تجارب"
+    ],
+    "accent": "#ff6348",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/shell-2060/"
+  },
+  {
+    "slug": "dataviz-studio",
+    "title_en": "CHARTROOM 2060",
+    "title_ar": "استوديو البيانات",
+    "desc_ar": "تلصق أرقام CSV أو أعمدة من إكسل، تختار شكل الرسم، وتشوفه بيترسم بحركة مع إحصاءات محسوبة على طول.",
+    "tags": [
+      "بيانات",
+      "أدوات"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-g/dataviz-studio/"
+  }
+]
