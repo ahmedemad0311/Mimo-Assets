@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRESS COST · تكلفة الطبعة</title>
+<style>
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#ff6b81;--ac2:#c0392b;--acg:rgba(255,107,129,.16);--rad:16px;--ok:#2ed573;--bad:#ff4757}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(255,107,129,.06),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:20px 15px 56px}
+@keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+.hd{padding:10px 0 16px;animation:rise .7s both}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--mut);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.kick b{color:var(--ac);font-weight:700}.kick s{text-decoration:none;opacity:.45}
+h1{font-size:clamp(26px,8vw,40px);font-weight:900;letter-spacing:-1px;margin:6px 0 4px;line-height:1.06}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mut);font-size:14px;margin:0;max-width:56ch}
+.card{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:var(--rad);padding:16px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}
+.rev{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+input,select{width:100%;background:#0d0d11;border:1px solid var(--ln);color:var(--tx);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--acg)}.btn:active{transform:scale(.98)}
+.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:700}.btn.gh:hover{border-color:var(--ac)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:12px;border-radius:9px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.kpi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:14px}
+.kpi>div{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:14px;padding:13px 14px;transition:border-color .3s,transform .3s}
+.kpi>div:hover{border-color:var(--ac);transform:translateY(-3px)}
+.kpi .l{font-size:11.5px;color:var(--mut);display:block;margin-bottom:2px}
+.kpi .v{font-size:clamp(15px,4.4vw,25px);font-weight:900;letter-spacing:-.4px;line-height:1.15;display:block}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #2e2e35;border-radius:99px;padding:3px 10px;font-size:11px;color:var(--mut)}
+.cost{display:flex;align-items:center;gap:9px;font-size:13px;padding:8px 0;border-top:1px solid #1d1d22}
+.cost:first-child{border-top:0}
+.cost .n{color:var(--mut)}
+.cost .v{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.cost.tot{border-top:1px solid var(--ac);margin-top:4px;padding-top:11px;font-weight:900;font-size:15px}
+.cost.tot .n{color:var(--tx)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl td:not(:first-child),.tbl th:not(:first-child){white-space:nowrap}
+.tbl th{text-align:right;color:var(--mut);font-weight:600;font-size:11.5px;padding:0 0 8px}
+.tbl td{padding:9px 0;border-top:1px solid #1d1d22;font-variant-numeric:tabular-nums}
+.tbl td:first-child{font-weight:700}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:left}
+.tbl tr.now td{color:var(--ac)}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.big{font-size:clamp(26px,8vw,38px);font-weight:900;letter-spacing:-1px;line-height:1.1}
+.ft{margin-top:28px;text-align:center;color:#55555f;font-size:11px;letter-spacing:.16em}
+@media(min-width:760px){.kpi{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.grid.four{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="kick"><b>2060</b><s>·</s><span>MONEY / COSTING</span></div>
+    <h1>PRESS COST <em>·</em> تكلفة الطبعة</h1>
+    <p class="sub">ورق، حبر، ماكينة، وتشغيل — كل حاجة بتتحسب للنسخة، مع الهالك والتكاليف الثابتة. تطلع تكلفتك الحقيقية، وسعر البيع اللي يحقق هامشك، ونقطة التعادل.</p>
+  </header>
+
+  <div class="two">
+    <section class="card rev">
+      <h2><i></i>بيانات الطلبية</h2>
+      <div class="grid">
+        <div><label for="qty">عدد النسخ</label><input id="qty" type="number" min="1" step="10" inputmode="numeric"></div>
+        <div><label for="setup">تكاليف ثابتة للطلبية (ج.م)</label><input id="setup" type="number" min="0" step="10" inputmode="decimal"></div>
+        <div><label for="sheets">أوراق لكل نسخة</label><input id="sheets" type="number" min="0" step="1" inputmode="decimal"></div>
+        <div><label for="sheetP">سعر الورقة (ج.م)</label><input id="sheetP" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div><label for="inkP">تكلفة الحبر للصفحة (ج.م)</label><input id="inkP" type="number" min="0" step="0.05" inputmode="decimal"></div>
+        <div><label for="pages">صفحات لكل نسخة</label><input id="pages" type="number" min="0" step="1" inputmode="decimal"></div>
+        <div><label for="mm">دقايق ماكينة للنسخة</label><input id="mm" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div><label for="mRate">سعر دقيقة الماكينة (ج.م)</label><input id="mRate" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div><label for="lm">دقايق تشغيل للنسخة</label><input id="lm" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div><label for="lRate">أجر التشغيل للساعة (ج.م)</label><input id="lRate" type="number" min="0" step="5" inputmode="decimal"></div>
+        <div><label for="waste">الهالك %</label><input id="waste" type="number" min="0" max="40" step="1" inputmode="decimal"></div>
+        <div><label for="margin">هامش الربح %</label><input id="margin" type="number" min="0" max="90" step="1" inputmode="decimal"></div>
+      </div>
+    </section>
+
+    <div>
+      <section class="card rev">
+        <h2><i></i>تكلفة النسخة</h2>
+        <div id="break"></div>
+        <div class="cost tot"><span class="n">تكلفة النسخة</span><span class="v" id="unit">—</span></div>
+        <div class="kpi" style="margin-top:12px">
+          <div><span class="l">إجمالي التكلفة</span><span class="v" id="kTotal">—</span></div>
+          <div><span class="l">سعر البيع للنسخة</span><span class="v" id="kPrice">—</span></div>
+          <div><span class="l">إجمالي البيع</span><span class="v" id="kSell">—</span></div>
+          <div><span class="l">الربح</span><span class="v" id="kProfit">—</span></div>
+        </div>
+        <p class="note" id="note"></p>
+      </section>
+
+      <section class="card rev" style="margin-top:14px">
+        <h2><i></i>نقطة التعادل</h2>
+        <div class="big" id="be">—</div>
+        <p class="note" id="beNote"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card rev" style="margin-top:14px">
+    <h2><i></i>لو العميل طلب كمية تانية</h2>
+    <table class="tbl"><thead><tr><th>الكمية</th><th>تكلفة النسخة</th><th>سعر النسخة</th><th>الربح</th></tr></thead><tbody id="tiers"></tbody></table>
+    <p class="note">التكاليف الثابتة بتتوزع على الكمية، فكل ما الكمية تكبر تكلفة النسخة تقل.</p>
+  </section>
+
+  <div class="ft">MIMO · 2060 · PRESS COST</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY="presscost.v1", $=function(i){return document.getElementById(i);};
+  var DEF={qty:150,setup:80,sheets:2,sheetP:1.1,inkP:0.4,pages:2,mm:1.2,mRate:0.6,lm:0.8,lRate:35,waste:7,margin:35};
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.qty)return v;}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+  var ST=load();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+  var f2=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  var f0=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+  function m2(n){return f2.format(Math.round(n*100)/100)+" ج.م";}
+  function r2(n){return Math.round((n+Number.EPSILON)*100)/100;}
+
+  function model(qty){
+    var sheets=+ST.sheets||0, sheetP=+ST.sheetP||0, inkP=+ST.inkP||0, pages=+ST.pages||0,
+        mm=+ST.mm||0, mRate=+ST.mRate||0, lm=+ST.lm||0, lRate=+ST.lRate||0,
+        waste=1+(+ST.waste||0)/100, setup=+ST.setup||0, margin=Math.min(90,Math.max(0,+ST.margin||0))/100;
+    var paper=sheets*sheetP, ink=pages*inkP, machine=mm*mRate, labor=(lm/60)*lRate;
+    var varCost=r2((paper+ink+machine+labor)*waste);
+    var total=r2(varCost*qty+setup);
+    var unit=qty>0?total/qty:0;
+    var price=margin<1?unit/(1-margin):unit*3;
+    return {paper:paper*waste,ink:ink*waste,machine:machine*waste,labor:labor*waste,varCost:varCost,total:total,unit:unit,price:price,
+      sell:r2(price*qty),profit:r2(price*qty-total),setup:setup,qty:qty,margin:margin};
+  }
+
+  function fill(){Object.keys(DEF).forEach(function(k){$(k).value=ST[k];});}
+  function read(){Object.keys(DEF).forEach(function(k){ST[k]=+$(k).value||0;});}
+
+  function render(){
+    read();save(ST);
+    var M=model(+ST.qty||1);
+    $("break").innerHTML=[
+      ["ورق — "+(+ST.sheets).toFixed(1)+" ورقة",M.paper],
+      ["حبر — "+(+ST.pages).toFixed(1)+" صفحة",M.ink],
+      ["ماكينة — "+(+ST.mm).toFixed(1)+" دقيقة",M.machine],
+      ["تشغيل — "+(+ST.lm).toFixed(1)+" دقيقة",M.labor],
+      ["تكاليف ثابتة للطلبية",M.setup]
+    ].map(function(r){return '<div class="cost"><span class="n">'+r[0]+'</span><span class="v">'+m2(r[1])+'</span></div>';}).join("");
+    $("unit").textContent=m2(M.unit);
+    $("kTotal").innerHTML=m2(M.total);
+    $("kPrice").innerHTML=m2(M.price);
+    $("kSell").innerHTML=m2(M.sell);
+    $("kProfit").innerHTML=m2(M.profit);
+    $("note").textContent="سعر البيع محسوب على هامش "+Math.round(M.margin*100)+"% من السعر، مش زيادة على التكلفة. الهالك "+(+ST.waste)+"% متحسب على كل بند متغير.";
+
+    var beNeed=M.price-M.varCost;
+    if(beNeed<=0){
+      $("be").textContent="مفيش تعادل";
+      $("beNote").textContent="سعر البيع أقل من أو يساوي التكلفة المتغيرة للنسخة — كل نسخة بتخسر. ارفع السعر أو قلل الهالك.";
+    }else{
+      var be=Math.ceil(M.setup/beNeed);
+      $("be").textContent=be+" نسخة";
+      $("beNote").textContent="بعد "+be+" نسخة بتغطي التكاليف الثابتة ("+m2(M.setup)+"). كل نسخة بعد كده بتربح "+m2(beNeed)+" قبل الضرايب.";
+    }
+
+    var rows="";
+    [50,100,250,500,1000].forEach(function(q){
+      var m=model(q);
+      rows+='<tr class="'+(q===+ST.qty?"now":"")+'"><td>'+f0.format(q)+'</td><td>'+m2(m.unit)+'</td><td>'+m2(m.price)+'</td><td>'+m2(m.profit)+'</td></tr>';
+    });
+    $("tiers").innerHTML=rows;
+  }
+
+  Object.keys(DEF).forEach(function(k){$(k).addEventListener("input",render);});
+  fill();render();
+  document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
+})();
+</script>
+</body>
+</html>
