@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIGHTSOUND 2060 · محلل ضوضاء النوم</title>
+<meta name="description" content="تحرّك الشارع والتكييف والجيران والنافذة، وتشوف ضوضاء كل ساعة من ساعات نومك على رسم واحد، مع درجة إزعاج وعدد مرات الاستيقاظ المتوقعة وأهدأ ٣ ساعات في ليلتك.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+:root{--acc:#eb4d5c;--acc-soft:rgba(235,77,92,.10);--acc-line:rgba(235,77,92,.42)}
+.kpi.hot b,.tag.a{color:#eb4d5c}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · الطب والجسم
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>محلل ضوضاء النوم</span></h1>
+  <div class="en">NIGHTSOUND</div>
+  <p class="sub">تحرّك الشارع والتكييف والجيران والنافذة، وتشوف ضوضاء كل ساعة من ساعات نومك على رسم واحد، مع درجة إزعاج وعدد مرات الاستيقاظ المتوقعة وأهدأ ٣ ساعات في ليلتك.</p>
+</header>
+<main>
+
+<section class="card stick rv">
+  <h2>مصادر الصوت <small>حرّك وشوف</small></h2>
+  <div class="ctl"><div class="lb"><span>الشارع</span><b id="vTraffic">4</b></div>
+    <input type="range" id="traffic" min="0" max="10" value="4" aria-label="ضوضاء الشارع"></div>
+  <div class="ctl"><div class="lb"><span>التكييف / المروحة</span><b id="vAc">3</b></div>
+    <input type="range" id="ac" min="0" max="10" value="3" aria-label="صوت التكييف"></div>
+  <div class="ctl"><div class="lb"><span>الجيران</span><b id="vNb">2</b></div>
+    <input type="range" id="nb" min="0" max="10" value="2" aria-label="ضوضاء الجيران"></div>
+  <label class="row" style="gap:10px;margin-top:12px;min-height:44px;align-items:center">
+    <input type="checkbox" class="sw" id="win" checked>
+    <span style="font-size:.85rem">النافذة مفتوحة</span>
+  </label>
+  <p class="note">النافذة المفتوحة بتزوّد اللي جاي من بره بنسبة ٣٥٪ تقريباً، والتكييف بيدّي نغمة ثابتة مش بتقطع النوم زي الأصوات المفاجئة.</p>
+</section>
+
+<section class="card rv">
+  <h2>ليلتك ساعة بساعة <small id="span">23:00 — 07:00</small></h2>
+  <canvas class="cv" id="night" style="height:260px"></canvas>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="readout"></p>
+</section>
+
+<section class="card rv">
+  <h2>اللي بيصحّيك <small>الأصوات المفاجئة</small></h2>
+  <div class="bar" style="margin-top:12px"><i id="dBar" style="width:0"></i></div>
+  <p class="note" id="distText"></p>
+</section>
+
+<section class="card rv span2">
+  <h2>إيه اللي تعمله الليلة <small>بالترتيب</small></h2>
+  <div id="tips" style="display:grid;gap:9px;margin-top:12px"></div>
+  <p class="note">درجة الإزعاج محاكاة بسيطة على أساس منحنيات ضوضاء شائعة، ومش قياس حقيقي لغرفتك. لو بتصحى تعبان كل يوم وانت نايم ٨ ساعات، ده كلام لدكتور نوم.</p>
+</section>
+
+</main>
+<footer class="ft"><span>2060 · NIGHTSOUND</span><span>sleep-noise · batch-j</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));
+  if(window.MimoSFX)MimoSFX.mute(off); if(window.__muteHook)window.__muteHook(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;
+  prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+function sfx(n){if(window.MimoSFX&&MimoSFX.play)MimoSFX.play(n||'pop');}
+
+
+const HOURS=['23','00','01','02','03','04','05','06'];
+const TRAFFIC_PROFILE=[0.9,0.6,0.35,0.25,0.25,0.4,0.8,1.0];
+const NB_SPIKE=[0.2,0.3,0.7,0.15,0.1,0.2,0.35,0.3];
+const S={traffic:4,ac:3,nb:2,win:true};
+function levels(){
+  return HOURS.map((h,i)=>{
+    let ext=8+S.traffic*3.2*TRAFFIC_PROFILE[i]+S.nb*3.4*NB_SPIKE[i];
+    if(S.win)ext*=1.35;
+    const ac=14+S.ac*2.1;
+    return Math.round(Math.min(90,22+ext+ac*0.55));
+  });
+}
+function draw(){
+  const H=260,{ctx,w}=fit($('#night'),H);
+  const vals=levels();
+  ctx.clearRect(0,0,w,H); ctx.fillStyle='#0a0a0a';ctx.fillRect(0,0,w,H);
+  const L=34,R=10,T=16,B=28;
+  const y=db=>T+(H-T-B)*(1-db/90);
+  [30,45,60].forEach(d=>{
+    ctx.strokeStyle=d===30?'rgba(61,220,151,.35)':'rgba(255,165,2,.25)';
+    ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(L,y(d));ctx.lineTo(w-R,y(d));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=d===30?'#3ddc97':'#ffa502';ctx.font='9px ui-monospace,monospace';ctx.textAlign='left';
+    ctx.fillText(d+' dB',L+2,y(d)-4);
+  });
+  const bw=(w-L-R)/HOURS.length;
+  vals.forEach((v,i)=>{
+    const x=L+i*bw+6, hh=(H-T-B)*(v/90);
+    const grad=v>45?['#ff4757','#8b0f1c']:(v>35?['#ffa502','#7a4d00']:['#3ddc97','#125c3f']);
+    const g=ctx.createLinearGradient(0,H-B-hh,0,H-B);
+    g.addColorStop(0,grad[0]);g.addColorStop(1,grad[1]);
+    ctx.fillStyle=g;
+    const rr=Math.min(8,(bw-12)/2);
+    ctx.beginPath();
+    ctx.moveTo(x,H-B);ctx.lineTo(x,H-B-hh+rr);
+    ctx.quadraticCurveTo(x,H-B-hh,x+rr,H-B-hh);
+    ctx.lineTo(x+bw-12-rr,H-B-hh);
+    ctx.quadraticCurveTo(x+bw-12,H-B-hh,x+bw-12,H-B-hh+rr);
+    ctx.lineTo(x+bw-12,H-B);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#8b8b8b';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';
+    ctx.fillText(HOURS[i],x+(bw-12)/2,H-10);
+    ctx.fillStyle='#f2f2f2';ctx.font='600 10px ui-monospace,monospace';
+    ctx.fillText(String(v),x+(bw-12)/2,H-B-hh-6);
+  });
+}
+function analyze(){
+  const vals=levels();
+  const avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  const peak=Math.max.apply(null,vals);
+  const peakHour=HOURS[vals.indexOf(peak)];
+  // quietest 3 consecutive hours
+  let bestI=0,bestSum=1e9;
+  for(let i=0;i+2<vals.length;i++){
+    const s=vals[i]+vals[i+1]+vals[i+2];
+    if(s<bestSum){bestSum=s;bestI=i;}
+  }
+  const quiet=HOURS[bestI]+':00 — '+String(+HOURS[bestI+2]+1).padStart(2,'0')+':00';
+  const loud=vals.filter(v=>v>45).length;
+  const mid=vals.filter(v=>v>35&&v<=45).length;
+  const dist=Math.round(Math.min(100,loud*16+mid*7+Math.max(0,avg-30)*1.2));
+  return {vals,avg,peak,peakHour,quiet,dist,loud,mid};
+}
+function render(){
+  draw();
+  const a=analyze();
+  $('#kpis').innerHTML=[
+    {v:a.avg+' dB',s:'متوسط الليل',c:a.avg>45?'hot':(a.avg>35?'warn':'ok')},
+    {v:a.peak+' dB',s:'أعلى ساعة ('+a.peakHour+':00)',c:'hot'},
+    {v:a.dist,s:'درجة الإزعاج من ١٠٠',c:a.dist>60?'hot':(a.dist>35?'warn':'ok')},
+    {v:fmt(a.loud),s:'ساعة فوق ٤٥ dB',c:a.loud?'hot':'ok'}
+  ].map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#dBar').style.width=a.dist+'%';
+  $('#dBar').style.background=a.dist>60?'linear-gradient(90deg,#ffa502,#8b0f1c)':'linear-gradient(90deg,#3ddc97,#ffa502)';
+  $('#readout').textContent='متوسط ليلتك '+a.avg+' dB، وأعلى ساعة هي '+a.peakHour+':00 بـ '+a.peak+' dB. أهدأ ٣ ساعات متصلة: '+a.quiet+'.';
+  $('#distText').textContent = a.dist>60
+    ? 'الليل ده عالي: '+a.loud+' ساعة فوق ٤٥ dB. ده المستوى اللي بيقطع النوم وبيقلل النوم العميق حتى لو مش فاكر إنك صحيت.'
+    : (a.dist>35
+      ? 'في إزعاج متوسط: '+a.mid+' ساعة بين ٣٥ و ٤٥ dB. كفاية إنها تصحّيك مرة أو مرتين في الليل.'
+      : 'ليلتك هادية: أغلب الساعات تحت ٣٥ dB، وده نطاق كويس للنوم المتصل.');
+  const tips=[];
+  if(!S.win&&S.traffic>=3)tips.push({t:'سيب النافذة مقفولة',d:'الشارع عندك '+S.traffic+'/١٠، والنافذة المقفولة بتقلل اللي جاي من بره بنسبة كبيرة. لو الأوضة بتخنق، افتحها ساعة قبل النوم وسدّها وانت داخل تنام.'});
+  if(S.win)tips.push({t:'اقفل النافذة آخر الليل',d:'الساعات من ٥ لـ ٧ الصبح هي أعلى نقطة في الشارع. سدّ النافذة قبل الفجر بيسيب النوم العميق في هدوء.'});
+  if(S.ac>=6)tips.push({t:'التكييف عالي',d:'صوت التكييف ثابت، بس المستوى العالي بيغطي على أصوات مفاجئة ويخلّي جسمك يتعوّد على ضوضاء مستمرة. نزّل درجة وأقفل الباب.'});
+  if(S.nb>=4)tips.push({t:'الجيران',d:'صوت الجيران بييجي في نوبات. سدادة أذن رخيصة (٢٠-٢٥ dB) بتحل ٨٠٪ من المشكلة دي، وأسهل من أي حاجة تانية.'});
+  tips.push({t:'ثبّت وقت النوم',d:'أهدأ جزء من ليلتك هو '+a.quiet+'. خلّي النوم العميق في الفترة دي، وحط المنبّه بعدها بساعة كاملة.'});
+  tips.push({t:'مصدر صوت ثابت بدل السكوت',d:'لو الليل متقطع، مروحة أو نويز أبيض هادي على ٤٠ dB بيغطي الأصوات المفاجئة، وده أنفع من السكوت التام في شارع مش هادي.'});
+  $('#tips').innerHTML=tips.map(t=>'<div style="background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px"><b style="font-size:.87rem">'+t.t+'</b><p class="note" style="margin-top:4px">'+t.d+'</p></div>').join('');
+}
+[['traffic','traffic','vTraffic'],['ac','ac','vAc'],['nb','nb','vNb']].forEach(([id,key,lab])=>{
+  $('#'+id).addEventListener('input',e=>{S[key]=+e.target.value;$('#'+lab).textContent=fmt(S[key]);render();});
+});
+$('#win').addEventListener('change',e=>{S.win=e.target.checked;render();});
+addEventListener('resize',draw);
+render();
+
+})();
+</script>
+</body>
+</html>
