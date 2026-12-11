@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "neon-runner",
+    "title_en": "NEONRUN",
+    "title_ar": "عدّاء النيون",
+    "desc_ar": "عدّاء بينور في نفق نيون: بدّل الحارات باللمس وانط فوق العوائق، والسرعة بتزيد كل ما تقعد أطول، وخد النقط اللي بتنور في السكة.",
+    "tags": [
+      "runner",
+      "endless",
+      "neon"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/neon-runner/"
+  },
+  {
+    "slug": "block-drop",
+    "title_en": "BLOCKDROP",
+    "title_ar": "نزول المكعبات",
+    "desc_ar": "مكعبات بتنزل من فوق، لف وحرّك ونزّلها في مكانها، وكل صف يتكمل بيختفي ويجيبلك نقط. السرعة بتزيد مع كل عشرة صفوف.",
+    "tags": [
+      "blocks",
+      "tetris",
+      "puzzle"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/block-drop/"
+  },
+  {
+    "slug": "orbit-dodge",
+    "title_en": "ORBITDODGE",
+    "title_ar": "مراوغة المدار",
+    "desc_ar": "مركبة بتلف حوالين كوكب والصواريخ جاية من كل ناحية: اعكس اتجاه الدوران أو غيّر المدار عشان تعدّي، وكل ثانية بتعيشها نقط.",
+    "tags": [
+      "space",
+      "orbit",
+      "dodge"
+    ],
+    "accent": "#ffa502",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/orbit-dodge/"
+  },
+  {
+    "slug": "memory-grid",
+    "title_en": "MEMOGRID",
+    "title_ar": "شبكة الذاكرة",
+    "desc_ar": "الشبكة بتنوّر مربعات بترتيب معين وانت بتعيده. كل مستوى بيزوّد مربع، ولو غلطت الجولة بتخلص وبتشوف أحسن مستوى وصلتله.",
+    "tags": [
+      "memory",
+      "sequence",
+      "brain"
+    ],
+    "accent": "#3ddc97",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/memory-grid/"
+  },
+  {
+    "slug": "maze-mimo",
+    "title_en": "MAZEMIMO",
+    "title_ar": "متاهة ميمو",
+    "desc_ar": "متاهة بتتولد جديدة كل جولة: لف بصباعك أو استخدم الأسهم، لمّ التلات نقط وبعدين اطلع من الباب قبل ما الوقت يخلص.",
+    "tags": [
+      "maze",
+      "puzzle",
+      "levels"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/maze-mimo/"
+  },
+  {
+    "slug": "reflex-tap",
+    "title_en": "REFLEXTAP",
+    "title_ar": "سرعة اللمس",
+    "desc_ar": "دايرة بتنور في مكان عشوائي وبتصغر مع الوقت: المسها بأسرع ما يمكن، واللعبة بتحسب متوسط رد فعلك بالملي ثانية وتقييمك في الآخر.",
+    "tags": [
+      "reflex",
+      "speed",
+      "timing"
+    ],
+    "accent": "#ffa502",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/reflex-tap/"
+  },
+  {
+    "slug": "stack-tower",
+    "title_en": "STACKTOWER",
+    "title_ar": "برج متوازن",
+    "desc_ar": "بلوك بيتحرك يمين وشمال وانت بتوقفه باللمس فوق اللي قبله. كل ما تظبطه أكتر البلوك يفضل عريض، والبرج يطول والسقف يبعد.",
+    "tags": [
+      "stack",
+      "timing",
+      "arcade"
+    ],
+    "accent": "#ff6b81",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/stack-tower/"
+  },
+  {
+    "slug": "word-hunt",
+    "title_en": "WORDHUNT",
+    "title_ar": "صيد الكلمات",
+    "desc_ar": "شبكة حروف مليانة كلمات عربية مخبّاة أفقي ورأسي: اسحب صباعك على الحروف بالترتيب تطلع الكلمة، وكل كلمة بتضيف وقت و نقط.",
+    "tags": [
+      "words",
+      "arabic",
+      "search"
+    ],
+    "accent": "#3ddc97",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/word-hunt/"
+  },
+  {
+    "slug": "rhythm-pad",
+    "title_en": "RHYTHMPAD",
+    "title_ar": "إيقاع المربعات",
+    "desc_ar": "أربع خانات والنغمات بتنزل: دوس على الخانة وقت ما النغمة توصل الخط بالظبط. الكومبو بيضاعف النقط والغلطة بتكسره.",
+    "tags": [
+      "rhythm",
+      "music",
+      "timing"
+    ],
+    "accent": "#ff4757",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/rhythm-pad/"
+  },
+  {
+    "slug": "gravity-flip",
+    "title_en": "GRAVFLIP",
+    "title_ar": "قلب الجذب",
+    "desc_ar": "انت ماشي لوحدك واللمسة بتقلب الجذب: تنقل من الأرض للسقف وتعدّي الأشواك. لمّ الكور وخلي بالك من الفجوات.",
+    "tags": [
+      "gravity",
+      "runner",
+      "one-tap"
+    ],
+    "accent": "#ffa502",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-m/gravity-flip/"
+  }
+]
