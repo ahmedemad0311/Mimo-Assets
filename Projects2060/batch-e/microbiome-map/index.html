@@ -229,10 +229,15 @@ function norm(){
 }
 function add(g,amt){for(let r=0;r<REGIONS.length;r++)cur[g][r]=Math.max(0.5,cur[g][r]+amt);norm();}
 function diversity(){
-  const p=REGIONS.map((_,r)=>cur.map(col=>col[r]/100));
-  let h=0,n=0;
-  p.forEach(pr=>{pr.forEach(v=>{if(v>0){h-=v*Math.log(v);n++;}});});
-  return {h,norm:clamp(h/Math.log(4),0,1)};
+  const p=REGIONS.map((_,r)=>cur.map(col=>col[r]));
+  let h=0;
+  p.forEach(pr=>{
+    const live=pr.filter(v=>v>=2);
+    const tot=live.reduce((a,b)=>a+b,0)||1;
+    live.forEach(v=>{const q=v/tot;h-=q*Math.log(q);});
+  });
+  const avg=h/REGIONS.length;
+  return {h,norm:clamp(avg/Math.log(4),0,1)};
 }
 function dominant(r){
   let bi=0; for(let g=1;g<4;g++)if(cur[g][r]>cur[bi][r])bi=g;
