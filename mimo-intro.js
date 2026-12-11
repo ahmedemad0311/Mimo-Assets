@@ -48,17 +48,17 @@ window.MimoTheme={get:function(){return t},set:function(v){apply(v)},toggle:func
 if(window.__mimoIntro)return;window.__mimoIntro=1;
 var SK='mimo-seen-'+location.pathname.split('/')[1];try{if(sessionStorage.getItem(SK)&&!/[?&]intro/.test(location.search))return;sessionStorage.setItem(SK,'1')}catch(e){}
 var root=document.documentElement;
-var css='#mi{position:fixed;inset:0;z-index:2147483647;background:#07070a;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;cursor:pointer;transition:opacity .55s}'+
+var css='#mi{position:fixed;inset:0;z-index:2147483647;background:#07070a;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;cursor:pointer;transition:opacity .6s}'+
 '#mi.out{opacity:0;pointer-events:none}'+
 '#mi .cv{position:absolute;inset:0;width:100%;height:100%;display:block}'+
 '#mi .st{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 16px;animation:miin .45s ease both}'+
 '#mi .mm{font-size:clamp(4.2rem,21vw,11rem);font-weight:900;letter-spacing:.06em;display:flex;gap:.02em;line-height:1;direction:ltr}'+
-'#mi .mm span{display:inline-block;color:#e11d2e;opacity:0;transform:translateY(70px) rotateX(90deg) scale(.4);animation:mipop .55s cubic-bezier(.2,1.4,.4,1) forwards,miglow 2.2s ease-in-out .95s infinite alternate}'+
-'#mi .mm span:nth-child(1){animation-delay:.05s,.95s}#mi .mm span:nth-child(2){animation-delay:.14s,1.05s}#mi .mm span:nth-child(3){animation-delay:.23s,1.15s}#mi .mm span:nth-child(4){animation-delay:.32s,1.25s}'+
+'#mi .mm span{display:inline-block;color:#e11d2e;opacity:0;transform:translateY(70px) rotateX(90deg) scale(.4);animation:mipop .7s cubic-bezier(.2,1.4,.4,1) forwards,miglow 2.6s ease-in-out 1.15s infinite alternate}'+
+'#mi .mm span:nth-child(1){animation-delay:.08s,1.15s}#mi .mm span:nth-child(2){animation-delay:.22s,1.27s}#mi .mm span:nth-child(3){animation-delay:.36s,1.39s}#mi .mm span:nth-child(4){animation-delay:.50s,1.51s}'+
 '#mi .nm{font-size:clamp(1.3rem,5vw,2.2rem);font-weight:700;color:#f2f2f2;min-height:1.3em;direction:ltr}'+
 '#mi .nm:after{content:"|";color:#e11d2e;animation:miblink .7s infinite}'+
-'#mi .ar{font-size:clamp(1.05rem,4vw,1.6rem);color:#ccc;direction:rtl;opacity:0;animation:mifade .4s 1.3s forwards}'+
-'#mi .tag{color:#e11d2e;font-weight:700;font-size:clamp(.82rem,3vw,1.05rem);direction:ltr;opacity:0;animation:mifade .4s 1.5s forwards}'+
+'#mi .ar{font-size:clamp(1.05rem,4vw,1.6rem);color:#ccc;direction:rtl;opacity:0;animation:mifade .45s 2.15s forwards}'+
+'#mi .tag{color:#e11d2e;font-weight:700;font-size:clamp(.82rem,3vw,1.05rem);direction:ltr;opacity:0;animation:mifade .45s 2.45s forwards}'+
 '#mi .sk{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#666;font-size:.78rem}'+
 '@keyframes mipop{to{opacity:1;transform:none}}'+
 '@keyframes miglow{from{text-shadow:0 0 8px #e11d2e,0 0 24px #7a0f18}to{text-shadow:0 0 22px #ff3344,0 0 60px #e11d2e,0 0 90px #7a0f18}}'+
@@ -82,12 +82,12 @@ function build(){
  rs();seed();
  if(reduce){frame()}else{loop();window.addEventListener('pointermove',pm,{passive:true})}
  window.addEventListener('resize',function(){if(done)return;rs();seed();if(reduce)frame()},{passive:true});
- function type(){if(i<txt.length){i++;nm.textContent=txt.slice(0,i);timers.push(setTimeout(type,55))}}
- if(reduce){nm.textContent=txt}else{timers.push(setTimeout(type,560))}
- function fin(){if(done)return;done=true;cancelAnimationFrame(raf);for(var t=0;t<timers.length;t++)clearTimeout(timers[t]);window.removeEventListener('pointermove',pm);d.classList.add('out');setTimeout(function(){if(d.parentNode)d.remove();if(s.parentNode)s.remove()},650)}
+ function type(){if(i<txt.length){i++;nm.textContent=txt.slice(0,i);timers.push(setTimeout(type,80))}}
+ if(reduce){nm.textContent=txt}else{timers.push(setTimeout(type,950))}
+ function fin(){if(done)return;done=true;cancelAnimationFrame(raf);for(var t=0;t<timers.length;t++)clearTimeout(timers[t]);window.removeEventListener('pointermove',pm);d.classList.add('out');setTimeout(function(){if(d.parentNode)d.remove();if(s.parentNode)s.remove()},700)}
  d.addEventListener('click',fin);
  window.addEventListener('keydown',function(e){if(e.key==='Escape')fin()});
- setTimeout(fin,reduce?900:2050);
+ setTimeout(fin,reduce?1400:3350);
 }
 build();
 })();
