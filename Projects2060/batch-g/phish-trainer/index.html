@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرب كشف التصيّد · HOOKLINE 2060</title>
+<meta name="description" content="ثمان رسائل بشكل حقيقي، تقرر حقيقي ولا احتيال، وفي الآخر تشوف العلامات اللي فاتتك ودرجتك في الدقة والسرعة.">
+<meta name="theme-color" content="#0d0d0d">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b81'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--acc:#ff6b81;--acc-soft:rgba(255,107,129,0.1);--acc-line:rgba(255,107,129,0.42)}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة التقنية والأمن والذكاء</div>
+  <h1><span>مدرب كشف التصيّد</span></h1>
+  <div class="en">HOOKLINE 2060</div>
+  <p class="sub">ثمان رسائل بشكل حقيقي، تقرر حقيقي ولا احتيال، وفي الآخر تشوف العلامات اللي فاتتك ودرجتك في الدقة والسرعة.</p>
+</header>
+<main>
+<style>
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--dim)}
+.hud b{font-family:var(--mono);color:var(--ink);font-size:.95rem}
+.dots{display:flex;gap:5px;margin-inline-start:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:#2a2a2a;transition:.25s}
+.dots i.done{background:var(--acc)}
+.dots i.now{box-shadow:0 0 0 3px var(--acc-soft);background:var(--acc)}
+.msgcard{background:#0a0a0a;border:1px solid var(--ln2);border-radius:13px;padding:0;overflow:hidden;margin-top:14px;animation:open .45s cubic-bezier(.2,1.05,.3,1) both}
+.msgcard .top{display:flex;gap:9px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln);background:#101010;font-size:.8rem}
+.msgcard .av{width:30px;height:30px;border-radius:50%;background:var(--acc-soft);border:1px solid var(--acc-line);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex:0 0 auto}
+.msgcard .from{font-weight:700;color:var(--ink);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.msgcard .meta{color:var(--dim2);font-size:.72rem;direction:ltr;text-align:right}
+.msgcard .subj{padding:11px 12px 0;font-weight:700;font-size:.9rem}
+.msgcard .body{padding:9px 12px 13px;font-size:.87rem;line-height:1.75;color:#dcdcdc;white-space:pre-wrap;overflow-wrap:anywhere}
+.msgcard .body a,.lk{color:#6ea8ff;text-decoration:underline;direction:ltr;display:inline-block}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.acts .btn{min-height:54px;font-size:.95rem}
+.acts .yes{border-color:rgba(61,220,151,.35);color:#3ddc97}
+.acts .no{border-color:var(--acc-line);color:var(--acc)}
+.acts .btn:disabled{opacity:.45;transform:none;cursor:default}
+.fb{margin-top:13px;border:1px solid var(--ln2);border-radius:12px;padding:12px;background:var(--p2);animation:open .4s both}
+.fb.ok{border-color:rgba(61,220,151,.4)}
+.fb.bad{border-color:var(--acc-line)}
+.fb h3{font-size:.9rem;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.fb.ok h3{color:#3ddc97}
+.fb.bad h3{color:var(--acc)}
+.fb p{font-size:.84rem;color:var(--dim);line-height:1.7}
+.flags{list-style:none;display:grid;gap:6px;margin-top:10px}
+.flags li{font-size:.8rem;background:#0d0d0d;border:1px solid var(--ln);border-radius:9px;padding:7px 9px;color:var(--dim);line-height:1.6}
+.flags li b{color:var(--acc);font-weight:700}
+.sum{display:grid;gap:7px;margin-top:12px}
+.sum div{display:flex;gap:9px;align-items:center;font-size:.82rem;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.sum div i{font-style:normal;font-weight:900;width:16px;text-align:center}
+.sum .r i{color:#3ddc97}.sum .w i{color:var(--acc)}
+.sum span{color:var(--dim);margin-inline-start:auto;font-size:.76rem}
+.big{font-size:2.6rem;font-weight:900;font-family:var(--mono);line-height:1;direction:ltr;text-align:right}
+</style>
+<section class="card rv">
+  <h2>الجلسة <small>٨ رسائل · قرار واحد لكل رسالة</small></h2>
+  <div class="hud">
+    <span>رسالة <b id="hIdx">1</b> من 8</span>
+    <span>صح <b id="hOk">0</b></span>
+    <span>غلط <b id="hNo">0</b></span>
+    <div class="dots" id="dots"></div>
+  </div>
+  <p class="note">اقرأ الرسالة وقرّر: دي رسالة حقيقية ولا محاولة تصيّد؟ مفيش رجوع بعد القرار، والشرح بيظهر بعد كل إجابة.</p>
+  <div class="row" style="margin-top:12px"><button class="btn gh" id="restart">ابدأ من جديد</button></div>
+</section>
+
+<section class="card rv" id="stage">
+  <h2>الرسالة <small id="kindTag">SMS</small></h2>
+  <div id="msgWrap"></div>
+  <div class="acts" id="acts">
+    <button class="btn yes" id="bReal">حقيقية</button>
+    <button class="btn no" id="bScam">احتيال</button>
+  </div>
+  <div id="fbWrap"></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="next" style="display:none">الرسالة اللي بعدها</button></div>
+</section>
+
+<section class="card span2 rv" id="final" style="display:none">
+  <h2>النتيجة النهائية <small id="fGrade"></small></h2>
+  <div class="kpis">
+    <div class="kpi" id="fScore"><b>0/8</b><span>إجابات صح</span></div>
+    <div class="kpi" id="fPct"><b>0%</b><span>الدقة</span></div>
+    <div class="kpi" id="fTime"><b>0</b><span>ثانية</span></div>
+    <div class="kpi" id="fMiss"><b>0</b><span>تصيّد فاتك</span></div>
+  </div>
+  <div class="sum" id="sumList"></div>
+  <p class="note" id="fNote"></p>
+</section>
+</main>
+<footer class="ft"><span>HOOKLINE 2060</span><span>Projects 2060 · batch-g · phish-trainer</span></footer>
+</div>
+<script>
+const SLUG="phish-trainer";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('p2060.' + SLUG + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('p2060.' + SLUG + '.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+function sfxOn() { try { return localStorage.getItem('mimo_sfx') !== '0'; } catch (e) { return true; } }
+let AC = null;
+function beep(f = 520, d = 0.06, t = 'triangle', v = 0.05) {
+  if (!sfxOn()) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = t; o.frequency.value = f; g.gain.value = v;
+    o.connect(g); g.connect(AC.destination);
+    const n = AC.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.0001, n + d);
+    o.start(); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+function sfx(name) { try { if (window.MimoSFX && window.MimoSFX.play) window.MimoSFX.play(name); } catch (e) {} }
+function fit(cv) {
+  const r = cv.getBoundingClientRect();
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0);
+  return { w, h, c };
+}
+function onResize(fn) {
+  let t;
+  const run = () => { clearTimeout(t); t = setTimeout(fn, 90); };
+  window.addEventListener('resize', run);
+  if (window.ResizeObserver) new ResizeObserver(run).observe(document.body);
+  return fn;
+}
+function dur(sec) {
+  if (!isFinite(sec)) return 'أبدي';
+  if (sec < 1) return 'أقل من ثانية';
+  const u = [[60, 'ثانية'], [60, 'دقيقة'], [24, 'ساعة'], [365, 'يوم'], [1000, 'سنة'], [1000, 'ألف سنة'], [1000, 'مليون سنة']];
+  let v = sec, i = 0;
+  while (i < u.length && v >= u[i][0]) { v /= u[i][0]; i++; }
+  if (i === 0) return fmt(v) + ' ثانية';
+  const names = ['ثانية', 'دقيقة', 'ساعة', 'يوم', 'سنة', 'ألف سنة', 'مليون سنة', 'مليار سنة'];
+  if (i >= 7) return 'أكثر من مليار سنة';
+  return fmt(v, v < 10 ? 1 : 0) + ' ' + names[i];
+}
+(function () {
+  const b = $('#prog'); if (!b) return;
+  const up = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; b.style.width = (max > 4 ? clamp(h.scrollTop / max * 100, 0, 100) : 0) + '%'; };
+  addEventListener('scroll', up, { passive: true }); up();
+})();
+(function () {
+  const els = $$('.rv'); if (!els.length) return;
+  if (!window.IntersectionObserver) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.06 });
+  els.forEach(e => io.observe(e));
+  setTimeout(() => els.forEach(e => e.classList.add('in')), 1400);
+})();
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.btn,select,input[type=range],input[type=checkbox],.pad,.cell,.swatch,.msgcard')) beep(500, 0.045, 'triangle', 0.035);
+}, { passive: true });
+
+const MSGS = [
+  {
+    kind: 'SMS', from: 'BANK-MISR', meta: 'من رقم قصير · 11:42',
+    subj: '',
+    body: 'عميلنا العزيز، تم إيقاف بطاقتك مؤقتاً لسبب أمني.\nلتفعيلها من جديد أكّد بياناتك من الرابط ده خلال 24 ساعة وإلا هتتشال نهائياً:\nmib-secure-eg.com/verify',
+    scam: true,
+    flags: [
+      ['رابط مش تبع البنك', 'الدومين mib-secure-eg.com مش دومين البنك الرسمي، ومحدش بيطلب منك تدخل بياناتك من رابط في SMS.'],
+      ['استعجال وتهديد', '«خلال 24 ساعة وإلا هتتشال» — الضغط بالوقت علامة تصيّد كلاسيكية.'],
+      ['طلب بيانات', 'أي رسالة بتطلب منك تأكيد بيانات البطاقة أو الرقم السري عبر رابط = تصيّد، مهما كان شكلها رسمي.'],
+    ],
+    why: 'البنك ما بيبعتش روابط لتفعيل البطاقة. التصيّد بيلعب على الخوف من فقدان الخدمة.',
+  },
+  {
+    kind: 'SMS', from: 'Vodafone', meta: 'من 888 · 19:03',
+    subj: '',
+    body: 'تم شحن رصيدك بمبلغ 50.00 ج.م.\nرصيدك الحالي: 73.50 ج.م صالح حتى 28/12.\nللاستفسار اتصل بـ 888 من خطك.',
+    scam: false,
+    flags: [
+      ['مفيش روابط', 'الرسالة بتقول المعلومة وخلاص، ومفيش أي طلب تدخل بيانات أو تفتح لينك.'],
+      ['رقم خدمة معروف', '888 هو رقم خدمة العملاء الفعلي، والرسالة بتطلب منك تتصل من خطك مش ترد برابط.'],
+      ['مفيش استعجال', 'مفيش تهديد ولا مهلة، وده شكل الإشعار الحقيقي.'],
+    ],
+    why: 'إشعار شحن رصيد عادي: معلومة، رقم خدمة، من غير أي طلب بيانات.',
+  },
+  {
+    kind: 'EMAIL', from: 'hr@careers-linkedin.net', meta: 'to: ahmed.emad@… · 09:15',
+    subj: 'وظيفة عن بعد براتب 40,000 ج.م — محتاجينك تبدأ بكرة',
+    body: 'أهلاً أحمد،\nشوفنا حسابك وحابين نعيّنك فوراً كـ Junior Developer براتب 40 ألف جنيه من البيت.\nمحتاجين بس صورة بطاقة الرقم القومي وصورة شخصية عشان نفعّل العقد.\nابعتهم رد على الميل ده.',
+    scam: true,
+    flags: [
+      ['دومين مش تبع الشركة', 'careers-linkedin.net مش دومين LinkedIn، وده دومين متسجل حد تاني.'],
+      ['طلب صور مستندات', 'مفيش شركة محترمة بتطلب صورة بطاقة الرقم القومي قبل مقابلة أو عقد موقّع.'],
+      ['وعد مبالغ فيه', 'تعيين فوري براتب 40 ألف من غير مقابلة = طُعم.'],
+    ],
+    why: 'تصيّد بيستهدف سرقة الهوية: صورة البطاقة كفيلة بفتح حسابات ومحافظ باسمك.',
+  },
+  {
+    kind: 'EMAIL', from: 'no-reply@accounts.google.com', meta: 'to: ahmed.emad@… · 14:20',
+    subj: 'تنبيه أمني: تسجيل دخول من جهاز جديد',
+    body: 'تم تسجيل الدخول إلى حسابك من جهاز Windows جديد في القاهرة.\nلو ده إنت، مفيش حاجة تعملها.\nلو مش إنت، راجع نشاط الأمان من إعدادات حسابك وغيّر كلمة السر.',
+    scam: false,
+    flags: [
+      ['مفيش طلب بيانات', 'بتقولك راجع من إعدادات حسابك بنفسك، مش من رابط في الميل.'],
+      ['بتسيب لك الخيار', '«لو ده إنت مفيش حاجة تعملها» — مفيش ضغط ولا تهديد.'],
+      ['الدومين صح', 'accounts.google.com هو الدومين الرسمي، والمرسل no-reply مش بيطلب رد.'],
+    ],
+    why: 'تنبيه أمني حقيقي: بيوصف الحدث وبيسيبك تدخل بنفسك من مكان تعرفه.',
+  },
+  {
+    kind: 'EMAIL', from: 'billing@github-support.co', meta: 'to: ahmed.emad@… · 02:47',
+    subj: 'تم رفض الدفع — حسابك هيتقفل',
+    body: 'عملية الدفع الأخيرة اترفضت. حسابك هيتقفل خلال 12 ساعة.\nحدّث بيانات البطاقة من هنا:\ngithub-billing.co/update?session=8812\n(الرابط صالح 12 ساعة بس)',
+    scam: true,
+    flags: [
+      ['دومين مُقلَّد', 'github-support.co و github-billing.co مش تبع GitHub خالص.'],
+      ['وقت غير منطقي', 'وصلت 2:47 الفجر بمهلة 12 ساعة — التوقيت نفسه جزء من الضغط.'],
+      ['رابط لصفحة دفع', 'أي صفحة دفع جاية من لينك في ميل = بيانات كارتك في إيد حد تاني.'],
+    ],
+    why: 'التصيّد المالي بيستنى لحظة قلق (دفع مرفوض) ويستغل المهلة القصيرة.',
+  },
+  {
+    kind: 'CHAT', from: 'ماما', meta: 'واتساب · 18:31',
+    subj: '',
+    body: 'أحمد حبيبي، أنا محتاجة تحوّل لي مبلغ بسرعة ومش عارفة أدخل حسابي.\nهيطلعلك كود على تليفونك، ابعتهولي هنا عشان أكمل التحويل.',
+    scam: true,
+    flags: [
+      ['طلب كود تحقق', 'أي حد بيطلب كود وصلك على تليفونك — حتى لو رقم أمك — بياخد بيه حسابك، مش بيساعدك.'],
+      ['استعجال', '«بسرعة» بتقصّر وقت التفكير، وده هدفها.'],
+      ['قناة مختلفة', 'لو الرقم نفسه اتسرق، الرسالة بتيجي من شخص تعرفه فعلاً — لازم تتأكد بصوت أو مكالمة.'],
+    ],
+    why: 'استيلاء على حساب: الكود هو مفتاح الحساب، ومحدش محتاج كودك إلا حد بيحاول يدخل مكانك.',
+  },
+  {
+    kind: 'EMAIL', from: 'admin@school-edu-eg.org', meta: 'to: أولياء الأمور · 12:05',
+    subj: 'اجتماع أولياء الأمور — الخميس ٦ مساءً',
+    body: 'السادة أولياء الأمور،\nاجتماع أولياء الأمور يوم الخميس الموافق 12/12 الساعة 6 مساءً في قاعة المدرسة.\nالحضور مهم لمتابعة نتائج الشهر. لا يوجد أي رسوم مطلوبة.',
+    scam: false,
+    flags: [
+      ['مفيش فلوس', 'بتقول صريح مفيش رسوم، ومفيش أي طلب دفع.'],
+      ['مفيش روابط', 'المعلومة كاملة في نص الرسالة، مش محتاجة تفتح حاجة.'],
+      ['تفاصيل قابلة للتأكد', 'تاريخ ومكان محددين تقدر تتأكد منهم بمكالمة واحدة للمدرسة.'],
+    ],
+    why: 'إعلان مدرسي عادي: وقت ومكان، ومن غير أي طلب بيانات أو فلوس.',
+  },
+  {
+    kind: 'SMS', from: 'Amazon.eg', meta: 'من AMAZON · 16:10',
+    subj: '',
+    body: 'طلبك EG-44812 اتشحن وهيتم تسليمه 12 ديسمبر بين 10 ص و6 م.\nتتبع الشحنة متاح من «طلباتي» في حسابك على التطبيق.',
+    scam: false,
+    flags: [
+      ['بيحوّلك للتطبيق', 'مش بيبعتلك لينك دفع، بيقولك تتبع من حسابك إنت.'],
+      ['رقم طلب موجود', 'رقم الطلب تقدر تشوفه في حسابك — أسهل تأكيد.'],
+      ['مفيش طلب بيانات', 'مفيش أي حاجة مطلوبة منك.'],
+    ],
+    why: 'إشعار شحن حقيقي: رقم طلب، موعد، وطريق تتبع داخل حسابك.',
+  },
+];
+
+const state = { i: 0, ok: 0, no: 0, answered: false, t0: 0, results: [] };
+const msgWrap = $('#msgWrap'), fbWrap = $('#fbWrap'), nextBtn = $('#next');
+
+function dots() {
+  $('#dots').innerHTML = MSGS.map((_, k) => '<i class="' + (k < state.i ? 'done' : k === state.i ? 'now' : '') + '"></i>').join('');
+}
+function hud() {
+  $('#hIdx').textContent = Math.min(state.i + 1, MSGS.length);
+  $('#hOk').textContent = state.ok;
+  $('#hNo').textContent = state.no;
+  dots();
+}
+function render() {
+  const m = MSGS[state.i];
+  state.answered = false;
+  $('#kindTag').textContent = m.kind;
+  $('#bReal').disabled = false; $('#bScam').disabled = false;
+  nextBtn.style.display = 'none';
+  fbWrap.innerHTML = '';
+  const initial = m.from.replace(/[^A-Za-z\u0600-\u06FF]/g, '').slice(0, 2).toUpperCase() || '؟';
+  msgWrap.innerHTML =
+    '<div class="msgcard"><div class="top"><div class="av">' + initial + '</div>' +
+    '<div><div class="from">' + m.from + '</div><div class="meta">' + m.meta + '</div></div></div>' +
+    (m.subj ? '<div class="subj">' + m.subj + '</div>' : '') +
+    '<div class="body">' + m.body + '</div></div>';
+  hud();
+}
+function answer(saidScam) {
+  if (state.answered) return;
+  state.answered = true;
+  const m = MSGS[state.i];
+  const right = saidScam === m.scam;
+  right ? state.ok++ : state.no++;
+  state.results.push({ m, right, saidScam });
+  $('#bReal').disabled = true; $('#bScam').disabled = true;
+  right ? sfx('success') : sfx('error');
+  beep(right ? 880 : 200, 0.16, right ? 'triangle' : 'sawtooth', 0.06);
+  const flags = m.flags.map(([t, d]) => '<li><b>' + t + '</b> — ' + d + '</li>').join('');
+  fbWrap.innerHTML =
+    '<div class="fb ' + (right ? 'ok' : 'bad') + '"><h3>' +
+    (right ? '✓ صح — ' : '✗ غلط — ') + (m.scam ? 'دي كانت محاولة تصيّد' : 'دي كانت رسالة حقيقية') + '</h3>' +
+    '<p>' + m.why + '</p><ul class="flags">' + flags + '</ul></div>';
+  nextBtn.style.display = '';
+  nextBtn.textContent = state.i === MSGS.length - 1 ? 'شوف النتيجة' : 'الرسالة اللي بعدها';
+  hud();
+}
+function finish() {
+  const secs = Math.round((Date.now() - state.t0) / 1000);
+  const pct = Math.round(state.ok / MSGS.length * 100);
+  const missed = state.results.filter(r => !r.right && r.m.scam).length;
+  $('#final').style.display = '';
+  $('#fScore').innerHTML = '<b>' + state.ok + '/' + MSGS.length + '</b><span>إجابات صح</span>';
+  $('#fPct').innerHTML = '<b>' + pct + '%</b><span>الدقة</span>';
+  $('#fTime').innerHTML = '<b>' + secs + '</b><span>ثانية</span>';
+  $('#fMiss').innerHTML = '<b>' + missed + '</b><span>تصيّد فاتك</span>';
+  $('#fPct').className = 'kpi ' + (pct >= 75 ? 'ok' : pct >= 50 ? 'warn' : 'hot');
+  const g = pct === 100 ? 'كامل — عينك مدرّبة' : pct >= 75 ? 'كويس جداً' : pct >= 50 ? 'محتاج تركيز أكتر' : 'خد بالك، ده خطر حقيقي';
+  $('#fGrade').textContent = g;
+  $('#sumList').innerHTML = state.results.map(r =>
+    '<div class="' + (r.right ? 'r' : 'w') + '"><i>' + (r.right ? '✓' : '✗') + '</i>' +
+    '<span style="margin:0;color:var(--ink);font-weight:600">' + r.m.from + '</span>' +
+    '<span>' + (r.m.scam ? 'كانت تصيّد' : 'كانت حقيقية') + (r.right ? '' : ' · إجابتك: ' + (r.saidScam ? 'احتيال' : 'حقيقية')) + '</span></div>'
+  ).join('');
+  $('#fNote').innerHTML = 'القاعدة اللي بتغطي معظم الحالات: <b>مفيش جهة محترمة بتطلب منك كود أو بيانات بطاقة أو صورة مستندات</b> من رابط في رسالة. لو الرسالة استعجلاك، ده سبب إضافي توقف وتتأكد من قناة تانية.';
+  $('#stage').style.display = 'none';
+  $('#final').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  sfx('coin');
+}
+$('#bReal').addEventListener('click', () => answer(false));
+$('#bScam').addEventListener('click', () => answer(true));
+nextBtn.addEventListener('click', () => {
+  if (state.i === MSGS.length - 1) { finish(); return; }
+  state.i++; render();
+  $('#stage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+$('#restart').addEventListener('click', () => {
+  state.i = 0; state.ok = 0; state.no = 0; state.results = []; state.t0 = Date.now();
+  $('#final').style.display = 'none'; $('#stage').style.display = '';
+  render();
+});
+state.t0 = Date.now();
+render();
+
+</script>
+</body>
+</html>
