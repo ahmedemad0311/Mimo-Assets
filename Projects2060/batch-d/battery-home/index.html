@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>خزان البيت | Mimo Home Battery</title>
@@ -8,10 +9,10 @@
 <meta name="theme-color" content="#0d0d0d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#ff9f43;--ac2:#ffd166;--glow:rgba(255,159,67,.18)}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#d63031;--ac2:#ff4757;--glow:rgba(214,48,49,0.19)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(255,159,67,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(214,48,49,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
 #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
 header{padding:34px 2px 16px;text-align:center}
@@ -187,7 +188,7 @@ function draw(){
   for(var i2=0;i2<s.length;i2++) ctx.lineTo(X(s[i2].h),Y(s[i2].pv));
   ctx.lineTo(X(24),padT+gH); ctx.closePath();
   var gs=ctx.createLinearGradient(0,padT,0,padT+gH);
-  gs.addColorStop(0,'rgba(255,209,102,.55)'); gs.addColorStop(1,'rgba(255,159,67,.05)');
+  gs.addColorStop(0,'rgba(255,71,87,.55)'); gs.addColorStop(1,'rgba(214,48,49,.05)');
   ctx.fillStyle=gs; ctx.fill();
   // SOC line
   ctx.beginPath();
@@ -195,14 +196,14 @@ function draw(){
     var xx=X(s[i3].h), yv=padT+gH*(1-s[i3].soc/100);
     if(i3===0)ctx.moveTo(xx,yv); else ctx.lineTo(xx,yv);
   }
-  ctx.strokeStyle='#ff9f43'; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle='#d63031'; ctx.lineWidth=2; ctx.stroke();
   // labels
   ctx.font='9.5px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(164,176,190,.7)'; ctx.textAlign='center';
   for(var t=0;t<=24;t+=6) ctx.fillText((t<10?'0':'')+t+':00',X(t),H-8);
   ctx.textAlign='start';
-  ctx.fillStyle='rgba(255,209,102,.9)'; ctx.fillText('الشمس',8,padT+10);
+  ctx.fillStyle='rgba(255,71,87,.9)'; ctx.fillText('الشمس',8,padT+10);
   ctx.fillStyle='rgba(255,255,255,.65)'; ctx.fillText('الحمل',8,padT+24);
-  ctx.fillStyle='rgba(255,159,67,.95)'; ctx.fillText('شحن البطارية',8,padT+38);
+  ctx.fillStyle='rgba(214,48,49,.95)'; ctx.fillText('شحن البطارية',8,padT+38);
   // now marker
   var nowH=new Date().getHours()+new Date().getMinutes()/60;
   ctx.beginPath(); ctx.moveTo(X(nowH),padT); ctx.lineTo(X(nowH),padT+gH);
