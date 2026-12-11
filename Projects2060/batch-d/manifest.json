@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "madar-orbit",
+  "title_en": "Orbit",
+  "title_ar": "مدار",
+  "desc_ar": "احسب مسار قمر صناعي حول الأرض من ارتفاع الحضيض والشذوذ، وشاهد السرعة والدورة والطاقة لحظة بلحظة.",
+  "tags": [
+   "فضاء",
+   "محاكاة",
+   "فيزياء"
+  ],
+  "accent": "#ff4757",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/madar-orbit/"
+ },
+ {
+  "slug": "window-launch",
+  "title_en": "Launch Window",
+  "title_ar": "نافذة الإطلاق",
+  "desc_ar": "اعرف أقرب ثلاث نوافذ إطلاق نحو المريخ أو الزهرة أو المشتري، مع زمن الرحلة وسرعة الانتقال المحسوبة.",
+  "tags": [
+   "فضاء",
+   "أدوات",
+   "حسابات"
+  ],
+  "accent": "#ff6b6b",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/window-launch/"
+ },
+ {
+  "slug": "solar-cairo",
+  "title_en": "Rooftop Solar",
+  "title_ar": "شمس السطح",
+  "desc_ar": "قدّر إنتاج ألواح سطحك في القاهرة بالكيلوواط-ساعة سنويًا، وقارن زاوية الميل بزاوية مثالية محسوبة.",
+  "tags": [
+   "طاقة",
+   "أدوات",
+   "مناخ"
+  ],
+  "accent": "#ff5e57",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/solar-cairo/"
+ },
+ {
+  "slug": "battery-home",
+  "title_en": "Home Battery",
+  "title_ar": "خزان البيت",
+  "desc_ar": "شغّل يومًا كاملًا لبطارية منزلية: متى تشحن من الشمس، ومتى تغذي البيت، وكم توفّر في الفاتورة.",
+  "tags": [
+   "طاقة",
+   "محاكاة",
+   "اقتصاد"
+  ],
+  "accent": "#d63031",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/battery-home/"
+ },
+ {
+  "slug": "wind-site",
+  "title_en": "Wind Site",
+  "title_ar": "مقياس الريح",
+  "desc_ar": "حوّل سرعة ريح مقاسة عند 10 أمتار إلى إنتاج سنوي لتوربين، مع معامل القدرة ومنحنى القدرة.",
+  "tags": [
+   "طاقة",
+   "أدوات",
+   "إحصاء"
+  ],
+  "accent": "#ff4d6d",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/wind-site/"
+ },
+ {
+  "slug": "mars-dust",
+  "title_en": "Mars Dust",
+  "title_ar": "عاصفة المريخ",
+  "desc_ar": "حرّك عمق الغبار على المريخ وشاهد ما يتبقى من ضوء الشمس وحرارة السطح ومدى الرؤية.",
+  "tags": [
+   "فضاء",
+   "فيزياء",
+   "محاكاة"
+  ],
+  "accent": "#e85d3d",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/mars-dust/"
+ },
+ {
+  "slug": "sky-tonight",
+  "title_en": "Night Sky",
+  "title_ar": "مرصد الليلة",
+  "desc_ar": "رتّب أهداف التلسكوب الليلة حسب ارتفاعها وكثافة الهواء أمامها وبعدها عن القمر من موقعك في القاهرة.",
+  "tags": [
+   "فضاء",
+   "أدوات",
+   "رصد"
+  ],
+  "accent": "#ff7b72",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/sky-tonight/"
+ },
+ {
+  "slug": "chess-engine",
+  "title_en": "Chess Engine",
+  "title_ar": "محرك الشطرنج",
+  "desc_ar": "العب شطرنجًا كامل القواعد ضد محرك يولّد النقلات ويبحث بشجرة ألفا-بيتا قبل كل نقلة.",
+  "tags": [
+   "ألعاب",
+   "ذكاء",
+   "تحدي"
+  ],
+  "accent": "#c0392b",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/chess-engine/"
+ },
+ {
+  "slug": "sound-engine",
+  "title_en": "Sound Engine",
+  "title_ar": "آلة النغم",
+  "desc_ar": "ولّد موسيقى حية بمقام عربي: باس وإيقاع ولحن يتغير مع كل بذرة، بصوت محسوب داخل المتصفح.",
+  "tags": [
+   "صوت",
+   "إبداعي",
+   "موسيقى"
+  ],
+  "accent": "#ff375f",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/sound-engine/"
+ },
+ {
+  "slug": "physics-lab",
+  "title_en": "Physics Lab",
+  "title_ar": "مختبر الفيزياء",
+  "desc_ar": "ارمِ الكرات داخل صندوق وشاهد التصادمات والارتداد والطاقة تُحسب أمامك في الوقت الحقيقي.",
+  "tags": [
+   "فيزياء",
+   "محاكاة",
+   "تفاعل"
+  ],
+  "accent": "#ff6348",
+  "screenshot": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-d/physics-lab/"
+ }
+]
