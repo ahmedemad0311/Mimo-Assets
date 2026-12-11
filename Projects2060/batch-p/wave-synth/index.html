@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مُركّب الموجات · Mimo WAVE SYNTH</title>
+<meta name="description" content="تلات موجات فوق بعض، تحرّك التردد والشكل والسرعة وتشوف الرسم بيتغيّر، وتسمع النغمة لو حبيت.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ---- creative toy additions (same shell, extra bits) ---- */
+.stage{display:block;width:100%;height:clamp(300px,54vh,430px);border-radius:12px;background:#0a0a0a;
+border:1px solid var(--ln);touch-action:none;cursor:crosshair}
+.stage.nodraw{cursor:default}
+.pal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pal button{width:32px;height:32px;border-radius:9px;border:2px solid #2a2a2a;cursor:pointer;padding:0;
+transition:transform .15s,border-color .15s}
+.pal button:hover{transform:translateY(-2px)}
+.pal button.on{border-color:#fff;transform:translateY(-2px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.grid2 .ctl{margin-top:0}
+input[type=color]{-webkit-appearance:none;appearance:none;width:100%;height:44px;border:1px solid var(--ln2);
+border-radius:10px;background:var(--p3);padding:4px;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.seg .btn{flex:1 1 auto;min-width:0;padding:9px 8px;font-size:.78rem}
+.stagewrap{position:relative}
+.badge2{position:absolute;top:8px;left:8px;z-index:2;font-family:var(--mono);font-size:.66rem;direction:ltr;
+color:var(--dim2);background:rgba(10,10,10,.6);border:1px solid var(--ln);border-radius:7px;padding:2px 7px;pointer-events:none}
+@media(min-width:820px){
+  main{grid-template-columns:minmax(0,1fr) minmax(0,310px)!important}
+  .stage{height:clamp(360px,52vh,520px)}
+}
+@media(max-width:520px){
+  .stage{height:clamp(290px,48vh,380px)}
+  .grid2{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>Mimo · إبداعي
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>مُركّب الموجات</span></h1>
+  <div class="en">WAVE SYNTH</div>
+  <p class="sub">تلات موجات فوق بعض، تحرّك التردد والشكل والسرعة وتشوف الرسم بيتغيّر، وتسمع النغمة لو حبيت.</p>
+</header>
+<main>
+
+<section class="card rv">
+  <h2>اللوحة <small>موجة رئيسية وتلات ظلال</small></h2>
+  <div class="stagewrap">
+    <canvas class="stage nodraw" id="cv" aria-label="لوحة الموجة"></canvas>
+    <div class="badge2" id="stat">220 Hz</div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn pri" id="play">اسمع النغمة</button>
+    <button class="btn" id="save">احفظ صورة</button>
+  </div>
+</section>
+<section class="card rv">
+  <h2>الإعدادات <small>شكل الموجة</small></h2>
+  <div class="seg" id="wave" style="margin-top:12px">
+    <button class="btn pri" data-w="0">جيبية</button>
+    <button class="btn" data-w="1">مربعة</button>
+    <button class="btn" data-w="2">منشار</button>
+    <button class="btn" data-w="3">مثلثة</button>
+  </div>
+  <div class="ctl" style="margin-top:14px">
+    <div class="lb"><span>التردد (هرتز)</span><b id="vF">220</b></div>
+    <input type="range" id="f" min="1" max="10" step="0.1" value="3.1" aria-label="التردد">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>علو الموجة</span><b id="vA">0.70</b></div>
+    <input type="range" id="a" min="0.1" max="1" step="0.05" value="0.7" aria-label="العلو">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سرعة الحركة</span><b id="vS">1.0</b></div>
+    <input type="range" id="s" min="0.1" max="3" step="0.1" value="1" aria-label="السرعة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>التوافقيات</span><b id="vH">3</b></div>
+    <input type="range" id="h" min="1" max="7" step="1" value="3" aria-label="التوافقيات">
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn gh" id="reset">رجّع الافتراضي</button>
+  </div>
+  <p class="note">الصوت بيتولّد في المتصفح نفسه من غير أي ملفات، والقيمة اللي تحت الرسم هي التردد الحقيقي اللي بتسمعه.</p>
+</section>
+
+</main>
+<footer class="ft"><span>Mimo · WAVE SYNTH</span><span>wave-synth · batch-p</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));
+if(window.MimoSFX)MimoSFX.mute(off);dispatchEvent(new CustomEvent('mimo:mute',{detail:off}));});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;
+prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.75);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:r.height};}
+function savePNG(cv,name){try{const a=document.createElement('a');a.download=name;a.href=cv.toDataURL('image/png');
+document.body.appendChild(a);a.click();a.remove();if(window.MimoSFX)MimoSFX.play('success');}catch(e){}}
+
+const cv=$('#cv');
+const S={wave:0,f:3.1,a:0.7,s:1,h:3};
+let ctx=null,W=1,H=1,ph=0,last=0,off=false;
+const WT=['sine','square','sawtooth','triangle'];
+function refit(){const r=fit(cv);ctx=r.ctx;W=r.w;H=r.h;}
+function hz(){return Math.round(80+(S.f-1)/9*720);}
+function osc(t,w){
+  const x=t-Math.floor(t);
+  if(w===0)return Math.sin(t*6.2832);
+  if(w===1)return x<.5?1:-1;
+  if(w===2)return 2*x-1;
+  return 4*Math.abs(x-.5)-1;
+}
+function yAt(u){
+  let v=0,amp=1,tot=0;
+  for(let i=1;i<=S.h;i++){v+=osc(u*i+i*0.13,S.wave)/i;tot+=1/i;}
+  return (v/tot)*S.a;
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#120d0e');bg.addColorStop(1,'#070708');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const mid=H*0.5;
+  ctx.strokeStyle='#1e1e1e';ctx.lineWidth=1;
+  for(let i=0;i<=6;i++){const y=H*i/6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.strokeStyle='#2c2c2c';ctx.setLineDash([4,6]);ctx.beginPath();
+  ctx.moveTo(0,mid);ctx.lineTo(W,mid);ctx.stroke();ctx.setLineDash([]);
+  const cycles=2+ (S.f-1)*0.85;
+  for(let g=2;g>=0;g--){
+    ctx.beginPath();
+    const amp=H*0.42*(1-g*0.14);
+    for(let x=0;x<=W;x+=2){
+      const u=x/W*cycles+ph*(1+g*0.28)+g*0.35;
+      const y=mid-yAt(u)*amp;
+      x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    const gr=ctx.createLinearGradient(0,0,W,0);
+    gr.addColorStop(0,'rgba(255,71,87,'+(0.95-g*0.28)+')');
+    gr.addColorStop(.6,'rgba(255,120,90,'+(0.9-g*0.26)+')');
+    gr.addColorStop(1,'rgba(255,165,2,'+(0.85-g*0.24)+')');
+    ctx.strokeStyle=gr;ctx.lineWidth=g===0?2.6:1.4;ctx.stroke();
+  }
+  const px=((ph*40)%W+W)%W;
+  ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,H);ctx.stroke();
+  ctx.fillStyle='#ff4757';ctx.beginPath();ctx.arc(px,mid-yAt(px/W*cycles+ph)*H*0.42,3.4,0,6.2832);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.26)';ctx.font='10px ui-monospace,monospace';ctx.textAlign='left';ctx.direction='ltr';
+  ctx.fillText('Mimo · wave',10,H-10);
+}
+function loop(t){
+  const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  ph+=dt*S.s*0.55;draw();requestAnimationFrame(loop);
+}
+let ac=null;
+addEventListener('mimo:mute',e=>{off=e.detail;if(off&&ac&&ac.state==='running')ac.suspend();});
+function tone(){
+  if(off)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type=WT[S.wave];o.frequency.value=hz();
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(0.16*S.a+0.02,t0+0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+0.75);
+    o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+0.8);
+  }catch(e){}
+}
+function sync(){
+  $('#vF').textContent=hz();$('#vA').textContent=S.a.toFixed(2);$('#vS').textContent=S.s.toFixed(1);
+  $('#vH').textContent=S.h;$('#stat').textContent=hz()+' Hz';
+  $$('#wave button').forEach((b,i)=>{b.classList.toggle('pri',i===S.wave);b.classList.toggle('gh',i!==S.wave);});
+}
+$('#f').addEventListener('input',e=>{S.f=+e.target.value;sync();});
+$('#a').addEventListener('input',e=>{S.a=+e.target.value;sync();});
+$('#s').addEventListener('input',e=>{S.s=+e.target.value;sync();});
+$('#h').addEventListener('input',e=>{S.h=+e.target.value;sync();});
+$$('#wave button').forEach(b=>b.addEventListener('click',()=>{S.wave=+b.dataset.w;sync();
+  if(window.MimoSFX)MimoSFX.play('tap');}));
+$('#play').addEventListener('click',()=>{tone();if(window.MimoSFX)MimoSFX.play('tick');});
+$('#save').addEventListener('click',()=>savePNG(cv,'wave-synth-mimo.png'));
+$('#reset').addEventListener('click',()=>{
+  S.wave=0;S.f=3.1;S.a=0.7;S.s=1;S.h=3;
+  $('#f').value=3.1;$('#a').value=0.7;$('#s').value=1;$('#h').value=3;ph=0;sync();
+  if(window.MimoSFX)MimoSFX.play('confirm');});
+addEventListener('resize',refit);
+refit();sync();requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "particle-name",
+  "title_en": "PARTICLE NAME",
+  "title_ar": "اسم من جزيئات",
+  "desc_ar": "اكتب أي اسم وشوف ألف جزيء بيتجمعوا ويكوّنوه، وبعدين انثرهم تاني بزرار واحد.",
+  "tags": [
+   "particles",
+   "type",
+   "canvas"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/particle-name/"
+ },
+ {
+  "slug": "wave-synth",
+  "title_en": "WAVE SYNTH",
+  "title_ar": "مُركّب الموجات",
+  "desc_ar": "تلات موجات فوق بعض، تحرّك التردد والشكل والسرعة وتشوف الرسم بيتغيّر، وتسمع النغمة لو حبيت.",
+  "tags": [
+   "sound",
+   "waveform",
+   "canvas"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/wave-synth/"
+ },
+ {
+  "slug": "gradient-lab",
+  "title_en": "GRADIENT LAB",
+  "title_ar": "معمل التدرجات",
+  "desc_ar": "لونين وزاوية ونوع تدرج وحبيبات، وتشوف الخلفية اللي تصلح لموقعك بتتكوّن قدامك، وتنزلها صورة.",
+  "tags": [
+   "gradient",
+   "color",
+   "design"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/gradient-lab/"
+ },
+ {
+  "slug": "ascii-cam",
+  "title_en": "ASCII CAM",
+  "title_ar": "كاميرا أسكي",
+  "desc_ar": "شاشة بتتحول لحروف، من غير كاميرا ولا إذن: النقش بيتولّد جوه الصفحة وبيترجم أسكي حرف حرف.",
+  "tags": [
+   "ascii",
+   "generative",
+   "type"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/ascii-cam/"
+ },
+ {
+  "slug": "pixel-paint",
+  "title_en": "PIXEL PAINT",
+  "title_ar": "رسم بيكسل",
+  "desc_ar": "شبكة بيكسلات وألوان جاهزة، ارسم بصباعك على الموبايل ونزّل الرسمة صورة في لحظة.",
+  "tags": [
+   "paint",
+   "pixel",
+   "canvas"
+  ],
+  "accent": "#ff7a8a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/pixel-paint/"
+ },
+ {
+  "slug": "type-play",
+  "title_en": "TYPE PLAY",
+  "title_ar": "مسرح الحروف",
+  "desc_ar": "اكتب كلمة وشوفها بترقص: موجة أو دوران أو نبض أو قوس، بسرعة وحجم تحت إيدك.",
+  "tags": [
+   "typography",
+   "motion",
+   "canvas"
+  ],
+  "accent": "#ff5566",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/type-play/"
+ },
+ {
+  "slug": "kaleidoscope",
+  "title_en": "KALEIDOSCOPE",
+  "title_ar": "مشكال",
+  "desc_ar": "ارسم خط واحد وشوفه بيتكرر في مرايا متقابلة لحد ما يبقى مشكال كامل، وزوّد الأضلاع أو وقّف الدوران.",
+  "tags": [
+   "symmetry",
+   "drawing",
+   "canvas"
+  ],
+  "accent": "#ff8b9a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/kaleidoscope/"
+ },
+ {
+  "slug": "sound-paint",
+  "title_en": "SOUND PAINT",
+  "title_ar": "رسم الصوت",
+  "desc_ar": "تحرّك التردد والعلو والتلاشي وتشوف الصوت مرسوم شرايط، وتسمع النغمة اللي رسمتها بنفسك.",
+  "tags": [
+   "sound",
+   "visual",
+   "canvas"
+  ],
+  "accent": "#ff9457",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/sound-paint/"
+ },
+ {
+  "slug": "mandala-gen",
+  "title_en": "MANDALA GEN",
+  "title_ar": "مولّد الماندالا",
+  "desc_ar": "بتلات وطبقات وألوان، وكل زرار بيولّد ماندالا جديدة ببذرة مختلفة، وتنزلها صورة بضغطة.",
+  "tags": [
+   "mandala",
+   "generative",
+   "art"
+  ],
+  "accent": "#ffa502",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/mandala-gen/"
+ },
+ {
+  "slug": "light-trails",
+  "title_en": "LIGHT TRAILS",
+  "title_ar": "خطوط الضوء",
+  "desc_ar": "نقط مضيئة بتسيب وراها خطوط، تحرّك سرعتها وطول أثرها ولونها، وتلفّ صباعك على الشاشة تسوقها.",
+  "tags": [
+   "particles",
+   "glow",
+   "canvas"
+  ],
+  "accent": "#ff7f50",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-p/light-trails/"
+ }
+]
