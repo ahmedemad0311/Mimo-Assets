@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عاصفة المريخ | Mimo Mars Dust</title>
@@ -8,10 +9,10 @@
 <meta name="theme-color" content="#0d0d0d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#e85d3d;--ac2:#ffa502;--glow:rgba(232,93,61,.20)}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#e85d3d;--ac2:#ff4757;--glow:rgba(232,93,61,0.19)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(232,93,61,.12),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,165,2,.05),transparent 70%)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(232,93,61,.12),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
 #bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
 header{padding:34px 2px 16px;text-align:center}
@@ -181,18 +182,18 @@ function draw(){
   ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.strokeStyle='rgba(255,225,200,.22)'; ctx.lineWidth=1.2; ctx.stroke();
   // site marker
   var sy=cy-R*Math.sin(latS*D2R)*0.98, sx=cx-R*0.05;
-  ctx.beginPath(); ctx.arc(sx,sy,4,0,Math.PI*2); ctx.fillStyle='#ffd166'; ctx.fill();
-  ctx.font='10px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(255,209,102,.95)'; ctx.textAlign='left';
+  ctx.beginPath(); ctx.arc(sx,sy,4,0,Math.PI*2); ctx.fillStyle='#ff4757'; ctx.fill();
+  ctx.font='10px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(255,71,87,.95)'; ctx.textAlign='left';
   ctx.fillText('الموقع',sx+9,sy+3);
   // sun rays
-  ctx.strokeStyle='rgba(255,165,2,'+(0.25+haze*0.35)+')'; ctx.lineWidth=1.4;
+  ctx.strokeStyle='rgba(255,71,87,0.18,'+(0.25+haze*0.35)+')'; ctx.lineWidth=1.4;
   for(var k=-2;k<=2;k++){
     ctx.beginPath();
     ctx.moveTo(cx+R*1.15,cy+k*R*0.32);
     ctx.lineTo(cx+R*1.62,cy+k*R*0.46);
     ctx.stroke();
   }
-  ctx.fillStyle='rgba(255,165,2,.9)'; ctx.beginPath(); ctx.arc(cx+R*1.7,cy,R*0.09,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(255,71,87,.9)'; ctx.beginPath(); ctx.arc(cx+R*1.7,cy,R*0.09,0,Math.PI*2); ctx.fill();
 
   // opaque panel for the chart so the globe glow cannot wash it out
   ctx.fillStyle='#0a0a0d'; ctx.fillRect(0,globeH+2,W,H-globeH-2);
@@ -213,13 +214,13 @@ function draw(){
     var px=X(t), py=Y(ghiT);
     if(t===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);
   }
-  ctx.strokeStyle='#ffa502'; ctx.lineWidth=2.6; ctx.stroke();
+  ctx.strokeStyle='#ff4757'; ctx.lineWidth=2.6; ctx.stroke();
   // marker
   ctx.beginPath(); ctx.arc(X(tau),Y(d.ghi),5,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
   ctx.strokeStyle='#e85d3d'; ctx.lineWidth=2; ctx.stroke();
   ctx.font='9.5px ui-monospace,Menlo,monospace'; ctx.fillStyle='rgba(164,176,190,.7)'; ctx.textAlign='center';
   for(var t2=0;t2<=6;t2+=2) ctx.fillText('τ '+t2,X(t2),H-8);
-  ctx.textAlign='left'; ctx.fillStyle='rgba(255,165,2,.9)'; ctx.fillText('الضوء على السطح (واط/م²)',bx,by-6);
+  ctx.textAlign='left'; ctx.fillStyle='rgba(255,71,87,.9)'; ctx.fillText('الضوء على السطح (واط/م²)',bx,by-6);
 
   el('sS').textContent=Math.round(m.S)+' W/m²';
   el('sGhi').textContent=Math.round(d.ghi)+' W/m²';
@@ -245,7 +246,7 @@ el('lat').addEventListener('input',function(){latS=+this.value;sync();draw();});
   b.addEventListener('click',function(){
     tau=+b.dataset.t; el('tau').value=tau;
     [].forEach.call(document.querySelectorAll('.presets button'),function(x){x.classList.remove('on');});
-    b.classList.add('on'); sync(); draw();
+    b.classList.add('on'); sync(); draw(); if(window.MimoSFX)MimoSFX.play('tick');
   });
 });
 window.addEventListener('resize',function(){resize();draw();});
