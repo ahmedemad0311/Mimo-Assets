@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimo Intro v2 · معاينة</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:#0d0d0d;color:#f2f2f2;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;padding:28px 18px 90px;line-height:1.7}
+main{max-width:720px;margin:0 auto}
+h1{font-size:1.4rem;margin-bottom:6px;direction:ltr;text-align:right}
+h1 span{color:#ff4757}
+p{color:#a9a9b2;font-size:.95rem}
+.tag{color:#ff4757;font-weight:700;font-size:.85rem;direction:ltr;text-align:right;margin-bottom:22px}
+.card{background:#141416;border:1px solid #2a2a30;border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{font-size:1rem;margin-bottom:8px}
+.card ul{margin:0;padding-inline-start:20px;color:#a9a9b2;font-size:.92rem}
+.card li{margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+button{background:#ff4757;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;transition:.2s}
+button:hover{background:#e11d2e;transform:translateY(-1px)}
+button.ghost{background:transparent;border:1px solid #3a3a42;color:#ddd}
+code{background:#1c1c20;border-radius:6px;padding:2px 6px;font-size:.85rem;direction:ltr;display:inline-block}
+.note{font-size:.85rem;color:#777}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mimo Intro <span>v2</span> · preview</h1>
+  <div class="tag">// CV hero sequence, dinosaur removed //</div>
+
+  <div class="card">
+    <h2>اللي بيتشغّل دلوقتي</h2>
+    <ul>
+      <li>الـ MIMO الأحمر بينور ويطلع حرف حرف.</li>
+      <li>تحته <b>Ahmed Qunana</b> بيتكتب بمؤشر بينور.</li>
+      <li>في الخلفية نجوم حمرا بتتحرك وبتوصل بينها خطوط، وبتتبع الماوس.</li>
+      <li>بيختفي لوحده بعد حوالي ثانيتين، أو اضغط عليه/اضغط Esc تقفله.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>تجربة تانية</h2>
+    <div class="row">
+      <button id="replay" type="button">شغّله تاني 🔁</button>
+      <button id="after" type="button" class="ghost">شوف الصفحة بعده</button>
+    </div>
+    <p class="note" style="margin-top:10px">الصفحة دي صفحة معاينة بس. لسه متغيّرش في <code>mimo-intro.js</code> اللي شغال على المشاريع.</p>
+  </div>
+
+  <div class="card">
+    <h2>الصوت</h2>
+    <p>زر الصوت تحت على الشمال هو نفسه اللي في كل المواقع. جرّب تقفله، وبعدين اعمل ريفريش: لازم يفضل مقفول.</p>
+    <p class="note" id="sfxState"></p>
+  </div>
+</main>
+<script src="mimo-intro-v2.js"></script>
+<script>
+(function(){
+  function seenKeys(){
+    try{
+      for(var k=Object.keys(sessionStorage)){if(k.indexOf('mimo-seen-')===0)sessionStorage.removeItem(k)}
+    }catch(e){}
+  }
+  function play(){
+    seenKeys();
+    window.__mimoIntro=0;
+    var old=document.getElementById('v2js');if(old)old.remove();
+    var s=document.createElement('script');s.id='v2js';
+    s.src='mimo-intro-v2.js?t='+Date.now();
+    document.body.appendChild(s);
+  }
+  document.getElementById('replay').addEventListener('click',play);
+  document.getElementById('after').addEventListener('click',function(){
+    var mi=document.getElementById('mi');if(mi)mi.remove();
+  });
+  function showSfx(){
+    var on='—';try{on=localStorage.getItem('mimo_sfx')==='0'?'مقفول':'شغّال'}catch(e){}
+    var el=document.getElementById('sfxState');if(el)el.textContent='حالة الصوت المحفوظة: '+on;
+  }
+  showSfx();
+  setInterval(showSfx,1000);
+})();
+</script>
+</body>
+</html>
