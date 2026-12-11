@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "unit-convert",
+  "title_en": "UNIT",
+  "title_ar": "محوّل الوحدات",
+  "desc_ar": "تحوّل الطول والوزن والمساحة والحجم والحرارة والسرعة والبيانات، وتشوف نفس القيمة في كل الوحدات مرة واحدة بدل ما تفتح سبع مواقع.",
+  "tags": [
+   "units",
+   "convert",
+   "length"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/unit-convert/"
+ },
+ {
+  "slug": "zakat-calc",
+  "title_en": "ZAKAT",
+  "title_ar": "حاسبة الزكاة",
+  "desc_ar": "تحسب زكاة مالك على النصاب: كاش ودهب وفضة واستثمارات ناقص اللي عليك، وتشوف ٢.٥٪ كام بالظبط وإنت بعيد عن النصاب بكام.",
+  "tags": [
+   "zakat",
+   "money",
+   "nisab"
+  ],
+  "accent": "#ff6b81",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/zakat-calc/"
+ },
+ {
+  "slug": "salary-tax-eg",
+  "title_en": "TAXEG",
+  "title_ar": "ضريبة المرتب في مصر",
+  "desc_ar": "تدخل مرتبك الشهري وتشوف ضريبة كسب العمل والتأمينات واللي بيوصلك في إيدك، بجدول الشرائح المصري وقاعدة الشريحة اللي بتنزل شريحة.",
+  "tags": [
+   "tax",
+   "salary",
+   "egypt"
+  ],
+  "accent": "#e8434f",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/salary-tax-eg/"
+ },
+ {
+  "slug": "bmi-calc",
+  "title_en": "BMI",
+  "title_ar": "كتلة الجسم والحرق",
+  "desc_ar": "تدخل وزنك وطولك وسنك، وتشوف كتلة الجسم ووزنك المثالي وحرق جسمك في الراحة وفي يوم مشغول، من غير ما تفتح أي تطبيق تاني.",
+  "tags": [
+   "bmi",
+   "health",
+   "calories"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/bmi-calc/"
+ },
+ {
+  "slug": "loan-calc",
+  "title_en": "LOAN",
+  "title_ar": "حاسبة القسط والقرض",
+  "desc_ar": "تحدد مبلغ القرض والفايدة والمدة، وتشوف القسط الشهري وإجمالي الفوايد، وكمان لو دفعت زيادة كل شهر بتوفر كام وقسطك بيخلص إمتى.",
+  "tags": [
+   "loan",
+   "installment",
+   "interest"
+  ],
+  "accent": "#ff7a8a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/loan-calc/"
+ },
+ {
+  "slug": "date-diff",
+  "title_en": "DATEDIFF",
+  "title_ar": "الفرق بين تاريخين",
+  "desc_ar": "تحسب الفرق بين أي تاريخين بالأيام والأسابيع والشهور، وتشوف أيام الشغل (الجمعة والسبت أجازة) والتاريخ اللي بعد كام يوم من غير حساب يدوي.",
+  "tags": [
+   "dates",
+   "days",
+   "calendar"
+  ],
+  "accent": "#ff8b9a",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/date-diff/"
+ },
+ {
+  "slug": "text-clean",
+  "title_en": "CLEANTEXT",
+  "title_ar": "منظّف النصوص",
+  "desc_ar": "تلزق أي نص عربي وتشيل التشكيل والمسافات الزيادة والتطويل، وتوحّد الهمزات والأرقام، وتشوف النص نضيف وكام حرف وفرت.",
+  "tags": [
+   "text",
+   "arabic",
+   "clean"
+  ],
+  "accent": "#ff4d5e",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/text-clean/"
+ },
+ {
+  "slug": "password-gen",
+  "title_en": "PASSGEN",
+  "title_ar": "مولّد كلمات السر",
+  "desc_ar": "تختار الطول ونوع الحروف وتطلع كلمة سر عشوائية حقيقية من مولّد المتصفح، وتشوف قوتها بكام بت وتاخد وقت قد إيه على أي محاولة تخمين.",
+  "tags": [
+   "password",
+   "security",
+   "random"
+  ],
+  "accent": "#ff5566",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/password-gen/"
+ },
+ {
+  "slug": "grade-calc",
+  "title_en": "GRADE",
+  "title_ar": "حاسبة المعدل التراكمي",
+  "desc_ar": "تكتب موادك وساعاتها ودرجاتك، وتشوف المعدل الموزون بالساعات وتحويله لجي بي إيه من ٤، وتعرف محتاج كام في المادة الجاية عشان توصل لهدفك.",
+  "tags": [
+   "grades",
+   "gpa",
+   "university"
+  ],
+  "accent": "#ff6348",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/grade-calc/"
+ },
+ {
+  "slug": "currency-convert",
+  "title_en": "FX",
+  "title_ar": "محوّل عملات بسعرك",
+  "desc_ar": "تحوّل فلوس من عملة لعملة بسعر الصرف اللي إنت تكتبه بنفسك، وتشوف العمولة والصافي اللي هيوصلك، من غير أي سعر مزعوم إنه لحظي.",
+  "tags": [
+   "currency",
+   "exchange",
+   "travel"
+  ],
+  "accent": "#ff7f50",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-n/currency-convert/"
+ }
+]
