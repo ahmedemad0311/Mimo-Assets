@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS · خريطة المهارات</title>
+<style>
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#6c5ce7;--ac2:#4834d4;--acg:rgba(108,92,231,.18);--rad:16px;--ok:#2ed573;--bad:#ff4757}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(108,92,231,.07),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:20px 15px 56px}
+@keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+.hd{padding:10px 0 16px;animation:rise .7s both}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--mut);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.kick b{color:var(--ac);font-weight:700}.kick s{text-decoration:none;opacity:.45}
+h1{font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:-1px;margin:6px 0 4px;line-height:1.06}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mut);font-size:14px;margin:0;max-width:56ch}
+.card{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:var(--rad);padding:16px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}
+.rev{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+input,select{width:100%;background:#0d0d11;border:1px solid var(--ln);color:var(--tx);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+input[type=range]{padding:0;min-height:34px;background:transparent;border:0;accent-color:var(--ac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--acg)}.btn:active{transform:scale(.98)}
+.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:700}.btn.gh:hover{border-color:var(--ac)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:12px;border-radius:9px}
+.kpi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:14px}
+.kpi>div{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:14px;padding:13px 14px}
+.kpi .l{font-size:11.5px;color:var(--mut);display:block;margin-bottom:2px}
+.kpi .v{font-size:clamp(15px,4.4vw,25px);font-weight:900;letter-spacing:-.4px;line-height:1.15;display:block}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #2e2e35;border-radius:99px;padding:3px 10px;font-size:11px;color:var(--mut)}
+.sk{background:#0f0f13;border:1px solid #202027;border-radius:13px;padding:12px;margin-top:10px;transition:border-color .3s}
+.sk:hover{border-color:#3a3a46}
+.sk .top{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.sk .nm{font-weight:800;font-size:14px}
+.sk .nums{margin-inline-start:auto;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.track{position:relative;height:10px;border-radius:6px;background:#1b1b22;margin-top:9px;overflow:visible}
+.track .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:width .7s}
+.track .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ac);box-shadow:0 0 10px var(--ac);border-radius:2px}
+.track .mark::after{content:"";position:absolute;top:-5px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ctl>div{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mut)}
+.ctl input[type=range]{flex:1;min-height:28px}
+.x{width:30px;height:30px;min-height:30px;border-radius:8px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer;font-size:14px;line-height:1;flex:none;transition:.2s}
+.x:hover{border-color:var(--ac);color:var(--ac)}
+.gap{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #1d1d22;font-size:13px}
+.gap:first-child{border-top:0}
+.gap .pr{font-weight:900;font-variant-numeric:tabular-nums;color:var(--ac);min-width:34px}
+.gap .nm{font-weight:700}
+.gap .act{color:var(--mut);font-size:11.5px;display:block}
+.gap .v{margin-inline-start:auto;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.ft{margin-top:28px;text-align:center;color:#55555f;font-size:11px;letter-spacing:.16em}
+@media(min-width:760px){.kpi{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="kick"><b>2060</b><s>·</s><span>LEARNING / SKILLS</span></div>
+    <h1>ATLAS <em>·</em> مهاراتك</h1>
+    <p class="sub">بتحط كل مهارة: أنت فيها فين، وعايز توصل لفين، وأهميتها عندك. البرنامج يرتب الفجوات بالأولوية ويقولك تبدأ بإيه.</p>
+  </header>
+
+  <section class="card rev">
+    <h2><i></i>جاهزيتك</h2>
+    <div class="kpi" style="margin-top:0">
+      <div><span class="l">نسبة الجاهزية</span><span class="v" id="kReady">—</span></div>
+      <div><span class="l">أكبر فجوة</span><span class="v" id="kBig">—</span></div>
+      <div><span class="l">مهارات مكتملة</span><span class="v" id="kDone">—</span></div>
+      <div><span class="l">إجمالي المهارات</span><span class="v" id="kCount">—</span></div>
+    </div>
+    <p class="note" id="verdict"></p>
+  </section>
+
+  <div class="two" style="margin-top:14px">
+    <section class="card rev">
+      <h2><i></i>المهارات</h2>
+      <div id="skills"></div>
+    </section>
+
+    <div>
+      <section class="card rev">
+        <h2><i></i>ترتيب الأولوية</h2>
+        <div id="gaps"></div>
+        <p class="note">الأولوية = الفجوة × الأهمية. ابدأ من فوق.</p>
+      </section>
+
+      <section class="card rev" style="margin-top:14px">
+        <h2><i></i>مهارة جديدة</h2>
+        <div class="grid" style="grid-template-columns:1fr">
+          <div><label for="n">اسم المهارة</label><input id="n" type="text" maxlength="26" placeholder="JavaScript"></div>
+          <div><label for="c">مستواك دلوقتي (1-10)</label><input id="c" type="number" min="1" max="10" step="1" value="4"></div>
+          <div><label for="t">المستوى اللي عايزه (1-10)</label><input id="t" type="number" min="1" max="10" step="1" value="9"></div>
+          <div><label for="imp">الأهمية (1-5)</label><select id="imp"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+        </div>
+        <button class="btn" id="add" style="width:100%;margin-top:12px">أضف المهارة</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="ft">MIMO · 2060 · ATLAS</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY="atlas.v1", $=function(i){return document.getElementById(i);};
+  var DEF={skills:[
+    {n:"HTML و CSS",c:7,t:9,imp:5},
+    {n:"JavaScript",c:5,t:9,imp:5},
+    {n:"التصميم وواجهات المستخدم",c:6,t:8,imp:4},
+    {n:"الإنجليزي",c:5,t:8,imp:4},
+    {n:"إدارة الوقت",c:4,t:8,imp:3},
+    {n:"Git و GitHub",c:6,t:8,imp:3}
+  ]};
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.skills)return v;}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+  var DB=load();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+  function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c];});}
+
+  function stats(){
+    var wsum=0,csum=0,done=0,big=null;
+    DB.skills.forEach(function(s){
+      var w=+s.imp||1;wsum+=w*(+s.t||0);csum+=w*(+s.c||0);
+      if((+s.c)>= (+s.t))done++;
+      var g=Math.max(0,(+s.t)-(+s.c));
+      if(!big||g*(+s.imp)>big.g*big.imp)big={n:s.n,g:g,imp:+s.imp};
+    });
+    return {ready:wsum>0?csum/wsum*100:0,done:done,big:big};
+  }
+  function action(g,imp){
+    if(g<=0)return "مكتملة — حافظ عليها بمشروع صغير كل شهر";
+    if(g<=1)return "قربت — اشتغل على مشروع حقيقي واحد يختبرها";
+    if(g<=3)return "فجوة متوسطة — خطة أسبوعية: تمرين + مراجعة";
+    return imp>=4?"فجوة كبيرة وأهمية عالية — ابدأ من الأساسيات يومياً":"فجوة كبيرة — ابدأ بأساس واحد وابنِ عليه";
+  }
+
+  function render(){
+    var st=stats();
+    $("kReady").innerHTML=Math.round(st.ready)+' <small>%</small>';
+    $("kBig").innerHTML=st.big?esc(st.big.n):"—";
+    $("kDone").innerHTML=st.done+' <small>مهارة</small>';
+    $("kCount").innerHTML=DB.skills.length+' <small>مهارة</small>';
+    $("verdict").textContent=st.ready>=85?"مستواك قريب من اللي عايزه. ركّز على الفجوة الواحدة الكبيرة بس."
+      :st.ready>=60?"في تقدم واضح. لو رفعت «"+(st.big?st.big.n:"")+"» درجتين، جاهزيتك تقفز."
+      :"لسه في مسافة. اختار مهارتين من أول القايمة واشتغل عليهم شهر كامل قبل ما تزود غيرهم.";
+
+    $("skills").innerHTML=DB.skills.map(function(s,i){
+      var c=+s.c,t=+s.t,g=Math.max(0,t-c);
+      return '<div class="sk"><div class="top"><span class="nm">'+esc(s.n)+'</span>'+
+        '<span class="pill">أهمية '+s.imp+'</span>'+
+        '<span class="nums">'+c+' / '+t+' · فجوة '+g+'</span>'+
+        '<button class="x" data-del="'+i+'" aria-label="حذف">×</button></div>'+
+        '<div class="track"><div class="fill" style="width:'+(c*10)+'%"></div><div class="mark" style="left:calc('+(t*10)+'% - 1px)"></div></div>'+
+        '<div class="ctl"><div><span>دلوقتي</span><input type="range" min="1" max="10" step="1" value="'+c+'" data-i="'+i+'" data-k="c" aria-label="المستوى الحالي"></div>'+
+        '<div><span>الهدف</span><input type="range" min="1" max="10" step="1" value="'+t+'" data-i="'+i+'" data-k="t" aria-label="المستوى الهدف"></div></div></div>';
+    }).join("")||'<p class="note">مفيش مهارات. ضيف واحدة.</p>';
+
+    var gaps=DB.skills.map(function(s,i){
+      return {i:i,n:s.n,g:Math.max(0,(+s.t)-(+s.c)),imp:+s.imp||1};
+    }).filter(function(x){return x.g>0;}).sort(function(a,b){return (b.g*b.imp)-(a.g*a.imp);});
+    $("gaps").innerHTML=gaps.length?gaps.map(function(x){
+      return '<div class="gap"><span class="pr">'+Math.round(x.g*x.imp)+'</span><div><span class="nm">'+esc(x.n)+'</span><span class="act">'+action(x.g,x.imp)+'</span></div>'+
+        '<span class="v">'+x.g+' مستوى</span></div>';
+    }).join(""):'<p class="note">كل المهارات وصلت لهدفها.</p>';
+    save();
+  }
+
+  $("skills").addEventListener("input",function(e){
+    var d=e.target.dataset;
+    if(d.i===undefined)return;
+    DB.skills[+d.i][d.k]=+e.target.value;
+    var s=DB.skills[+d.i],c=+s.c,t=+s.t;
+    var card=e.target.closest(".sk");
+    card.querySelector(".fill").style.width=(c*10)+"%";
+    card.querySelector(".mark").style.left="calc("+(t*10)+"% - 1px)";
+    card.querySelector(".nums").textContent=c+" / "+t+" · فجوة "+Math.max(0,t-c);
+    var st=stats();
+    $("kReady").innerHTML=Math.round(st.ready)+' <small>%</small>';
+    $("kDone").innerHTML=st.done+' <small>مهارة</small>';
+    $("kBig").innerHTML=st.big?esc(st.big.n):"—";
+    var gaps=DB.skills.map(function(x,i){return {i:i,n:x.n,g:Math.max(0,(+x.t)-(+x.c)),imp:+x.imp||1};})
+      .filter(function(x){return x.g>0;}).sort(function(a,b){return (b.g*b.imp)-(a.g*a.imp);});
+    $("gaps").innerHTML=gaps.length?gaps.map(function(x){
+      return '<div class="gap"><span class="pr">'+Math.round(x.g*x.imp)+'</span><div><span class="nm">'+esc(x.n)+'</span><span class="act">'+action(x.g,x.imp)+'</span></div><span class="v">'+x.g+' مستوى</span></div>';
+    }).join(""):'<p class="note">كل المهارات وصلت لهدفها.</p>';
+    save();
+  });
+  $("skills").addEventListener("click",function(e){
+    var d=e.target.dataset.del;
+    if(d===undefined)return;
+    DB.skills.splice(+d,1);render();
+  });
+  $("add").addEventListener("click",function(){
+    var n=$("n").value.trim();
+    if(!n)return;
+    DB.skills.push({n:n,c:Math.min(10,Math.max(1,+$("c").value||1)),t:Math.min(10,Math.max(1,+$("t").value||10)),imp:+$("imp").value});
+    $("n").value="";render();
+  });
+  render();
+  document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
+})();
+</script>
+</body>
+</html>
