@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYMPTOMCHECK 2060 · فرز الأعراض</title>
+<meta name="description" content="تعلّم أعراضك، مدة الشكوى، شدتها وسنّك، والتطبيق يحسبلك درجة استعجال بثلاث مستويات ويعرض علامات الخطر اللي لازم تروح بيها الطوارئ فوراً. مش تشخيص، بس ترتيب للأولوية.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+:root{--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42)}
+.kpi.hot b,.tag.a{color:#ff4757}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · الطب والجسم
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>فرز الأعراض</span></h1>
+  <div class="en">SYMPTOMCHECK</div>
+  <p class="sub">تعلّم أعراضك، مدة الشكوى، شدتها وسنّك، والتطبيق يحسبلك درجة استعجال بثلاث مستويات ويعرض علامات الخطر اللي لازم تروح بيها الطوارئ فوراً. مش تشخيص، بس ترتيب للأولوية.</p>
+</header>
+<main>
+
+<section class="card stick rv">
+  <h2>الأعراض <small>اختار اللي عندك</small></h2>
+  <div id="sx" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px"></div>
+  <div class="ctl"><div class="lb"><span>الأعراض بقالها كام ساعة</span><b id="vDur">٦</b></div>
+    <input type="range" id="dur" min="1" max="72" value="6" aria-label="مدة الأعراض بالساعات"></div>
+  <div class="ctl"><div class="lb"><span>شدة الأعراض (١٠ = مش قادر أقف)</span><b id="vSev">٥</b></div>
+    <input type="range" id="sev" min="1" max="10" value="5" aria-label="شدة الأعراض"></div>
+  <div class="ctl"><div class="lb"><span>السن</span><b id="vAge">بالغ</b></div>
+    <div class="row" id="age" style="margin-top:6px"></div></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn pri" id="run">قيّم الحالة</button>
+    <button class="btn gh" id="reset">امسح الكل</button>
+  </div>
+  <p class="note">كل علامة ليها وزن، والوزن بيزيد مع الشدة والمدة والسن. العلامات الحمرا بتقفّل الحساب على طول.</p>
+</section>
+
+<section class="card rv">
+  <h2>النتيجة <small id="bandName">لسه مفيش تقييم</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="bar" style="margin-top:14px"><i id="gauge" style="width:0"></i></div>
+  <p class="note" id="verdict">اختار عرض واحد على الأقل من الشمال واضغط «قيّم الحالة».</p>
+  <p class="note" id="flagline"></p>
+</section>
+
+<section class="card rv span2">
+  <h2>اعمل إيه دلوقتي <small>بالترتيب</small></h2>
+  <ol id="steps" style="margin:12px 0 0;padding-inline-start:22px;display:grid;gap:9px;font-size:.9rem;color:var(--dim)"></ol>
+  <p class="note" style="border-top:1px solid var(--ln);padding-top:12px;margin-top:14px">
+    <b>تنبيه:</b> الأداة دي بتعدّ الأعراض وترتّب أولويتها، ومش بتشخّص مرض ولا بتغني عن دكتور.
+    أي علامة خطر من اللي فوق، أو لو حد عنده ضيق نفس أو فقدان وعي، الرقم في مصر للإسعاف <b>١٢٣</b>.
+  </p>
+</section>
+
+</main>
+<footer class="ft"><span>2060 · SYMPTOMCHECK</span><span>symptom-triage · batch-j</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));
+  if(window.MimoSFX)MimoSFX.mute(off); if(window.__muteHook)window.__muteHook(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;
+  prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+function sfx(n){if(window.MimoSFX&&MimoSFX.play)MimoSFX.play(n||'pop');}
+
+
+const SX=[
+ {k:'حرارة',w:6},{k:'كحة',w:3},{k:'صداع',w:4},{k:'إسهال',w:5},{k:'ترجيع',w:5},{k:'دوخة',w:6},
+ {k:'ألم بطن',w:6},{k:'ألم صدر',w:14,flag:1},{k:'ضيق نفس',w:16,flag:1},
+ {k:'نزيف ما بيوقفش',w:18,flag:1},{k:'ضعف مفاجئ في نص الجسم',w:20,flag:1},{k:'فقدان وعي',w:20,flag:1}
+];
+const AGES=['طفل','بالغ','كبير في السن'];
+const S={picked:new Set(),dur:6,sev:5,age:1};
+const sxBox=$('#sx'), stepsEl=$('#steps');
+
+function renderSx(){
+  sxBox.innerHTML='';
+  SX.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='btn sm '+(S.picked.has(i)?'pri':'gh');
+    b.style.cssText='justify-content:space-between;width:100%;font-size:.78rem;padding:8px 9px';
+    b.innerHTML='<span>'+s.k+'</span>'+(s.flag?'<span style="color:'+(S.picked.has(i)?'#fff':'var(--acc)')+';font-size:.7rem">●</span>':'');
+    b.onclick=()=>{ if(S.picked.has(i))S.picked.delete(i); else {S.picked.add(i); sfx('pop');} renderSx(); };
+    sxBox.appendChild(b);
+  });
+}
+function renderAge(){
+  const box=$('#age'); box.innerHTML='';
+  AGES.forEach((a,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='btn sm '+(S.age===i?'pri':'gh'); b.textContent=a;
+    b.onclick=()=>{S.age=i; $('#vAge').textContent=a; renderAge();};
+    box.appendChild(b);
+  });
+}
+function score(){
+  let sum=0, flags=[];
+  S.picked.forEach(i=>{sum+=SX[i].w; if(SX[i].flag)flags.push(SX[i].k);});
+  const durF=Math.min(24,S.dur)/24*10;
+  const sevF=S.sev*3;
+  const ageF=[8,0,6][S.age];
+  const total=Math.round(sum+sevF+durF+ageF);
+  let band, cls;
+  if(flags.length){band='طوارئ دلوقتي';cls='hot';}
+  else if(total>=55){band='طوارئ دلوقتي';cls='hot';}
+  else if(total>=30){band='روح لدكتور النهارده';cls='warn';}
+  else {band='استنى و راقب';cls='ok';}
+  return {total:clamp(total,0,120), band, cls, flags, sevF:Math.round(sevF), durF:Math.round(durF), ageF};
+}
+function stepsFor(r){
+  if(r.band==='طوارئ دلوقتي'){
+    return ['اتصل بـ ١٢٣ أو روح أقرب طوارئ حالاً، ومتسوقش لوحدك.','لو فيه ألم صدر: اقعد مستريح، متبذلش مجهود، وفكّ أي حاجة ضيقة على صدرك.',
+      'لو فيه نزيف: اضغط على المكان بقماشة نضيفة وارفع العضو فوق مستوى القلب.','لو حد فقد وعي وبيتنفس: حطه على جنبه واتصل بالإسعاف، ومتحطش حاجة في بقّه.',
+      'خد معاك أي أدوية بتاخدها أو روشتة قديمة، وقول للدكتور أول وقت ظهرت فيه الأعراض.'];
+  }
+  if(r.band==='روح لدكتور النهارده'){
+    return ['احجز عند دكتور عام أو تخصص مناسب النهارده قبل ما اليوم يخلص.','سجّل الحرارة كل ٤ ساعات والكميات اللي بتشربها وبتروح الحمام.',
+      'شرب سوائل كفاية وارتاح، ومتاخدش مضاد حيوي من غير روشتة.','لو الأعراض زادت أو ظهرت علامة خطر في الطريق، حوّل خطة الطوارئ فوراً.'];
+  }
+  return ['راقب الأعراض ٢٤ ساعة، وسجّل أي تغيّر في الشدة أو الحرارة.','شرب سوائل، نوم كفاية، وأكل خفيف لو فيه إسهال أو ترجيع.',
+    'خد باراسيتامول بالجرعة المكتوبة على العلبة لو فيه حرارة أو وجع، ومتخلطش مسكنات مع بعض.','لو كملت ٣ أيام من غير تحسّن، أو ظهرت علامة خطر، ابقى روح لدكتور.'];
+}
+function evaluate(){
+  const r=score();
+  $('#kpis').innerHTML=[
+    {v:r.total,s:'درجة الاستعجال من ١٢٠',c:r.cls},
+    {v:S.picked.size,s:'عرض مختار',c:''},
+    {v:r.flags.length,s:'علامة خطر',c:r.flags.length?'hot':''},
+    {v:r.durF+r.sevF+r.ageF,s:'وزن الشدة والمدة والسن',c:''}
+  ].map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  const g=$('#gauge');
+  g.style.width=(r.total/120*100)+'%';
+  g.style.background=r.cls==='ok'?'linear-gradient(90deg,#3ddc97,#ffa502)':(r.cls==='warn'?'linear-gradient(90deg,#ffa502,#ff4757)':'linear-gradient(90deg,#ff4757,#8b0f1c)');
+  $('#bandName').textContent=r.band;
+  $('#bandName').style.color=r.cls==='hot'?'var(--acc)':(r.cls==='warn'?'var(--amber)':'#3ddc97');
+  const t=S.picked.size;
+  $('#verdict').textContent = t===0
+    ? 'مفيش أعراض مختارة، فمفيش تقييم. اختار اللي عندك من الشمال.'
+    : 'المجموع '+r.total+' نقطة من ١٢٠ ('+t+' عرض + شدة '+S.sev+'/١٠ + مدة '+S.dur+' ساعة + سن '+AGES[S.age]+')، والمستوى: '+r.band+'.';
+  $('#flagline').innerHTML = r.flags.length
+    ? '<b style="color:var(--acc)">علامات خطر موجودة: '+r.flags.join(' · ')+'</b> — دي لوحدها كفاية تروح بيها الطوارئ، من غير ما تستنى باقي الحساب.'
+    : '';
+  stepsEl.innerHTML=stepsFor(r).map(s=>'<li>'+s+'</li>').join('');
+}
+$('#dur').addEventListener('input',e=>{S.dur=+e.target.value;$('#vDur').textContent=fmt(S.dur);});
+$('#sev').addEventListener('input',e=>{S.sev=+e.target.value;$('#vSev').textContent=fmt(S.sev);});
+$('#run').addEventListener('click',()=>{evaluate(); sfx('confirm');});
+$('#reset').addEventListener('click',()=>{S.picked.clear();S.dur=6;S.sev=5;S.age=1;
+  $('#dur').value=6;$('#sev').value=5;$('#vDur').textContent='٦';$('#vSev').textContent='٥';
+  $('#vAge').textContent='بالغ';renderSx();renderAge();
+  $('#kpis').innerHTML='';$('#bandName').textContent='لسه مفيش تقييم';$('#bandName').style.color='';
+  $('#gauge').style.width='0';$('#flagline').textContent='';
+  $('#verdict').textContent='اختار عرض واحد على الأقل من الشمال واضغط «قيّم الحالة».';
+  stepsEl.innerHTML='';});
+renderSx(); renderAge();
+
+})();
+</script>
+</body>
+</html>
