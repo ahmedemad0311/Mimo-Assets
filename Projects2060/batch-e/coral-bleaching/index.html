@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REEFWATCH 2060 · محاكي ابيضاض الشعاب</title>
+<meta name="description" content="تحرّك حرارة البحر وسيناريو الانبعاثات وتشوف الشعاب بتفقد لونها سنة ورا سنة، ومؤشر التنوع بيرجع لورا معاها.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · العلوم والأحياء
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>محاكي ابيضاض الشعاب</span></h1>
+  <div class="en">REEFWATCH</div>
+  <p class="sub">تحرّك حرارة البحر وسيناريو الانبعاثات وتشوف الشعاب بتفقد لونها سنة ورا سنة، ومؤشر التنوع بيرجع لورا معاها.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>البحر <small>سيناريو</small></h2>
+  <div class="row" id="scen" style="gap:6px;margin-top:10px"></div>
+
+  <div class="ctl" style="margin-top:16px">
+    <div class="lb"><span>السنة</span><b id="vY">2025</b></div>
+    <input type="range" id="yr" min="2025" max="2100" value="2025" aria-label="السنة">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>حرارة سطح البحر</span><b id="vT">27.5 °C</b></div>
+    <input type="range" id="tt" min="260" max="340" value="275" aria-label="حرارة البحر">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="play">شغّل السنين</button>
+    <button class="btn gh" id="reset">رجّع ٢٠٢٥</button>
+  </div>
+  <p class="note">الابيضاض بيبدأ لما الحرارة تعدّي <b>٣٠.٥°</b> لمدة أسابيع: الشعاب بتطرد الطحالب اللي بتأكلها وتبقى بيضاء. لو الحرارة رجعت بسرعة بتقدر ترجع، لو استمرت بتموت.</p>
+</section>
+
+<section class="card rv">
+  <h2>القراءة <small>السنة الحالية</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="note"></p>
+</section>
+
+<section class="card rv">
+  <h2>الشعبة <small>حالة حية</small></h2>
+  <canvas class="cv" id="reef" style="height:280px"></canvas>
+</section>
+
+<section class="card rv span2">
+  <h2>شدة الابيضاض عبر السنين <small>٢٠٢٥ → ٢١٠٠</small></h2>
+  <canvas class="cv" id="chart" style="height:190px"></canvas>
+</section>
+</main>
+<footer class="ft"><span>2060 · REEFWATCH</span><span>coral-bleaching · batch-e</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+const SCEN=[{id:'low',ar:'انبعاثات منخفضة',rate:0.12},{id:'mid',ar:'متوسطة',rate:0.28},{id:'high',ar:'عالية',rate:0.52}];
+const SPECIES=[
+ {ar:'سمك الببغاء',tol:1.4},{ar:'الروبيان المرجاني',tol:1.1},{ar:'سمك المهرج',tol:1.0},
+ {ar:'السلحفاة البحرية',tol:1.7},{ar:'نجم البحر',tol:0.9},{ar:'الإسفنج',tol:1.9},
+ {ar:'سمك الفراشة',tol:1.2},{ar:'المحار',tol:0.8}
+];
+const S={scen:1,year:2025,sst:27.5,timer:null};
+const reef=$('#reef');
+function sstAt(year){
+  const r=SCEN[S.scen].rate;
+  const wobble=Math.sin((year-2025)*0.9)*0.18;
+  return 27.5+r*(year-2025)+wobble;
+}
+function state(){
+  const sst=S.sst;
+  const sev=clamp((sst-29.6)/2.6,0,1);
+  const dhw=Math.max(0,(sst-30.2))*11;
+  const alive=SPECIES.filter(sp=>sev<sp.tol*0.42+0.18).length;
+  const biodiv=alive/SPECIES.length;
+  return {sev,dhw,biodiv,alive};
+}
+function lerpColor(a,b,t){
+  return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')';
+}
+function branch(ctx,x,y,ang,len,depth,color){
+  if(depth<=0||len<3)return;
+  const x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
+  ctx.strokeStyle=color; ctx.lineWidth=Math.max(1.1,len*0.16); ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x2,y2); ctx.stroke();
+  branch(ctx,x2,y2,ang-0.42-depth*0.03,len*0.72,depth-1,color);
+  branch(ctx,x2,y2,ang+0.38+0.02*depth,len*0.68,depth-1,color);
+  if(depth===2){ctx.beginPath();ctx.arc(x2,y2,2.2,0,7);ctx.fillStyle=color;ctx.fill();}
+}
+function draw(){
+  const H=reef.getBoundingClientRect().height||280;
+  const {ctx,w}=fit(reef,H);
+  const st=state();
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0b1216'); g.addColorStop(0.55,'#0e171b'); g.addColorStop(1,'#120e12');
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,H);
+  for(let i=0;i<26;i++){
+    ctx.fillStyle='rgba(255,255,255,'+(0.02+(i%4)*0.012)+')';
+    ctx.beginPath(); ctx.arc((i*97)%w, (i*53)%(H*0.5), 1.6, 0, 7); ctx.fill();
+  }
+  const healthy=[255,107,129], bleached=[228,232,236], dead=[92,96,100];
+  const col=lerpColor(healthy, bleached, clamp(st.sev*1.1,0,1));
+  const col2=lerpColor(healthy, dead, clamp((st.sev-0.45)/0.55,0,1));
+  const bases=[[0.16,0.92],[0.36,0.95],[0.55,0.90],[0.74,0.94],[0.9,0.91]];
+  bases.forEach((b,i)=>{
+    const x=w*b[0], y=H*b[1];
+    const size=(26+i*5)*(1-st.sev*0.22);
+    branch(ctx,x,y,-Math.PI/2-0.12,size,4,i%2?col:col2);
+    ctx.fillStyle='rgba(0,0,0,.25)';
+    ctx.beginPath(); ctx.ellipse(x,y+3,size*0.5,5,0,0,7); ctx.fill();
+  });
+  const fish=Math.round(st.biodiv*16);
+  for(let i=0;i<fish;i++){
+    const fx=(i*137+40)%w, fy=40+((i*71)%Math.round(H*0.45));
+    ctx.fillStyle=i%3===0?'#ffa502':'rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.ellipse(fx,fy,4.4,2.2,0.3,0,7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(fx+4,fy); ctx.lineTo(fx+8,fy-2.4); ctx.lineTo(fx+8,fy+2.4); ctx.fill();
+  }
+  ctx.fillStyle='#6f6f6f'; ctx.font='11px Cairo,sans-serif'; ctx.textAlign='right';
+  ctx.fillText('SST '+S.sst.toFixed(1)+'° · '+S.year,w-10,18);
+}
+function drawChart(){
+  const cv=$('#chart'), H=cv.getBoundingClientRect().height||190;
+  const {ctx,w}=fit(cv,H);
+  ctx.clearRect(0,0,w,H);
+  const L=34,Rr=8,T=10,B=18;
+  const X=y=>L+((y-2025)/75)*(w-L-Rr);
+  const Y=v=>T+(1-v)*(H-T-B);
+  ctx.strokeStyle='#1e1e1e';
+  for(let k=0;k<=4;k++){const y=T+(k/4)*(H-T-B);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-Rr,y);ctx.stroke();}
+  ctx.fillStyle='#6f6f6f';ctx.font='10px ui-monospace,monospace';ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let k=0;k<=4;k++)ctx.fillText(fmt(100-k*25)+'٪',L-5,T+(k/4)*(H-T-B));
+  const r=SCEN[S.scen].rate;
+  ctx.strokeStyle='#ff4757'; ctx.lineWidth=2.2; ctx.beginPath();
+  for(let y=2025;y<=2100;y++){
+    const sst=27.5+r*(y-2025)+Math.sin((y-2025)*0.9)*0.18;
+    const sev=clamp((sst-29.6)/2.6,0,1);
+    const x=X(y), yy=Y(sev);
+    y===2025?ctx.moveTo(x,yy):ctx.lineTo(x,yy);
+  }
+  ctx.stroke();
+  const curSev=state().sev;
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([3,4]);
+  ctx.beginPath();ctx.moveTo(X(S.year),T);ctx.lineTo(X(S.year),H-B);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ff4757';ctx.beginPath();ctx.arc(X(S.year),Y(curSev),4,0,7);ctx.fill();
+  ctx.fillStyle='#6f6f6f';ctx.textAlign='center';ctx.textBaseline='top';
+  [2025,2050,2075,2100].forEach(y=>ctx.fillText(String(y),X(y),H-B+4));
+}
+function readout(){
+  const st=state();
+  const kp=[
+    {v:S.sst.toFixed(1)+'°',s:'حرارة السطح',c:S.sst>30.2?'hot':''},
+    {v:fmt(st.dhw,0),s:'درجات-أسابيع DHW',c:st.dhw>4?'hot':'ok'},
+    {v:fmt(st.sev*100,0)+'٪',s:'شدة الابيضاض',c:st.sev>0.5?'hot':'warn'},
+    {v:fmt(st.biodiv*100,0)+'٪',s:'مؤشر التنوع',c:st.biodiv<0.6?'hot':'ok'}
+  ];
+  $('#kpis').innerHTML=kp.map(x=>'<div class="kpi '+x.c+'"><b>'+x.v+'</b><span>'+x.s+'</span></div>').join('');
+  $('#vY').textContent=S.year; $('#yr').value=S.year;
+  $('#vT').textContent=S.sst.toFixed(1)+' °C';
+  $('#note').textContent = st.sev<0.15
+    ? 'الشعاب سليمة: الحرارة لسه تحت حد الابيضاض، والطحالب عايشة جوه الأنسجة وبتغذيها.'
+    : st.sev<0.55
+      ? 'ابيضاض جزئي: '+st.alive+' من '+SPECIES.length+' أنواع لسه موجودة. لو الحرارة رجعت خلال سنتين في أمل ترجع الطحالب.'
+      : 'ابيضاض شديد ومتكرر: أغلب الأنواع خرجت من النظام، واللي فاضل شعاب طحلبية مش هتبني هيكل.';
+}
+function render(){readout();draw();drawChart();}
+function scenButtons(){
+  const box=$('#scen'); box.innerHTML='';
+  SCEN.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='btn sm'+(i===S.scen?' pri':' gh');
+    b.textContent=s.ar; b.type='button';
+    b.onclick=()=>{S.scen=i;S.sst=sstAt(S.year);if(window.MimoSFX)MimoSFX.play('pop');scenButtons();render();};
+    box.appendChild(b);
+  });
+}
+$('#yr').addEventListener('input',e=>{S.year=+e.target.value;S.sst=sstAt(S.year);render();});
+$('#tt').addEventListener('input',e=>{S.sst=+e.target.value/10;S.year=Math.round(2025+(S.sst-27.5)/(SCEN[S.scen].rate||0.28));S.year=clamp(S.year,2025,2100);render();});
+$('#play').addEventListener('click',()=>{
+  if(S.timer){clearInterval(S.timer);S.timer=null;$('#play').textContent='شغّل السنين';return;}
+  $('#play').textContent='إيقاف';
+  S.year=2025;
+  S.timer=setInterval(()=>{
+    S.year+=1; S.sst=sstAt(S.year); render();
+    if(S.year>=2100){clearInterval(S.timer);S.timer=null;$('#play').textContent='شغّل السنين';}
+  },50);
+});
+$('#reset').addEventListener('click',()=>{if(S.timer){clearInterval(S.timer);S.timer=null;$('#play').textContent='شغّل السنين';}S.year=2025;S.sst=sstAt(2025);render();});
+addEventListener('resize',()=>{draw();drawChart();});
+scenButtons(); render();
+})();
+</script>
+</body>
+</html>
