@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AirGrid 2060 · مخطط جودة الهواء على مستوى الشارع</title>
+<meta name="description" content="يحسب تركيز الجسيمات في كل بقعة من الحي من الحركة والورش ومواقع البناء، ويقارنه بحد منظمة الصحة العالمية قبل ما تقرر تسكن فين.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · سلسلة المدن والنقل</div>
+  <h1><span>مخطط جودة الهواء على مستوى الشارع</span></h1>
+  <div class="en">AirGrid 2060</div>
+  <p class="sub">يحسب تركيز الجسيمات في كل بقعة من الحي من الحركة والورش ومواقع البناء، ويقارنه بحد منظمة الصحة العالمية قبل ما تقرر تسكن فين.</p>
+</header>
+<main>
+<section class="card stick rv">
+  <h2>التحكم <small>مصادر · طقس · إجراءات</small></h2>
+
+  <div class="ctl">
+    <div class="lb"><span>اتجاه الريح (تهبّ نحو)</span><b id="vDir">45°</b></div>
+    <input type="range" id="dir" min="0" max="359" value="45" aria-label="اتجاه الريح">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>سرعة الريح</span><b id="vSpd">2.5 م/ث</b></div>
+    <input type="range" id="spd" min="5" max="80" value="25" aria-label="سرعة الريح">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>استقرار الجو</span><b id="vStab">D</b></div>
+    <input type="range" id="stab" min="0" max="5" value="3" aria-label="فئة الاستقرار">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>خلفية إقليمية</span><b id="vBg">22 µg/m³</b></div>
+    <input type="range" id="bg" min="4" max="60" value="22" aria-label="الخلفية الإقليمية">
+  </div>
+  <div class="ctl">
+    <div class="lb"><span>حد القرار</span><b id="vLim">25 µg/m³</b></div>
+    <input type="range" id="lim" min="5" max="60" value="25" aria-label="حد القرار">
+  </div>
+
+  <div class="ctl" style="margin-top:16px">
+    <div class="lb"><span>إجراءات تخفيف</span></div>
+    <label class="row" style="gap:10px;margin-top:6px;min-height:44px;align-items:center">
+      <input type="checkbox" class="sw" id="lez">
+      <span style="font-size:.85rem">منطقة منخفضة الانبعاث (حركة −55٪)</span>
+    </label>
+    <label class="row" style="gap:10px;min-height:44px;align-items:center">
+      <input type="checkbox" class="sw" id="green">
+      <span style="font-size:.85rem">حزام أشجار على المحاور (−28٪ للجميع)</span>
+    </label>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="addSrc">أضف مصدر في المركز</button>
+    <button class="btn gh" id="reset">رجّع الافتراضي</button>
+  </div>
+  <p class="note">اضغط على الخريطة تضيف مصدر في المكان ده. اضغط على مصدر موجود تحددّه وتعدّل قوته وارتفاع مدخنته، و<b>Backspace</b> يحذفه.</p>
+
+  <div id="editor" style="display:none;margin-top:14px;border-top:1px solid var(--ln);padding-top:12px">
+    <div class="lb" style="display:flex;justify-content:space-between;margin-bottom:2px">
+      <b style="font-size:.9rem" id="edName">مصدر</b>
+      <span class="tag a" id="edTag">محدد</span>
+    </div>
+    <div class="ctl">
+      <div class="lb"><span>قوة الانبعاث</span><b id="vQ">0.40 g/s</b></div>
+      <input type="range" id="q" min="2" max="120" value="18" aria-label="قوة الانبعاث">
+    </div>
+    <div class="ctl">
+      <div class="lb"><span>ارتفاع المدخنة</span><b id="vH">6 م</b></div>
+      <input type="range" id="h" min="0" max="45" value="6" aria-label="ارتفاع المدخنة">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm gh" id="del">حذف المصدر</button>
+    </div>
+  </div>
+</section>
+
+<section class="card rv">
+  <h2>خريطة التركيز <small>PM2.5 · µg/m³ · 800×800 م</small></h2>
+  <canvas class="cv" id="map" style="aspect-ratio:1/1"></canvas>
+  <div class="row" style="margin-top:10px;gap:6px;font-size:.72rem;color:var(--dim2);direction:ltr;justify-content:flex-end">
+    <span id="lgMin">0</span>
+    <span id="lgBar" style="flex:1 1 120px;height:7px;border-radius:4px;background:linear-gradient(90deg,#141414,var(--acc),#ffa502,#fff)"></span>
+    <span id="lgMax">—</span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card span2 rv">
+  <h2>أسوأ النقاط <small>ترتيب بالإجمالي مع الخلفية</small></h2>
+  <div class="scroll-x"><table class="tbl" id="tbl">
+    <thead><tr><th>الموقع</th><th>إضافة محلية</th><th>الإجمالي</th><th>مصدرها الأول</th><th>الحالة</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">النموذج: انتشار بلوم جوسي على شبكة 20×20 بخلية 40 م، مع معاملات Briggs لاستقرار الجو، وجمع خطّي لكل المصادر. القيم إضافة محلية فوق الخلفية الإقليمية، مش قياس.</p>
+</section>
+</main>
+
+
+<footer class="ft"><span>AirGrid 2060</span><span>Projects 2060 · batch-a · cairo-airgrid</span></footer>
+</div>
+<script>
+const SLUG='cairo-airgrid';
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem('p2060.'+SLUG+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('p2060.'+SLUG+'.'+k,JSON.stringify(v))}catch(e){}}};
+function fit(cv){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w,h,c};}
+function onResize(fn){let t;const run=()=>{clearTimeout(t);t=setTimeout(fn,90)};
+ window.addEventListener('resize',run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.body);return fn;}
+(function(){const b=$('#prog');if(!b)return;const up=()=>{const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;b.style.width=(max>4?clamp(h.scrollTop/max*100,0,100):0)+'%'};
+ addEventListener('scroll',up,{passive:true});up();})();
+(function(){const els=$$('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+ els.forEach(e=>io.observe(e));})();
+
+
+const GRID=20, CELL=40, SPAN=GRID*CELL, S0=20;
+const STAB=['A','B','C','D','E','F'];
+const NAMES={traffic:'حركة مرورية',industry:'ورشة صناعية',site:'موقع بناء',bus:'محطة حافلات'};
+const DEF={
+  sources:[
+    {id:1,type:'traffic',x:200,y:400,Q:0.30,H:1},
+    {id:2,type:'industry',x:640,y:250,Q:0.22,H:14},
+    {id:3,type:'site',x:430,y:620,Q:0.16,H:3},
+    {id:4,type:'bus',x:520,y:300,Q:0.08,H:4}
+  ],
+  dir:45, spd:2.5, stab:3, bg:22, lim:25, lez:false, green:false
+};
+let S=Object.assign({},DEF,store.get('state',{}));
+S.sources=S.sources.map((s,i)=>Object.assign({},s));
+let sel=null, lastMax=1;
+
+/* ---- Pasquill-Gifford / Briggs rural dispersion coefficients (x, sigma in m) ---- */
+function sigmas(x,cls){
+  x=Math.max(x,1);
+  const f=[[0.22,0.20],[0.16,0.12],[0.11,0.08],[0.08,0.06],[0.06,0.03],[0.04,0.016]][cls];
+  const ay=f[0], az=f[1];
+  let sy=ay*x/Math.sqrt(1+0.0001*x);
+  let sz;
+  if(cls<=2) sz=az*x;
+  else if(cls===3) sz=az*x/Math.sqrt(1+0.0002*x);
+  else if(cls===4) sz=az*x/Math.sqrt(1+0.0015*x);
+  else if(cls===5) sz=az*x/(1+0.0003*x);
+  else sz=az*x/(1+0.0003*x);
+  return [Math.max(sy,1),Math.max(sz,1)];
+}
+/* ground-level receptor, elevated continuous point source */
+function conc(src,rx,ry,ux,uy,u,cls){
+  const dx=rx-src.x, dy=ry-src.y;
+  const down=dx*ux+dy*uy;           // downwind distance
+  if(down<=5) return 0;
+  const cross=Math.abs(dx*(-uy)+dy*ux);
+  let [sy,sz]=sigmas(down,cls);
+  sy=Math.sqrt(sy*sy+S0*S0); sz=Math.sqrt(sz*sz+S0*S0);
+  const Q=src.Q*qFactor(src);
+  const c=(Q/(Math.PI*sy*sz*u))*Math.exp(-(cross*cross)/(2*sy*sy))*Math.exp(-(src.H*src.H)/(2*sz*sz));
+  return c*1e6; // g/m3 -> ug/m3
+}
+function qFactor(src){
+  let f=1;
+  if(S.lez&&src.type==='traffic') f*=0.45;
+  if(S.green) f*=0.72;
+  return f;
+}
+function windVec(){const a=S.dir*Math.PI/180;return [Math.sin(a),-Math.cos(a)];}
+
+function field(withMeasures){
+  const [ux,uy]=windVec(), cls=S.stab, u=Math.max(0.5,S.spd);
+  const cells=new Float64Array(GRID*GRID);
+  const saved=[S.lez,S.green];
+  if(!withMeasures){S.lez=false;S.green=false;}
+  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+    const cx=(gx+0.5)*CELL, cy=(gy+0.5)*CELL;
+    let c=0;
+    for(const s of S.sources) c+=conc(s,cx,cy,ux,uy,u,cls);
+    cells[gy*GRID+gx]=c;
+  }
+  S.lez=saved[0];S.green=saved[1];
+  return cells;
+}
+function popAt(gx,gy){
+  const dx=(gx+0.5)/GRID-0.5, dy=(gy+0.5)/GRID-0.5;
+  return 600+2600*Math.exp(-(dx*dx+dy*dy)/0.09);
+}
+function stats(cells){
+  let max=0,sum=0,over=0,pop=0,pexp=0,worst=-1;
+  for(let i=0;i<cells.length;i++){
+    const c=cells[i], tot=c+S.bg;
+    if(c>max){max=c;worst=i;}
+    sum+=c;
+    if(tot>S.lim)over++;
+    const p=popAt(i%GRID,(i/GRID)|0);
+    pop+=p;pexp+=p*tot;
+  }
+  return {max,mean:sum/cells.length,over,total:GRID*GRID,popExp:pexp/pop,worst};
+}
+
+/* ---- color ramp ---- */
+function ramp(t){
+  t=clamp(t,0,1);
+  const stops=[[0,[20,20,20]],[0.35,[255,71,87]],[0.7,[255,165,2]],[1,[255,255,255]]];
+  for(let i=1;i<stops.length;i++){
+    if(t<=stops[i][0]){
+      const a=stops[i-1],b=stops[i],k=(t-a[0])/(b[0]-a[0]);
+      return `rgb(${Math.round(a[1][0]+(b[1][0]-a[1][0])*k)},${Math.round(a[1][1]+(b[1][1]-a[1][1])*k)},${Math.round(a[1][2]+(b[1][2]-a[1][2])*k)})`;
+    }
+  }
+  return '#fff';
+}
+
+const map=$('#map');
+function draw(cells){
+  const {w,h,c}=fit(map);
+  c.clearRect(0,0,w,h);
+  const cw=w/GRID, ch=h/GRID;
+  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+    const v=cells[gy*GRID+gx];
+    c.fillStyle=ramp(v/(lastMax||1));
+    c.fillRect(gx*cw,gy*ch,cw+.6,ch+.6);
+  }
+  // grid
+  c.strokeStyle='rgba(255,255,255,.055)';c.lineWidth=1;
+  for(let i=1;i<GRID;i++){c.beginPath();c.moveTo(i*cw,0);c.lineTo(i*cw,h);c.stroke();
+    c.beginPath();c.moveTo(0,i*ch);c.lineTo(w,i*ch);c.stroke();}
+  // wind arrow
+  const [ux,uy]=windVec(), ax=w-30, ay=34, L=20;
+  c.strokeStyle='rgba(255,255,255,.75)';c.fillStyle='rgba(255,255,255,.85)';c.lineWidth=2;
+  c.beginPath();c.moveTo(ax-ux*L,ay-uy*L);c.lineTo(ax+ux*L,ay+uy*L);c.stroke();
+  c.beginPath();c.moveTo(ax+ux*L,ay+uy*L);
+  c.lineTo(ax+ux*L-ux*7+uy*5,ay+uy*L-uy*7-ux*5);
+  c.lineTo(ax+ux*L-ux*7-uy*5,ay+uy*L-uy*7+ux*5);
+  c.closePath();c.fill();
+  c.font='600 10px ui-monospace,monospace';c.fillStyle='rgba(255,255,255,.5)';
+  c.textAlign='right';c.fillText(fmt(S.spd,1)+' m/s',ax-2,ay+34);
+  // sources
+  for(const s of S.sources){
+    const px=s.x/SPAN*w, py=s.y/SPAN*h;
+    c.beginPath();c.arc(px,py,s===sel?9:7,0,7);c.fillStyle='rgba(10,10,10,.85)';c.fill();
+    c.lineWidth=2;c.strokeStyle=s===sel?'#fff':'rgba(255,255,255,.55)';c.stroke();
+    c.beginPath();c.arc(px,py,2.6,0,7);c.fillStyle='#fff';c.fill();
+  }
+  // scale bar
+  c.fillStyle='rgba(255,255,255,.5)';c.textAlign='left';c.font='600 10px ui-monospace,monospace';
+  c.fillRect(12,h-16,CELL/SPAN*w,2);c.fillText('40 m',12+CELL/SPAN*w+6,h-12);
+}
+
+function render(){
+  const cells=field(true), st=stats(cells);
+  lastMax=Math.max(st.max,1);
+  draw(cells);
+  $('#lgMax').textContent=fmt(st.max,0)+' +'+fmt(S.bg,0);
+  $('#lgMin').textContent='0';
+  const base=stats(field(false));
+  const cut=base.max>0?(1-st.max/base.max)*100:0;
+  $('#kpis').innerHTML=`
+    <div class="kpi hot"><b>${fmt(st.max,1)}<small>µg/m³</small></b><span>أعلى إضافة محلية</span></div>
+    <div class="kpi"><b>${fmt(st.mean,1)}<small>µg/m³</small></b><span>متوسط إضافة الحي</span></div>
+    <div class="kpi ${st.over?'warn':'ok'}"><b>${fmt(st.over*100/st.total,0)}<small>%</small></b><span>خلايا فوق ${fmt(S.lim,0)} إجمالي</span></div>
+    <div class="kpi"><b>${fmt(st.popExp,0)}<small>µg/m³</small></b><span>تعرّض السكان (موزون)</span></div>
+    <div class="kpi"><b>${fmt(st.max+S.bg,0)}<small>µg/m³</small></b><span>الإجمالي في أسوأ نقطة</span></div>
+    <div class="kpi ${cut>1?'ok':''}"><b>${cut>0?'−'+fmt(cut,0):'0'}<small>%</small></b><span>خفض الإجراءات</span></div>`;
+  // table of worst cells
+  const idx=[...cells.keys()].sort((a,b)=>cells[b]-cells[a]).slice(0,6);
+  const tbody=$('#tbl tbody');
+  tbody.innerHTML=idx.map(i=>{
+    const gx=i%GRID, gy=(i/GRID)|0, cx=(gx+0.5)*CELL, cy=(gy+0.5)*CELL;
+    let top=null,tv=-1;
+    const [ux,uy]=windVec();
+    for(const s of S.sources){const v=conc(s,cx,cy,ux,uy,Math.max(.5,S.spd),S.stab);if(v>tv){tv=v;top=s;}}
+    const tot=cells[i]+S.bg;
+    const st2=tot>S.lim? (tot>S.lim*1.5?'<span class="tag w">تجاوز كبير</span>':'<span class="tag w">تجاوز</span>')
+      :(tot>S.lim*0.8?'<span class="tag">قريب من الحد</span>':'<span class="tag g">تحت الحد</span>');
+    return `<tr><td>${'ع'+gx} · ${'ص'+gy}</td><td class="num">${fmt(cells[i],1)}</td>
+      <td class="num">${fmt(tot,1)}</td><td>${top?NAMES[top.type]:'—'}</td><td>${st2}</td></tr>`;
+  }).join('');
+  store.set('state',S);
+  syncInputs();
+}
+
+function syncInputs(){
+  $('#vDir').textContent=fmt(S.dir,0)+'°';
+  $('#vSpd').textContent=fmt(S.spd,1)+' م/ث';
+  $('#vStab').textContent=STAB[S.stab];
+  $('#vBg').textContent=fmt(S.bg,0)+' µg/m³';
+  $('#vLim').textContent=fmt(S.lim,0)+' µg/m³';
+  $('#dir').value=S.dir; $('#spd').value=S.spd*10; $('#stab').value=S.stab;
+  $('#bg').value=S.bg; $('#lim').value=S.lim;
+  $('#lez').checked=S.lez; $('#green').checked=S.green;
+  const ed=$('#editor');
+  if(sel){
+    const s=S.sources.find(x=>x.id===sel);
+    if(!s){sel=null;ed.style.display='none';return;}
+    ed.style.display='block';
+    $('#edName').textContent=NAMES[s.type];
+    $('#vQ').textContent=fmt(s.Q,2)+' g/s';
+    $('#vH').textContent=fmt(s.H,0)+' م';
+    $('#q').value=Math.round(s.Q*100); $('#h').value=s.H;
+  }else ed.style.display='none';
+}
+
+$('#dir').addEventListener('input',e=>{S.dir=+e.target.value;render();});
+$('#spd').addEventListener('input',e=>{S.spd=+e.target.value/10;render();});
+$('#stab').addEventListener('input',e=>{S.stab=+e.target.value;render();});
+$('#bg').addEventListener('input',e=>{S.bg=+e.target.value;render();});
+$('#lim').addEventListener('input',e=>{S.lim=+e.target.value;render();});
+$('#lez').addEventListener('change',e=>{S.lez=e.target.checked;render();});
+$('#green').addEventListener('change',e=>{S.green=e.target.checked;render();});
+$('#q').addEventListener('input',e=>{const s=S.sources.find(x=>x.id===sel);if(s){s.Q=+e.target.value/100;render();}});
+$('#h').addEventListener('input',e=>{const s=S.sources.find(x=>x.id===sel);if(s){s.H=+e.target.value;render();}});
+$('#del').addEventListener('click',()=>{
+  S.sources=S.sources.filter(x=>x.id!==sel);sel=null;render();
+});
+$('#addSrc').addEventListener('click',()=>{
+  const id=Math.max(0,...S.sources.map(s=>s.id))+1;
+  S.sources.push({id,type:'traffic',x:SPAN/2+(Math.random()*80-40),y:SPAN/2+(Math.random()*80-40),Q:0.18,H:2});
+  sel=id;render();
+});
+$('#reset').addEventListener('click',()=>{
+  S=JSON.parse(JSON.stringify(DEF));sel=null;render();
+});
+map.addEventListener('click',ev=>{
+  const r=map.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width*SPAN, y=(ev.clientY-r.top)/r.height*SPAN;
+  let hit=null,best=1e9;
+  for(const s of S.sources){
+    const d=Math.hypot(s.x-x,s.y-y);
+    if(d<best&&d<34){best=d;hit=s;}
+  }
+  if(hit){sel=hit.id;}
+  else{
+    const id=Math.max(0,...S.sources.map(s=>s.id))+1;
+    S.sources.push({id,type:'traffic',x:clamp(x,10,SPAN-10),y:clamp(y,10,SPAN-10),Q:0.18,H:2});
+    sel=id;
+  }
+  render();
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Backspace'||e.key==='Delete')&&sel){e.preventDefault();
+    S.sources=S.sources.filter(x=>x.id!==sel);sel=null;render();}
+});
+onResize(()=>render());
+render();
+
+</script>
+</body>
+</html>
