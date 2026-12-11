@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#e85d3d;--ac2:#ff4757;--glow:rgba(232,93,61,0.19)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(232,93,61,.12),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.wrap{position:relative;z-index:1;width:100%;max-width:1020px;margin:0 auto;padding:0 16px 54px}
+header{padding:34px 2px 16px;text-align:center}
+.kick{display:inline-flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.06em;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;background:#111}
+.kick b{color:var(--ac)}
+h1{font-size:clamp(1.7rem,6.2vw,2.7rem);font-weight:900;margin:14px 0 4px;animation:rise .8s both}
+h1 em{font-style:normal;display:inline-block;direction:ltr;margin-inline-start:.3em;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.sub{color:var(--mu);font-size:.94rem;max-width:560px;margin:0 auto;animation:rise .8s .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;transition:border-color .3s,box-shadow .3s}
+.panel:hover{border-color:var(--ln2);box-shadow:0 10px 26px var(--glow)}
+main{display:grid;gap:12px;margin-top:8px}
+.stage{padding:8px;animation:open .7s cubic-bezier(.2,1.15,.3,1) both}
+@keyframes open{from{opacity:0;transform:scale(.94) rotateX(9deg)}to{opacity:1;transform:none}}
+canvas{display:block;width:100%;border-radius:10px;background:#0a0a0a}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+h2{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:#eaeaea}
+h2:after{content:'';flex:1;height:1px;background:#232323}
+.ctl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
+.row label{font-size:.84rem;color:#cfd3d7}
+.row .val{font-size:.83rem;color:var(--ac);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;grid-column:1/-1;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2c2c2c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:var(--ac);border:2px solid #0d0d0d;box-shadow:0 0 0 1px var(--ac),0 2px 10px var(--glow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #0d0d0d;border-radius:50%;background:var(--ac)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:99px;padding:9px 14px;cursor:pointer;border:1px solid #2b2b2b;background:#131317;color:#cfd3d7;transition:.2s;min-height:42px}
+button:hover{border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.stat{background:#131317;border:1px solid #262626;border-radius:12px;padding:11px 10px;transition:.25s}
+.stat:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.stat b{display:block;font-size:1.02rem;font-weight:900;color:var(--ac);line-height:1.3}
+.stat span{display:block;font-size:.7rem;color:#8d97a1;margin-top:3px}
+.state{margin-top:11px;border:1px solid #262626;border-radius:12px;padding:11px 13px;background:#131317;font-size:.87rem}
+.state b{color:var(--ac)}
+.note{color:#8d97a1;font-size:.76rem;line-height:1.8;margin-top:10px}
+footer{margin-top:26px;text-align:center;color:#6f7883;font-size:.78rem}
+footer a{color:#9aa4ae;text-decoration:none;border-bottom:1px solid #2b2b2b}
+footer a:hover{color:var(--ac);border-color:var(--ac)}
+@media(min-width:820px){main{grid-template-columns:1.2fr .8fr;align-items:start}.stage{grid-row:span 2}.stats{grid-column:1/-1;grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<title>مؤلف البوسترات | Mimo Poster Lab</title>
+<meta name="description" content="اكتب العنوان والسطر التوضيحي، اختر قالب التكوين، وشوف البوستر بيتكوّن على كانفس ١٠٨٠×١٣٥٠ وتنزّله صورة.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+:root{--ac:#ff4757;--ac2:#ff8a75;--glow:rgba(255,71,87,.18)}
+.txt{width:100%;background:#0f0f12;border:1px solid #2b2b2b;border-radius:9px;color:#fff;padding:9px 10px;font-family:inherit;font-size:.88rem;min-height:42px}
+select{width:100%;background:#0f0f12;border:1px solid #2b2b2b;border-radius:9px;color:#cfd3d7;padding:9px 10px;font-family:inherit;font-size:.85rem;min-height:42px}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;border:2px solid #2b2b2b}
+.pal button.on{border-color:#fff}
+#cv{background:#0a0a0a}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<header>
+  <span class="kick"><b>2060</b> · تكوين بصري</span>
+  <h1>مؤلف البوسترات <em>POSTER</em></h1>
+  <p class="sub">عنوان، سطر توضيحي، وقالب تكوين. الكانفس يبني بوستر ١٠٨٠×١٣٥٠ بشبكة أعمدة حقيقية، وتنزّله PNG بضغطة.</p>
+</header>
+<main>
+  <section class="panel stage"><canvas id="cv"></canvas></section>
+  <section class="panel">
+    <h2>النص والتكوين</h2>
+    <div class="ctl">
+      <div class="row"><label for="t1">العنوان</label></div>
+      <input class="txt" id="t1" value="صوت الشارع" maxlength="40">
+      <div class="row"><label for="t2">السطر التوضيحي</label></div>
+      <input class="txt" id="t2" value="مشروع تصوير يوثّق القاهرة بعد منتصف الليل" maxlength="90">
+      <div class="row"><label for="t3">السطر السفلي</label></div>
+      <input class="txt" id="t3" value="٢٠٦٠ · معرض ميمو" maxlength="40">
+      <div class="row"><label for="lay">قالب التكوين</label></div>
+      <select id="lay">
+        <option value="center">وسط رأسي</option>
+        <option value="bottom">أسفل يمين</option>
+        <option value="band">شريط أفقي</option>
+        <option value="split">انقسام قُطري</option>
+        <option value="stack">أعمدة متدرجة</option>
+      </select>
+      <div class="row"><label for="sc">حجم الخط</label><span class="val mono" id="vSc">100%</span><input type="range" id="sc" min="70" max="140" step="2" value="100"></div>
+      <div class="row"><label for="gs">تباعد الأسطر</label><span class="val mono" id="vGs">1.10</span><input type="range" id="gs" min="90" max="150" step="2" value="110"></div>
+      <div class="row"><label>لون التمييز</label></div>
+      <div class="pal" id="pal">
+        <button class="on" data-c="#ff4757" style="background:#ff4757"></button>
+        <button data-c="#ff8a75" style="background:#ff8a75"></button>
+        <button data-c="#d63031" style="background:#d63031"></button>
+        <button data-c="#ffd166" style="background:#ffd166"></button>
+        <button data-c="#f5f6fa" style="background:#f5f6fa"></button>
+      </div>
+      <div class="presets"><button id="grid">الشبكة: ظاهرة</button><button id="dl">نزّل PNG</button></div>
+    </div>
+    <div class="state" id="st">البوستر بيتحدّث مع كل تغيير.</div>
+  </section>
+  <section class="panel stats">
+    <div class="stat"><b class="mono" id="sSize">1080×1350</b><span>مقاس الكانفس</span></div>
+    <div class="stat"><b id="sLay">وسط رأسي</b><span>القالب</span></div>
+    <div class="stat"><b class="mono" id="sLines">3</b><span>أسطر العنوان</span></div>
+    <div class="stat"><b class="mono" id="sRatio">4:5</b><span>نسبة الصورة</span></div>
+    <div class="stat"><b class="mono" id="sFill">34%</b><span>مساحة النص</span></div>
+    <div class="stat"><b class="mono" id="sCols">6</b><span>أعمدة الشبكة</span></div>
+  </section>
+</main>
+<footer>من معرض <a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">Mimo</a> · تكوين بصري، مش تصميم جاهز</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var PW=1080,PH=1350;
+var acc='#ff4757',layout='center',scale=100,lh=1.10,showGrid=true;
+var LAYNAME={center:'وسط رأسي',bottom:'أسفل يمين',band:'شريط أفقي',split:'انقسام قُطري',stack:'أعمدة متدرجة'};
+function el(i){return document.getElementById(i);}
+
+function wrap(text,maxW,font){
+  ctx.font=font;
+  var words=text.split(/\s+/),lines=[],cur='';
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+' '+words[i]:words[i];
+    if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];}
+    else cur=t;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+
+function draw(){
+  var t1=el('t1').value||'بدون عنوان', t2=el('t2').value, t3=el('t3').value;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,PW,PH);
+  var bg=ctx.createLinearGradient(0,0,PW,PH);
+  bg.addColorStop(0,'#111114'); bg.addColorStop(.55,'#0d0d0d'); bg.addColorStop(1,'#16090b');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,PW,PH);
+  var s=scale/100, pad=Math.round(PW*0.085);
+  var hFont='900 '+Math.round(PW*0.132*s)+'px Cairo, Tahoma, sans-serif';
+  var subFont='600 '+Math.round(PW*0.038*s)+'px Cairo, Tahoma, sans-serif';
+  var footFont='700 '+Math.round(PW*0.026*s)+'px Cairo, Tahoma, sans-serif';
+  var hLines=wrap(t1,PW-pad*2,hFont);
+  var subLines=wrap(t2||'',PW*0.72,subFont);
+  var lineH=Math.round(PW*0.132*s*lh);
+
+  ctx.textAlign='right'; ctx.direction='rtl';
+
+  if(layout==='split'){
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(PW,0); ctx.lineTo(PW,PH*0.56); ctx.closePath();
+    ctx.fillStyle=acc; ctx.globalAlpha=.13; ctx.fill(); ctx.globalAlpha=1;
+  }
+  if(layout==='band'){
+    var bh=Math.round(PH*0.42);
+    ctx.fillStyle=acc; ctx.fillRect(0,PH*0.30,PW,bh);
+  }
+
+  var y=0;
+  if(layout==='center'||layout==='split'){
+    y=Math.round(PH*0.5-((hLines.length-1)*lineH)/2);
+    if(layout==='split')y=Math.round(PH*0.30);
+  } else if(layout==='bottom'){
+    y=Math.round(PH*0.72-((hLines.length-1)*lineH));
+  } else if(layout==='band'){
+    y=Math.round(PH*0.30+bh*0.5-((hLines.length-1)*lineH)/2);
+  } else {
+    y=Math.round(PH*0.30);
+  }
+
+  ctx.font=hFont; ctx.textBaseline='alphabetic';
+  for(var i=0;i<hLines.length;i++){
+    var col=(layout==='band')?'#0d0d0d':(layout==='stack'&&i===hLines.length-1?acc:'#ffffff');
+    ctx.fillStyle=col;
+    ctx.fillText(hLines[i],PW-pad,y+i*lineH);
+  }
+  var afterY=y+(hLines.length-1)*lineH;
+  if(layout==='stack'){
+    ctx.fillStyle=acc;
+    for(var k=0;k<hLines.length;k++){
+      ctx.globalAlpha=.16; ctx.fillRect(pad*0.4,y+k*lineH-lineH*0.62,PW-pad*2.4,Math.round(lineH*0.82)); ctx.globalAlpha=1;
+    }
+    ctx.font=hFont;
+    for(var k2=0;k2<hLines.length;k2++){
+      ctx.fillStyle=(k2===hLines.length-1)?acc:'#fff';
+      ctx.fillText(hLines[k2],PW-pad,y+k2*lineH);
+    }
+  }
+  // rule
+  ctx.strokeStyle=(layout==='band')?'rgba(13,13,13,.55)':acc; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.moveTo(PW-pad,afterY+Math.round(PH*0.035)); ctx.lineTo(PW-pad-Math.round(PW*0.22),afterY+Math.round(PH*0.035)); ctx.stroke();
+
+  ctx.font=subFont; ctx.fillStyle=(layout==='band')?'rgba(13,13,13,.85)':'#a4b0be';
+  var sy=afterY+Math.round(PH*0.035)+Math.round(PW*0.06);
+  if(layout==='band') sy=afterY+Math.round(PH*0.10);
+  for(var j=0;j<subLines.length;j++) ctx.fillText(subLines[j],PW-pad,sy+j*Math.round(PW*0.055*s));
+
+  ctx.font=footFont; ctx.fillStyle=acc;
+  ctx.fillText(t3||'',PW-pad,PH-pad*0.55);
+
+  if(showGrid){
+    ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=1;
+    var cols=6;
+    for(var c=0;c<=cols;c++){
+      var x=pad+((PW-pad*2)/cols)*c;
+      ctx.beginPath(); ctx.moveTo(x,pad*0.5); ctx.lineTo(x,PH-pad*0.5); ctx.stroke();
+    }
+    for(var r=0;r<=8;r++){
+      var yy=pad*0.5+((PH-pad)/8)*r;
+      ctx.beginPath(); ctx.moveTo(pad*0.5,yy); ctx.lineTo(PW-pad*0.5,yy); ctx.stroke();
+    }
+    ctx.strokeStyle='rgba(255,71,87,.35)';
+    ctx.beginPath(); ctx.moveTo(PW/2,pad*0.5); ctx.lineTo(PW/2,PH-pad*0.5); ctx.stroke();
+  }
+  // metrics
+  var filled=Math.round(((hLines.length*lineH)+(subLines.length*Math.round(PW*0.055*s)))/(PH*0.8)*100);
+  el('sLines').textContent=hLines.length;
+  el('sFill').textContent=Math.min(99,filled)+'%';
+  el('sLay').textContent=LAYNAME[layout];
+}
+
+function fit(){
+  var w=cv.parentNode.clientWidth-16;
+  cv.style.width='100%';
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=PW*dpr; cv.height=PH*dpr;
+  cv.style.height=(w*PH/PW)+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw();
+}
+
+['t1','t2','t3'].forEach(function(id){el(id).addEventListener('input',draw);});
+el('lay').addEventListener('change',function(){layout=this.value;draw();});
+el('sc').addEventListener('input',function(){scale=+this.value;el('vSc').textContent=scale+'%';draw();});
+el('gs').addEventListener('input',function(){lh=+this.value/100;el('vGs').textContent=lh.toFixed(2);draw();});
+var pal=el('pal').querySelectorAll('button');
+for(var i=0;i<pal.length;i++)pal[i].addEventListener('click',function(){
+  acc=this.getAttribute('data-c');
+  for(var k=0;k<pal.length;k++)pal[k].classList.remove('on');
+  this.classList.add('on'); draw();
+});
+el('grid').addEventListener('click',function(){
+  showGrid=!showGrid; this.textContent='الشبكة: '+(showGrid?'ظاهرة':'مخفية'); draw();
+});
+el('dl').addEventListener('click',function(){
+  var a=document.createElement('a');
+  a.download='mimo-poster.png'; a.href=cv.toDataURL('image/png'); a.click();
+  el('st').innerHTML='نزل ملف <b>mimo-poster.png</b> بمقاس ١٠٨٠×١٣٥٠.';
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  el('bar').style.width=(h>0?(window.scrollY/h*100):0)+'%';
+},{passive:true});
+window.addEventListener('resize',fit);
+fit();
+})();
+</script>
+</body>
+</html>
