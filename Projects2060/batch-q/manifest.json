@@ -1,0 +1,80 @@
+[
+ {
+  "slug": "fluid-sim",
+  "title_en": "FLUID",
+  "title_ar": "محاكاة سائل بالنقط",
+  "desc_ar": "حرّك اللزوجة والجذب وعدد النقط، وتشوف السائل بيتماسك ويتقسّم ويتحرك قدامك، مع سرعة وطاقة بيتغيروا في اللحظة.",
+  "tags": [
+   "fluid",
+   "particles",
+   "simulation"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-q/fluid-sim/"
+ },
+ {
+  "slug": "flocking",
+  "title_en": "FLOCK",
+  "title_ar": "سرب طيور بيطير لوحده",
+  "desc_ar": "ظبط التباعد والمحاذاة والتجاذب، وتشوف السرب بيتحول من فرقة مبعثرة لقطعة واحدة ماشية في اتجاه، والصقر بيقلب الدنيا.",
+  "tags": [
+   "boids",
+   "flocking",
+   "emergence"
+  ],
+  "accent": "#ff6b81",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-q/flocking/"
+ },
+ {
+  "slug": "sand-gravity",
+  "title_en": "SANDGRAV",
+  "title_ar": "رمل وجاذبية",
+  "desc_ar": "صبّ رمل وميّة على صندوق، حرّك الرياح، وشوف الحبات بتبني كومات لوحدها من غير أي معادلة.",
+  "tags": [
+   "sand",
+   "gravity",
+   "cellular"
+  ],
+  "accent": "#ff7f50",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-q/sand-gravity/"
+ },
+ {
+  "slug": "automata",
+  "title_en": "AUTOMATA",
+  "title_ar": "أوتوماتا خلوية",
+  "desc_ar": "غيّر القاعدة والسرعة والكثافة، وشوف الشبكة بتولّد أنماط وبتدور في دورات، وبتفضل حية أو بتموت بالكامل.",
+  "tags": [
+   "cellular-automata",
+   "life",
+   "rules"
+  ],
+  "accent": "#ff5c6c",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-q/automata/"
+ },
+ {
+  "slug": "mini-trace",
+  "title_en": "RAYTRACE",
+  "title_ar": "تتبع أشعة صغير",
+  "desc_ar": "مشهد كرات وضوء بيترسم شعاع بشعاع قدامك، مع ظل ناعم وانعكاسات، والأرقام بتقولك كام عينة اتراكمت في كل بكسل.",
+  "tags": [
+   "raytracing",
+   "lighting",
+   "render"
+  ],
+  "accent": "#ff5566",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-q/mini-trace/"
+ },
+ {
+  "slug": "cloth-sim",
+  "title_en": "CLOTH",
+  "title_ar": "قماش في الريح",
+  "desc_ar": "علّق قماش والرياح بتضربه، امسكه بإيدك، وشوف الخيوط بتشد وبتقطع لما تعدّي مقاومة التمزق.",
+  "tags": [
+   "cloth",
+   "verlet",
+   "tearing"
+  ],
+  "accent": "#ff4d6d",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-q/cloth-sim/"
+ }
+]
