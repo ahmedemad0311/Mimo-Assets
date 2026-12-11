@@ -2437,7 +2437,7 @@ function updateCamera(dt){
 
 /* ---------- loop ---------- */
 var last = 0, frameAcc = 0, frameN = 0, leanMode = false;
-var qRatio = 0.7, qGood = 0, qSettled = 0;
+var qRatio = 0.7, qGood = 0, bootT = 0, bootN = 0, bootDone = false;
 var perf = window.__perf = { fps: 0, ratio: 0.7, lean: false, frames: 0, worst: 0 };
 
 function dropExtras(){
@@ -2466,25 +2466,38 @@ function setLean(on){
 }
 
 /* judge on the raw frame time, never on the clamped simulation step */
+/* rawAvg is seconds per frame over the window, so fps is simply 1/rawAvg.
+   Health band: below 22 fps we buy frames with resolution, above 50 we give
+   resolution back. In between we hold, so a machine sitting at 35 fps keeps
+   the picture it can afford instead of being pinned to the floor. */
 function qualityTick(rawAvg){
-  perf.fps = Math.round(100 / (rawAvg * 1000) * 100) / 100;
-  qSettled += 1;
-  if (rawAvg > 0.028 && qRatio > 0.45){
+  var fps = 1 / rawAvg;
+  perf.fps = Math.round(fps * 10) / 10;
+  if (fps < 22 && qRatio > 0.45){
     qGood = 0;
-    applyRatio(qRatio - (rawAvg > 0.06 ? 0.15 : 0.1));
-  } else if (rawAvg > 0.030 && qRatio <= 0.45){
-    setLean(true);
-    if (rawAvg > 0.055) dropExtras();
-  } else if (rawAvg < 0.0168 && qSettled > 6){
-    qGood += 1;
-    if (qGood >= 3 && qRatio < 1.0){
-      applyRatio(qRatio + 0.1);
-      qGood = 0;
-      qSettled = 0;
-    }
-  } else {
-    qGood = 0;
+    applyRatio(qRatio - (fps < 15 ? 0.15 : 0.1));
+    return;
   }
+  if (fps < 18){
+    if (!leanMode) setLean(true);
+    if (fps < 13) dropExtras();
+    return;
+  }
+  if (fps >= 50 && qRatio < 1.0){
+    qGood += 1;
+    if (qGood >= 3){
+      qGood = 0;
+      if (leanMode) setLean(false);
+      applyRatio(qRatio + 0.1);
+    }
+    return;
+  }
+  if (fps >= 42 && leanMode){
+    qGood += 1;
+    if (qGood >= 2){ qGood = 0; setLean(false); }
+    return;
+  }
+  qGood = 0;
 }
 
 function loop(now){
@@ -2503,12 +2516,17 @@ function loop(now){
     dbg.textContent = Math.round(perf.fps) + ' fps  r' + perf.ratio.toFixed(2) + (perf.lean ? ' lean' : '');
   }
 
-  frameAcc += raw; frameN++;
-  /* react inside the first half second, then every ~10 frames */
-  var win = perf.frames < 8 ? 4 : 10;
-  if (frameN >= win){
-    qualityTick(frameAcc / frameN);
-    frameAcc = 0; frameN = 0;
+  /* never let the cold start (shader compile, first uploads) set the quality */
+  bootT += raw;
+  if (bootN < 6 || bootT < 0.6){ bootN += 1; }
+  else if (!bootDone){ bootDone = true; perf.worst = 0; }
+  else {
+    frameAcc += raw; frameN++;
+    /* a time-based window: ~0.35s, or 20 frames, whichever comes first */
+    if ((frameAcc >= 0.35 && frameN >= 2) || frameN >= 20){
+      qualityTick(frameAcc / frameN);
+      frameAcc = 0; frameN = 0;
+    }
   }
 
   var sc = S.slow > 0 ? 0.34 : 1;
