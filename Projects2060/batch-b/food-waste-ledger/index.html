@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>دفتر هدر الأكل · Waste Ledger | 2060</title>
+<meta name="description" content="يسجّل أكل البيت وقيمته ويكشف اللي بيترمى وكم كلّفك.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff9f43'/%3E%3Ctext x='32' y='45' font-size='34' fill='%230d0d0d' text-anchor='middle' font-family='Arial'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Segoe UI',Tahoma,system-ui,'Noto Sans Arabic',sans-serif}
+:root{--a:#ff9f43;--as:rgba(255,159,67,.15);--am:rgba(255,159,67,.45);--bg:#0d0d0d;--pnl:#151515;--pnl2:#131317;--ln:#222;--ln2:#262626;--tx:#fff;--tx2:#a4b0be;--tx3:#9a9aa2}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);padding-bottom:54px;color:var(--tx);min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;align-items:center}
+body>*:not(#bg):not(#bar){position:relative;z-index:1}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),#d63031);z-index:9;transition:width .1s linear}
+header{padding:54px 16px 4px;text-align:center;width:100%;max-width:980px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#6f6f6f;text-decoration:none;font-size:.74rem;margin-bottom:18px;transition:.2s}
+.back:hover{color:var(--a)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.64rem;letter-spacing:.2em;color:var(--tx3);border:1px solid var(--ln2);border-radius:99px;padding:5px 12px;text-transform:uppercase}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(1.5rem,7vw,2.7rem);font-weight:900;line-height:1.3;margin:13px 0 5px;animation:rise .8s both}
+h1 .sh{background:linear-gradient(90deg,var(--a),#fff,var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.en{font-size:clamp(.7rem,3vw,.92rem);letter-spacing:.3em;color:var(--a);font-weight:700;text-transform:uppercase;animation:rise .8s .1s both}
+.lead{color:var(--tx2);font-size:.9rem;line-height:1.9;margin:12px auto 0;max-width:540px;animation:rise .8s .2s both}
+main{width:100%;max-width:980px;padding:18px 13px 30px;display:flex;flex-direction:column;gap:13px}
+.panel{background:linear-gradient(180deg,#161618,#111113);border:1px solid var(--ln);border-radius:14px;padding:15px;position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.panel:before{content:'';position:absolute;inset:0;background:radial-gradient(130% 90% at 100% 0,var(--as),transparent 62%);pointer-events:none}
+.panel>*{position:relative}
+.panel:hover{border-color:var(--am);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.phead h2{font-size:.95rem;font-weight:700;white-space:nowrap}
+.phead .line{flex:1;height:1px;background:var(--ln2)}
+.phead .idx{font-size:.64rem;color:#6f6f6f;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--tx2);margin-bottom:5px;gap:10px}
+.field label b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums;font-size:.88rem}
+.field label b u{text-decoration:none;color:var(--tx3);font-size:.7rem;font-weight:400;margin-right:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:#2b2b2b}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--a);margin-top:-7px;box-shadow:0 0 12px var(--as)}
+input[type=range]::-moz-range-track{height:3px;border-radius:99px;background:#2b2b2b}
+input[type=range]::-moz-range-progress{height:3px;background:var(--a)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid var(--a);border-radius:50%;background:#fff}
+.seg{display:flex;gap:5px;background:#0e0e10;border:1px solid var(--ln2);border-radius:10px;padding:4px}
+.seg button{flex:1;min-width:0;background:transparent;border:0;color:var(--tx2);font-family:inherit;font-size:.78rem;padding:9px 3px;border-radius:7px;cursor:pointer;transition:.2s;line-height:1.25}
+.seg button.on{background:var(--as);color:#fff;box-shadow:inset 0 0 0 1px var(--am)}
+.seg button:active{transform:scale(.97)}
+.inp{width:100%;background:#0e0e10;border:1px solid var(--ln2);border-radius:9px;color:var(--tx);font-family:inherit;font-size:.92rem;padding:10px 11px;transition:.2s;font-variant-numeric:tabular-nums}
+.inp:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--as)}
+.inp::placeholder{color:#5a5a5f}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#777 50%),linear-gradient(135deg,#777 50%,transparent 50%);background-position:calc(0% + 14px) 50%,calc(0% + 19px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
+.big{font-size:clamp(2.9rem,15vw,4.6rem);font-weight:900;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:.26em;font-weight:700;color:var(--tx3);letter-spacing:0;margin-right:6px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.metric{background:#0f0f11;border:1px solid var(--ln2);border-radius:11px;padding:10px 7px;text-align:center;transition:.25s}
+.metric:hover{border-color:var(--am);transform:translateY(-2px)}
+.metric b{display:block;font-size:1.12rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.metric span{display:block;font-size:.66rem;color:var(--tx3);margin-top:4px;line-height:1.35}
+.metric em{display:block;font-style:normal;font-size:.6rem;color:#6f6f6f;margin-top:2px;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;padding:5px 10px;border-radius:99px;background:var(--as);color:var(--tx);border:1px solid var(--am);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--a);color:#0d0d0d;border:0;border-radius:9px;font-family:inherit;font-weight:700;font-size:.86rem;padding:12px 16px;cursor:pointer;transition:.2s;min-height:44px}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--ln2)}
+.btn.ghost:hover{border-color:var(--a);color:#fff;filter:none}
+.bar{height:6px;border-radius:99px;background:#1d1d20;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--am));width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.note{color:#6f6f6f;font-size:.7rem;line-height:1.8}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.rev.in{opacity:1;transform:none}
+footer{width:100%;max-width:980px;padding:4px 18px 44px;color:#5f5f63;font-size:.7rem;line-height:1.9;text-align:center}
+footer .sig{letter-spacing:.28em;color:#3f3f44;font-size:.64rem;margin-top:14px}
+#open{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0d0d0d;transition:opacity .4s ease}
+#open.gone{opacity:0;pointer-events:none}
+#open .oc{width:min(420px,84vw);background:linear-gradient(180deg,#171719,#111113);border:1px solid var(--ln2);border-radius:14px;padding:24px 20px;position:relative;overflow:hidden;animation:ocard .85s cubic-bezier(.2,.8,.2,1) both}
+#open .oc:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,var(--as),transparent 65%)}
+#open .oc>*{position:relative}
+#open .oe{font-size:.62rem;letter-spacing:.24em;color:var(--tx3);text-transform:uppercase}
+#open .ot{font-size:1.42rem;font-weight:900;margin:9px 0 3px;line-height:1.3}
+#open .on{font-size:.68rem;letter-spacing:.3em;color:var(--a);font-weight:700;text-transform:uppercase}
+#open .od{color:var(--tx2);font-size:.78rem;line-height:1.75;margin-top:9px}
+#open .ob{height:2px;background:#222;border-radius:99px;margin-top:16px;overflow:hidden}
+#open .ob>i{display:block;height:100%;width:0;background:var(--a);animation:fill 1.05s .15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fill{to{width:100%}}
+@keyframes ocard{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes omorph{to{transform:scale(1.4);border-radius:0;opacity:0}}
+#open.morph .oc{animation:omorph .5s cubic-bezier(.4,0,1,1) forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}#open{display:none}}
+@media (max-width:400px){main{padding:16px 11px 28px}.panel{padding:13px}h1{font-size:1.42rem}}
+
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="bar"></div>
+<header>
+  <a class="back" href="../../">← كل مشاريع 2060</a>
+  <div><span class="eyebrow"><i></i> 2060 · نظام حيوي</span></div>
+  <h1>دفتر هدر الأكل<span class="sh">.</span></h1>
+  <div class="en">Waste Ledger</div>
+  <p class="lead">سجّل كل حاجة بتشتريها بقيمتها وتاريخ صلاحيتها، والأداة ترتّبها بالأولوية وتحسب فلوس اللي اترمى ونسبته من مشترياتك.</p>
+</header>
+<main>
+<section class="panel rev">
+  <div class="phead"><h2>الحصيلة</h2><div class="line"></div><span class="idx">01</span></div>
+  <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px">
+    <div class="big" id="wastePct">—<small>%</small></div>
+    <div style="padding-bottom:6px"><span class="chip" id="wasteVal">—</span></div>
+  </div>
+  <div class="bar" style="margin-bottom:12px"><i id="wbar"></i></div>
+  <div class="mgrid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="metric"><b id="mSpent">—</b><span>جنيه مشتريات</span><em>SPENT</em></div>
+    <div class="metric"><b id="mLost">—</b><span>جنيه اترمى</span><em>LOST</em></div>
+    <div class="metric"><b id="mSaved">—</b><span>جنيه اتاكل</span><em>SAVED</em></div>
+    <div class="metric"><b id="mCount">—</b><span>صنف مسجّل</span><em>ITEMS</em></div>
+  </div>
+  <p class="note" id="verdict" style="margin-top:12px"></p>
+</section>
+
+<section class="panel rev">
+  <div class="phead"><h2>سجّل صنف</h2><div class="line"></div><span class="idx">02</span></div>
+  <div class="field"><label>اسم الصنف</label><input class="inp" id="nm" placeholder="لبن، فراخ، خضار..." maxlength="24"></div>
+  <div class="row" style="margin-bottom:12px">
+    <div class="field" style="margin:0"><label>الكمية</label><input class="inp" id="qt" type="number" inputmode="decimal" value="1" min="0.5" step="0.5"></div>
+    <div class="field" style="margin:0"><label>القيمة <u style="color:#6f6f6f">جنيه</u></label><input class="inp" id="cs" type="number" inputmode="decimal" value="25" min="1" step="1"></div>
+  </div>
+  <div class="field"><label>باقي كام يوم</label>
+    <div class="seg" id="daysSeg"><button data-v="1">يوم</button><button data-v="3" class="on">٣ أيام</button><button data-v="7">أسبوع</button><button data-v="30">شهر</button></div>
+  </div>
+  <button class="btn" id="add" style="width:100%;margin-top:12px">أضف للدفتر</button>
+</section>
+
+<section class="panel rev">
+  <div class="phead"><h2>الأولوية</h2><div class="line"></div><span class="idx">03</span></div>
+  <div id="items" style="display:flex;flex-direction:column;gap:9px"></div>
+</section>
+</main>
+<footer>
+  <div>يسجّل أكل البيت وقيمته ويكشف اللي بيترمى وكم كلّفك.</div>
+  <div class="note">الأرقام هنا تتحسب من مدخلاتك على الجهاز، ومحفوظة في متصفحك بس. أداة قياس وتتبع، مش تشخيص ولا نصيحة طبية.</div>
+  <div class="sig">MIMO · 2060</div>
+</footer>
+<script>
+(function(){
+  var seen=false;try{seen=sessionStorage.getItem('m2060b')==='1'}catch(e){}
+  var op=document.getElementById('open');
+  if(op){
+    if(seen){op.parentNode.removeChild(op)}
+    else{
+      try{sessionStorage.setItem('m2060b','1')}catch(e){}
+      setTimeout(function(){op.classList.add('morph')},1000);
+      setTimeout(function(){op.classList.add('gone')},1320);
+      setTimeout(function(){if(op.parentNode)op.parentNode.removeChild(op)},1850);
+    }
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  document.querySelectorAll('.rev').forEach(function(x,i){x.style.transitionDelay=(i%4)*60+'ms';io.observe(x)});
+  var bar=document.getElementById('bar');
+  function onscroll(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+  addEventListener('scroll',onscroll,{passive:true});onscroll();
+  var cv=document.getElementById('bg');
+  if(cv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var g=cv.getContext('2d'),W,H,P=[],A=getComputedStyle(document.documentElement).getPropertyValue('--a').trim()||'#ff4757';
+    var rgb=(function(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]})(A);
+    function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs,{passive:true});
+    var N=innerWidth<600?22:40;
+    for(var n=0;n<N;n++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32});
+    (function d(){g.clearRect(0,0,W,H);
+      for(var a=0;a<P.length;a++){var p=P[a];p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        g.fillStyle='rgba('+rgb.join(',')+',.55)';g.fillRect(p.x,p.y,2,2);
+        for(var b=a+1;b<P.length;b++){var q=P[b],dx=p.x-q.x,dy=p.y-q.y,s=dx*dx+dy*dy;
+          if(s<13000){g.strokeStyle='rgba('+rgb.join(',')+','+((1-s/13000)*.22).toFixed(3)+')';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}}
+      requestAnimationFrame(d)})();
+  }
+  window.M2060={
+    store:function(k,f){try{var v=JSON.parse(localStorage.getItem('m2060b.'+k));return v==null?f:v}catch(e){return f}},
+    save:function(k,v){try{localStorage.setItem('m2060b.'+k,JSON.stringify(v))}catch(e){}},
+    fmt:function(n,d){if(!isFinite(n))return '—';return Number(n).toFixed(d==null?0:d)},
+    clamp:function(v,a,b){return Math.max(a,Math.min(b,v))},
+    // count a number up on first paint
+    count:function(el,to,dec,suf){
+      var from=0,t0=0,dur=700;
+      function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),v=from+(to-from)*e;
+        el.textContent=(dec?v.toFixed(dec):Math.round(v))+(suf||'');if(k<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    },
+    // simple polyline chart in an svg element
+    line:function(svg,vals,opt){
+      opt=opt||{};var w=svg.viewBox.baseVal.width||300,h=svg.viewBox.baseVal.height||90;
+      svg.innerHTML='';
+      if(!vals||!vals.length)return;
+      var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+      if(mx===mn){mx+=1;mn-=1}
+      var pad=opt.pad==null?10:opt.pad;
+      var X=function(i){return vals.length<2?w/2:pad+i*(w-pad*2)/(vals.length-1)};
+      var Y=function(v){return h-pad-(v-mn)/(mx-mn)*(h-pad*2)};
+      var ns='http://www.w3.org/2000/svg';
+      for(var i=0;i<3;i++){var ln=document.createElementNS(ns,'line');
+        ln.setAttribute('x1',pad);ln.setAttribute('x2',w-pad);ln.setAttribute('y1',pad+i*(h-pad*2)/2);ln.setAttribute('y2',pad+i*(h-pad*2)/2);
+        ln.setAttribute('stroke','#232326');ln.setAttribute('stroke-width','1');svg.appendChild(ln)}
+      var d='';for(var j=0;j<vals.length;j++)d+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(vals[j]).toFixed(1)+' ';
+      var area=document.createElementNS(ns,'path');
+      area.setAttribute('d',d+'L'+X(vals.length-1)+' '+(h-pad)+' L'+X(0)+' '+(h-pad)+' Z');
+      area.setAttribute('fill','var(--as)');svg.appendChild(area);
+      var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');
+      p.setAttribute('stroke','var(--a)');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linejoin','round');
+      p.setAttribute('stroke-linecap','round');svg.appendChild(p);
+      for(var k2=0;k2<vals.length;k2++){var c=document.createElementNS(ns,'circle');
+        c.setAttribute('cx',X(k2));c.setAttribute('cy',Y(vals[k2]));c.setAttribute('r',2.6);
+        c.setAttribute('fill','#0d0d0d');c.setAttribute('stroke','var(--a)');c.setAttribute('stroke-width','2');svg.appendChild(c)}
+    }
+  };
+})();
+
+</script>
+<script>
+(function(){
+  var M=window.M2060,S=id=>document.getElementById(id);
+  var st=M.store('waste',{items:[],days:3});
+  function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function dayDiff(a){var t=new Date();t.setHours(0,0,0,0);var d=new Date(a);d.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+  function paint(){
+    var live=st.items.filter(x=>x.st==='live');
+    var spent=st.items.reduce((a,b)=>a+b.cost*b.qty,0);
+    var lost=st.items.filter(x=>x.st==='wasted').reduce((a,b)=>a+b.cost*b.qty,0);
+    var saved=st.items.filter(x=>x.st==='eaten').reduce((a,b)=>a+b.cost*b.qty,0);
+    var pct=spent>0?lost/spent*100:0;
+    S('wastePct').innerHTML=M.fmt(pct,0)+'<small>%</small>';
+    S('wasteVal').textContent=M.fmt(lost,0)+' جنيه اترمى';
+    S('wbar').style.width=M.clamp(pct,0,100)+'%';
+    S('mSpent').textContent=M.fmt(spent,0);S('mLost').textContent=M.fmt(lost,0);
+    S('mSaved').textContent=M.fmt(saved,0);S('mCount').textContent=st.items.length;
+    S('verdict').textContent = st.items.length===0?'لسه مفيش أصناف. ابدأ بصنف واحد النهارده وشوف النسبة بتتحرك إزاي.'
+      : pct<8?'هدرك تحت ١٠٪ من مشترياتك، وده نطاق كويس.'
+      : pct<20?'هدرك '+M.fmt(pct,0)+'٪؛ خد بالك من الأصناف اللي تحتها أيام قليلة.'
+      : 'هدرك '+M.fmt(pct,0)+'٪ من قيمة مشترياتك. رتّب القايمة بالأولوية وابدأ بالأقرب انتهاء.';
+    var rows=live.slice().sort(function(a,b){return dayDiff(a.exp)-dayDiff(b.exp)});
+    if(!rows.length){S('items').innerHTML='<p class="note">مفيش أصناف مفتوحة دلوقتي.</p>';return}
+    S('items').innerHTML=rows.map(function(x,i){
+      var dd=dayDiff(x.exp);
+      var c=dd<0?'#ff4757':dd<=1?'#ff9f43':dd<=3?'#ffa502':'#6f6f6f';
+      var lab=dd<0?'فات ':dd===0?'النهارده':dd===1?'بكرة':'باقي '+dd+' يوم';
+      return '<div style="border:1px solid #222;border-radius:11px;padding:10px">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">'
+        +'<div style="min-width:0"><div style="font-size:.88rem;font-weight:700">'+x.name+'</div>'
+        +'<div style="font-size:.68rem;color:#6f6f6f">'+x.qty+' × '+x.cost+' جنيه = '+M.fmt(x.qty*x.cost,0)+' جنيه</div></div>'
+        +'<span style="font-size:.68rem;color:'+c+';border:1px solid '+c+'44;background:'+c+'18;padding:4px 9px;border-radius:99px;white-space:nowrap">'+lab+'</span></div>'
+        +'<div style="display:flex;gap:7px">'
+        +'<button class="btn" data-id="'+x.id+'" data-st="eaten" style="flex:1;min-height:38px;font-size:.76rem">اتاكل</button>'
+        +'<button class="btn ghost" data-id="'+x.id+'" data-st="wasted" style="flex:1;min-height:38px;font-size:.76rem">اترمى</button></div></div>';
+    }).join('');
+    S('items').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+      var it=st.items.filter(x=>x.id===b.dataset.id)[0];
+      if(!it)return;
+      if(b.dataset.st==='eaten'){it.st='eaten';if(window.MimoSFX)MimoSFX.play('success')}
+      else{it.st='wasted';if(window.MimoSFX)MimoSFX.play('error')}
+      it.closed=todayKey();M.save('waste',st);paint();
+    }});
+  }
+  S('add').onclick=function(){
+    var name=S('nm').value.trim();
+    if(!name){S('nm').focus();if(window.MimoSFX)MimoSFX.play('error');return}
+    var qty=parseFloat(S('qt').value)||1, cost=parseFloat(S('cs').value)||0;
+    var exp=new Date(Date.now()+st.days*864e5);
+    st.items.push({id:'i'+Date.now()+Math.floor(Math.random()*999),name:name,qty:qty,cost:cost,exp:exp.toISOString().slice(0,10),st:'live'});
+    M.save('waste',st);
+    S('nm').value='';
+    if(window.MimoSFX)MimoSFX.play('pop');
+    paint();
+  };
+  document.querySelectorAll('#daysSeg button').forEach(function(b){b.onclick=function(){
+    st.days=parseInt(b.dataset.v,10);document.querySelectorAll('#daysSeg button').forEach(x=>x.classList.toggle('on',x===b));M.save('waste',st)}});
+  document.querySelectorAll('#daysSeg button').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.v,10)===st.days));
+  paint();
+})();
+</script>
+</body>
+</html>
