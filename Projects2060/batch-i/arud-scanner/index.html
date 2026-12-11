@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARUD2060 2060 · فاحص أوزان الشعر</title>
+<meta name="description" content="تلزق شطر من قصيدة، والأداة تقطعه لمتحرك وساكن، وتقارنه بأوزان البحور الستاشر وتقولك أقرب بحر ونسبة المطابقة وأنهي تفعيلة مكسورة.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6348'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3E2060%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
+--ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
+--acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
+--r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
+font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
+font-variant-numeric:tabular-nums}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
+radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
+.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
+animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
+background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.mute:hover{border-color:var(--acc);color:var(--ink)}
+.mute.off{color:#5a5a5a}
+.mute.off .wv{opacity:.2}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
+animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{50%{opacity:.35}}
+.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
+.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
+main{display:grid;gap:14px}
+main>*{min-width:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
+transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--ln2)}
+.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
+.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
+.note b{color:var(--dim);font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
+.ctl .lb span{color:var(--dim)}
+.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
+background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
+border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
+transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
+select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
+border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
+transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
+color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gh{background:transparent}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
+font-family:var(--mono);letter-spacing:-.02em}
+.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
+.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
+.kpi.hot b{color:var(--acc)}
+.kpi.ok b{color:#3ddc97}
+.kpi.warn b{color:var(--amber)}
+.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
+border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
+.sw:checked{background:var(--acc);border-color:var(--acc)}
+.sw:checked::before{transform:translateX(-18px);background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
+.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
+padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
+.tbl tr.sel td{background:var(--acc-soft)}
+.tbl tr.hl td{background:rgba(255,165,2,.07)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
+border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
+.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
+.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
+.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
+transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
+font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ft span{font-family:var(--mono);direction:ltr}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scroll-x::-webkit-scrollbar{height:6px}
+.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+@media(min-width:820px){
+main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+main .span2{grid-column:1/-1}
+.card.stick{position:sticky;top:14px}
+}
+@media(max-width:520px){
+.tbl{table-layout:fixed;width:100%}
+.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl .num{text-align:right}
+.wrap{padding:0 13px 44px}
+.hd{padding:22px 0 16px}
+.card{padding:14px}
+.kpi b{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:root{--acc:#ff6348;--acc-soft:rgba(255,99,72,0.1);--acc-line:rgba(255,99,72,0.42)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<header class="hd">
+  <div class="kick"><i></i>2060 · الشعر والعروض
+    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <h1><span>فاحص أوزان الشعر</span></h1>
+  <div class="en">ARUD2060</div>
+  <p class="sub">تلزق شطر من قصيدة، والأداة تقطعه لمتحرك وساكن، وتقارنه بأوزان البحور الستاشر وتقولك أقرب بحر ونسبة المطابقة وأنهي تفعيلة مكسورة.</p>
+</header>
+<main>
+<section class="card rv span2">
+  <h2>الشطر <small>سطر واحد</small></h2>
+  <textarea id="inp" rows="3" style="min-height:92px;font-size:1rem;line-height:1.9" placeholder="الصق شطر البيت هنا">ألا ليت الشباب يعود يوما</textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="btn pri" id="scan" type="button">افحص الوزن</button>
+    <button class="btn gh" id="ex1" type="button">مثال تاني</button>
+    <button class="btn gh" id="ex2" type="button">مثال تالت</button>
+  </div>
+  <p class="note">لو الشطر فيه تشكيل الأداة بتستخدمه، ولو من غير تشكيل بتقدّر الحركات من الحروف. التقدير تقريبي، مش بديل عن أذن العروضي.</p>
+</section>
+
+<section class="card rv">
+  <h2>النتيجة <small id="state">—</small></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="verdict">لسه مفيش فحص.</p>
+</section>
+
+<section class="card rv">
+  <h2>التقطيع <small>متحرك وساكن</small></h2>
+  <div id="taqti" style="direction:ltr;text-align:left;font-family:var(--mono);font-size:.9rem;line-height:2;word-break:break-all;color:var(--dim)">—</div>
+  <p class="note">/ معناها حرف متحرك، و«ه» معناها حرف ساكن. من الاتنين دول بيتبني وزن الشطر.</p>
+</section>
+
+<section class="card rv span2">
+  <h2>التفعيلات <small id="feetname">—</small></h2>
+  <div class="scroll-x"><table class="tbl" id="feet"></table></div>
+</section>
+</main>
+<footer class="ft"><span>2060 · ARUD2060</span><span>arud-scanner · batch-i</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sfx=n=>{if(window.MimoSFX)MimoSFX.play(n);};
+const mb=$('#mute');
+if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));if(window.MimoSFX)MimoSFX.mute(off);});}
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
+const EN_AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+
+const HAR=/[\u064B-\u0650\u0652-\u0655\u0670]/;
+const SHADDA='\u0651';
+const LONG='اويى';
+const SUN='تثدذرزسشصضطظلن';
+const hasTashkeel=t=>/[\u064B-\u0650\u0652]/.test(String(t));
+function wordPattern(chars,wasl){
+  const out=[];
+  let i=0;
+  const rest=chars.slice();
+  if(wasl&&rest[0]==='ل'&&rest[1]&&SUN.includes(rest[1])){rest.shift();}
+  const isAL=(k)=>rest[k]==='ا'&&rest[k+1]==='ل';
+  if(isAL(0)||('وفبكل'.includes(rest[0]||'')&&isAL(1))){
+    const k=isAL(0)?0:1;
+    for(let q=0;q<k;q++)out.push('/');
+    const next=rest[k+2];
+    if(next&&SUN.includes(next)){ out.push('/'); }
+    else { out.push('/','ه'); }
+    i=k+2;
+  }
+  let prevTanween=false;
+  for(;i<rest.length;i++){
+    const c=rest[i];
+    if(c===SHADDA||HAR.test(c))continue;
+    if(prevTanween&&c==='ا'){prevTanween=false;continue;}
+    prevTanween=false;
+    if(LONG.includes(c)&&out.length&&out[out.length-1]==='/'){out.push('ه');continue;}
+    let j=i+1,shadda=false,sukun=false,tanween=false;
+    while(j<rest.length&&(HAR.test(rest[j])||rest[j]===SHADDA)){
+      const h=rest[j];
+      if(h===SHADDA)shadda=true;
+      else if(h==='\u0652')sukun=true;
+      else if('\u064B\u064C\u064D'.includes(h))tanween=true;
+      j++;
+    }
+    if(shadda)out.push('ه','/');
+    else if(sukun)out.push('ه');
+    else out.push('/');
+    if(tanween){out.push('ه');prevTanween=true;}
+    i=j-1;
+  }
+  return out;
+}
+function patternOf(text){
+  const words=String(text).replace(/[^\u0621-\u064A\u064B-\u0652\s]/g,' ').split(/\s+/).filter(Boolean);
+  let out=[];
+  words.forEach((wd,wi)=>{
+    let chars=[...wd],wasl=false;
+    if(wi>0&&chars[0]==='ا'&&chars[1]==='ل'){chars=chars.slice(1);wasl=true;}
+    out=out.concat(wordPattern(chars,wasl));
+  });
+  if(out.length&&out[out.length-1]==='/')out.push('ه');
+  return out.join('');
+}
+const FEET={
+ 'فعولن':['//ه/ه','//ه/'],
+ 'مفاعيلن':['//ه/ه/ه','//ه/ه','//ه//ه'],
+ 'مفاعلتن':['//ه///ه','//ه//ه','//ه/ه'],
+ 'متفاعلن':['///ه//ه','//ه//ه','///ه/'],
+ 'فاعلاتن':['/ه//ه/ه','/ه//ه','/ه/ه/ه'],
+ 'مستفعلن':['/ه/ه//ه','/ه/ه/','/ه//ه'],
+ 'فاعلن':['/ه//ه','/ه/ه','//ه'],
+ 'مفعولات':['/ه/ه/ه/','/ه/ه/ه','/ه/ه/']
+};
+const BOHUR=[
+ {n:'الطويل',f:['فعولن','مفاعيلن','فعولن','مفاعيلن']},
+ {n:'المديد',f:['فاعلاتن','فاعلن','فاعلاتن']},
+ {n:'البسيط',f:['مستفعلن','فاعلن','مستفعلن','فاعلن']},
+ {n:'الوافر',f:['مفاعلتن','مفاعلتن','فعولن']},
+ {n:'الكامل',f:['متفاعلن','متفاعلن','متفاعلن']},
+ {n:'الهزج',f:['مفاعيلن','مفاعيلن']},
+ {n:'الرجز',f:['مستفعلن','مستفعلن','مستفعلن']},
+ {n:'الرمل',f:['فاعلاتن','فاعلاتن','فاعلاتن']},
+ {n:'السريع',f:['مستفعلن','مستفعلن','مفعولات']},
+ {n:'المنسرح',f:['مستفعلن','مفعولات','مستفعلن']},
+ {n:'الخفيف',f:['فاعلاتن','مستفعلن','فاعلاتن']},
+ {n:'المضارع',f:['مفاعيلن','فاعلاتن']},
+ {n:'المقتضب',f:['مفعولات','مستفعلن']},
+ {n:'المجتث',f:['مستفعلن','فاعلاتن']},
+ {n:'المتقارب',f:['فعولن','فعولن','فعولن','فعولن']},
+ {n:'المتدارك',f:['فاعلن','فاعلن','فاعلن','فاعلن']}
+];
+function mism(a,b){let m=0;const L=Math.max(a.length,b.length);for(let i=0;i<L;i++){if(a[i]!==b[i])m++;}return m;}
+function scanBahr(P,bahr){
+  const L=P.length,NF=bahr.f.length,NEG=1e9;
+  const dp=[];
+  for(let i=0;i<=L;i++){dp.push(new Array(NF).fill(null));}
+  dp[0][0]={c:0,feet:[]};
+  let fin=null;
+  for(let i=0;i<=L;i++){
+    for(let fi=0;fi<NF;fi++){
+      const st=dp[i][fi];
+      if(!st)continue;
+      const foot=bahr.f[fi];
+      for(const v of FEET[foot]){
+        const end=i+v.length;
+        if(end<L){
+          const c=st.c+mism(P.slice(i,end),v);
+          const nf=(fi+1)%NF;
+          if(!dp[end][nf]||c<dp[end][nf].c)dp[end][nf]={c,feet:st.feet.concat([{foot,got:P.slice(i,end),cost:mism(P.slice(i,end),v)}])};
+        }else{
+          const got=P.slice(i);
+          const c=st.c+mism(got,v)+(v.length-got.length)*0.6;
+          const feet=st.feet.concat([{foot,got,cost:mism(got,v)+(v.length-got.length)}]);
+          if(!fin||c<fin.c)fin={c,feet};
+        }
+      }
+    }
+  }
+  if(!fin)fin={c:L,feet:[]};
+  const pct=Math.max(0,Math.round(100*(1-fin.c/Math.max(1,L))));
+  return {pct,cost:fin.c,feet:fin.feet};
+}
+function analyse(text){
+  const P=patternOf(text);
+  const res=BOHUR.map(b=>{const r=scanBahr(P,b);return {n:b.n,f:b.f,pct:r.pct,cost:r.cost,feet:r.feet};})
+    .sort((a,b)=>b.pct-a.pct||a.cost-b.cost);
+  return {P,best:res[0],all:res.slice(0,6),tashkeel:hasTashkeel(text)};
+}
+/*DOM*/
+
+const EX=[
+ 'أَلَا لَيْتَ الشَّبَابَ يَعُودُ يَوْمًا',
+ 'قُمْ لِلْمُعَلِّمِ وَفِّهِ التَّبْجِيلَا',
+ 'إِنَّمَا الْمَرْءُ حَدِيثُهُ فَإِذَا كُنْتَ حَدِيثًا فَاخْتَرِ الْحُسْنَا'
+];
+function scan(){
+  const txt=($('#inp').value||'').trim();
+  if(txt.replace(/\s/g,'').length<8){$('#verdict').textContent='اكتب شطر أطول من كده.';sfx('error');return;}
+  const r=analyse(txt);
+  const L=r.P.length;
+  const strong=r.best.pct>=85&&(r.best.pct-r.all[1].pct)>=10;
+  $('#state').textContent=r.tashkeel?'فيه تشكيل — تقطيع أدق':'من غير تشكيل — تقدير';
+  const kp=[
+    {v:strong?r.best.n:'مش محسوم',s:'أقرب وزن',c:strong?'hot':'warn'},
+    {v:EN_AR(r.best.pct)+'٪',s:'نسبة المطابقة',c:r.best.pct>=85?'ok':r.best.pct>=70?'warn':'hot'},
+    {v:EN_AR(L),s:'متحرك وساكن',c:''},
+    {v:EN_AR(r.best.feet.filter(f=>f.cost>0).length),s:'تفعيلة فيها كسر',c:r.best.feet.some(f=>f.cost>0)?'warn':'ok'}
+  ];
+  $('#kpis').innerHTML=kp.map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
+  $('#verdict').textContent=strong
+    ? 'الشطر قريب من '+r.best.n+' بنسبة '+EN_AR(r.best.pct)+'٪. الفرق عن اللي بعده '+EN_AR(r.best.pct-r.all[1].pct)+' نقطة، وده اللي بيخلي الترشيح واضح.'
+    : 'الشطر مايل لأكتر من وزن في نفس الوقت ('+r.all.slice(0,3).map(x=>x.n+' '+EN_AR(x.pct)+'٪').join(' · ')+'). جرّب تكتب الشطر بالتشكيل كامل، ده بيوضح التقطيع جدًا.';
+  $('#taqti').innerHTML=[...r.P].map((c,i)=>'<span style="display:inline-block;padding:0 1px;color:'+(c==='/'?'var(--acc)':'var(--dim2)')+'">'+c+'</span>').join('');
+  $('#feetname').textContent=r.best.n;
+  let h='<thead><tr><th>التفعيلة</th><th>اللي في الشطر</th><th class="num">فرق</th><th>الحالة</th></tr></thead><tbody>';
+  r.best.feet.forEach(f=>{
+    h+='<tr'+(f.cost>0?' class="hl"':'')+'><td style="font-weight:700">'+f.foot+'</td>'
+      +'<td class="num" style="font-family:var(--mono)">'+f.got+'</td>'
+      +'<td class="num">'+EN_AR(f.cost)+'</td>'
+      +'<td>'+(f.cost===0?'<span class="tag g">مضبوطة</span>':'<span class="tag w">فيها كسر</span>')+'</td></tr>';
+  });
+  h+='</tbody>';
+  $('#feet').innerHTML=h;
+  sfx('confirm');
+}
+$('#scan').addEventListener('click',scan);
+$('#ex1').addEventListener('click',()=>{$('#inp').value=EX[1];scan();});
+$('#ex2').addEventListener('click',()=>{$('#inp').value=EX[2];scan();});
+scan();
+
+})();
+</script>
+</body>
+</html>
