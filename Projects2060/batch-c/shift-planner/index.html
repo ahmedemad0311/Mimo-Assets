@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRID · مخطط الشغل والدراسة</title>
+<style>
+:root{--bg:#0a0a0b;--p1:#121216;--p2:#17171c;--ln:#26262c;--tx:#f2f3f5;--mut:#a4b0be;--ac:#a29bfe;--ac2:#6c5ce7;--acg:rgba(162,155,254,.16);--rad:16px;--bad:#ff4757;--ok:#2ed573}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(820px 460px at 85% -12%,var(--acg),transparent 70%),radial-gradient(600px 360px at -5% 105%,rgba(162,155,254,.06),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:20px 15px 56px}
+@keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+.hd{padding:10px 0 16px;animation:rise .7s both}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--mut);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.kick b{color:var(--ac);font-weight:700}.kick s{text-decoration:none;opacity:.45}
+h1{font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:-1px;margin:6px 0 4px;line-height:1.06}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mut);font-size:14px;margin:0;max-width:56ch}
+.card{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:var(--rad);padding:16px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}
+.rev{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+input,select{width:100%;background:#0d0d11;border:1px solid var(--ln);color:var(--tx);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--acg)}.btn:active{transform:scale(.98)}
+.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:700}.btn.gh:hover{border-color:var(--ac)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:12px;border-radius:9px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.kpi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:14px}
+.kpi>div{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--ln);border-radius:14px;padding:13px 14px}
+.kpi .l{font-size:11.5px;color:var(--mut);display:block;margin-bottom:2px}
+.kpi .v{font-size:clamp(15px,4.4vw,25px);font-weight:900;letter-spacing:-.4px;line-height:1.15;display:block}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #2e2e35;border-radius:99px;padding:3px 10px;font-size:11px;color:var(--mut)}
+.days{display:grid;gap:10px;grid-template-columns:1fr;margin-top:12px}
+.day{background:#0f0f13;border:1px solid #202027;border-radius:13px;padding:11px 12px;transition:border-color .3s}
+.day.hasconf{border-color:#4a2027;background:rgba(255,71,87,.05)}
+.day .dn{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;margin-bottom:8px}
+.day .dn span{font-weight:600;color:var(--mut);font-size:11px}
+.bar{height:3px;border-radius:2px;background:#1e1e25;overflow:hidden;margin-bottom:9px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:2px;transition:width .5s}
+.ev{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:6px 0;border-top:1px solid #191920}
+.ev:first-of-type{border-top:0}
+.ev .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:11.5px;min-width:88px}
+.ev .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .x{margin-inline-start:auto}
+.ev.bad .nm{color:var(--bad)}
+.x{width:30px;height:30px;min-height:30px;border-radius:8px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer;font-size:14px;line-height:1;flex:none;transition:.2s}
+.x:hover{border-color:var(--ac);color:var(--ac)}
+.conf{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;padding:10px 12px;border-radius:11px;border:1px solid #4a2027;background:rgba(255,71,87,.07);color:#ffc2c8;margin-bottom:8px}
+.conf .z{flex:none}
+.empty{font-size:12px;color:#55555f;padding:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl td:not(:first-child),.tbl th:not(:first-child){white-space:nowrap}
+.tbl th{text-align:right;color:var(--mut);font-weight:600;font-size:11.5px;padding:0 0 8px}
+.tbl td{padding:8px 0;border-top:1px solid #1d1d22}
+.tbl td:last-child,.tbl th:last-child{text-align:left;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.ft{margin-top:28px;text-align:center;color:#55555f;font-size:11px;letter-spacing:.16em}
+@media(min-width:820px){.days{grid-template-columns:repeat(4,1fr)}.kpi{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="kick"><b>2060</b><s>·</s><span>WORK / SCHEDULE</span></div>
+    <h1>GRID <em>·</em> أسبوعك</h1>
+    <p class="sub">بتحط الشغل والدراسة في نفس الأسبوع، والبرنامج بيكشف التعارض قبل ما يحصل، ويقترحلك أقرب فاضي تزحزحله.</p>
+  </header>
+
+  <div class="two">
+    <section class="card rev">
+      <h2><i></i>ضيف بلوك</h2>
+      <div class="grid">
+        <div><label for="type">النوع</label><select id="type"><option value="شغل">شغل</option><option value="دراسة">دراسة</option><option value="مدرسة">مدرسة</option><option value="تمرين">تمرين</option><option value="شخصي">شخصي</option></select></div>
+        <div><label for="day">اليوم</label><select id="day"></select></div>
+        <div><label for="s">من</label><input id="s" type="time" value="16:00"></div>
+        <div><label for="e">لـ</label><input id="e" type="time" value="18:00"></div>
+        <div style="grid-column:1/-1"><label for="nm">اسم البلوك</label><input id="nm" type="text" maxlength="30" placeholder="مراجعة رياضة"></div>
+      </div>
+      <button class="btn" id="add" style="width:100%;margin-top:12px">أضف للأسبوع</button>
+      <p class="note" id="addMsg">لو الوقت متعارض مع بلوك تاني، هيتحط ويتعلّم بالأحمر ويظهرلك حل.</p>
+    </section>
+
+    <section class="card rev">
+      <h2><i></i>حمل الأسبوع</h2>
+      <div class="kpi" style="margin-top:0">
+        <div><span class="l">إجمالي مشغول</span><span class="v" id="kTotal">—</span></div>
+        <div><span class="l">دراسة</span><span class="v" id="kStudy">—</span></div>
+        <div><span class="l">شغل</span><span class="v" id="kWork">—</span></div>
+        <div><span class="l">فاضي</span><span class="v" id="kFree">—</span></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:12px">
+        <div><label for="target">هدف الدراسة الأسبوعي (ساعة)</label><input id="target" type="number" min="0" max="60" step="1" inputmode="numeric"></div>
+        <div><label for="awake">ساعات الصحيان في اليوم</label><input id="awake" type="number" min="10" max="20" step="1" inputmode="numeric"></div>
+      </div>
+      <p class="note" id="gap"></p>
+    </section>
+  </div>
+
+  <section class="card rev" style="margin-top:14px">
+    <h2><i></i>التعارضات</h2>
+    <div id="confBox"></div>
+  </section>
+
+  <section class="card rev" style="margin-top:14px">
+    <h2><i></i>الأسبوع</h2>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="card rev" style="margin-top:14px">
+    <h2><i></i>تفصيل الساعات</h2>
+    <table class="tbl"><thead><tr><th>النوع</th><th>ساعات</th><th>نسبة من المشغول</th></tr></thead><tbody id="breakdown"></tbody></table>
+    <button class="btn gh sm" id="reset" style="margin-top:12px">رجّع الخطة الافتراضية</button>
+  </section>
+
+  <div class="ft">MIMO · 2060 · GRID</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+  var KEY="grid.v1";
+  var DEF=[
+    {id:1,day:1,s:"08:00",e:"14:00",t:"مدرسة",n:"مدرسة"},
+    {id:2,day:2,s:"08:00",e:"14:00",t:"مدرسة",n:"مدرسة"},
+    {id:3,day:3,s:"08:00",e:"14:00",t:"مدرسة",n:"مدرسة"},
+    {id:4,day:4,s:"08:00",e:"14:00",t:"مدرسة",n:"مدرسة"},
+    {id:5,day:0,s:"10:00",e:"17:00",t:"شغل",n:"شغل حر"},
+    {id:6,day:1,s:"17:00",e:"19:00",t:"دراسة",n:"مراجعة رياضة"},
+    {id:7,day:3,s:"17:30",e:"19:30",t:"دراسة",n:"إنجليزي"},
+    {id:8,day:0,s:"19:00",e:"21:00",t:"دراسة",n:"مشروع برمجة"}
+  ];
+  var ST=load();
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.items)return v;}catch(e){}
+    return {items:JSON.parse(JSON.stringify(DEF)),target:14,awake:16,nextId:100};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+  var $=function(i){return document.getElementById(i);};
+  function mins(t){var p=t.split(":");return (+p[0])*60+(+p[1]);}
+  function hhmm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+  function dur(e){return Math.max(0,mins(e.e)-mins(e.s));}
+  function hrs(m){return Math.round(m/6)/10;}
+
+  var sel=$("day");
+  DAYS.forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=d;sel.appendChild(o);});
+
+  function conflicts(){
+    var out=[];
+    for(var d=0;d<7;d++){
+      var list=ST.items.filter(function(x){return x.day===d;}).sort(function(a,b){return mins(a.s)-mins(b.s);});
+      for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){
+        if(mins(list[i].s)<mins(list[j].e)&&mins(list[j].s)<mins(list[i].e)){
+          out.push({day:d,a:list[i],b:list[j]});
+        }
+      }
+    }
+    return out;
+  }
+  function conflictIds(cf){
+    var m={};cf.forEach(function(c){m[c.a.id]=1;m[c.b.id]=1;});return m;
+  }
+  function freeSlot(day,durMin,ignoreId){
+    var list=ST.items.filter(function(x){return x.day===day&&x.id!==ignoreId;}).sort(function(a,b){return mins(a.s)-mins(b.s);});
+    for(var t=8*60;t+durMin<=22*60;t+=15){
+      var clash=list.some(function(x){return t<mins(x.e)&&mins(x.s)<t+durMin;});
+      if(!clash)return t;
+    }
+    return -1;
+  }
+
+  function render(){
+    var cf=conflicts(),bad=conflictIds(cf);
+    // totals
+    var tot=0,by={};
+    ST.items.forEach(function(x){var m=dur(x);tot+=m;by[x.t]=(by[x.t]||0)+m;});
+    var free=Math.max(0,7*ST.awake*60-tot);
+    $("kTotal").innerHTML=hrs(tot)+' <small>ساعة</small>';
+    $("kStudy").innerHTML=hrs(by["دراسة"]||0)+' <small>ساعة</small>';
+    $("kWork").innerHTML=hrs((by["شغل"]||0)+(by["مدرسة"]||0))+' <small>ساعة</small>';
+    $("kFree").innerHTML=hrs(free)+' <small>ساعة</small>';
+    var gap=ST.target*60-(by["دراسة"]||0);
+    $("gap").textContent=gap>0?("ناقصك "+hrs(gap)+" ساعة دراسة للهدف. عندك "+hrs(free)+" ساعة فاضية في الأسبوع.")
+      :("وصلت للهدف الدراسي (+"+hrs(-gap)+" ساعة زيادة).");
+
+    // days
+    var html="";
+    for(var d=0;d<7;d++){
+      var list=ST.items.filter(function(x){return x.day===d;}).sort(function(a,b){return mins(a.s)-mins(b.s);});
+      var m=list.reduce(function(s,x){return s+dur(x);},0);
+      var hasConf=list.some(function(x){return bad[x.id];});
+      html+='<div class="day'+(hasConf?" hasconf":"")+'"><div class="dn">'+DAYS[d]+'<span>'+hrs(m)+' س</span></div>'+
+        '<div class="bar"><i style="width:'+Math.min(100,Math.round(m/(ST.awake*60)*100))+'%"></i></div>';
+      if(!list.length)html+='<div class="empty">فاضي</div>';
+      list.forEach(function(x){
+        html+='<div class="ev'+(bad[x.id]?" bad":"")+'"><span class="t" dir="ltr">'+x.s+'–'+x.e+'</span><span class="nm">'+esc(x.n||x.t)+'</span>'+
+          '<span class="pill" style="padding:1px 7px;font-size:10px">'+x.t+'</span><button class="x" data-del="'+x.id+'" aria-label="حذف">×</button></div>';
+      });
+      html+='</div>';
+    }
+    $("days").innerHTML=html;
+
+    // conflicts
+    var box=$("confBox");
+    if(!cf.length){box.innerHTML='<p class="note" style="color:#8ff0b8">مفيش تعارض في الأسبوع. كل بلوك في وقته.</p>';}
+    else{
+      box.innerHTML=cf.map(function(c){
+        var dm=dur(c.b),slot=freeSlot(c.day,dm,c.b.id);
+        var sug=slot>=0?('<button class="btn gh sm z" data-move="'+c.b.id+'" data-to="'+hhmm(slot)+'">زحزح «'+esc(c.b.n||c.b.t)+'» لـ <span dir="ltr">'+hhmm(slot)+'</span></button>'):'<span class="pill">مفيش فاضي في اليوم ده</span>';
+        return '<div class="conf"><span>!</span><div><b>'+DAYS[c.day]+'</b>: «'+esc(c.a.n||c.a.t)+'» <span dir="ltr">'+c.a.s+'–'+c.a.e+'</span> بيتعارض مع «'+esc(c.b.n||c.b.t)+'» <span dir="ltr">'+c.b.s+'–'+c.b.e+'</span><div style="margin-top:7px">'+sug+'</div></div></div>';
+      }).join("");
+    }
+
+    // breakdown
+    var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a];});
+    $("breakdown").innerHTML=keys.length?keys.map(function(k){
+      return '<tr><td>'+k+'</td><td>'+hrs(by[k])+' ساعة</td><td>'+Math.round(100*by[k]/tot)+'%</td></tr>';
+    }).join(""):'<tr><td colspan="3">—</td></tr>';
+    save();
+  }
+  function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c];});}
+
+  $("add").addEventListener("click",function(){
+    var s=$("s").value,e=$("e").value;
+    if(mins(e)<=mins(s)){$("addMsg").textContent="وقت النهاية لازم يكون بعد البداية.";return;}
+    ST.items.push({id:ST.nextId++,day:+$("day").value,s:s,e:e,t:$("type").value,n:$("nm").value.trim()||$("type").value});
+    $("nm").value="";render();
+    var cf=conflicts();
+    $("addMsg").textContent=cf.length?("اتضاف — فيه "+cf.length+" تعارض محتاج حل تحت."):"اتضاف من غير تعارض.";
+  });
+  $("days").addEventListener("click",function(e){
+    var id=e.target.dataset.del;if(!id)return;
+    ST.items=ST.items.filter(function(x){return x.id!==+id;});render();
+  });
+  $("confBox").addEventListener("click",function(e){
+    var t=e.target.dataset;if(!t.move)return;
+    var it=ST.items.filter(function(x){return x.id===+t.move;})[0];
+    if(!it)return;
+    var d=dur(it);it.s=t.to;it.e=hhmm(mins(t.to)+d);render();
+  });
+  ["target","awake"].forEach(function(k){$(k).addEventListener("input",function(){ST[k]=+$(k).value||0;render();});});
+  $("reset").addEventListener("click",function(){ST={items:JSON.parse(JSON.stringify(DEF)),target:14,awake:16,nextId:100};$("target").value=14;$("awake").value=16;render();});
+
+  $("target").value=ST.target;$("awake").value=ST.awake;
+  render();
+  document.querySelectorAll(".rev").forEach(function(el,i){el.style.animationDelay=Math.min(420,i*70)+"ms";});
+})();
+</script>
+</body>
+</html>
