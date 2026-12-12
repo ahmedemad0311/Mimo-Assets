@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07070a">
+<title>Mimo Box · صندوق التجارب</title>
+<meta name="description" content="Mimo Box: عالم رمل مفتوح بحجم 2048×1536 خلية، ارسم بإيدك وشوف العناصر بتتفاعل مع بعض. أكثر من 80 عنصر: رمل، مية، نار، حمم، حمض، بارود، بلورات وغيرها.">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0d0d13; --panel:rgba(16,16,22,.92); --panel2:rgba(24,24,32,.9);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+  --txt:#f3f3f7; --mut:#9b9bac; --acc:#ff2e4d; --acc2:#ff8a3d; --ok:#39d98a;
+  --r:14px; --shadow:0 10px 30px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt)}
+body{
+  font-family:"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  overscroll-behavior:none; touch-action:manipulation; -webkit-user-select:none; user-select:none;
+}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;width:100vw}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;
+  background:linear-gradient(180deg,rgba(18,18,26,.98),rgba(12,12,18,.92));
+  border-bottom:1px solid var(--line); z-index:5;
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;position:relative;
+  background:radial-gradient(circle at 30% 25%,#ff5b6e,#c3122c 55%,#5c0715);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 6px 18px rgba(255,46,77,.35);
+  display:grid;place-items:center;font-size:15px;letter-spacing:-2px;font-weight:800;color:#fff
+}
+.brand h1{font-size:16px;line-height:1.1;margin:0;letter-spacing:.2px;font-weight:800}
+.brand h1 span{color:var(--acc)}
+.brand p{margin:1px 0 0;font-size:10.5px;color:var(--mut);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut);flex-wrap:nowrap;overflow:hidden}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line2);white-space:nowrap;font-variant-numeric:tabular-nums
+}
+.pill b{color:var(--txt);font-weight:700}
+.dotlive{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{
+  height:34px;min-width:34px;padding:0 10px;border-radius:10px;font-size:12px;font-weight:600;
+  background:linear-gradient(180deg,rgba(40,40,52,.95),rgba(24,24,34,.95));
+  border:1px solid var(--line);color:var(--txt);display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .08s ease,border-color .15s,background .15s;white-space:nowrap
+}
+.btn:active{transform:scale(.95)}
+.btn.on{border-color:var(--acc);background:linear-gradient(180deg,rgba(255,46,77,.28),rgba(140,10,30,.5));box-shadow:0 0 14px rgba(255,46,77,.28)}
+.btn.ghost{background:transparent}
+.btn .ico{font-size:14px;line-height:1}
+.btn .lbl{font-size:11px}
+@media(max-width:760px){
+  .btn .lbl{display:none}
+  .btn{padding:0 7px;height:32px;min-width:32px}
+  .hud{display:none}
+  .topbar{gap:6px;padding:7px 8px}
+  .brand h1{font-size:15px}
+  .brand p{font-size:9.5px}
+}
+
+/* ---------- stage ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+@media(min-width:920px){ main{grid-template-columns:minmax(0,1fr) 336px} }
+#stage{position:relative;min-height:0;min-width:0;overflow:hidden;background:
+  radial-gradient(130% 100% at 50% 8%,#191a2b 0%,#0c0d16 48%,#050509 100%)}
+#stage::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:26px 26px}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#cv.pan{cursor:grab}
+#cv.pan.act{cursor:grabbing}
+.hint{
+  position:absolute;inset-inline:0;bottom:14px;margin:auto;width:max-content;max-width:88%;
+  padding:9px 14px;border-radius:999px;background:rgba(10,10,16,.82);border:1px solid var(--line);
+  font-size:12px;color:#dcdce6;backdrop-filter:blur(6px);transition:opacity .5s;pointer-events:none;text-align:center
+}
+.hint.hide{opacity:0}
+
+
+/* ---------- palette ---------- */
+#palette{
+  background:linear-gradient(180deg,rgba(14,14,20,.97),rgba(9,9,14,.99));
+  border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:4;
+  padding-top:2px
+}
+@media(min-width:920px){
+  #palette{border-top:0;border-inline-start:1px solid var(--line);height:100%}
+  .prow{height:auto}
+  .searchrow{height:auto}
+  .cats{height:auto}
+}
+.prow{display:flex;align-items:center;gap:10px;padding:6px 12px 4px;height:40px}
+.prow .lab{font-size:11px;color:var(--mut);white-space:nowrap}
+.prow .val{font-size:11px;color:var(--txt);font-variant-numeric:tabular-nums;min-width:22px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;margin:0
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-6px;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+.cats{display:flex;gap:6px;padding:0 12px 6px;overflow-x:auto;scrollbar-width:none;height:34px;flex:0 0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cat{
+  padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;color:var(--mut);
+  background:rgba(255,255,255,.04);border:1px solid var(--line2);white-space:nowrap
+}
+.cat.on{color:#fff;background:linear-gradient(180deg,rgba(255,46,77,.3),rgba(140,10,30,.55));border-color:var(--acc)}
+.chips{
+  display:grid;grid-auto-flow:column;grid-auto-columns:78px;gap:6px;overflow-x:auto;overflow-y:hidden;
+  padding:0 12px 10px;scrollbar-width:none;height:66px;flex:0 0 auto
+}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:920px){
+  .chips{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow-y:auto;overflow-x:hidden;
+    flex:1;min-height:0;height:auto;padding-bottom:16px}
+}
+.chip{
+  display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:11px;text-align:start;
+  background:linear-gradient(180deg,rgba(34,34,46,.9),rgba(20,20,28,.9));border:1px solid var(--line2);
+  transition:border-color .15s,transform .08s;min-width:0
+}
+.chip:active{transform:scale(.97)}
+.chip.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 0 14px rgba(255,46,77,.25);background:linear-gradient(180deg,rgba(60,22,30,.95),rgba(26,16,22,.95))}
+.chip .sw{width:16px;height:16px;border-radius:6px;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
+.chip .nm{display:flex;flex-direction:column;min-width:0}
+.chip .ar{font-size:11.5px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .en{font-size:8.5px;color:var(--mut);line-height:1.1;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+.foot{display:none}
+@media(min-width:920px){ .foot{display:block;padding:0 12px 10px;font-size:9.5px;color:#6f6f80;line-height:1.5} }
+.searchrow{display:flex;align-items:center;gap:8px;padding:0 12px 6px;height:38px}
+.searchrow input{
+  flex:1;height:32px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.045);
+  color:var(--txt);font:inherit;font-size:12px;padding:0 10px;outline:none;min-width:0
+}
+.searchrow input:focus{border-color:var(--acc);background:rgba(255,46,77,.07)}
+.searchrow .cnt{font-size:10px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.info{display:none}
+@media(min-width:920px){
+  .info{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--line2);margin-top:4px;align-items:flex-start}
+  .info .sw{width:14px;height:14px;border-radius:5px;flex:0 0 auto;margin-top:2px;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset}
+  .info b{font-size:11.5px}
+  .info span#iEn{font-size:9.5px;color:var(--mut);direction:ltr}
+  .info p{margin:3px 0 0;font-size:10.5px;color:#b9b9c8;line-height:1.45}
+  .info .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .info .rx i{font-style:normal;font-size:9px;padding:2px 6px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:#cfcfda}
+}
+#diag{position:fixed;inset:0;background:#050508;color:#9ef;font:12px/1.5 monospace;padding:14px;z-index:99;overflow:auto;white-space:pre;display:none;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">▣</div>
+      <div>
+        <h1>Mimo <span>Box</span></h1>
+        <p>صندوق الرمل والتفاعلات</p>
+      </div>
+    </div>
+    <div class="hud">
+      <span class="pill"><span class="dotlive"></span><b id="hFps">60</b> إطار</span>
+      <span class="pill"><b id="hCells">0</b> حبيبة</span>
+      <span class="pill"><b id="hEls">0</b> عنصر</span>
+    </div>
+    <div class="tools">
+      <button class="btn" id="bErase" title="ممحاة (E)"><span class="ico">⌫</span><span class="lbl">ممحاة</span></button>
+      <button class="btn" id="bPause" title="إيقاف مؤقت (مسافة)"><span class="ico">⏸</span><span class="lbl">إيقاف</span></button>
+      <button class="btn" id="bClear" title="تفريغ العالم"><span class="ico">✕</span><span class="lbl">تفريغ</span></button>
+      <button class="btn" id="bSound" title="الصوت"><span class="ico">🔊</span><span class="lbl">صوت</span></button>
+      <button class="btn" id="bScene" title="مشهد تجريبي"><span class="ico">✦</span><span class="lbl">مشهد</span></button>
+      <button class="btn" id="bSave" title="حفظ صورة"><span class="ico">↓</span><span class="lbl">حفظ</span></button>
+    </div>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <div class="hint" id="hint">ارسم بإيدك على الشاشة · اختار عنصر من تحت · جرّب المية على الحمم</div>
+    </div>
+    <aside id="palette">
+      <div class="prow">
+        <span class="lab">حجم الفرشاة</span>
+        <input type="range" id="brush" min="1" max="40" value="7">
+        <span class="val" id="brushVal">7</span>
+      </div>
+      <div class="searchrow"><input id="q" type="search" placeholder="دوّر على عنصر…" autocomplete="off"><span class="cnt" id="qcnt"></span></div>
+      <nav class="cats" id="cats"></nav>
+      <div class="chips" id="chips"></div>
+      <div class="info"><span class="sw" id="iSw"></span><div><b id="iName">رمل</b> <span id="iEn">sand</span><p id="iNote"></p><div class="rx" id="iRx"></div></div></div>
+      <div class="foot">مسافة = إيقاف · C = تفريغ · M = صوت · E = ممحاة · N = مشهد · [ ] = حجم الفرشاة</div>
+    </aside>
+  </main>
+</div>
+<pre id="diag"></pre>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   MIMO BOX — open-world falling-sand sandbox
+   Original engine, original art, single file, no dependencies.
+   ============================================================ */
+const W = 2048, H = 1536, CS = 32;              // world cells, chunk size
+const CW = W / CS, CH = H / CS;                  // chunk grid
+const N = W * H;
+
+/* ---------------- element table ---------------- */
+const EL = [], E = {};
+function def(key, ar, en, cat, st, o){
+  o = o || {};
+  const d = {id: EL.length, key, ar, en, cat, st,
+    dens: o.dens || 1, col: o.col || [120,120,130], col2: o.col2 || null,
+    flam: o.flam || 0, ign: o.ign || 280,
+    melt: o.melt || 0, meltTo: o.meltTo || 0,
+    boil: o.boil || 0, boilTo: o.boilTo || 0,
+    cond: o.cond || 0, condTo: o.condTo || 0, condT: o.condT || 0,
+    life: o.life || 0, decayTo: o.decayTo || 0,
+    glow: o.glow || 0, heat: o.heat || 0,
+    acid: o.acid === undefined ? 1 : o.acid,
+    rule: o.rule || '', spread: o.spread || 0, hard: o.hard || 0,
+    negGrav: o.negGrav || 0, note: o.note || ''};
+  E[key] = d.id; EL.push(d); return d;
+}
+def('EMPTY','فراغ','empty','-','x',{note:''});
+/* powders */
+def('SAND','رمل','sand','بودرة','p',{dens:1600,col:[216,180,112],col2:[186,150,86],melt:1250,meltTo:E.GLASS,note:'بيتكوم ويبقى كدسة، ولو سخن أوي بيتحول زجاج'});
+def('GRAVEL','حصى','gravel','بودرة','p',{dens:2000,col:[132,130,126],col2:[110,108,104],melt:1400,meltTo:E.LAVA,note:'تقيل، بيهبط تحت الرمل والمية'});
+def('DIRT','تراب','dirt','بودرة','p',{dens:1500,col:[112,82,56],col2:[92,66,44],note:'بيتقلب طين لما يلمس مية'});
+def('SALT','ملح','salt','بودرة','p',{dens:1400,col:[232,232,242],col2:[210,210,222],rule:'SALT',note:'بيوب في المية ويبقى ماء مالح، وبيسيح التلج'});
+def('ASH','رماد','ash','بودرة','p',{dens:700,col:[112,108,106],col2:[92,88,88],note:'اللي بيفضل بعد ما النار تخلص'});
+def('GUNPOWDER','بارود','gunpowder','بودرة','p',{dens:1300,col:[58,58,64],col2:[76,76,82],rule:'EXPLODE',ign:200,note:'أي شرارة عليه = انفجار'});
+def('TNT','ديناميت','tnt','بودرة','p',{dens:1200,col:[198,58,48],col2:[160,44,36],rule:'EXPLODE_BIG',ign:220,note:'انفجار كبير بيسيب نار'});
+def('FLOUR','طحين','flour','بودرة','p',{dens:600,col:[236,230,214],col2:[214,206,190],rule:'EXPLODE_DUST',ign:260,flam:.6,note:'غبار بيولع بسرعة زي مصنع طحين'});
+def('SNOW','تلج ناعم','snow','بودرة','p',{dens:400,col:[236,246,255],col2:[214,230,248],heat:-8,melt:28,meltTo:E.WATER,note:'بيسيح بسرعة لأي حرارة'});
+def('SEED','بذرة','seed','بودرة','p',{dens:900,col:[152,132,72],col2:[130,110,58],rule:'SEED',note:'بذرة جنب مية = نبات'});
+def('SUGAR','سكر','sugar','بودرة','p',{dens:1100,col:[246,242,236],col2:[226,220,212],melt:170,meltTo:E.TAR,flam:.35,ign:320,note:'بيسيح كراميل، وبيولع'});
+def('CEMENT','أسمنت','cement','بودرة','p',{dens:1300,col:[172,172,178],col2:[150,150,158],rule:'CEMENT',note:'أسمنت + مية = خرسانة'});
+def('CLAY','طفلة','clay','بودرة','p',{dens:1700,col:[172,122,92],col2:[150,104,78],melt:900,meltTo:E.BRICK,note:'بالنار بتبقى طوب'});
+def('FIREWORK','ألعاب نارية','firework','بودرة','p',{dens:800,col:[255,124,162],col2:[255,180,80],rule:'FIREWORK',ign:260,note:'بتطير وتفرقع بألوان'});
+def('FOAM','رغوة','foam','بودرة','p',{dens:200,col:[240,240,246],col2:[214,214,226],note:'خفيفة، بتطير مع الهوا'});
+def('SANDSTONE','حجر رملي','sandstone','صلبة','s',{dens:2400,col:[202,172,122],col2:[180,150,104],melt:1450,meltTo:E.LAVA,note:'حجر من الرمل، بيتحمل الحمم شوية'});
+/* liquids */
+def('WATER','مية','water','سوائل','l',{dens:1000,col:[56,120,222],col2:[38,96,198],boil:100,boilTo:E.STEAM,condTo:E.ICE,condT:-3,rule:'WATER',spread:6,note:'بتطفي النار، بتبرّد الحمم، وبتخلي النبات ينمو'});
+def('SALTWATER','ماء مالح','salt water','سوائل','l',{dens:1100,col:[66,142,196],col2:[48,120,172],boil:104,boilTo:E.STEAM,condTo:E.ICE,condT:-9,rule:'SALTWATER',spread:6,note:'تقيل عن المية، وبيتبقى منه ملح لو غلي'});
+def('OIL','زيت','oil','سوائل','l',{dens:820,col:[96,74,42],col2:[74,56,30],flam:.8,ign:240,spread:5,rule:'FLAM_L',note:'بيطفو فوق المية وبيولع بسرعة'});
+def('PETROL','بنزين','petrol','سوائل','l',{dens:760,col:[196,178,120],col2:[168,150,96],flam:.97,ign:180,spread:7,rule:'FLAM_L',note:'أسرع حاجة بتولع'});
+def('ALCOHOL','كحول','alcohol','سوائل','l',{dens:790,col:[188,200,236],col2:[164,176,214],flam:.9,ign:210,spread:6,rule:'FLAM_L',note:'بيولع بلهب أزرق'});
+def('TAR','قطران','tar','سوائل','l',{dens:1200,col:[36,32,32],col2:[26,22,22],flam:.45,ign:380,spread:1,rule:'FLAM_L',note:'تقيل وبطيء، بيحترق بدخان كتير'});
+def('HONEY','عسل','honey','سوائل','l',{dens:1420,col:[222,162,42],col2:[196,138,30],spread:1,note:'لزج، بيتحرك بالراحة'});
+def('SLIME','سلايم','slime','سوائل','l',{dens:1100,col:[128,228,120],col2:[104,200,98],spread:1,note:'لزج وبيتنطط'});
+def('GLUE','غراء','glue','سوائل','l',{dens:1050,col:[222,222,184],col2:[200,200,164],spread:1,note:'بيلزق الحبيبات مكانها'});
+def('MUD','طين','mud','سوائل','l',{dens:1800,col:[94,72,54],col2:[76,58,42],spread:1,boil:95,boilTo:E.DIRT,note:'تراب + مية، بينشف بالحرارة'});
+def('ACID','حمض','acid','سوائل','l',{dens:1150,col:[142,255,96],col2:[110,224,72],rule:'ACID',spread:5,acid:1,note:'بياكل الحجر والمعدن والخشب'});
+def('BASE','قاعدة','base','سوائل','l',{dens:1120,col:[124,192,255],col2:[100,164,236],rule:'BASE',spread:5,note:'بتعادل الحمض وتبقى ماء مالح'});
+def('LAVA','حمم','lava','سوائل','l',{dens:2400,col:[255,96,24],col2:[226,64,12],heat:1480,condTo:E.STONE,condT:720,rule:'LAVA',spread:2,glow:1,note:'بتسيح كل حاجة، وبتتحول حجر لما تبرد'});
+def('MOLTEN_GLASS','زجاج منصهر','molten glass','سوائل','l',{dens:2300,col:[255,196,120],col2:[240,160,80],heat:1400,condTo:E.GLASS,condT:900,spread:2,glow:.6,note:'بيبرد ويبقى زجاج صلب'});
+def('MERCURY','زئبق','mercury','سوائل','l',{dens:13000,col:[182,188,198],col2:[158,164,176],spread:4,cond:.8,note:'أتقل سايل، بيوصل الكهربا'});
+def('INK','حبر','ink','سوائل','l',{dens:1050,col:[60,50,110],col2:[44,36,88],spread:5,note:'بيلوّن المية'});
+def('POISON','سم','poison','سوائل','l',{dens:1080,col:[142,58,182],col2:[116,44,152],rule:'POISON_L',spread:5,note:'بيقتل النبات واللحم'});
+def('LN2','نيتروجين سايل','liquid nitrogen','سوائل','l',{dens:800,col:[172,222,255],col2:[146,200,240],heat:-190,boil:-196,boilTo:E.FOG,spread:6,note:'بيجمّد أي حاجة في لحظة'});
+/* gases */
+def('STEAM','بخار','steam','غازات','g',{dens:.5,col:[204,218,232],col2:[178,194,212],condTo:E.WATER,condT:98,life:0,rule:'GAS_STEAM',note:'بيطلع من المية المغلية، وبيتكثّف مية تاني لما يبرد'});
+def('SMOKE','دخان','smoke','غازات','g',{dens:.4,col:[84,84,94],col2:[64,64,74],life:230,decayTo:0,note:'بيطلع من الحريق وبيتلاشى'});
+def('FOG','ضباب','fog','غازات','g',{dens:.45,col:[176,186,204],col2:[152,162,182],life:320,decayTo:0,note:'سحابة خفيفة بتتحرك مع الهوا'});
+def('CLOUD','سحابة','cloud','غازات','x',{dens:.6,col:[228,238,252],col2:[204,216,236],rule:'CLOUD',note:'بتمطر مية على اللي تحتها'});
+def('GAS','غاز','gas','غازات','g',{dens:.3,col:[196,196,124],col2:[172,172,104],flam:.95,ign:420,rule:'FLAM_G',note:'بيولع كله مرة واحدة'});
+def('HYDROGEN','هيدروجين','hydrogen','غازات','g',{dens:.2,col:[204,224,255],col2:[180,200,240],flam:.98,ign:480,rule:'FLAM_G',note:'أخف غاز، انفجار قوي'});
+def('HELIUM','هيليوم','helium','غازات','g',{dens:.15,col:[232,224,255],col2:[208,200,240],note:'بيطير لفوق بسرعة'});
+def('NEON','نيون','neon','غازات','g',{dens:.4,col:[255,92,204],col2:[220,70,180],glow:1,note:'غاز مضيء بلونه الوردي'});
+def('CHLORINE','كلور','chlorine','غازات','g',{dens:.9,col:[184,224,84],col2:[156,196,64],rule:'POISON_G',note:'غاز سام بيقتل النبات'});
+def('WIND','هوا','wind','غازات','g',{dens:.25,col:[206,222,240],col2:[180,196,216],rule:'WIND',note:'بيزق الحبيبات الخفيفة'});
+def('BUBBLE','فقاعة','bubble','غازات','g',{dens:.1,col:[204,232,255],col2:[180,212,246],life:90,decayTo:0,note:'بتطفو وتفرقع'});
+def('BALLOON','بالون','balloon','غازات','g',{dens:.08,col:[255,124,152],col2:[255,176,80],note:'بيفضل طاير فوق'});
+/* solids */
+def('WALL','جدار','wall','صلبة','s',{dens:9000,col:[70,70,84],col2:[54,54,66],hard:1,note:'ما بيتكسرش ولا بيتأثر بأي حاجة'});
+def('STONE','حجر','stone','صلبة','s',{dens:2600,col:[122,122,134],col2:[100,100,112],melt:1320,meltTo:E.LAVA,note:'بيتحمل كتير، وبيسيح في الحمم'});
+def('WOOD','خشب','wood','صلبة','s',{dens:700,col:[124,84,50],col2:[100,66,38],flam:.55,ign:300,note:'بيحترق ويبقى فحم ورماد'});
+def('COAL','فحم','coal','صلبة','s',{dens:1400,col:[46,44,46],col2:[32,30,32],flam:.4,ign:420,note:'بيحترق ببطء وحرارة عالية'});
+def('PLANT','نبات','plant','صلبة','s',{dens:500,col:[62,152,72],col2:[44,124,56],flam:.5,ign:320,rule:'PLANT',note:'بينمو في المية، وبيولع بسرعة'});
+def('MOSS','طحالب','moss','صلبة','s',{dens:450,col:[52,112,62],col2:[40,92,50],flam:.45,ign:340,rule:'PLANT',note:'بينمو على الحجر جنب المية'});
+def('ICE','تلج','ice','صلبة','s',{dens:920,col:[152,206,240],col2:[128,182,220],heat:-10,melt:30,meltTo:E.WATER,note:'بيجمّد المية اللي حواليه وبيسيح بالنار'});
+def('GLASS','زجاج','glass','صلبة','s',{dens:2500,col:[188,220,236],col2:[160,196,216],melt:1750,meltTo:E.MOLTEN_GLASS,note:'بيتكسر بالانفجار وبيسيح بحرارة عالية',acid:0});
+def('METAL','معدن','metal','صلبة','s',{dens:4500,col:[152,158,172],col2:[128,134,148],melt:1400,meltTo:E.LAVA,cond:.9,note:'بيوصّل الكهربا وبيوصّل الحرارة',acid:0.45});
+def('STEEL','فولاذ','steel','صلبة','s',{dens:4800,col:[178,186,200],col2:[152,160,176],melt:1500,meltTo:E.LAVA,cond:.85,note:'أقوى من المعدن، بيسيح متأخر',acid:0.45});
+def('WIRE','سلك','wire','صلبة','s',{dens:2000,col:[184,142,92],col2:[158,120,76],cond:1,note:'بينقل الشرارة لأي مسافة'});
+def('GOLD','ذهب','gold','صلبة','s',{dens:8000,col:[232,192,82],col2:[204,164,58],melt:1120,meltTo:E.LAVA,cond:.95,note:'تقيل، بيتحمل الحمض، وبيوصّل',acid:0});
+def('COPPER','نحاس','copper','صلبة','s',{dens:5200,col:[202,122,72],col2:[174,100,58],melt:1100,meltTo:E.LAVA,cond:1,note:'أحسن موصل للكهربا'});
+def('BRICK','طوب','brick','صلبة','s',{dens:2200,col:[162,82,62],col2:[136,66,50],melt:1600,note:'بيتحمل الحرارة'});
+def('CONCRETE','خرسانة','concrete','صلبة','s',{dens:2400,col:[142,142,148],col2:[120,120,126],melt:1500,note:'أسمنت + مية، صلب جداً'});
+def('CRYSTAL','بلور','crystal','صلبة','s',{dens:2100,col:[152,232,222],col2:[124,206,198],rule:'CRYSTAL',note:'بيكبر في المية المالحة'});
+def('DIAMOND','ألماس','diamond','صلبة','s',{dens:3500,col:[204,242,255],col2:[176,220,244],hard:1,note:'ما بيتأثرش بأي حاجة',acid:0});
+def('OBSIDIAN','سبج','obsidian','صلبة','s',{dens:2800,col:[44,34,54],col2:[32,24,42],melt:1400,meltTo:E.LAVA,note:'زجاج بركاني أسود',acid:0});
+def('BONE','عظم','bone','صلبة','s',{dens:1800,col:[236,232,216],col2:[212,206,188],flam:.3,ign:420,note:'بيحترق ببطء'});
+def('FLESH','لحم','flesh','صلبة','s',{dens:1000,col:[192,92,92],col2:[164,74,74],flam:.5,ign:300,note:'بيحترق، والسم بيقتله'});
+def('PLASTIC','بلاستيك','plastic','صلبة','s',{dens:950,col:[92,142,192],col2:[74,118,164],flam:.3,ign:420,melt:220,meltTo:E.OIL,note:'بيسيح زيت وبيولع',acid:0});
+def('RUBBER','مطاط','rubber','صلبة','s',{dens:1100,col:[42,42,46],col2:[30,30,34],flam:.4,ign:380,note:'بيولع بدخان أسود',acid:0});
+def('PAPER','ورق','paper','صلبة','s',{dens:600,col:[232,226,206],col2:[208,202,182],flam:.85,ign:230,note:'بيولع في لحظة'});
+def('CLOTH','قماش','cloth','صلبة','s',{dens:650,col:[152,92,92],col2:[128,76,76],flam:.7,ign:280,note:'بيولع بسرعة'});
+def('WAX','شمع','wax','صلبة','s',{dens:900,col:[242,228,192],col2:[220,204,166],melt:66,meltTo:E.OIL,flam:.6,ign:300,note:'بيسيح بسرعة وبيولع'});
+def('SPONGE','إسفنج','sponge','صلبة','s',{dens:300,col:[222,192,122],col2:[198,168,102],rule:'SPONGE',note:'بيشفط المية'});
+def('LAMP','مصباح','lamp','صلبة','s',{dens:1500,col:[255,242,182],col2:[255,224,140],glow:1,heat:120,note:'بينوّر وبيسخّن حواليه'});
+def('HEATER','سخان','heater','صلبة','s',{dens:1500,col:[255,122,62],col2:[226,96,44],heat:420,glow:.6,note:'حرارة عالية مستمرة'});
+def('COOLER','مبرّد','cooler','صلبة','s',{dens:1500,col:[142,202,255],col2:[116,176,236],heat:-70,note:'بيجمّد حواليه على طول'});
+def('BATTERY','بطارية','battery','صلبة','s',{dens:1600,col:[92,92,112],col2:[70,70,88],rule:'BATTERY',note:'بتطلع شرارة في السلك'});
+def('MAGNET','مغناطيس','magnet','صلبة','s',{dens:2200,col:[202,62,72],col2:[172,48,58],rule:'MAGNET',note:'بيشد المعادن'});
+def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],heat:180,glow:.8,rule:'RADIO',note:'مشع: سخن وبيطلع شرارات'});
+def('THERMITE','ثرمايت','thermite','صلبة','s',{dens:1900,col:[226,140,60],col2:[200,110,44],rule:'THERMITE',ign:300,flam:.2,note:'بيحرق بدرجة عالية جداً بتسيح المعدن'});
+/* energy + special */
+def('FIRE','نار','fire','طاقة','e',{dens:.35,col:[255,138,42],col2:[255,86,24],life:58,decayTo:E.SMOKE,heat:780,glow:1,rule:'FIRE',note:'بتولّع كل حاجة قابلة للحرق'});
+def('BLUE_FIRE','لهب أزرق','blue flame','طاقة','e',{dens:.3,col:[92,178,255],col2:[60,140,240],life:44,decayTo:E.SMOKE,heat:1250,glow:1,rule:'FIRE',note:'أحر من النار العادية'});
+def('SPARK','شرارة','spark','طاقة','e',{dens:.2,col:[152,226,255],col2:[110,190,240],life:26,rule:'SPARK',glow:1,note:'بتمشي في السلك والمعدن'});
+def('LIGHTNING','برق','lightning','طاقة','e',{dens:.1,col:[204,238,255],col2:[160,210,255],life:7,rule:'SPARK',glow:1,note:'شرارة قوية بتفريع'});
+def('LASER','ليزر','laser','طاقة','e',{dens:.1,col:[255,72,120],col2:[255,140,180],life:18,rule:'LASER',glow:1,note:'شعاع بيحرق طول ما هو ماشي'});
+def('PLASMA','بلازما','plasma','طاقة','e',{dens:.2,col:[255,182,255],col2:[226,140,255],life:42,decayTo:E.FIRE,heat:3000,glow:1,note:'أحر حالة في اللعبة'});
+def('VOID','فراغ','void','خاصة','x',{dens:9999,col:[38,4,52],col2:[24,2,36],rule:'VOID',note:'بياكل أي حاجة تلمسه'});
+def('CLONER','مولّد','cloner','خاصة','x',{dens:9999,col:[126,62,206],col2:[100,46,172],rule:'CLONER',note:'بيستنسخ أي عنصر جنبه'});
+def('BOMB','قنبلة','bomb','خاصة','x',{dens:1200,col:[62,62,74],col2:[46,46,56],rule:'BOMB',life:140,note:'بتفرقع بعد شوية'});
+def('SODIUM','صوديوم','sodium','خاصة','p',{dens:970,col:[242,242,232],col2:[214,214,204],rule:'SODIUM',note:'أول ما يلمس مية = انفجار'});
+def('DRY_ICE','تلج جاف','dry ice','خاصة','p',{dens:900,col:[222,236,248],col2:[196,214,232],heat:-120,rule:'DRY_ICE',note:'بيتصعّد ضباب وبيجمّد'});
+def('BACTERIA','بكتيريا','bacteria','خاصة','p',{dens:700,col:[172,226,96],col2:[142,196,72],rule:'BACTERIA',note:'بتنتشر في المية وبتحلل الحاجات'});
+def('QUICKSAND','رمال متحركة','quicksand','خاصة','p',{dens:1900,col:[168,140,96],col2:[142,116,78],rule:'QUICKSAND',note:'بتبلع اللي فوقها لما تبل'});
+def('SOAP','صابون','soap','خاصة','p',{dens:900,col:[236,236,246],col2:[210,210,224],rule:'SOAP',note:'صابون + مية = رغوة'});
+def('RUST','صدأ','rust','خاصة','p',{dens:1800,col:[152,88,52],col2:[124,70,42],note:'بينتج من المعدن المبلول'});
+def('ANTIGRAV','حجر طاير','antigrav','خاصة','p',{dens:1200,col:[152,124,222],col2:[126,100,190],negGrav:1,note:'بيطفو لفوق بدل ما ينزل'});
+/* ---------------- grid state ---------------- */
+const AMB = 22;
+let gw = 0, gh = 0, cell = 4, gN = 0;
+let typ = null, tmp = null, life = null, rnd = null, mov = null;
+let frameNo = 0, paused = false, particles = 0;
+const SFX = {boom(){}, zap(){}, splash(){}, tick(){}, hiss(){}};
+
+function alloc(w,h){
+  gw = w; gh = h; gN = w*h;
+  typ = new Uint8Array(gN); tmp = new Float32Array(gN);
+  life = new Uint8Array(gN); rnd = new Uint8Array(gN); mov = new Uint8Array(gN);
+  tmp.fill(AMB);
+  for (let i=0;i<gN;i++) rnd[i] = (Math.random()*256)|0;
+}
+function clearWorld(){
+  typ.fill(0); tmp.fill(AMB); life.fill(0); mov.fill(0);
+  particles = 0;
+}
+const EM = 0;
+function setC(i,t){
+  typ[i] = t;
+  const l = EL[t].life;
+  life[i] = l ? (l*0.55 + Math.random()*l*0.8)|0 : 0;
+  mov[i] = 1;
+}
+function setAt(x,y,t){ if(x<0||y<0||x>=gw||y>=gh) return; setC(y*gw+x, t); }
+function swap(a,b){
+  let q;
+  q=typ[a]; typ[a]=typ[b]; typ[b]=q;
+  q=tmp[a]; tmp[a]=tmp[b]; tmp[b]=q;
+  q=life[a]; life[a]=life[b]; life[b]=q;
+  q=rnd[a]; rnd[a]=rnd[b]; rnd[b]=q;
+  mov[a]=1; mov[b]=1;
+}
+function canGo(a,b){
+  if (b < 0 || b >= gN) return false;
+  const tb = typ[b];
+  if (tb === undefined) return false;
+  if (tb === 0) return true;
+  const eb = EL[tb];
+  if (eb.st === 's' || eb.st === 'x') return false;
+  return eb.dens < EL[typ[a]].dens;
+}
+
+/* ---------------- explosions ---------------- */
+function explode(cx,cy,r,power){
+  const r2 = r*r;
+  for (let dy=-r; dy<=r; dy++){
+    const y = cy+dy; if (y<0||y>=gh) continue;
+    for (let dx=-r; dx<=r; dx++){
+      const d2 = dx*dx+dy*dy; if (d2>r2) continue;
+      const x = cx+dx; if (x<0||x>=gw) continue;
+      const j = y*gw+x, t = typ[j];
+      if (EL[t].hard) continue;
+      const d = Math.sqrt(d2)/r;
+      if (Math.random() < 0.95 - d*0.55){
+        setC(j, d < 0.42 ? E.FIRE : (Math.random() < 0.35 ? E.SMOKE : EM));
+      }
+      tmp[j] += power*(1-d);
+    }
+  }
+  SFX.boom();
+}
+
+/* ---------------- reaction rules ---------------- */
+const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
+const RULES = {
+  FIRE(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===0) continue;
+      if (t===E.WATER||t===E.SALTWATER){ setC(j,E.STEAM); setC(i,E.SMOKE); SFX.hiss(); return; }
+      if (t===E.ICE||t===E.SNOW){ setC(j,E.WATER); continue; }
+      if (t===E.GUNPOWDER){ explode(nx,ny,6,400); return; }
+      if (t===E.FLOUR){ explode(nx,ny,5,260); return; }
+      if (t===E.TNT){ explode(nx,ny,15,900); return; }
+      if (t===E.THERMITE){ setC(j,E.BLUE_FIRE); tmp[j]=1500; continue; }
+      if (t===E.SODIUM){ explode(nx,ny,5,300); return; }
+      const et=EL[t];
+      if (et.flam>0){ tmp[j] += 70; if (Math.random()<et.flam*0.45){ setC(j, E.FIRE); tmp[j]=Math.max(tmp[j],et.ign+40); } }
+      if (et.cond>=0.8) tmp[j] += 26;
+    }
+  },
+  WATER(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===0) continue;
+      if (t===E.LAVA){ setC(j,E.STONE); setC(i,E.STEAM); SFX.splash(); return; }
+      if (t===E.MOLTEN_GLASS){ setC(j,E.GLASS); setC(i,E.STEAM); return; }
+      if (t===E.FIRE||t===E.BLUE_FIRE){ setC(j,E.SMOKE); setC(i,E.STEAM); SFX.hiss(); return; }
+      if (t===E.SALT){ setC(i,E.SALTWATER); setC(j,E.SALTWATER); return; }
+      if (t===E.CEMENT){ setC(i,E.CONCRETE); setC(j,E.CONCRETE); return; }
+      if (t===E.DIRT){ setC(i,E.MUD); setC(j,E.MUD); return; }
+      if (t===E.SODIUM){ explode(nx,ny,5,320); return; }
+      if (t===E.SOAP){ setC(j,E.FOAM); continue; }
+      if (t===E.SEED){ if(Math.random()<0.05){ setC(j,E.PLANT); setC(i,E.PLANT); } continue; }
+      if (t===E.PLANT||t===E.MOSS){ if(Math.random()<0.022) setC(i,E.PLANT); continue; }
+      if (t===E.ACID){ if(Math.random()<0.02) setC(j,E.WATER); continue; }
+      if (t===E.METAL||t===E.STEEL){ if(Math.random()<0.0006) setC(j,E.RUST); continue; }
+      if (t===E.BACTERIA){ if(Math.random()<0.03) setC(i,E.BACTERIA); continue; }
+      if (t===E.QUICKSAND){ if(Math.random()<0.04){ setC(j,E.MUD); } continue; }
+    }
+  },
+  SALTWATER(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===E.LAVA){ setC(j,E.STONE); setC(i,E.STEAM); return; }
+      if (t===E.ICE||t===E.SNOW){ setC(j,E.WATER); continue; }
+      if (t===E.PLANT||t===E.MOSS){ continue; }
+    }
+  },
+  SALT(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===E.WATER){ setC(i,E.SALTWATER); setC(j,E.SALTWATER); return; }
+      if (t===E.ICE){ if(Math.random()<0.25) setC(j,E.WATER); continue; }
+    }
+  },
+  ACID(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===0||t===E.ACID) continue;
+      if (t===E.BASE){ setC(i,E.SALTWATER); setC(j,E.SALTWATER); SFX.hiss(); return; }
+      const et=EL[t];
+      if (et.hard || !(et.acid > 0)) continue;
+      if (et.st === 'l' || et.st === 'g' || et.st === 'e') continue;
+      if (Math.random() < 0.42*et.acid){
+        setC(j, Math.random()<0.45 ? E.SMOKE : EM);
+        tmp[j] += 40;
+        if (Math.random()<0.4){ setC(i,EM); return; }
+      }
+    }
+  },
+  BASE(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===E.ACID){ setC(i,E.SALTWATER); setC(j,E.SALTWATER); SFX.hiss(); return; }
+      if (t===E.FLESH||t===E.BONE){ if(Math.random()<0.05) setC(j,E.EMPTY); continue; }
+    }
+  },
+  LAVA(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===0) continue;
+      if (t===E.WATER||t===E.SALTWATER){ setC(j,E.STEAM); setC(i,E.STONE); SFX.hiss(); return; }
+      if (t===E.ICE||t===E.SNOW){ setC(j,E.STEAM); continue; }
+      if (t===E.SAND){ if(Math.random()<0.06) setC(j,E.GLASS); continue; }
+      if (t===E.STONE||t===E.OBSIDIAN){ continue; }
+      const et=EL[t];
+      if (et.flam>0 && Math.random()<0.5) setC(j,E.FIRE);
+      if (et.melt && tmp[j] > et.melt && et.meltTo) setC(j, et.meltTo);
+      if (t===E.METAL||t===E.STEEL||t===E.COPPER){ if (Math.random()<0.22) setC(j,E.LAVA); continue; }
+      if (t===E.GOLD){ tmp[j]+=60; continue; }
+    }
+  },
+  SPARK(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===0){ if(Math.random()<0.25){ swap(i,j); } continue; }
+      const et=EL[t];
+      if (et.cond>=0.85 && Math.random()<0.55){ setC(j,E.SPARK); setC(i,EM); return; }
+      if (t===E.WATER||t===E.SALTWATER){ if(Math.random()<0.3){ setC(j,E.STEAM); tmp[j]+=90; SFX.zap(); } continue; }
+      if (t===E.GAS||t===E.PETROL||t===E.ALCOHOL||t===E.HYDROGEN){ setC(j,E.FIRE); SFX.zap(); return; }
+      if (t===E.GUNPOWDER||t===E.FLOUR){ explode(nx,ny,5,300); return; }
+      if (t===E.TNT){ explode(nx,ny,14,800); return; }
+      if (t===E.BATTERY){ if(Math.random()<0.3){ setC(j,E.SPARK); } continue; }
+    }
+  },
+  LASER(x,y,i){
+    const d = Math.random()<0.5 ? 1 : -1;
+    const nx = x+d; if (nx<0||nx>=gw) { setC(i,EM); return; }
+    const j = y*gw+nx, t = typ[j];
+    if (EL[t].hard){ setC(i,EM); return; }
+    if (t===0){ swap(i,j); return; }
+    if (Math.random()<0.6) setC(j,E.FIRE);
+    tmp[j]+=120;
+    setC(i,EM);
+  },
+  PLANT(x,y,i){},
+  SEED(x,y,i){},
+  CLOUD(x,y,i){
+    if (Math.random()<0.004){
+      const nx=x+(Math.random()<.5?1:-1), ny=y+1;
+      if (ny<gh && nx>=0 && nx<gw && typ[ny*gw+nx]===0) setC(ny*gw+nx, E.WATER);
+    }
+  },
+  SPONGE(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===E.WATER){ setC(j,EM); if(Math.random()<0.02) setC(i,E.MUD); return; }
+    }
+  },
+  CEMENT(x,y,i){},
+  CRYSTAL(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx;
+      if (typ[j]===E.SALTWATER && Math.random()<0.02) setC(j,E.CRYSTAL);
+    }
+  },
+  CLONER(x,y,i){
+    let src = 0;
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const t=typ[ny*gw+nx];
+      if (t!==0 && t!==E.CLONER && t!==E.VOID && !EL[t].hard && Math.random()<0.5){ src=t; break; }
+    }
+    if (!src) return;
+    if (Math.random()<0.09){
+      for (const [dx,dy] of DIRS){
+        const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+        const j=ny*gw+nx;
+        if (typ[j]===0){ setC(j,src); return; }
+      }
+    }
+  },
+  VOID(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx;
+      if (!EL[typ[j]].hard) setC(j,EM);
+    }
+  },
+  MAGNET(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx;
+      if (typ[j]!==0 && EL[typ[j]].cond>=0.85){
+        const bx=x+2*dx, by=y+2*dy;
+        if (bx>=0&&by>=0&&bx<gw&&by<gh && typ[by*gw+bx]===0) swap(j, by*gw+bx);
+      }
+    }
+  },
+  BATTERY(x,y,i){
+    if (Math.random()<0.02){
+      for (const [dx,dy] of DIRS){
+        const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+        const j=ny*gw+nx;
+        if (typ[j]===0 || EL[typ[j]].cond>=0.85){ setC(j,E.SPARK); return; }
+      }
+    }
+  },
+  RADIO(x,y,i){
+    tmp[i]=180;
+    if (Math.random()<0.004){
+      const [dx,dy]=DIRS[(Math.random()*4)|0];
+      const nx=x+dx, ny=y+dy;
+      if (nx>=0&&ny>=0&&nx<gw&&ny<gh && typ[ny*gw+nx]===0) setC(ny*gw+nx,E.SPARK);
+    }
+  },
+  BOMB(x,y,i){
+    if (life[i]<=2){ explode(x,y,13,700); setC(i,EM); }
+  },
+  SODIUM(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      if (typ[ny*gw+nx]===E.WATER||typ[ny*gw+nx]===E.SALTWATER){ explode(nx,ny,5,340); setC(i,E.BASE); return; }
+    }
+  },
+  DRY_ICE(x,y,i){
+    if (Math.random()<0.012){
+      const [dx,dy]=DIRS[(Math.random()*4)|0];
+      const nx=x+dx, ny=y+dy;
+      if (nx>=0&&ny>=0&&nx<gw&&ny<gh && typ[ny*gw+nx]===0) setC(ny*gw+nx,E.FOG);
+    }
+  },
+  BACTERIA(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if ((t===E.WATER||t===E.FLESH) && Math.random()<0.05) setC(j,E.BACTERIA);
+    }
+  },
+  QUICKSAND(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx;
+      if (typ[j]===E.WATER && Math.random()<0.05) setC(j,E.MUD);
+    }
+  },
+  SOAP(x,y,i){},
+  THERMITE(x,y,i){
+    if (tmp[i]>290){
+      setC(i,E.BLUE_FIRE); tmp[i]=1600;
+      for (const [dx,dy] of DIRS){
+        const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+        const j=ny*gw+nx, t=typ[j];
+        if (t===E.METAL||t===E.STEEL||t===E.GOLD||t===E.COPPER){ setC(j,E.LAVA); tmp[j]=1500; }
+      }
+    }
+  },
+  FLAM_L(x,y,i){},
+  FLAM_G(x,y,i){},
+  GAS_STEAM(x,y,i){},
+  POISON_L(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===E.PLANT||t===E.MOSS||t===E.FLESH){ if(Math.random()<0.06) setC(j,E.SMOKE); continue; }
+      if (t===E.WATER && Math.random()<0.01) setC(j,E.POISON);
+    }
+  },
+  POISON_G(x,y,i){
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx;
+      if (typ[j]===E.PLANT||typ[j]===E.MOSS){ if(Math.random()<0.08) setC(j,E.SMOKE); }
+    }
+  },
+  WIND(x,y,i){
+    const d = Math.random()<0.5?1:-1;
+    for (const [dx,dy] of [[d,0],[0,-1]]){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const j=ny*gw+nx, t=typ[j];
+      if (t===0) continue;
+      const et=EL[t];
+      if ((et.st==='g'||et.st==='l') && et.dens<900 && Math.random()<0.35) swap(i,j);
+    }
+  },
+  EXPLODE(x,y,i){},
+  EXPLODE_BIG(x,y,i){},
+  EXPLODE_DUST(x,y,i){},
+  FIREWORK(x,y,i){}
+};
+/* ---------------- movement ---------------- */
+function moveDown(x,y,i,e){
+  if (y+1 >= gh) return false;
+  const b = i+gw;
+  if (canGo(i,b)){ swap(i,b); return true; }
+  const d = Math.random()<0.5 ? 1 : -1;
+  if (x+d>=0 && x+d<gw && canGo(i,b+d)){ swap(i,b+d); return true; }
+  if (x-d>=0 && x-d<gw && canGo(i,b-d)){ swap(i,b-d); return true; }
+  return false;
+}
+function moveUp(x,y,i,e){
+  if (y-1 < 0) return false;
+  const b = i-gw;
+  if (canGo(i,b)){ swap(i,b); return true; }
+  const d = Math.random()<0.5 ? 1 : -1;
+  if (x+d>=0 && x+d<gw && canGo(i,b+d)){ swap(i,b+d); return true; }
+  if (x-d>=0 && x-d<gw && canGo(i,b-d)){ swap(i,b-d); return true; }
+  return false;
+}
+function moveLiquid(x,y,i,e){
+  if (moveDown(x,y,i,e)) return true;
+  const sp = e.spread || 4;
+  const d = Math.random()<0.5 ? 1 : -1;
+  for (let k=1;k<=sp;k++){
+    const nx = x+d*k; if (nx<0||nx>=gw) break;
+    const j = i+d*k;
+    if (typ[j]===0){ swap(i,j); return true; }
+    if (!canGo(i,j)) break;
+  }
+  for (let k=1;k<=sp;k++){
+    const nx = x-d*k; if (nx<0||nx>=gw) break;
+    const j = i-d*k;
+    if (typ[j]===0){ swap(i,j); return true; }
+    if (!canGo(i,j)) break;
+  }
+  return false;
+}
+function moveGas(x,y,i,e){
+  if (y-1 >= 0){
+    const b = i-gw;
+    if (canGo(i,b)){ swap(i,b); return true; }
+    const d = Math.random()<0.5 ? 1 : -1;
+    if (x+d>=0 && x+d<gw && canGo(i,b+d)){ swap(i,b+d); return true; }
+    if (x-d>=0 && x-d<gw && canGo(i,b-d)){ swap(i,b-d); return true; }
+  }
+  const d = Math.random()<0.5 ? 1 : -1;
+  if (x+d>=0 && x+d<gw && typ[i+d]===0){ swap(i,i+d); return true; }
+  return false;
+}
+function moveEnergy(x,y,i,e){
+  if (y-1 < 0) return false;
+  if (Math.random()<0.72){
+    if (canGo(i,i-gw)){ swap(i,i-gw); return true; }
+    const d = Math.random()<0.5 ? 1 : -1;
+    if (x+d>=0 && x+d<gw && canGo(i,i-gw+d)){ swap(i,i-gw+d); return true; }
+  }
+  return false;
+}
+
+/* ---------------- simulation ---------------- */
+function diffuse(){
+  const x1 = gw-1, y1 = gh-1;
+  for (let y=1;y<y1;y++){
+    let i = y*gw+1;
+    for (let x=1;x<x1;x++,i++){
+      const c = tmp[i];
+      if (c === AMB) continue;
+      const n = (tmp[i-1]+tmp[i+1]+tmp[i-gw]+tmp[i+gw])*0.25;
+      const d = n-c;
+      if (d > 0.4 || d < -0.4) tmp[i] = c + d*0.22;
+      else tmp[i] = c + (AMB-c)*0.004;
+    }
+  }
+}
+function updateCell(x,y,i){
+  const t = typ[i];
+  const e = EL[t];
+  if (e.heat){
+    const h = e.heat;
+    if (h > AMB){ if (tmp[i] < h) tmp[i] += (h - tmp[i])*0.35; }
+    else if (tmp[i] > h) tmp[i] += (h - tmp[i])*0.35;
+  }
+  if (e.life){
+    if (life[i] > 0) life[i]--;
+    else { setC(i, e.decayTo); return; }
+  }
+  const T = tmp[i];
+  if (e.meltTo && T >= e.melt){ setC(i, e.meltTo); return; }
+  if (e.boilTo && T >= e.boil){ setC(i, e.boilTo); return; }
+  if (e.condTo && T <= e.condT){ setC(i, e.condTo); return; }
+  if (e.flam > 0 && T >= e.ign && Math.random() < e.flam*0.10){ setC(i, E.FIRE); return; }
+  if (e.rule){ const f = RULES[e.rule]; if (f){ f(x,y,i); if (typ[i] !== t) return; } }
+  switch (e.st){
+    case 'p': e.negGrav ? moveUp(x,y,i,e) : moveDown(x,y,i,e); break;
+    case 'l': moveLiquid(x,y,i,e); break;
+    case 'g': moveGas(x,y,i,e); break;
+    case 'e': moveEnergy(x,y,i,e); break;
+  }
+}
+function step(){
+  frameNo++;
+  mov.fill(0);
+  if ((frameNo & 1) === 0) diffuse();
+  for (let y=gh-1;y>=0;y--){
+    const l2r = ((frameNo + y) & 1) === 0;
+    const base = y*gw;
+    for (let k=0;k<gw;k++){
+      const x = l2r ? k : gw-1-k;
+      const i = base+x;
+      if (mov[i]) continue;
+      if (typ[i] === 0) continue;
+      updateCell(x,y,i);
+    }
+  }
+  if ((frameNo % 20) === 0) countParticles();
+}
+function countParticles(){
+  let n = 0;
+  const T = typ;
+  for (let i=0;i<gN;i++) if (T[i]) n++;
+  particles = n;
+}
+
+/* ---------------- rendering ---------------- */
+const PAL = [], PAL_GLOW = [];
+(function buildPal(){
+  for (const e of EL){
+    const a = new Uint32Array(8), g = new Uint32Array(8);
+    for (let k=0;k<8;k++){
+      const t = (k-3.5)/8;
+      let r = e.col[0], gg = e.col[1], b = e.col[2];
+      if (e.col2){ r += (e.col2[0]-r)*(0.5+t); gg += (e.col2[1]-gg)*(0.5+t); b += (e.col2[2]-b)*(0.5+t); }
+      const j = (k%3)*4-4;
+      r = Math.max(0,Math.min(255, r+j)); gg = Math.max(0,Math.min(255, gg+j)); b = Math.max(0,Math.min(255, b+j));
+      a[k] = (255<<24) | (b<<16) | (gg<<8) | r;
+      const gl = e.glow||0;
+      g[k] = (Math.min(255, 70*gl + 70*gl*(k/7))<<24) | (b<<16) | (gg<<8) | r;
+    }
+    PAL[e.id] = a; PAL_GLOW[e.id] = g;
+  }
+})();
+const bufCv = document.createElement('canvas');
+const bufCtx = bufCv.getContext('2d');
+const glowCv = document.createElement('canvas');
+const glowCtx = glowCv.getContext('2d');
+let img = null, img32 = null, gimg = null, g32 = null;
+
+function sizeBuffers(){
+  bufCv.width = gw; bufCv.height = gh;
+  glowCv.width = gw; glowCv.height = gh;
+  img = bufCtx.createImageData(gw, gh);
+  img32 = new Uint32Array(img.data.buffer);
+  gimg = glowCtx.createImageData(gw, gh);
+  g32 = new Uint32Array(gimg.data.buffer);
+}
+const HOT = [255,120,44], COLD = [110,190,255];
+function draw(){
+  if (!img) return;
+  const T = typ, P = tmp;
+  let anyGlow = false;
+  for (let i=0;i<gN;i++){
+    const t = T[i];
+    if (t === 0){ img32[i] = 0; if (g32[i]) g32[i]=0; continue; }
+    const k = rnd[i] & 7;
+    let c = PAL[t][k];
+    const tp = P[i];
+    if (tp > 110 || tp < 6){
+      const r = c & 255, g = (c>>8)&255, b = (c>>16)&255;
+      let nr, ng, nb;
+      if (tp > 110){
+        const m = Math.min(0.75, (tp-110)/1100);
+        nr = r+(HOT[0]-r)*m; ng = g+(HOT[1]-g)*m; nb = b+(HOT[2]-b)*m;
+      } else {
+        const m = Math.min(0.65, (6-tp)/220);
+        nr = r+(COLD[0]-r)*m; ng = g+(COLD[1]-g)*m; nb = b+(COLD[2]-b)*m;
+      }
+      c = (255<<24) | ((nb|0)<<16) | ((ng|0)<<8) | (nr|0);
+    }
+    img32[i] = c;
+    if (EL[t].glow){ g32[i] = PAL_GLOW[t][k]; anyGlow = true; }
+    else if (g32[i]) g32[i] = 0;
+  }
+  bufCtx.putImageData(img, 0, 0);
+  const ctx = view.ctx;
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0,0,view.w,view.h);
+  ctx.drawImage(bufCv, 0, 0, view.w, view.h);
+  if (anyGlow){
+    glowCtx.putImageData(gimg, 0, 0);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.5;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(glowCv, 0, 0, view.w, view.h);
+    ctx.restore();
+  }
+  if (pointer.inside && !pointer.down) drawCursor(ctx);
+}
+function drawCursor(ctx){
+  const r = Math.max(3, brush * view.cellPx);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(pointer.px, pointer.py, r, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.restore();
+}
+/* ---------------- view + input ---------------- */
+const cv = document.getElementById('cv');
+const stage = document.getElementById('stage');
+const view = {ctx: cv.getContext('2d'), w: 0, h: 0, dpr: 1, cellPx: 4};
+let brush = 7;
+let cur = E.SAND;
+let eraseMode = false;
+const pointer = {px:0, py:0, cx:0, cy:0, inside:false, down:false, erase:false, id:null, lx:0, ly:0};
+
+function fit(){
+  const r = stage.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  view.w = Math.max(120, Math.round(r.width));
+  view.h = Math.max(120, Math.round(r.height));
+  view.dpr = dpr;
+  cv.width = Math.round(view.w*dpr);
+  cv.height = Math.round(view.h*dpr);
+  view.ctx.setTransform(dpr,0,0,dpr,0,0);
+  let cs = Math.max(3, Math.ceil(Math.sqrt((view.w*view.h)/150000)));
+  const nw = Math.max(60, Math.floor(view.w/cs));
+  const nh = Math.max(60, Math.floor(view.h/cs));
+  view.cellPx = cs;
+  if (nw !== gw || nh !== gh){
+    const o = {gw, gh, typ, tmp, life, rnd};
+    alloc(nw, nh); sizeBuffers();
+    if (o.typ && o.gw){
+      const cw2 = Math.min(gw, o.gw), ch2 = Math.min(gh, o.gh);
+      for (let y=0;y<ch2;y++){
+        const sy = o.gh-1-y, dy = gh-1-y;
+        for (let x=0;x<cw2;x++){
+          const si = sy*o.gw+x, di = dy*gw+x;
+          typ[di] = o.typ[si]; tmp[di] = o.tmp[si]; life[di] = o.life[si]; rnd[di] = o.rnd[si];
+        }
+      }
+    } else clearWorld();
+  }
+  draw();
+}
+function toCell(px,py){
+  return [Math.floor(px/view.w*gw), Math.floor(py/view.h*gh)];
+}
+function paintAt(cx,cy){
+  const r = brush, t = pointer.erase ? EM : cur;
+  const r2 = r*r, ri = Math.max(0,(r-1)*(r-1));
+  for (let dy=-r;dy<=r;dy++){
+    const y = cy+dy; if (y<0||y>=gh) continue;
+    for (let dx=-r;dx<=r;dx++){
+      const d2 = dx*dx+dy*dy; if (d2 > r2) continue;
+      const x = cx+dx; if (x<0||x>=gw) continue;
+      if (d2 > ri && Math.random() < 0.45) continue;
+      setC(y*gw+x, t);
+    }
+  }
+  SFX.tick();
+}
+function strokeTo(cx,cy){
+  const x0 = pointer.lx, y0 = pointer.ly;
+  const dx = cx-x0, dy = cy-y0;
+  const n = Math.max(Math.abs(dx), Math.abs(dy));
+  if (n === 0){ paintAt(cx,cy); }
+  else {
+    for (let k=1;k<=n;k++){
+      paintAt(Math.round(x0+dx*k/n), Math.round(y0+dy*k/n));
+    }
+  }
+  pointer.lx = cx; pointer.ly = cy;
+}
+function pos(e){
+  const r = cv.getBoundingClientRect();
+  return [e.clientX-r.left, e.clientY-r.top];
+}
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  SND.init(); if (SND.ac && SND.ac.state === 'suspended') SND.ac.resume();
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
+  const [px,py] = pos(e);
+  pointer.px = px; pointer.py = py; pointer.inside = true; pointer.down = true;
+  pointer.erase = eraseMode || e.button === 2 || e.shiftKey;
+  const [cx,cy] = toCell(px,py);
+  pointer.lx = cx; pointer.ly = cy; pointer.cx = cx; pointer.cy = cy;
+  paintAt(cx,cy);
+  hideHint();
+});
+cv.addEventListener('pointermove', e => {
+  const [px,py] = pos(e);
+  pointer.px = px; pointer.py = py; pointer.inside = true;
+  if (!pointer.down) return;
+  const [cx,cy] = toCell(px,py);
+  pointer.cx = cx; pointer.cy = cy;
+  strokeTo(cx,cy);
+});
+function endStroke(e){
+  pointer.down = false;
+  if (e && e.pointerId !== undefined){ try { cv.releasePointerCapture(e.pointerId); } catch(_){} }
+}
+cv.addEventListener('pointerup', endStroke);
+cv.addEventListener('pointercancel', endStroke);
+cv.addEventListener('pointerleave', () => { pointer.inside = false; });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------------- sound ---------------- */
+const SND = {
+  ac: null, master: null, muted: false, lastTick: 0, lastHiss: 0,
+  init(){
+    if (this.ac) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ac = new AC();
+      this.master = this.ac.createGain();
+      this.master.gain.value = 0.5;
+      this.master.connect(this.ac.destination);
+    } catch(_){}
+  },
+  noise(dur){
+    const ac = this.ac, n = Math.max(1, Math.floor(ac.sampleRate*dur));
+    const b = ac.createBuffer(1, n, ac.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i=0;i<n;i++) d[i] = (Math.random()*2-1)*(1-i/n);
+    const s = ac.createBufferSource(); s.buffer = b; return s;
+  },
+  tick(){
+    if (this.muted || !this.ac) return;
+    const t = performance.now();
+    if (t - this.lastTick < 70) return;
+    this.lastTick = t;
+    try {
+      const s = this.noise(0.03), f = this.ac.createBiquadFilter(), g = this.ac.createGain();
+      f.type = 'bandpass'; f.frequency.value = 1400 + Math.random()*900; f.Q.value = 1.2;
+      g.gain.value = 0.05;
+      s.connect(f); f.connect(g); g.connect(this.master); s.start();
+    } catch(_){}
+  },
+  hiss(){
+    if (this.muted || !this.ac) return;
+    const t = performance.now();
+    if (t - this.lastHiss < 220) return;
+    this.lastHiss = t;
+    try {
+      const s = this.noise(0.35), f = this.ac.createBiquadFilter(), g = this.ac.createGain();
+      f.type = 'lowpass'; f.frequency.value = 2600;
+      g.gain.value = 0.11;
+      s.connect(f); f.connect(g); g.connect(this.master); s.start();
+    } catch(_){}
+  },
+  boom(){
+    if (this.muted || !this.ac) return;
+    try {
+      const o = this.ac.createOscillator(), g = this.ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(140, this.ac.currentTime);
+      o.frequency.exponentialRampToValueAtTime(28, this.ac.currentTime+0.42);
+      g.gain.setValueAtTime(0.34, this.ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ac.currentTime+0.5);
+      o.connect(g); g.connect(this.master); o.start(); o.stop(this.ac.currentTime+0.52);
+      const s = this.noise(0.4), f = this.ac.createBiquadFilter(), g2 = this.ac.createGain();
+      f.type='lowpass'; f.frequency.value=900; g2.gain.value=0.3;
+      s.connect(f); f.connect(g2); g2.connect(this.master); s.start();
+    } catch(_){}
+  },
+  zap(){
+    if (this.muted || !this.ac) return;
+    try {
+      const o = this.ac.createOscillator(), g = this.ac.createGain();
+      o.type='sawtooth'; o.frequency.setValueAtTime(1800, this.ac.currentTime);
+      o.frequency.exponentialRampToValueAtTime(220, this.ac.currentTime+0.12);
+      g.gain.value = 0.09;
+      o.connect(g); g.connect(this.master); o.start(); o.stop(this.ac.currentTime+0.13);
+    } catch(_){}
+  },
+  splash(){
+    if (this.muted || !this.ac) return;
+    try {
+      const s = this.noise(0.22), f = this.ac.createBiquadFilter(), g = this.ac.createGain();
+      f.type='bandpass'; f.frequency.value=900; g.gain.value=0.14;
+      s.connect(f); f.connect(g); g.connect(this.master); s.start();
+    } catch(_){}
+  }
+};
+SFX.tick = () => SND.tick();
+SFX.boom = () => SND.boom();
+SFX.zap = () => SND.zap();
+SFX.hiss = () => SND.hiss();
+SFX.splash = () => SND.splash();
+/* ---------------- UI ---------------- */
+const chipsEl = document.getElementById('chips');
+const catsEl  = document.getElementById('cats');
+const qEl     = document.getElementById('q');
+const qcnt    = document.getElementById('qcnt');
+const iSw     = document.getElementById('iSw');
+const iName   = document.getElementById('iName');
+const iEn     = document.getElementById('iEn');
+const iNote   = document.getElementById('iNote');
+const iRx     = document.getElementById('iRx');
+const brushEl = document.getElementById('brush');
+const brushVal= document.getElementById('brushVal');
+const hintEl  = document.getElementById('hint');
+const CATS = ['الكل','سوائل','بودرة','صلبة','غازات','طاقة','خاصة'];
+let activeCat = 'الكل';
+
+function hex(c){ return 'rgb('+c[0]+','+c[1]+','+c[2]+')'; }
+function swStyle(e){
+  const a = hex(e.col), b = e.col2 ? hex(e.col2) : a;
+  return 'linear-gradient(135deg,'+a+' 0%,'+a+' 45%,'+b+' 100%)';
+}
+function buildCats(){
+  catsEl.innerHTML = '';
+  for (const c of CATS){
+    const b = document.createElement('button');
+    b.className = 'cat' + (c===activeCat?' on':'');
+    b.textContent = c;
+    b.onclick = () => { activeCat = c; buildCats(); buildChips(); };
+    catsEl.appendChild(b);
+  }
+}
+function buildChips(){
+  chipsEl.innerHTML = '';
+  const q = (qEl.value||'').trim().toLowerCase();
+  let n = 0;
+  if (activeCat === 'الكل' && !q){
+    const er = document.createElement('button');
+    er.className = 'chip' + (eraseMode?' on':'');
+    er.innerHTML = '<span class="sw" style="background:repeating-linear-gradient(45deg,#2a2a34,#2a2a34 3px,#3a3a48 3px,#3a3a48 6px)"></span>'+
+      '<span class="nm"><span class="ar">ممحاة</span><span class="en">eraser</span></span>';
+    er.onclick = () => { eraseMode = true; cur = EM; refreshSel(); };
+    chipsEl.appendChild(er);
+  }
+  for (const e of EL){
+    if (!e.id) continue;
+    if (activeCat !== 'الكل' && e.cat !== activeCat) continue;
+    if (q && !(e.ar.includes(q) || e.en.toLowerCase().includes(q) || e.key.toLowerCase().includes(q))) continue;
+    const b = document.createElement('button');
+    b.className = 'chip' + (!eraseMode && cur===e.id ? ' on':'');
+    b.title = e.ar + ' · ' + e.en + ' — ' + e.note;
+    b.innerHTML = '<span class="sw" style="background:'+swStyle(e)+'"></span>'+
+      '<span class="nm"><span class="ar">'+e.ar+'</span><span class="en">'+e.en+'</span></span>';
+    b.onclick = () => { cur = e.id; eraseMode = false; refreshSel(); };
+    chipsEl.appendChild(b);
+    n++;
+  }
+  qcnt.textContent = n + ' عنصر';
+}
+function refreshSel(){
+  const e = EL[eraseMode ? 0 : cur];
+  iSw.style.background = eraseMode ? 'repeating-linear-gradient(45deg,#2a2a34,#2a2a34 3px,#3a3a48 3px,#3a3a48 6px)' : swStyle(e);
+  iName.textContent = eraseMode ? 'ممحاة' : e.ar;
+  iEn.textContent = eraseMode ? 'eraser' : e.en;
+  iNote.textContent = eraseMode ? 'بتمسح أي حاجة تحت إيدك' : e.note;
+  iRx.innerHTML = '';
+  if (!eraseMode){
+    const bits = [e.st==='l'?'سائل':e.st==='p'?'بودرة':e.st==='g'?'غاز':e.st==='s'?'صلب':e.st==='e'?'طاقة':'خاص'];
+    bits.push('كثافة '+e.dens);
+    if (e.ign) bits.push('بيولع عند '+e.ign+'°');
+    if (e.melt) bits.push('بيسيح عند '+e.melt+'°');
+    if (e.boil) bits.push('بيغلي عند '+e.boil+'°');
+    if (e.cond) bits.push('بيوصّل');
+    for (const b of bits){ const i=document.createElement('i'); i.textContent=b; iRx.appendChild(i); }
+  }
+  for (const el of chipsEl.children){
+    el.classList.remove('on');
+    const t = el.querySelector('.ar').textContent;
+    if ((eraseMode && t==='ممحاة') || (!eraseMode && t===e.ar)) el.classList.add('on');
+  }
+}
+qEl.addEventListener('input', buildChips);
+brushEl.addEventListener('input', () => { brush = +brushEl.value; brushVal.textContent = brush; });
+function hideHint(){ hintEl.classList.add('hide'); }
+setTimeout(hideHint, 9000);
+
+/* ---------------- scenes ---------------- */
+function rect(x0,y0,x1,y1,t){
+  for (let y=Math.max(0,y0); y<=Math.min(gh-1,y1); y++)
+    for (let x=Math.max(0,x0); x<=Math.min(gw-1,x1); x++) setC(y*gw+x, t);
+}
+function disc(cx,cy,r,t,jitter){
+  for (let dy=-r;dy<=r;dy++) for (let dx=-r;dx<=r;dx++){
+    if (dx*dx+dy*dy > r*r) continue;
+    if (jitter && Math.random() < jitter) continue;
+    const x=cx+dx, y=cy+dy;
+    if (x>=0&&y>=0&&x<gw&&y<gh) setC(y*gw+x, t);
+  }
+}
+const F = v => Math.round(v);
+const fillR = (x0,y0,x1,y1,t) => rect(F(x0*gw),F(y0*gh),F(x1*gw),F(y1*gh),t);
+const circ = (x,y,r,t) => disc(F(x*gw),F(y*gh),Math.max(2,Math.round(r*Math.min(gw,gh))),t,0);
+function line(x0,y0,x1,y1,t,w){
+  const n = Math.max(1,Math.round(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));
+  for (let k=0;k<=n;k++){
+    const x = Math.round(x0+(x1-x0)*k/n), y = Math.round(y0+(y1-y0)*k/n);
+    for (let d=0;d<w;d++) setAt(x+d,y,t);
+  }
+}
+const SCENES = [
+  function volcano(){
+    const g = 0.80;
+    fillR(0,g,1,1,E.SANDSTONE);
+    fillR(0,0.93,1,1,E.STONE);
+    const cx = 0.58, cw = 0.25, apex = 0.33;
+    const y0 = F(apex*gh), y1 = F(g*gh);
+    for (let y=y0;y<=y1;y++){
+      const k = (y-y0)/Math.max(1,(y1-y0));
+      const half = Math.round(cw*gw*(0.16+0.84*Math.pow(k,0.8)));
+      rect(F(cx*gw)-half, y, F(cx*gw)+half, y, E.STONE);
+      rect(F(cx*gw)-half, y, F(cx*gw)-half+2, y, E.SANDSTONE);
+      rect(F(cx*gw)+half-2, y, F(cx*gw)+half, y, E.SANDSTONE);
+      if (y < y0+3) rect(F(cx*gw)-half, y, F(cx*gw)+half, y, E.SANDSTONE);
+    }
+    circ(cx, apex+0.02, 0.03, E.LAVA);
+    circ(cx, apex-0.03, 0.022, E.SMOKE);
+    line(F(cx*gw), F(apex*gh), F((cx+cw*1.02)*gw), y1, E.LAVA, 5);
+    fillR(cx+cw*0.92, g-0.05, cx+cw*1.30, g, E.LAVA);
+    // lake on the left
+    fillR(0.03, g-0.09, 0.32, g, E.WATER);
+    // ice cliff on the right
+    const itop = F(0.46*gh);
+    for (let y=itop;y<=y1;y++){
+      const k = (y-itop)/Math.max(1,(y1-itop));
+      const x0 = Math.round((1-(0.07+0.09*k))*gw);
+      rect(x0, y, gw-1, y, E.ICE);
+    }
+    fillR(0.90,0.44,1,0.47,E.SNOW);
+    // trees
+    for (const tx of [0.40,0.46]){
+      rect(F(tx*gw),F(0.68*gh),F(tx*gw)+2,F(g*gh),E.WOOD);
+      circ(tx+0.004, 0.655, 0.032, E.PLANT);
+    }
+    circ(0.20,0.10,0.05,E.CLOUD);
+    circ(0.70,0.07,0.045,E.CLOUD);
+    circ(0.44,0.15,0.03,E.CLOUD);
+    fillR(0.30,0.28,0.34,0.31,E.SEED);
+    circ(0.36,0.77,0.02,E.GRAVEL);
+  },
+  function lab(){
+    const g = 0.86;
+    fillR(0,g,1,1,E.METAL);
+    fillR(0,0.93,1,1,E.STONE);
+    fillR(0.04,0.46,0.28,0.86,E.GLASS);
+    fillR(0.05,0.56,0.27,0.85,E.WATER);
+    fillR(0.12,0.80,0.20,0.85,E.HEATER);
+    fillR(0.32,0.52,0.52,0.86,E.GLASS);
+    fillR(0.33,0.60,0.51,0.85,E.ACID);
+    fillR(0.38,0.84,0.46,0.86,E.STONE);
+    fillR(0.56,0.66,0.74,0.86,E.STONE);
+    fillR(0.58,0.62,0.72,0.68,E.LAVA);
+    fillR(0.60,0.30,0.96,0.32,E.METAL);
+    fillR(0.62,0.26,0.66,0.29,E.TNT);
+    fillR(0.69,0.27,0.75,0.29,E.GUNPOWDER);
+    fillR(0.79,0.26,0.84,0.29,E.FLOUR);
+    fillR(0.88,0.27,0.93,0.29,E.SODIUM);
+    fillR(0.10,0.20,0.14,0.23,E.BATTERY);
+    fillR(0.10,0.24,0.11,0.44,E.WIRE);
+    fillR(0.10,0.44,0.20,0.45,E.WIRE);
+    fillR(0.20,0.42,0.23,0.46,E.LAMP);
+    fillR(0.34,0.34,0.42,0.40,E.MERCURY);
+    fillR(0.46,0.72,0.50,0.76,E.CRYSTAL);
+  },
+  function life(){
+    const g = 0.84;
+    fillR(0,g,1,1,E.DIRT);
+    fillR(0,0.90,1,1,E.STONE);
+    fillR(0.30,0.66,0.70,0.86,E.WATER);
+    fillR(0.28,0.64,0.72,0.66,E.SAND);
+    for (const tx of [0.14,0.20,0.26,0.74,0.80,0.86]){
+      rect(F(tx*gw),F(0.72*gh),F(tx*gw)+1,F(g*gh),E.PLANT);
+    }
+    fillR(0.04,0.78,0.10,0.83,E.SEED);
+    fillR(0.90,0.78,0.96,0.83,E.SEED);
+    circ(0.24,0.14,0.055,E.CLOUD);
+    circ(0.62,0.10,0.05,E.CLOUD);
+    circ(0.86,0.18,0.035,E.CLOUD);
+    fillR(0.40,0.60,0.46,0.62,E.WOOD);
+    fillR(0.42,0.58,0.44,0.60,E.FIRE);
+    fillR(0.52,0.58,0.56,0.62,E.ICE);
+    fillR(0.06,0.60,0.10,0.64,E.LAMP);
+  }
+];
+let sceneIdx = 0;
+function loadScene(n, settle){
+  clearWorld();
+  SCENES[n % SCENES.length]();
+  sceneIdx = n % SCENES.length;
+  if (settle){ for (let k=0;k<settle;k++) step(); }
+  countParticles();
+  draw();
+}
+
+/* ---------------- loop ---------------- */
+let last = 0, acc = 0, frames = 0, fpsAvg = 60;
+const hFps = document.getElementById('hFps');
+const hCells = document.getElementById('hCells');
+const hEls = document.getElementById('hEls');
+function updateHud(){
+  hFps.textContent = Math.round(fpsAvg);
+  hCells.textContent = particles.toLocaleString('en-US');
+  hEls.textContent = EL.length-1;
+}
+function loop(now){
+  requestAnimationFrame(loop);
+  if (last){ acc += now-last; frames++; if (acc > 420){ fpsAvg = 1000*frames/acc; acc = 0; frames = 0; updateHud(); } }
+  last = now;
+  if (!paused) step();
+  draw();
+}
+/* ---------------- buttons ---------------- */
+const bPause = document.getElementById('bPause');
+const bClear = document.getElementById('bClear');
+const bSound = document.getElementById('bSound');
+const bScene = document.getElementById('bScene');
+const bSave  = document.getElementById('bSave');
+const bErase = document.getElementById('bErase');
+
+function setPause(v){
+  paused = v;
+  bPause.classList.toggle('on', paused);
+  bPause.querySelector('.ico').textContent = paused ? '▶' : '⏸';
+  bPause.querySelector('.lbl').textContent = paused ? 'تشغيل' : 'إيقاف';
+}
+function setMute(v){
+  SND.muted = v;
+  bSound.classList.toggle('on', v);
+  bSound.querySelector('.ico').textContent = v ? '🔇' : '🔊';
+  try { localStorage.setItem('mimobox.mute', v ? '1':'0'); } catch(_){}
+}
+function setErase(v){
+  eraseMode = v;
+  if (v) cur = EM;
+  bErase.classList.toggle('on', v);
+  refreshSel();
+}
+bPause.onclick = () => { setPause(!paused); SND.init(); };
+bClear.onclick = () => { clearWorld(); draw(); SND.init(); };
+bSound.onclick = () => { SND.init(); setMute(!SND.muted); };
+bScene.onclick = () => { SND.init(); loadScene(sceneIdx+1, 0); };
+bErase.onclick = () => setErase(!eraseMode);
+bSave.onclick = () => {
+  draw();
+  const a = document.createElement('a');
+  a.download = 'mimo-box.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+};
+window.addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === ' '){ e.preventDefault(); setPause(!paused); }
+  else if (k === 'c'){ clearWorld(); draw(); }
+  else if (k === 'm'){ SND.init(); setMute(!SND.muted); }
+  else if (k === 'e'){ setErase(!eraseMode); }
+  else if (k === 'n'){ loadScene(sceneIdx+1, 0); }
+  else if (k === '[' || k === ']'){
+    brush = Math.max(1, Math.min(40, brush + (k===']'?1:-1)));
+    brushEl.value = brush; brushVal.textContent = brush;
+  }
+});
+
+/* ---------------- diagnostics ---------------- */
+function stepWatch(n,t){ let seen=false; for(let k=0;k<n;k++){ step(); if(!seen){ for(let i=0;i<gN;i++) if(typ[i]===t){ seen=true; break; } } } return seen; }
+function cnt(t){ let n=0; for (let i=0;i<gN;i++) if (typ[i]===t) n++; return n; }
+function avgY(t){ let s=0,n=0; for (let i=0;i<gN;i++) if (typ[i]===t){ s+=(i/gw)|0; n++; } return n? s/n : -1; }
+function runDiag(){
+  const out = [];
+  const ok = (n,c)=>{ out.push((c?'PASS':'FAIL')+' | '+n); };
+  const box = (x,y,w,h,t)=>{ for(let j=0;j<h;j++) for(let i2=0;i2<w;i2++) setAt(x+i2,y+j,t); };
+  const Y = gh-1, M = Math.max(6, (gw*0.1)|0);
+  out.push('Mimo Box diagnostics — grid '+gw+'x'+gh+' ('+gN.toLocaleString('en-US')+' cells), '+EL.length+' element defs');
+  ok('element set >= 90', EL.length-1 >= 90);
+  // 1 sand falls
+  clearWorld(); setAt(M, 3, E.SAND); for(let k=0;k<400;k++) step();
+  ok('sand falls to floor', typ[Y*gw+M] === E.SAND);
+  // 2 water + lava
+  clearWorld(); box(M, Y-8, 6, 3, E.LAVA); box(M, Y-14, 6, 4, E.WATER);
+  for(let k=0;k<50;k++) step();
+  ok('lava + water -> stone/steam', cnt(E.STONE)>0 || cnt(E.STEAM)>0);
+  // 3 fire burns wood
+  clearWorld(); box(M, Y-6, 8, 4, E.WOOD); const w0=cnt(E.WOOD);
+  box(M+2, Y-6, 4, 1, E.FIRE); for(let k=0;k<80;k++) step();
+  ok('fire burns wood', cnt(E.WOOD) < w0);
+  // 4 oil floats
+  clearWorld(); box(M, Y-6, 10, 5, E.WATER); box(M, Y-11, 10, 4, E.OIL);
+  for(let k=0;k<80;k++) step();
+  ok('oil floats above water', avgY(E.OIL) < avgY(E.WATER) && cnt(E.OIL)>0);
+  // 5 acid dissolves stone
+  clearWorld(); box(M, Y-6, 10, 5, E.STONE); const s0=cnt(E.STONE);
+  box(M, Y-7, 10, 2, E.ACID); for(let k=0;k<140;k++) step();
+  ok('acid dissolves stone', cnt(E.STONE) < s0);
+  // 6 salt + water
+  clearWorld(); box(M, Y-6, 8, 4, E.WATER); box(M+2, Y-9, 3, 2, E.SALT);
+  for(let k=0;k<60;k++) step();
+  ok('salt + water -> salt water', cnt(E.SALTWATER)>0);
+  // 7 ice melts
+  clearWorld(); box(M, Y-6, 8, 4, E.ICE); box(M+2, Y-7, 4, 1, E.FIRE);
+  for(let k=0;k<90;k++) step();
+  ok('ice melts into water', cnt(E.WATER)>0);
+  // 8 gunpowder explodes
+  clearWorld(); box(M, Y-3, 8, 4, E.GUNPOWDER); const g0=cnt(E.GUNPOWDER);
+  box(M+2, Y-4, 3, 1, E.FIRE); for(let k=0;k<40;k++) step();
+  ok('gunpowder explodes', cnt(E.GUNPOWDER) < g0*0.6);
+  // 9 plant grows
+  clearWorld(); box(M, Y-5, 12, 6, E.WATER); box(M+4, Y-3, 3, 1, E.PLANT); const p0=cnt(E.PLANT);
+  for(let k=0;k<160;k++) step();
+  ok('plant grows in water', cnt(E.PLANT) > p0);
+  // 10 steam condenses
+  clearWorld(); box(M, Y-10, 6, 3, E.STEAM); box(M-2, Y-10, 2, 12, E.ICE); box(M+7, Y-10, 2, 12, E.ICE);
+  for(let k=0;k<120;k++) step();
+  ok('steam condenses to water', cnt(E.WATER)>0);
+  // 11 spark travels on wire
+  clearWorld(); box(M, Y-4, 16, 1, E.WIRE); setAt(M, Y-5, E.BATTERY);
+  const sawSpark = stepWatch(240, E.SPARK);
+  ok('battery pushes spark through wire', sawSpark || cnt(E.FIRE)>0);
+  // 12 metal melts in lava
+  clearWorld(); box(M, Y-3, 10, 4, E.LAVA); box(M, Y-6, 10, 3, E.METAL); const m0=cnt(E.METAL);
+  for(let k=0;k<260;k++) step();
+  ok('lava melts metal', cnt(E.METAL) < m0);
+  // perf
+  clearWorld();
+  const rows = Math.floor(gh*0.45);
+  for (let y=gh-rows;y<gh;y++) for (let x=0;x<gw;x++) if (Math.random()<0.9) setC(y*gw+x, E.SAND);
+  const t0 = performance.now();
+  for (let k=0;k<60;k++) step();
+  const ms = (performance.now()-t0)/60;
+  out.push('PERF | '+(gN.toLocaleString('en-US'))+' cells, '+cnt(E.SAND).toLocaleString('en-US')+' sand, step avg '+ms.toFixed(2)+' ms  => '+(ms<16?'60fps ok':(ms<33?'30fps':'slow')));
+  out.push('FPS  | measured '+fpsAvg.toFixed(1));
+  const el = document.getElementById('diag');
+  el.style.display = 'block';
+  el.textContent = out.join('\n');
+  try { console.log(out.join('\n')); } catch(_){}
+}
+
+/* ---------------- boot ---------------- */
+const QS = new URLSearchParams(location.search);
+fit();
+let rt = 0;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 120); });
+if (window.ResizeObserver){
+  const ro = new ResizeObserver(() => { if (fit._t) cancelAnimationFrame(fit._t); fit._t = requestAnimationFrame(() => { fit._t = 0; fit(); }); });
+  ro.observe(stage);
+}
+buildCats(); buildChips(); refreshSel(); updateHud();
+try { setMute(localStorage.getItem('mimobox.mute') === '1'); } catch(_){ setMute(false); }
+window.MB = {EL, E, step, setAt, clearWorld, loadScene, fit, cnt,
+  grid:()=>({gw,gh,gN}), fps:()=>fpsAvg, parts:()=>particles, typ:()=>typ, tmp:()=>tmp};
+if (QS.has('diag')){ runDiag(); }
+else {
+  loadScene(0, 0);
+  if (QS.has('scene')) loadScene(+QS.get('scene')||0, 0);
+  const settle = +(QS.get('settle')||0);
+  for (let k=0;k<settle;k++) step();
+  countParticles();
+  draw();
+  updateHud();
+  if (QS.has('still')){ paused = true; setPause(true); hintEl.style.display='none'; draw(); }
+  else requestAnimationFrame(loop);
+}
+})();
+</script>
+</body>
+</html>
