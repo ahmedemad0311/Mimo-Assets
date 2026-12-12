@@ -6,7 +6,7 @@
   var GAMES = [
     {
       id: 'jet',
-      name: 'صاروخ ميمو',
+      name: 'Mimo Jet',
       en: 'Mimo Jet',
       href: 'games/jet/',
       verb: 'طيران',
@@ -50,7 +50,7 @@
       stars += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="' + (i % 3 === 0 ? 1.6 : 1.1) + '"/>';
     }
     return '' +
-      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="صاروخ ميمو">' +
+      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mimo Jet">' +
       '<defs>' +
       '<linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171020"/><stop offset="1" stop-color="#0a0a0e"/></linearGradient>' +
       '<linearGradient id="jflame" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe3e5"/><stop offset=".4" stop-color="#ff4757"/><stop offset="1" stop-color="#d63031" stop-opacity="0"/></linearGradient>' +
