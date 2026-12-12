@@ -324,7 +324,7 @@ function def(key, ar, en, cat, st, o){
     glow: o.glow || 0, heat: o.heat || 0,
     acid: o.acid === undefined ? 1 : o.acid,
     rule: o.rule || '', spread: o.spread || 0, hard: o.hard || 0,
-    negGrav: o.negGrav || 0, note: o.note || ''};
+    negGrav: o.negGrav || 0, hidden: o.hidden || 0, tag: o.tag || '', note: o.note || ''};
   E[key] = d.id; EL.push(d); return d;
 }
 def('EMPTY','فراغ','empty','-','x',{note:''});
@@ -409,8 +409,10 @@ def('HEATER','سخان','heater','صلبة','s',{dens:1500,col:[255,122,62],col2
 def('COOLER','مبرّد','cooler','صلبة','s',{dens:1500,col:[142,202,255],col2:[116,176,236],heat:-70,note:'بيجمّد حواليه على طول'});
 def('BATTERY','بطارية','battery','صلبة','s',{dens:1600,col:[92,92,112],col2:[70,70,88],rule:'BATTERY',note:'بتطلع شرارة في السلك'});
 def('MAGNET','مغناطيس','magnet','صلبة','s',{dens:2200,col:[202,62,72],col2:[172,48,58],rule:'MAGNET',note:'بيشد المعادن'});
-def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],heat:180,glow:.8,rule:'RADIO',note:'مشع: سخن وبيطلع شرارات'});
+def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],glow:.8,rule:'RADIO',ign:0,tag:'بيتخصّب عند ٣٠٠°',note:'مشع وبيشمّ حرارة. لو سخّنته بحمم أو بلازما أو نار فوق ٣٠٠° بيتخصّب وبيبقى أزرق، وأي شرارة عليه بعد كده بتولّع سلسلة'});
+def('ENRICHED','يورانيوم مخصّب','enriched uranium','خاصة','s',{dens:4000,col:[152,246,255],col2:[96,206,255],glow:1,rule:'ENRICHED',hidden:1,acid:0,note:'متفجّر: أي شرارة أو انفجار بيلمسه بيفجّر سلسلة في كل اللي جنبه'});
 def('THERMITE','ثرمايت','thermite','صلبة','s',{dens:1900,col:[226,140,60],col2:[200,110,44],rule:'THERMITE',ign:300,flam:.2,note:'بيحرق بدرجة عالية جداً بتسيح المعدن'});
+EL[E.URANIUM].melt = 300; EL[E.URANIUM].meltTo = E.ENRICHED;
 /* energy + special */
 def('FIRE','نار','fire','طاقة','e',{dens:.35,col:[255,138,42],col2:[255,86,24],life:58,decayTo:E.SMOKE,heat:780,glow:1,rule:'FIRE',note:'بتولّع كل حاجة قابلة للحرق'});
 def('BLUE_FIRE','لهب أزرق','blue flame','طاقة','e',{dens:.3,col:[92,178,255],col2:[60,140,240],life:44,decayTo:E.SMOKE,heat:1250,glow:1,rule:'FIRE',note:'أحر من النار العادية'});
@@ -489,7 +491,30 @@ function explode(cx,cy,r,power){
       tmp[j] += power*(1-d);
     }
   }
+  seedFuse(cx, cy, r+4);
   SFX.boom();
+}
+
+/* ---- nuclear chain ---- */
+let nukeBudget = 0;
+const NUKE_CAP = 14;
+function seedFuse(cx,cy,R){
+  const R2 = R*R;
+  for (let dy=-R; dy<=R; dy++){
+    const y = cy+dy; if (y<0||y>=gh) continue;
+    for (let dx=-R; dx<=R; dx++){
+      if (dx*dx+dy*dy > R2) continue;
+      const x = cx+dx; if (x<0||x>=gw) continue;
+      const j = y*gw+x;
+      if (typ[j] === E.ENRICHED && life[j] === 0) life[j] = 1 + ((Math.random()*2)|0);
+    }
+  }
+}
+function detonate(x,y,i){
+  explode(x,y,10,1500);
+  setC(i, EM);
+  seedFuse(x, y, 13);
+  if (Math.random() < 0.45) SFX.boom();
 }
 
 /* ---------------- reaction rules ---------------- */
@@ -680,11 +705,32 @@ const RULES = {
     }
   },
   RADIO(x,y,i){
-    tmp[i]=180;
-    if (Math.random()<0.004){
-      const [dx,dy]=DIRS[(Math.random()*4)|0];
-      const nx=x+dx, ny=y+dy;
-      if (nx>=0&&ny>=0&&nx<gw&&ny<gh && typ[ny*gw+nx]===0) setC(ny*gw+nx,E.SPARK);
+    let gain = 0;
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const th = tmp[ny*gw+nx];
+      if (th > 200) gain += (th - 200) * 0.45;
+    }
+    tmp[i] += gain - (tmp[i] - AMB) * 0.002;
+    if (tmp[i] > 2600) tmp[i] = 2600;
+  },
+  ENRICHED(x,y,i){
+    tmp[i] -= (tmp[i] - AMB) * 0.0015;
+    if (life[i] > 0){
+      life[i]--;
+      if (life[i] === 0){
+        if (nukeBudget > 0){ nukeBudget--; detonate(x,y,i); }
+        else life[i] = 1;
+      }
+      return;
+    }
+    for (const [dx,dy] of DIRS){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
+      const t = typ[ny*gw+nx];
+      if (t===E.SPARK || t===E.LIGHTNING || t===E.LASER){
+        if (nukeBudget > 0){ nukeBudget--; detonate(x,y,i); }
+        return;
+      }
     }
   },
   BOMB(x,y,i){
@@ -826,6 +872,8 @@ function diffuse(){
   for (let y=1;y<y1;y++){
     let i = y*gw+1;
     for (let x=1;x<x1;x++,i++){
+      const t0 = typ[i];
+      if (t0 === E.URANIUM || t0 === E.ENRICHED) continue;
       const c = tmp[i];
       if (c === AMB) continue;
       const n = (tmp[i-1]+tmp[i+1]+tmp[i-gw]+tmp[i+gw])*0.25;
@@ -863,6 +911,7 @@ function updateCell(x,y,i){
 function step(){
   frameNo++;
   mov.fill(0);
+  nukeBudget = NUKE_CAP;
   if ((frameNo & 1) === 0) diffuse();
   for (let y=gh-1;y>=0;y--){
     const l2r = ((frameNo + y) & 1) === 0;
@@ -927,7 +976,7 @@ function draw(){
     const k = rnd[i] & 7;
     let c = PAL[t][k];
     const tp = P[i];
-    if (tp > 110 || tp < 6){
+    if (!EL[t].glow && (tp > 110 || tp < 6)){
       const r = c & 255, g = (c>>8)&255, b = (c>>16)&255;
       let nr, ng, nb;
       if (tp > 110){
@@ -1196,7 +1245,7 @@ function buildChips(){
     chipsEl.appendChild(er);
   }
   for (const e of EL){
-    if (!e.id) continue;
+    if (!e.id || e.hidden) continue;
     if (activeCat !== 'الكل' && e.cat !== activeCat) continue;
     if (q && !(e.ar.includes(q) || e.en.toLowerCase().includes(q) || e.key.toLowerCase().includes(q))) continue;
     const b = document.createElement('button');
@@ -1220,8 +1269,11 @@ function refreshSel(){
   if (!eraseMode){
     const bits = [e.st==='l'?'سائل':e.st==='p'?'بودرة':e.st==='g'?'غاز':e.st==='s'?'صلب':e.st==='e'?'طاقة':'خاص'];
     bits.push('كثافة '+e.dens);
-    if (e.ign) bits.push('بيولع عند '+e.ign+'°');
-    if (e.melt) bits.push('بيسيح عند '+e.melt+'°');
+    if (e.tag) bits.push(e.tag);
+    else {
+      if (e.ign) bits.push('بيولع عند '+e.ign+'°');
+      if (e.melt) bits.push('بيسيح عند '+e.melt+'°');
+    }
     if (e.boil) bits.push('بيغلي عند '+e.boil+'°');
     if (e.cond) bits.push('بيوصّل');
     for (const b of bits){ const i=document.createElement('i'); i.textContent=b; iRx.appendChild(i); }
@@ -1362,7 +1414,7 @@ const hEls = document.getElementById('hEls');
 function updateHud(){
   hFps.textContent = Math.round(fpsAvg);
   hCells.textContent = particles.toLocaleString('en-US');
-  hEls.textContent = EL.length-1;
+  hEls.textContent = EL.filter(e => e.id && !e.hidden).length;
 }
 function loop(now){
   requestAnimationFrame(loop);
@@ -1481,6 +1533,22 @@ function runDiag(){
   clearWorld(); box(M, Y-3, 10, 4, E.LAVA); box(M, Y-6, 10, 3, E.METAL); const m0=cnt(E.METAL);
   for(let k=0;k<260;k++) step();
   ok('lava melts metal', cnt(E.METAL) < m0);
+  // uranium enrichment + chain
+  clearWorld(); box(M, Y-7, 26, 8, E.LAVA); box(M+9, Y-6, 6, 3, E.URANIUM);
+  for(let k=0;k<120;k++) step();
+  ok('uranium enriches in lava', cnt(E.ENRICHED) > 0);
+  clearWorld(); box(M, Y-6, 10, 6, E.URANIUM);
+  for(let k=0;k<240;k++) step();
+  ok('plain uranium stays inert without heat', cnt(E.ENRICHED) === 0);
+  clearWorld(); box(M, Y-5, 10, 5, E.ENRICHED); const e0 = cnt(E.ENRICHED);
+  for(let k=0;k<220;k++) step();
+  ok('enriched stays quiet without spark', cnt(E.ENRICHED) === e0);
+  clearWorld(); box(M, Y-6, 14, 6, E.ENRICHED);
+  const e1 = cnt(E.ENRICHED);
+  setAt(M+7, Y-7, E.SPARK);
+  let peakFire = 0;
+  for(let k=0;k<160;k++){ step(); const f=cnt(E.FIRE); if(f>peakFire) peakFire=f; }
+  ok('spark chains through enriched ('+e1+' -> '+cnt(E.ENRICHED)+', peak fire '+peakFire+')', cnt(E.ENRICHED) < e1*0.25 && peakFire > 30);
   // perf
   clearWorld();
   const rows = Math.floor(gh*0.45);
@@ -1489,6 +1557,15 @@ function runDiag(){
   for (let k=0;k<60;k++) step();
   const ms = (performance.now()-t0)/60;
   out.push('PERF | '+(gN.toLocaleString('en-US'))+' cells, '+cnt(E.SAND).toLocaleString('en-US')+' sand, step avg '+ms.toFixed(2)+' ms  => '+(ms<16?'60fps ok':(ms<33?'30fps':'slow')));
+  clearWorld();
+  const nrows = Math.floor(gh*0.5);
+  for (let y=gh-nrows;y<gh;y++) for (let x=0;x<gw;x++) setC(y*gw+x, E.ENRICHED);
+  const n0 = cnt(E.ENRICHED);
+  const tn = performance.now();
+  setAt((gw/2)|0, gh-nrows-1, E.SPARK);
+  for (let k=0;k<90;k++) step();
+  const nm = (performance.now()-tn)/90;
+  out.push('NUKE | '+n0.toLocaleString('en-US')+' enriched cells, chain step avg '+nm.toFixed(2)+' ms, left '+cnt(E.ENRICHED).toLocaleString('en-US')+' => '+(nm<16?'60fps ok':(nm<33?'30fps':'slow')));
   out.push('FPS  | measured '+fpsAvg.toFixed(1));
   const el = document.getElementById('diag');
   el.style.display = 'block';
