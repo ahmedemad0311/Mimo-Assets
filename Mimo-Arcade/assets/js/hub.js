@@ -7,6 +7,7 @@
     {
       id: 'jet',
       name: 'Mimo Jet',
+      ar: 'صاروخ ميمو',
       en: 'Mimo Jet',
       href: 'games/jet/',
       verb: 'طيران',
@@ -15,7 +16,8 @@
     },
     {
       id: 'sadd',
-      name: 'صدّ',
+      name: 'Mimo Sadd',
+      ar: 'صدّ',
       en: 'Sadd',
       href: 'games/sadd/',
       verb: 'صد',
@@ -24,7 +26,8 @@
     },
     {
       id: 'wameed',
-      name: 'وميض',
+      name: 'Mimo Wameed',
+      ar: 'وميض',
       en: 'Wameed',
       href: 'games/wameed/',
       verb: 'ذاكرة',
@@ -33,7 +36,8 @@
     },
     {
       id: 'nabd',
-      name: 'نبض',
+      name: 'Mimo Nabd',
+      ar: 'نبض',
       en: 'Nabd',
       href: 'games/nabd/',
       verb: 'توقيت',
@@ -103,7 +107,7 @@
       }
     }
     return '' +
-      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="صدّ">' +
+      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mimo Sadd">' +
       '<defs><radialGradient id="sglow"><stop offset="0" stop-color="#ff4757" stop-opacity=".45"/><stop offset="1" stop-color="#ff4757" stop-opacity="0"/></radialGradient></defs>' +
       '<rect width="320" height="180" fill="#0a0a0e"/>' +
       '<circle cx="160" cy="90" r="96" fill="url(#sglow)"/>' +
@@ -131,7 +135,7 @@
         '</g>';
     }
     return '' +
-      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="وميض">' +
+      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mimo Wameed">' +
       '<defs><radialGradient id="wglow"><stop offset="0" stop-color="#ff8a92" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a92" stop-opacity="0"/></radialGradient></defs>' +
       '<rect width="320" height="180" fill="#0a0a0e"/>' +
       cells +
@@ -140,7 +144,7 @@
 
   function artNabd() {
     return '' +
-      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نبض">' +
+      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mimo Nabd">' +
       '<defs><radialGradient id="nglow"><stop offset="0" stop-color="#d63031" stop-opacity=".35"/><stop offset="1" stop-color="#d63031" stop-opacity="0"/></radialGradient></defs>' +
       '<rect width="320" height="180" fill="#0a0a0e"/>' +
       '<circle cx="160" cy="92" r="110" fill="url(#nglow)"/>' +
@@ -166,6 +170,7 @@
       '<div class="art">' + g.art() + '</div>' +
       '<div class="body">' +
       '<h3>' + g.name + '</h3>' +
+      '<div class="card-ar">' + g.ar + '</div>' +
       '<p class="oneline">' + g.line + '</p>' +
       '<div class="meta"><span class="pill">' + bestTxt + '</span>' +
       '<a class="btn sm" href="' + g.href + '">العب</a></div>' +

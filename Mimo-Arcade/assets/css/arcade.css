@@ -66,6 +66,7 @@ p{margin:0}
 .gcard .art svg{display:block;width:100%;height:100%}
 .gcard .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .gcard h3{font-size:1.22rem;font-weight:900}
+.gcard .card-ar{color:var(--red2);font-weight:700;font-size:.86rem;margin-top:-4px}
 .gcard .oneline{color:var(--dim);font-size:.9rem;flex:1}
 .gcard .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .gcard .pill{font-size:.78rem;color:#cfd3da;border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
