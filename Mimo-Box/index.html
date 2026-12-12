@@ -444,7 +444,7 @@ def('HEATER','سخان','heater','صلبة','s',{dens:1500,col:[255,122,62],col2
 def('COOLER','مبرّد','cooler','صلبة','s',{dens:1500,col:[142,202,255],col2:[116,176,236],heat:-70,note:'بيجمّد حواليه على طول'});
 def('BATTERY','بطارية','battery','صلبة','s',{dens:1600,col:[92,92,112],col2:[70,70,88],rule:'BATTERY',note:'بتطلع شرارة في السلك'});
 def('MAGNET','مغناطيس','magnet','صلبة','s',{dens:2200,col:[202,62,72],col2:[172,48,58],rule:'MAGNET',note:'بيشد المعادن'});
-def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],glow:.8,rule:'RADIO',ign:0,tag:'أي حاجة سخنة بتخصّبه',note:'مشع. أي حاجة سخنة تلمسه (نار، حمم، بلازما، برق، شرارة) بتخصّبه في نفس اللحظة وبيبقى أزرق، وأي شرارة عليه بعد كده بتولّع سلسلة'});
+def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],glow:.8,rule:'RADIO',ign:0,tag:'أي حرارة = انفجار',note:'مشع. أي حاجة سخنة تلمسه (نار، حمم، بلازما، برق، شرارة) بتخصّبه في نفس اللحظة، وبعد لحظة قصيرة بينفجر انفجار كبير بيهدّ اللي حواليه وبيولّع اللي بيتحرق'});
 def('ENRICHED','يورانيوم مخصّب','enriched uranium','خاصة','s',{dens:4000,col:[152,246,255],col2:[96,206,255],glow:1,rule:'ENRICHED',hidden:1,acid:0,note:'متفجّر: أي شرارة أو انفجار بيلمسه بيفجّر سلسلة في كل اللي جنبه'});
 def('THERMITE','ثرمايت','thermite','صلبة','s',{dens:1900,col:[226,140,60],col2:[200,110,44],rule:'THERMITE',ign:300,flam:.2,note:'بيحرق بدرجة عالية جداً بتسيح المعدن'});
 /* uranium no longer waits for a temperature: the RADIO rule enriches on contact with anything hot */
@@ -470,6 +470,8 @@ const AMB = 22;
 let gw = 0, gh = 0, cell = 4, gN = 0;
 let typ = null, tmp = null, life = null, rnd = null, mov = null;
 let frameNo = 0, paused = false, particles = 0;
+let lastReactionFrame = -9999, lastEruptFrame = -9999, eruptT = 0, shakeT = 0;
+function noteReaction(){ lastReactionFrame = frameNo; }
 const SFX = {boom(){}, zap(){}, splash(){}, tick(){}, hiss(){}};
 
 function alloc(w,h){
@@ -511,6 +513,7 @@ function canGo(a,b){
 
 /* ---------------- explosions ---------------- */
 function explode(cx,cy,r,power){
+  noteReaction();
   const r2 = r*r;
   for (let dy=-r; dy<=r; dy++){
     const y = cy+dy; if (y<0||y>=gh) continue;
@@ -546,9 +549,10 @@ function seedFuse(cx,cy,R){
   }
 }
 function detonate(x,y,i){
-  explode(x,y,10,1500);
+  noteReaction();
+  explode(x,y,15,1900);
   setC(i, EM);
-  seedFuse(x, y, 13);
+  seedFuse(x, y, 19);
   if (Math.random() < 0.45) SFX.boom();
 }
 
@@ -556,6 +560,7 @@ function detonate(x,y,i){
 const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
 const DIRS8 = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 let lastEnrFrame = -99;
+const ENR_FUSE = 9;
 const HOTS = new Set([E.FIRE,E.BLUE_FIRE,E.PLASMA,E.LAVA,E.MOLTEN_GLASS,E.SPARK,E.LIGHTNING,E.LASER]);
 const RULES = {
   FIRE(x,y,i){
@@ -571,7 +576,7 @@ const RULES = {
       if (t===E.THERMITE){ setC(j,E.BLUE_FIRE); tmp[j]=1500; continue; }
       if (t===E.SODIUM){ explode(nx,ny,5,300); return; }
       const et=EL[t];
-      if (et.flam>0){ tmp[j] += 70; if (Math.random()<et.flam*0.45){ setC(j, E.FIRE); tmp[j]=Math.max(tmp[j],et.ign+40); } }
+      if (et.flam>0){ tmp[j] += 70; if (Math.random()<et.flam*0.45){ setC(j, E.FIRE); tmp[j]=Math.max(tmp[j],et.ign+40);  noteReaction(); } }
       if (et.cond>=0.8) tmp[j] += 26;
     }
   },
@@ -623,6 +628,7 @@ const RULES = {
       if (et.hard || !(et.acid > 0)) continue;
       if (et.st === 'l' || et.st === 'g' || et.st === 'e') continue;
       if (Math.random() < 0.42*et.acid){
+        noteReaction();
         setC(j, Math.random()<0.45 ? E.SMOKE : EM);
         tmp[j] += 40;
         if (Math.random()<0.4){ setC(i,EM); return; }
@@ -755,10 +761,11 @@ const RULES = {
           for (let dx=-2;dx<=2;dx++){
             const xx = x+dx; if (xx<0||xx>=gw) continue;
             const j = yy*gw+xx;
-            if (typ[j] === E.URANIUM) setC(j, E.ENRICHED);
+            if (typ[j] === E.URANIUM){ setC(j, E.ENRICHED); life[j] = ENR_FUSE + (Math.random()*5|0); }
           }
         }
         setC(i,E.ENRICHED);
+        life[i] = ENR_FUSE + (Math.random()*5|0);
         if (frameNo - lastEnrFrame > 6){ lastEnrFrame = frameNo; SFX.zap(); }
         return;
       }
@@ -951,7 +958,7 @@ function updateCell(x,y,i){
   if (e.meltTo && T >= e.melt){ setC(i, e.meltTo); return; }
   if (e.boilTo && T >= e.boil){ setC(i, e.boilTo); return; }
   if (e.condTo && T <= e.condT){ setC(i, e.condTo); return; }
-  if (e.flam > 0 && T >= e.ign && Math.random() < e.flam*0.10){ setC(i, E.FIRE); return; }
+  if (e.flam > 0 && T >= e.ign && Math.random() < e.flam*0.10){ setC(i, E.FIRE); noteReaction(); return; }
   if (e.rule){ const f = RULES[e.rule]; if (f){ f(x,y,i); if (typ[i] !== t) return; } }
   switch (e.st){
     case 'p': e.negGrav ? moveUp(x,y,i,e) : moveDown(x,y,i,e); break;
@@ -1048,6 +1055,9 @@ function draw(){
   const ctx = view.ctx;
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0,0,view.w,view.h);
+  const shk = shakeT > 0.25 ? shakeT : 0;
+  ctx.save();
+  if (shk) ctx.translate((Math.random()-0.5)*shk*1.8, (Math.random()-0.5)*shk*1.8);
   ctx.drawImage(bufCv, 0, 0, view.w, view.h);
   if (anyGlow){
     glowCtx.putImageData(gimg, 0, 0);
@@ -1058,6 +1068,7 @@ function draw(){
     ctx.drawImage(glowCv, 0, 0, view.w, view.h);
     ctx.restore();
   }
+  ctx.restore();
   if (pointer.inside) drawCursor(ctx);
 }
 function drawCursor(ctx){
@@ -1120,7 +1131,12 @@ function paintAt(cx,cy){
       const d2 = dx*dx+dy*dy; if (d2 > r2) continue;
       const x = cx+dx; if (x<0||x>=gw) continue;
       if (d2 > ri && Math.random() < 0.45) continue;
-      setC(y*gw+x, t);
+      const k = y*gw+x;
+      if (t !== EM){
+        const o = typ[k];
+        if (o !== 0 && EL[o].st !== 'g' && EL[o].st !== 'e') continue;
+      }
+      setC(k, t);
     }
   }
   SFX.tick();
@@ -1365,6 +1381,7 @@ function line(x0,y0,x1,y1,t,w){
     for (let d=0;d<w;d++) setAt(x+d,y,t);
   }
 }
+let vent = null;
 const SCENES = [
   function volcano(){
     const g = 0.80;
@@ -1409,7 +1426,7 @@ const SCENES = [
     fillR(0.35, g-0.03, 0.36, g-0.02, E.FIRE);
     fillR(0.66, g-0.05, 0.70, g, E.TNT);
     fillR(0.70, g-0.01, 0.73, g, E.GUNPOWDER);
-    fillR(cx-0.012, apex+0.005, cx+0.012, apex+0.028, E.URANIUM);
+    vent = {x: F(cx*gw), y: F(apex*gh)-2};
   },
   function playground(){
     const g = 0.88;
@@ -1434,7 +1451,7 @@ const SCENES = [
     fillR(0.44, g-0.03, 0.45, g-0.02, E.FIRE);
     fillR(0.56, g-0.05, 0.66, g, E.STONE);
     fillR(0.57, g-0.07, 0.65, g-0.05, E.LAVA);
-    fillR(0.60, g-0.09, 0.62, g-0.07, E.URANIUM);
+    fillR(0.86, 0.62, 0.90, 0.66, E.URANIUM);
     fillR(0.72, g-0.01, 0.90, g, E.SEED);
     fillR(0.70, g-0.04, 0.71, g, E.PLANT);
     fillR(0.93, g-0.06, 0.97, g, E.ICE);
@@ -1490,6 +1507,7 @@ const SCENES = [
 let sceneIdx = 0;
 function loadScene(n, settle){
   clearWorld();
+  vent = null;
   SCENES[n % SCENES.length]();
   sceneIdx = n % SCENES.length;
   if (settle){ for (let k=0;k<settle;k++) step(); }
@@ -1507,6 +1525,53 @@ function updateHud(){
   hCells.textContent = particles.toLocaleString('en-US');
   hEls.textContent = EL.filter(e => e.id && !e.hidden).length;
 }
+function startErupt(){
+  eruptT = 100; lastEruptFrame = frameNo; shakeT = 10;
+  SFX.boom();
+}
+function eruptTick(){
+  const V = vent; if (!V) return;
+  const cx = V.x, cy = V.y;
+  for (let k=0;k<6;k++){
+    const dx = (Math.random()*7-3)|0;
+    const j = (cy-(Math.random()*6|0))*gw + (cx+dx);
+    if (j>=0 && j<gN && (typ[j]===0 || typ[j]===E.SMOKE)) setC(j, E.LAVA);
+  }
+  /* flame at the base, smoke on top: jet fire gets a long life so it climbs out of the vent */
+  for (let k=0;k<10;k++){
+    const dx = (Math.random()*11-5)|0;
+    const j = (cy-1-(Math.random()*7|0))*gw + (cx+dx);
+    if (j>=0 && j<gN && (typ[j]===0 || typ[j]===E.SMOKE)){
+      setC(j, E.FIRE); life[j] = 90 + (Math.random()*70|0);
+    }
+  }
+  for (let k=0;k<6;k++){
+    const dx = (Math.random()*13-6)|0;
+    const j = (cy-7-(Math.random()*9|0))*gw + (cx+dx);
+    if (j>=0 && j<gN && (typ[j]===0 || typ[j]===E.SMOKE)){
+      if (Math.random()<0.45){ setC(j, E.FIRE); life[j] = 70 + (Math.random()*60|0); }
+      else setC(j, E.SMOKE);
+    }
+  }
+  for (let k=0;k<4;k++){
+    const dx = (Math.random()*17-8)|0;
+    const j = (cy-12-(Math.random()*22|0))*gw + (cx+dx);
+    if (j>=0 && j<gN && typ[j]===0) setC(j, E.SMOKE);
+  }
+  for (let dy=-4;dy<=3;dy++){
+    const yy = cy+dy; if (yy<0||yy>=gh) continue;
+    for (let dx=-6;dx<=6;dx++){
+      const xx = cx+dx; if (xx<0||xx>=gw) continue;
+      const j = yy*gw+xx; if (tmp[j] < 900) tmp[j] = 900;
+    }
+  }
+}
+function maybeErupt(){
+  if (!vent) return;
+  if (frameNo - lastReactionFrame > 2) return;
+  if (frameNo - lastEruptFrame < 420) return;
+  startErupt();
+}
 let tickNo = 0, slowRun = 0;
 function loop(now){
   requestAnimationFrame(loop);
@@ -1521,6 +1586,9 @@ function loop(now){
     tickNo++;
     const every = slowRun > 30 ? 3 : (slowRun > 12 ? 2 : 1);
     if (every === 1 || (tickNo % every) === 0) step();
+    if (eruptT > 0){ eruptTick(); eruptT--; }
+    if (shakeT > 0) shakeT *= 0.88;
+    maybeErupt();
   }
   draw();
 }
@@ -1647,8 +1715,9 @@ function runDiag(){
   ok('lava melts metal', cnt(E.METAL) < m0);
   // uranium enrichment + chain
   clearWorld(); box(M, Y-7, 26, 8, E.LAVA); box(M+9, Y-6, 6, 3, E.URANIUM);
-  for(let k=0;k<120;k++) step();
-  ok('uranium enriches in lava', cnt(E.ENRICHED) > 0);
+  let sawEnr = false;
+  for(let k=0;k<120;k++){ step(); if (cnt(E.ENRICHED) > 0) sawEnr = true; }
+  ok('uranium enriches in lava', sawEnr);
   clearWorld(); box(M, Y-6, 10, 6, E.URANIUM);
   for(let k=0;k<240;k++) step();
   ok('plain uranium stays inert without heat', cnt(E.ENRICHED) === 0);
@@ -1658,6 +1727,13 @@ function runDiag(){
   let enrFrame = -1;
   for(let k=0;k<8;k++){ step(); if (enrFrame < 0 && cnt(E.ENRICHED) > 0) enrFrame = k+1; }
   ok('fire on uranium enriches instantly (frame '+enrFrame+')', enrFrame > 0 && enrFrame <= 2);
+  let blew = false;
+  for (let k=0;k<40;k++){ step(); if (cnt(E.ENRICHED) === 0 && cnt(E.FIRE) > 40) { blew = true; break; } }
+  ok('enriched uranium blows itself up', blew);
+  clearWorld(); box(M, Y-6, 10, 6, E.URANIUM); const uKeep = cnt(E.URANIUM);
+  cur = E.FIRE; brush = 4; paintAt(M+5, Y-7);
+  ok('brush does not overwrite uranium ('+uKeep+' cells kept)', cnt(E.URANIUM) === uKeep);
+  cur = E.SAND;
   clearWorld(); box(M, Y-5, 10, 5, E.ENRICHED); const e0 = cnt(E.ENRICHED);
   for(let k=0;k<220;k++) step();
   ok('enriched stays quiet without spark', cnt(E.ENRICHED) === e0);
@@ -1667,6 +1743,19 @@ function runDiag(){
   let peakFire = 0;
   for(let k=0;k<160;k++){ step(); const f=cnt(E.FIRE); if(f>peakFire) peakFire=f; }
   ok('spark chains through enriched ('+e1+' -> '+cnt(E.ENRICHED)+', peak fire '+peakFire+')', cnt(E.ENRICHED) < e1*0.25 && peakFire > 30);
+  // volcano erupts on a reaction
+  loadScene(0, 0);
+  const lv0 = cnt(E.LAVA);
+  noteReaction(); maybeErupt();
+  ok('volcano erupts on a reaction', eruptT > 0 && vent !== null);
+  for (let k=0;k<45;k++){ eruptTick(); }
+  ok('eruption throws lava and smoke ('+lv0+' -> '+cnt(E.LAVA)+' lava)', cnt(E.LAVA) > lv0 && cnt(E.SMOKE) > 0);
+  loadScene(0, 0); noteReaction(); maybeErupt();
+  let peakFlame = 0;
+  for (let k=0;k<70;k++){ step(); eruptTick(); const f=cnt(E.FIRE); if (f>peakFlame) peakFlame=f; }
+  ok('eruption column has a flame ('+peakFlame+' fire cells at once)', peakFlame > 60);
+  const et1 = eruptT; noteReaction(); maybeErupt();
+  ok('eruption does not refire every frame', eruptT === et1);
   // perf
   clearWorld();
   const rows = Math.floor(gh*0.45);
