@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mimo Arcade · نبض</title>
+<meta name="description" content="نبض: وقّف المؤشر جوه المنطقة البيضا قبل ما تعدي. لعبة توقيت سريعة من Mimo Arcade.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23d63031'/%3E%3Ctext%20x='32'%20y='44'%20font-size='36'%20fill='white'%20text-anchor='middle'%20font-family='Arial,%20sans-serif'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<script src="../../assets/js/mimo-intro.js"></script>
+<link rel="stylesheet" href="../../assets/css/arcade.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="gamebar">
+    <div class="left">
+      <a class="backlink" href="../../index.html">→ Mimo Arcade</a>
+      <div class="gtitle"><span class="prod">Mimo Arcade</span><span class="sep">·</span>نبض</div>
+    </div>
+    <div class="gbar-right"><span class="pill">أفضل نتيجة <b id="best">0</b></span></div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="لعبة نبض"></canvas>
+
+      <div class="hud">
+        <div class="hleft">
+          <span class="pill red">النتيجة <b id="score">0</b></span>
+        </div>
+        <div class="hright">
+          <span class="pill">القلوب <b id="extra">3</b></span>
+        </div>
+      </div>
+
+      <div class="panel soft" id="ovTitle">
+        <div class="card">
+          <h2>نبض</h2>
+          <p class="sub">مؤشر بيمشي على شريط، ومنطقة بيضا صغيرة. وقّفه جواها.</p>
+          <ul class="how">
+            <li><span class="k">Space</span><span>دوس مرة واحدة توقف المؤشر. على الموبايل المس الشاشة.</span></li>
+            <li><span class="k">١</span><span>لو وقّفته جوه المنطقة البيضا، تاخد ١٠ نقطة.</span></li>
+            <li><span class="k">٢</span><span>لو وقّفته في نص المنطقة بالظبط، تاخد ٢٥ نقطة وتكتب «مثالي».</span></li>
+            <li><span class="k">٣</span><span>كل خبطة برة المنطقة بتشيل قلب. عندك ٣ قلوب.</span></li>
+          </ul>
+          <p class="small">أفضل نتيجة: <b id="bestLine">0</b></p>
+          <div class="row"><button class="btn" id="startBtn" type="button">ابدأ</button></div>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="ovOver">
+        <div class="card">
+          <h2>خلصت القلوب</h2>
+          <p class="big" id="ovScore">0</p>
+          <p class="small">أفضل نتيجة: <b id="ovBest">0</b></p>
+          <form class="nameform" id="nameForm" autocomplete="off">
+            <input id="nameInput" maxlength="14" placeholder="اكتب اسمك" aria-label="اسمك على اللوحة">
+            <button class="btn" type="submit">احفظ</button>
+          </form>
+          <p class="ok hidden" id="savedMsg"></p>
+          <table class="scores compact">
+            <thead><tr><th>#</th><th>الاسم</th><th>النتيجة</th></tr></thead>
+            <tbody id="ovTable"></tbody>
+          </table>
+          <div class="row">
+            <button class="btn" id="againBtn" type="button">العب تاني</button>
+            <a class="btn ghost" href="../../index.html">Mimo Arcade</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="under">
+    <div class="controls"><span>كيبورد:</span><kbd>Space</kbd><span>· موبايل: المس الشاشة</span></div>
+    <div class="muted" style="font-size:.82rem">المنطقة بتضيق والمؤشر بيسرع كل ما تلعب أحسن</div>
+  </div>
+
+  <div class="side">
+    <div class="panelbox">
+      <h3>طريقة <span>اللعب</span></h3>
+      <ul class="tips">
+        <li>المؤشر بيمشي يمين وشمال بسرعة ثابتة، وكل ما تنجح بيسرع شوية.</li>
+        <li>المنطقة البيضا بتتحرك مكان جديد كل مرة، فمتتعودش على مكان واحد.</li>
+        <li>دوسة واحدة بس لكل محاولة. لو ضغطت بدري أو بعد ما عدّت، بتخسر قلب.</li>
+        <li>٥ إصابات متتالية بتخلي الشريط أصعب، وده اللي بيخلي الرقم يكبر.</li>
+      </ul>
+    </div>
+    <div class="panelbox">
+      <h3>أعلى <span>النتايج</span></h3>
+      <table class="scores compact">
+        <thead><tr><th>#</th><th>الاسم</th><th>النتيجة</th></tr></thead>
+        <tbody id="scoreList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="credit">Ahmed Qunana <i>-</i> Mimo</div>
+    <div class="muted">Mimo Arcade · نبض</div>
+  </footer>
+</main>
+
+<script src="../../assets/js/arcade.js"></script>
+<script src="nabd.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mimo Arcade</title>
+<meta name="description" content="Mimo Arcade: ألعاب صغيرة كاملة من صنع أحمد قنانة (Mimo). العب على الكمبيوتر أو الموبايل، سجّل اسمك، واكسر رقمك.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23d63031'/%3E%3Ctext%20x='32'%20y='44'%20font-size='36'%20fill='white'%20text-anchor='middle'%20font-family='Arial,%20sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<script src="assets/js/mimo-intro.js"></script>
+<link rel="stylesheet" href="assets/css/arcade.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge">4 GAMES</div>
+    <h1 class="wordmark">Mimo <span>Arcade</span></h1>
+    <p class="lead">ألعاب صغيرة كاملة، كل واحدة ليها بداية ونهاية ورقم بيتحفظ باسمك. العب بالكيبورد أو بصباعك، وخلّي اسمك فوق اللوحة.</p>
+    <div class="chips">
+      <span class="chip">يشتغل على الموبايل والكمبيوتر</span>
+      <span class="chip">من غير تحميل</span>
+      <span class="chip">النتايج محفوظة على جهازك</span>
+    </div>
+  </header>
+
+  <section class="games" id="games" aria-label="الألعاب"></section>
+
+  <section class="board" aria-labelledby="boardTitle">
+    <h2 id="boardTitle">لوحة <em>الأسماء</em></h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tablewrap">
+      <table class="scores">
+        <thead><tr><th>#</th><th>الاسم</th><th>النتيجة</th></tr></thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="panelbox">
+      <h3>إزاي <span>تلعب</span></h3>
+      <ul class="tips">
+        <li>افتح أي لعبة واضغط «ابدأ». كل لعبة فيها شاشة شرح قصيرة قبل ما تبدأ.</li>
+        <li>على الكمبيوتر: الأسهم أو <kbd>Space</kbd>. على الموبايل: المس الشاشة أو اسحب صباعك.</li>
+        <li>لما تلعب خلاص، اكتب اسمك واحفظ نتيجتك. أعلى عشر نتايج بتفضل على اللوحة.</li>
+      </ul>
+    </div>
+    <div class="panelbox">
+      <h3>عن <span>Mimo Arcade</span></h3>
+      <p>Mimo Arcade كله من صنع ميمو: الألعاب والرسومات والصوت، من غير أي مكتبات خارجية. كل لعبة بتشتغل في المتصفح على طول، وبتشتغل أوفلاين بعد ما الصفحة تتحمّل.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="credit">Ahmed Qunana <i>-</i> Mimo</div>
+    <div class="muted">Mimo Arcade · كل الألعاب والرسومات من تصميم ميمو</div>
+  </footer>
+</main>
+
+<script src="assets/js/arcade.js"></script>
+<script src="assets/js/hub.js"></script>
+</body>
+</html>
