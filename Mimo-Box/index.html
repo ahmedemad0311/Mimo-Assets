@@ -444,10 +444,10 @@ def('HEATER','سخان','heater','صلبة','s',{dens:1500,col:[255,122,62],col2
 def('COOLER','مبرّد','cooler','صلبة','s',{dens:1500,col:[142,202,255],col2:[116,176,236],heat:-70,note:'بيجمّد حواليه على طول'});
 def('BATTERY','بطارية','battery','صلبة','s',{dens:1600,col:[92,92,112],col2:[70,70,88],rule:'BATTERY',note:'بتطلع شرارة في السلك'});
 def('MAGNET','مغناطيس','magnet','صلبة','s',{dens:2200,col:[202,62,72],col2:[172,48,58],rule:'MAGNET',note:'بيشد المعادن'});
-def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],glow:.8,rule:'RADIO',ign:0,tag:'بيتخصّب عند ٣٠٠°',note:'مشع وبيشمّ حرارة. لو سخّنته بحمم أو بلازما أو نار فوق ٣٠٠° بيتخصّب وبيبقى أزرق، وأي شرارة عليه بعد كده بتولّع سلسلة'});
+def('URANIUM','يورانيوم','uranium','صلبة','s',{dens:4000,col:[122,222,112],col2:[96,192,88],glow:.8,rule:'RADIO',ign:0,tag:'أي حاجة سخنة بتخصّبه',note:'مشع. أي حاجة سخنة تلمسه (نار، حمم، بلازما، برق، شرارة) بتخصّبه في نفس اللحظة وبيبقى أزرق، وأي شرارة عليه بعد كده بتولّع سلسلة'});
 def('ENRICHED','يورانيوم مخصّب','enriched uranium','خاصة','s',{dens:4000,col:[152,246,255],col2:[96,206,255],glow:1,rule:'ENRICHED',hidden:1,acid:0,note:'متفجّر: أي شرارة أو انفجار بيلمسه بيفجّر سلسلة في كل اللي جنبه'});
 def('THERMITE','ثرمايت','thermite','صلبة','s',{dens:1900,col:[226,140,60],col2:[200,110,44],rule:'THERMITE',ign:300,flam:.2,note:'بيحرق بدرجة عالية جداً بتسيح المعدن'});
-EL[E.URANIUM].melt = 300; EL[E.URANIUM].meltTo = E.ENRICHED;
+/* uranium no longer waits for a temperature: the RADIO rule enriches on contact with anything hot */
 /* energy + special */
 def('FIRE','نار','fire','طاقة','e',{hot:10,dens:.35,col:[255,138,42],col2:[255,86,24],life:58,decayTo:E.SMOKE,heat:780,glow:1,rule:'FIRE',note:'بتولّع كل حاجة قابلة للحرق'});
 def('BLUE_FIRE','لهب أزرق','blue flame','طاقة','e',{dens:.3,col:[92,178,255],col2:[60,140,240],life:44,decayTo:E.SMOKE,heat:1250,glow:1,rule:'FIRE',note:'أحر من النار العادية'});
@@ -554,6 +554,9 @@ function detonate(x,y,i){
 
 /* ---------------- reaction rules ---------------- */
 const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
+const DIRS8 = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+let lastEnrFrame = -99;
+const HOTS = new Set([E.FIRE,E.BLUE_FIRE,E.PLASMA,E.LAVA,E.MOLTEN_GLASS,E.SPARK,E.LIGHTNING,E.LASER]);
 const RULES = {
   FIRE(x,y,i){
     for (const [dx,dy] of DIRS){
@@ -740,14 +743,26 @@ const RULES = {
     }
   },
   RADIO(x,y,i){
-    let gain = 0;
-    for (const [dx,dy] of DIRS){
+    /* instant enrichment: any hot thing touching uranium flips it on contact */
+    for (const [dx,dy] of DIRS8){
       const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=gw||ny>=gh) continue;
-      const th = tmp[ny*gw+nx];
-      if (th > 200) gain += (th - 200) * 0.45;
+      const t = typ[ny*gw+nx];
+      if (t === 0) continue;
+      if (HOTS.has(t) || EL[t].heat >= 100){
+        /* bloom: a touch lights up the uranium around it, so it reads on screen */
+        for (let dy=-2;dy<=2;dy++){
+          const yy = y+dy; if (yy<0||yy>=gh) continue;
+          for (let dx=-2;dx<=2;dx++){
+            const xx = x+dx; if (xx<0||xx>=gw) continue;
+            const j = yy*gw+xx;
+            if (typ[j] === E.URANIUM) setC(j, E.ENRICHED);
+          }
+        }
+        setC(i,E.ENRICHED);
+        if (frameNo - lastEnrFrame > 6){ lastEnrFrame = frameNo; SFX.zap(); }
+        return;
+      }
     }
-    tmp[i] += gain - (tmp[i] - AMB) * 0.002;
-    if (tmp[i] > 2600) tmp[i] = 2600;
   },
   ENRICHED(x,y,i){
     tmp[i] -= (tmp[i] - AMB) * 0.0015;
@@ -1637,6 +1652,12 @@ function runDiag(){
   clearWorld(); box(M, Y-6, 10, 6, E.URANIUM);
   for(let k=0;k<240;k++) step();
   ok('plain uranium stays inert without heat', cnt(E.ENRICHED) === 0);
+  // one stroke of fire on a uranium block enriches at once
+  clearWorld(); box(M, Y-6, 12, 6, E.URANIUM);
+  box(M+4, Y-7, 4, 1, E.FIRE);
+  let enrFrame = -1;
+  for(let k=0;k<8;k++){ step(); if (enrFrame < 0 && cnt(E.ENRICHED) > 0) enrFrame = k+1; }
+  ok('fire on uranium enriches instantly (frame '+enrFrame+')', enrFrame > 0 && enrFrame <= 2);
   clearWorld(); box(M, Y-5, 10, 5, E.ENRICHED); const e0 = cnt(E.ENRICHED);
   for(let k=0;k<220;k++) step();
   ok('enriched stays quiet without spark', cnt(E.ENRICHED) === e0);
