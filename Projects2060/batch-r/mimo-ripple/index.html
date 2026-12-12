@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تداخل الموجات · Mimo</title>
+<meta name="description" content="دوس على اللوحة تحط مصدر موجة، وشوف الموجات بتتداخل وتتكوّن خطوط هدوء وتقوية.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تداخل الموجات</h1><span class="en">Mimo Ripple</span></header>
+<p class="lead">كل نقطة تدوس عليها بتبقى مصدر موجات دائرية، واللون بيوضّح مجموع الموجات: الأبيض تقوية، الأسود هدوء. حرّك المصادر وشوف النمط بيتغير.</p>
+<section class="panel"><div class="phead"><h2>اللوحة</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="960" height="520"></canvas>
+<div class="row" style="margin-top:12px"><button id="add">مصدر عشوائي</button><button id="clr">امسح</button><button id="pause" class="on">تشغيل</button></div>
+<div class="kpis"><div class="kpi"><b id="k_src">0</b><span>مصادر</span></div><div class="kpi"><b id="k_fps">60</b><span>إطار/ث</span></div></div></section>
+<footer><span>Mimo · Mimo Ripple</span><span>mimo-ripple · batch-r</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W=cv.width,H=cv.height;
+var src=[],t=0,run=true,last=performance.now(),frames=0,fps=60;
+function addSrc(x,y){src.push({x:x,y:y,p:Math.random()*6.28});if(src.length>7)src.shift();
+  document.getElementById('k_src').textContent=src.length;window.MIMO_SFX.beep(420,.1);}
+function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+cv.addEventListener('pointerdown',function(e){var p=pos(e);addSrc(p.x,p.y);});
+document.getElementById('add').onclick=function(){addSrc(Math.random()*W,Math.random()*H);};
+document.getElementById('clr').onclick=function(){src=[];document.getElementById('k_src').textContent=0;};
+document.getElementById('pause').onclick=function(e){run=!run;e.target.textContent=run?'تشغيل':'إيقاف';e.target.classList.toggle('on',run);};
+function draw(now){
+  var dt=Math.min(50,now-last);last=now;frames++;
+  if(frames%20===0){fps=Math.round(1000/(dt||16));document.getElementById('k_fps').textContent=fps;}
+  if(run)t+=0.06;
+  var img=cx.createImageData(W,H),d=img.data;
+  for(var y=0;y<H;y+=2){for(var x=0;x<W;x+=2){
+    var s=0;
+    for(var i=0;i<src.length;i++){
+      var dx=x-src[i].x,dy=y-src[i].y,r=Math.sqrt(dx*dx+dy*dy);
+      if(r>1)s+=Math.sin(r*0.055-t)*1/Math.sqrt(1+r*0.02);
+    }
+    var v=Math.max(0,Math.min(1,(s+1)/2));
+    var c=v>0.5?[255,71,87]:[20,30,60];
+    var k=Math.abs(v-0.5)*2;
+    var rr=Math.round(13+k*c[0]),gg=Math.round(13+k*c[1]),bb=Math.round(13+k*c[2]);
+    for(var oy=0;oy<2;oy++)for(var ox=0;ox<2;ox++){
+      var idx=((y+oy)*W+(x+ox))*4;
+      d[idx]=rr;d[idx+1]=gg;d[idx+2]=bb;d[idx+3]=255;
+    }
+  }}
+  cx.putImageData(img,0,0);
+  for(var i=0;i<src.length;i++){cx.beginPath();cx.arc(src[i].x,src[i].y,4,0,6.29);cx.fillStyle='#fff';cx.fill();}
+  requestAnimationFrame(draw);
+}
+addSrc(W*0.35,H*0.5);addSrc(W*0.65,H*0.5);
+requestAnimationFrame(draw);
+
+</script>
+</body>
+</html>

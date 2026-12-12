@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بندول مزدوج · Mimo</title>
+<meta name="description" content="بندول مزدوج بفيزياء محسوبة: حرّك الزاوية وشوف المسار بيرسم نفسه، والطاقة بتتبدل بين حركة ووضع.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>بندول مزدوج</h1><span class="en">Mimo Pendulum</span></header>
+<p class="lead">البندول المزدوج حساس لأقل تغيير في البداية، فالمسار بيرسم أشكال مختلفة كل مرة. حرّك الزاوية أو دوس على اللوحة ترميه من جديد.</p>
+<section class="panel"><div class="phead"><h2>اللوحة</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="960" height="520"></canvas>
+<div class="row" style="margin-top:12px"><div style="flex:1;min-width:160px"><label>الزاوية الابتدائية</label><input id="ang" type="range" min="60" max="175" value="120"></div>
+<button id="reset">من الأول</button><button id="trail" class="on">المسار</button></div>
+<div class="kpis"><div class="kpi"><b id="k_e">0</b><span>طاقة حركة</span></div><div class="kpi"><b id="k_p">0</b><span>طاقة وضع</span></div><div class="kpi"><b id="k_n">0</b><span>خطوات/ث</span></div></div></section>
+<footer><span>Mimo · Mimo Pendulum</span><span>mimo-pendulum · batch-r</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
+var g=9.81,L1=1.6,L2=1.2,m1=1.4,m2=1,a1=0,a2=0,w1=0,w2=0,trailOn=true,path=[],steps=0,t0=performance.now();
+var ang=document.getElementById('ang');
+function reset(){a1=parseInt(ang.value)*Math.PI/180;a2=a1*0.8;w1=0;w2=0;path=[];}
+function step(dt){
+  var d=a1-a2,s=Math.sin(d),c=Math.cos(d);
+  var den1=(m1+m2)*L1-m2*L1*c*c, den2=(L2*(m1+m2)-m2*L2*c*c)/L2;
+  var acc1=(m2*g*Math.sin(a2)*c - m2*s*(L1*w1*w1*c+L2*w2*w2) - (m1+m2)*g*Math.sin(a1))/den1;
+  var acc2=((m1+m2)*(L1*w1*w1*s - g*Math.sin(a2) + g*Math.sin(a1)*c) + m2*L2*w2*w2*s*c)/(L2*den2);
+  w1+=acc1*dt;w2+=acc2*dt;a1+=w1*dt;a2+=w2*dt;steps++;
+}
+function pos(){
+  var x0=W/2,y0=H*0.32,S=Math.min(W,H)*0.16;
+  var x1=x0+Math.sin(a1)*L1*S,y1=y0+Math.cos(a1)*L1*S;
+  var x2=x1+Math.sin(a2)*L2*S,y2=y1+Math.cos(a2)*L2*S;
+  return [x0,y0,x1,y1,x2,y2];
+}
+function draw(){
+  var p=pos();
+  cx.fillStyle='rgba(10,10,15,.28)';cx.fillRect(0,0,W,H);
+  if(trailOn){path.push([p[4],p[5]]);if(path.length>420)path.shift();
+    cx.beginPath();path.forEach(function(q,i){i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);});
+    cx.strokeStyle='rgba(255,71,87,.5)';cx.lineWidth=1.4;cx.stroke();}
+  cx.strokeStyle='#eceff2';cx.lineWidth=3;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[2],p[3]);cx.lineTo(p[4],p[5]);cx.stroke();
+  [[p[0],p[1],6],[p[2],p[3],9],[p[4],p[5],12]].forEach(function(b){cx.beginPath();cx.arc(b[0],b[1],b[2],0,6.29);cx.fillStyle='#ff4757';cx.fill();});
+  var ke=0.5*(m1*L1*L1*w1*w1+m2*(L1*L1*w1*w1+L2*L2*w2*w2+2*L1*L2*w1*w2*Math.cos(a1-a2)));
+  var pe=-(m1+m2)*g*L1*Math.cos(a1)-m2*g*L2*Math.cos(a2);
+  document.getElementById('k_e').textContent=ke.toFixed(1);
+  document.getElementById('k_p').textContent=(pe+30).toFixed(1);
+  document.getElementById('k_n').textContent=Math.round(steps/((performance.now()-t0)/1000)||0);
+}
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  for(var i=0;i<4;i++)step(dt/4);
+  draw();requestAnimationFrame(loop);
+}
+document.getElementById('reset').onclick=function(){reset();window.MIMO_SFX.beep(300,.12);};
+document.getElementById('trail').onclick=function(e){trailOn=!trailOn;e.target.classList.toggle('on',trailOn);};
+ang.oninput=reset;
+reset();requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>

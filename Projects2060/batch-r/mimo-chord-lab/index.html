@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مختبر الكوردات · Mimo</title>
+<meta name="description" content="اختار الجذر والتتابع وشوف الكوردات على شبكة، واسمع التتابع بصوت محسوب في المتصفح.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مختبر الكوردات</h1><span class="en">Mimo Chord Lab</span></header>
+<p class="lead">اختار الجذر والتتابع، والتطبيق يبني الكوردات من السلم، يعرض النغمات على الشبكة، ويعزف التتابع بموجات محسوبة جوه المتصفح.</p>
+<section class="panel"><div class="phead"><h2>التتابع</h2><div class="line"></div><span class="idx">01</span></div>
+<div class="row"><div style="flex:1;min-width:140px"><label>الجذر</label><input id="root" type="range" min="0" max="11" value="0"><div style="font-size:.8rem;color:var(--dim)" id="rootn">C</div></div>
+<div style="flex:1;min-width:140px"><label>السرعة (نغمة/ث)</label><input id="tempo" type="range" min="1" max="6" value="3"><div style="font-size:.8rem;color:var(--dim)" id="temon">3</div></div></div>
+<div class="row" style="margin-top:12px"><button id="play" class="on">شغّل</button><button id="next">تتابع تاني</button></div>
+<div class="kpis" id="kpis"></div></section>
+<section class="panel"><div class="phead"><h2>النغمات</h2><div class="line"></div><span class="idx">02</span></div>
+<canvas id="cv" width="960" height="300"></canvas></section>
+<footer><span>Mimo · Mimo Chord Lab</span><span>mimo-chord-lab · batch-r</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+var PROGS=[[0,5,7,5],[0,9,5,7],[0,7,9,5],[0,3,7,10],[0,5,9,7]];
+var MINOR=[0,2,3,5,7,8,10];
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var rootEl=document.getElementById('root'),tempoEl=document.getElementById('tempo');
+var prog=PROGS[0],playing=true,step=0,timer=null;
+function chord(i){var base=MINOR[i%7];return [base,base+3,base+7];}
+function names(){return prog.map(function(d){var out=[];
+  chord(d).forEach(function(n){out.push(NAMES[(parseInt(rootEl.value)+n)%12]);});return out;});}
+function draw(){
+  var W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);cx.direction='ltr';
+  var ch=names(),cw=W/ch.length;
+  ch.forEach(function(notes,i){
+    var x=i*cw+10,w=cw-20;
+    cx.fillStyle=i===step%ch.length?'#2a1015':'#141419';
+    cx.strokeStyle=i===step%ch.length?'#ff4757':'#26262e';
+    cx.beginPath();cx.roundRect(x,20,w,H-40,14);cx.fill();cx.stroke();
+    cx.fillStyle='#eceff2';cx.font='700 20px Cairo,sans-serif';cx.textAlign='center';
+    cx.fillText(notes[0],x+w/2,70);
+    cx.fillStyle='#9aa1a9';cx.font='600 14px Cairo,sans-serif';
+    notes.slice(1).forEach(function(n,k){cx.fillText(n,x+w/2,100+k*22);});
+  });
+  document.getElementById('kpis').innerHTML=ch.map(function(notes,i){
+    return '<div class="kpi"><b dir="ltr" style="unicode-bidi:isolate">'+notes.join(' · ')+'</b><span>كورد '+(i+1)+'</span></div>';}).join('');
+}
+function tick(){
+  draw();
+  var ch=names(),n=ch[step%ch.length];
+  n.forEach(function(nm,k){
+    var semi=NAMES.indexOf(nm),f=130.81*Math.pow(2,(parseInt(rootEl.value)+semi+ (MINOR[prog[step%prog.length]%7])*0)/12);
+    setTimeout(function(){window.MIMO_SFX.beep(261.63*Math.pow(2,(semi)/12),.28,'triangle');},k*70);
+  });
+  step++;
+}
+document.getElementById('play').onclick=function(e){playing=!playing;e.target.textContent=playing?'شغّل':'وقّف';e.target.classList.toggle('on',playing);
+  if(playing)start();else clearInterval(timer);};
+function start(){clearInterval(timer);if(!playing)return;tick();timer=setInterval(tick,1000/parseInt(tempoEl.value));}
+document.getElementById('next').onclick=function(){prog=PROGS[(PROGS.indexOf(prog)+1)%PROGS.length];step=0;draw();};
+rootEl.oninput=function(){document.getElementById('rootn').textContent=NAMES[parseInt(rootEl.value)];draw();};
+tempoEl.oninput=function(){document.getElementById('temon').textContent=tempoEl.value;if(playing)start();};
+draw();start();
+
+</script>
+</body>
+</html>

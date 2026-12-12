@@ -1,0 +1,80 @@
+[
+ {
+  "slug": "mimo-ripple",
+  "title_en": "RIPPLE",
+  "title_ar": "تداخل الموجات",
+  "desc_ar": "دوس على اللوحة تحط مصدر موجة، وشوف الموجات بتتداخل وتتكوّن خطوط هدوء وتقوية.",
+  "tags": [
+   "waves",
+   "interference",
+   "canvas"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-r/mimo-ripple/"
+ },
+ {
+  "slug": "mimo-chord-lab",
+  "title_en": "CHORD LAB",
+  "title_ar": "مختبر الكوردات",
+  "desc_ar": "اختار الجذر والتتابع وشوف الكوردات على شبكة، واسمع التتابع بصوت محسوب في المتصفح.",
+  "tags": [
+   "chords",
+   "audio",
+   "music"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-r/mimo-chord-lab/"
+ },
+ {
+  "slug": "mimo-voronoi",
+  "title_en": "VORONOI",
+  "title_ar": "خلايا فورونوي",
+  "desc_ar": "دوس على اللوحة تحط نقاط، والأداة ترسم الخلية الأقرب لكل نقطة وتلوّنها بلونها.",
+  "tags": [
+   "voronoi",
+   "geometry",
+   "canvas"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-r/mimo-voronoi/"
+ },
+ {
+  "slug": "mimo-type-scale",
+  "title_en": "TYPE SCALE",
+  "title_ar": "سلم الخطوط",
+  "desc_ar": "اكتب كلمة وشوفها على سلم نسب متدرّج، وحرّك النسبة وشوف الفرق في التوازن.",
+  "tags": [
+   "typography",
+   "ratio",
+   "design"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-r/mimo-type-scale/"
+ },
+ {
+  "slug": "mimo-pendulum",
+  "title_en": "PENDULUM",
+  "title_ar": "بندول مزدوج",
+  "desc_ar": "بندول مزدوج بفيزياء محسوبة: حرّك الزاوية وشوف المسار بيرسم نفسه، والطاقة بتتبدل بين حركة ووضع.",
+  "tags": [
+   "physics",
+   "chaos",
+   "canvas"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-r/mimo-pendulum/"
+ },
+ {
+  "slug": "mimo-sort-race",
+  "title_en": "SORT RACE",
+  "title_ar": "سباق الترتيب",
+  "desc_ar": "ثلاث خوارزميات ترتيب بتتسابق على نفس الأرقام، وتشوف المقارنات والوقت لكل واحدة.",
+  "tags": [
+   "sorting",
+   "algorithms",
+   "race"
+  ],
+  "accent": "#ff4757",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-r/mimo-sort-race/"
+ }
+]

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>خلايا فورونوي · Mimo</title>
+<meta name="description" content="دوس على اللوحة تحط نقاط، والأداة ترسم الخلية الأقرب لكل نقطة وتلوّنها بلونها.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>خلايا فورونوي</h1><span class="en">Mimo Voronoi</span></header>
+<p class="lead">كل نقطة بتضيفها بتاخد المنطقة الأقرب ليها. اللوحة بتحسب التقسيم من جديد مع كل نقمة، وتقدر تحرّك النقاط بالدوس والسحب.</p>
+<section class="panel"><div class="phead"><h2>اللوحة</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="960" height="520"></canvas>
+<div class="row" style="margin-top:12px"><button id="add">نقطة</button><button id="clr">امسح</button></div>
+<div class="kpis"><div class="kpi"><b id="k_n">0</b><span>نقاط</span></div><div class="kpi"><b id="k_t">0</b><span>م. حساب</span></div></div></section>
+<footer><span>Mimo · Mimo Voronoi</span><span>mimo-voronoi · batch-r</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W=cv.width,H=cv.height,pts=[],scale=3;
+var COL=['#ff4757','#c81e2b','#ff7b8a','#7a1520','#ffa53b','#e0323f','#a1121c','#ff5c69'];
+function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+function add(x,y){pts.push({x:x,y:y,c:COL[pts.length%COL.length]});if(pts.length>16)pts.shift();draw();window.MIMO_SFX.beep(380+pts.length*30,.09);}
+function draw(){
+  var t0=performance.now();
+  var sw=Math.ceil(W/scale),sh=Math.ceil(H/scale);
+  var img=cx.createImageData(sw,sh),d=img.data;
+  for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){
+    var best=-1,bd=1e9;
+    for(var i=0;i<pts.length;i++){var dx=x*scale-pts[i].x,dy=y*scale-pts[i].y,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i;}}
+    var c=best>=0?hex(pts[best].c):[13,13,13];
+    var idx=(y*sw+x)*4;d[idx]=c[0];d[idx+1]=c[1];d[idx+2]=c[2];d[idx+3]=255;
+  }
+  var tmp=document.createElement('canvas');tmp.width=sw;tmp.height=sh;
+  tmp.getContext('2d').putImageData(img,0,0);
+  cx.imageSmoothingEnabled=false;cx.clearRect(0,0,W,H);cx.drawImage(tmp,0,0,W,H);
+  pts.forEach(function(p){cx.beginPath();cx.arc(p.x,p.y,5,0,6.29);cx.fillStyle='#fff';cx.fill();});
+  document.getElementById('k_n').textContent=pts.length;
+  document.getElementById('k_t').textContent=Math.round(performance.now()-t0);
+}
+function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+cv.addEventListener('pointerdown',function(e){var p=pos(e);add(p.x,p.y);});
+document.getElementById('add').onclick=function(){add(Math.random()*W,Math.random()*H);};
+document.getElementById('clr').onclick=function(){pts=[];draw();};
+add(W*0.3,H*0.35);add(W*0.7,H*0.4);add(W*0.5,H*0.7);
+
+</script>
+</body>
+</html>
