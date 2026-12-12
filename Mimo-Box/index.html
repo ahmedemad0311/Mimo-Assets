@@ -153,10 +153,80 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
   .info .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
   .info .rx i{font-style:normal;font-size:9px;padding:2px 6px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:#cfcfda}
 }
+
+/* ---------- house intro ---------- */
+#intro{
+  position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 38%,#171826 0%,#0a0a12 58%,#040407 100%);
+  transition:opacity .55s ease,transform .55s ease
+}
+#intro.gone{opacity:0;transform:scale(1.05);pointer-events:none}
+#intro .wrap{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-2vh)}
+#intro .ground{width:min(58vw,300px);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,46,77,.55),transparent);opacity:0;animation:grd .6s ease 1.05s both}
+#intro svg.dino{width:min(56vw,250px);height:auto;display:block;animation:walkin .95s cubic-bezier(.18,.85,.2,1) both;filter:drop-shadow(0 16px 34px rgba(255,46,77,.16))}
+#intro svg.dino .legA{animation:legA .42s steps(2,end) 3 .9s}
+#intro svg.dino .legB{animation:legB .42s steps(2,end) 3 1.11s}
+#intro svg.dino .jaw{transform-box:view-box;transform-origin:21px 13px;animation:jaw 1.05s ease 1.18s both}
+#intro svg.dino .head{animation:bob 1.1s ease 1.2s both}
+#intro .iname{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;animation:namein .55s ease 1.62s both}
+#intro .iname b{font-size:clamp(26px,7vw,44px);line-height:1;letter-spacing:.5px;font-weight:800}
+#intro .iname i{font-style:normal;font-size:clamp(15px,4.4vw,24px);line-height:1;font-weight:800;color:var(--acc);letter-spacing:2px}
+#intro .tap{position:absolute;bottom:22px;inset-inline:0;text-align:center;font-size:11px;color:#71718a;opacity:0;animation:namein .5s ease 2s both}
+@keyframes walkin{0%{transform:translateX(-52vw) scale(.94)}70%{transform:translateX(2vw) scale(1)}100%{transform:translateX(0) scale(1)}}
+@keyframes legA{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
+@keyframes legB{0%,100%{transform:translateY(-1.2px)}50%{transform:translateY(0)}}
+@keyframes jaw{0%,55%{transform:rotate(0)}66%,84%{transform:rotate(17deg)}100%{transform:rotate(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}
+@keyframes namein{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes grd{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
+
 #diag{position:fixed;inset:0;background:#050508;color:#9ef;font:12px/1.5 monospace;padding:14px;z-index:99;overflow:auto;white-space:pre;display:none;direction:ltr;text-align:left}
 </style>
 </head>
 <body>
+<div id="intro">
+  <div class="wrap">
+    <svg class="dino" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <g class="body">
+        <rect x="2" y="14" width="4" height="2" fill="#2a6b4d"/>
+        <rect x="4" y="13" width="3" height="4" fill="#2a6b4d"/>
+        <rect x="6" y="14" width="3" height="4" fill="#2a6b4d"/>
+        <rect x="7" y="15" width="12" height="7" fill="#2f7a56"/>
+        <rect x="8" y="19" width="10" height="3" fill="#3c9166"/>
+        <rect x="16" y="10" width="5" height="8" fill="#2f7a56"/>
+        <rect x="17" y="6" width="8" height="7" fill="#2f7a56"/>
+        <rect x="18" y="12" width="6" height="1" fill="#26664a"/>
+        <rect x="18" y="16" width="3" height="2" fill="#2a6b4d"/>
+      </g>
+      <g class="plates">
+        <rect x="9" y="12" width="2" height="3" fill="#ff2e4d"/>
+        <rect x="12" y="11" width="2" height="4" fill="#ff2e4d"/>
+        <rect x="15" y="11" width="2" height="4" fill="#ff2e4d"/>
+        <rect x="18" y="4" width="2" height="2" fill="#ff2e4d"/>
+      </g>
+      <g class="head">
+        <rect x="23" y="8" width="2" height="2" fill="#f4f6ff"/>
+        <rect x="24" y="8" width="1" height="1" fill="#0b0b10"/>
+      </g>
+      <g class="jaw">
+        <rect x="21" y="13" width="5" height="2" fill="#2a6b4d"/>
+        <rect x="22" y="13" width="1" height="1" fill="#eef2ff"/>
+        <rect x="24" y="13" width="1" height="1" fill="#eef2ff"/>
+      </g>
+      <g class="legA">
+        <rect x="16" y="22" width="3" height="6" fill="#2a6b4d"/>
+        <rect x="15" y="28" width="5" height="2" fill="#26664a"/>
+      </g>
+      <g class="legB">
+        <rect x="10" y="22" width="3" height="6" fill="#2a6b4d"/>
+        <rect x="9" y="28" width="5" height="2" fill="#26664a"/>
+      </g>
+    </svg>
+    <div class="ground"></div>
+    <div class="iname"><b>Ahmed</b><i>MIMO</i></div>
+  </div>
+  <div class="tap">دوس في أي حتة تتخطى</div>
+</div>
 <div id="app">
   <header class="topbar">
     <div class="brand">
@@ -1396,6 +1466,28 @@ function runDiag(){
   el.textContent = out.join('\n');
   try { console.log(out.join('\n')); } catch(_){}
 }
+
+/* ---------------- house intro ---------------- */
+(function houseIntro(){
+  const el = document.getElementById('intro');
+  if (!el) return;
+  const q = new URLSearchParams(location.search);
+  let seen = false;
+  try { seen = sessionStorage.getItem('mimoBoxIntro') === '1'; } catch(_){}
+  if (seen || q.has('nointro') || q.has('still') || q.has('diag')){ el.remove(); return; }
+  try { sessionStorage.setItem('mimoBoxIntro','1'); } catch(_){}
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    el.classList.add('gone');
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 620);
+  };
+  const timer = setTimeout(finish, 2700);
+  const skip = () => { clearTimeout(timer); finish(); };
+  el.addEventListener('pointerdown', skip);
+  el.addEventListener('touchstart', skip, {passive:true});
+  window.addEventListener('keydown', skip, {once:true});
+})();
 
 /* ---------------- boot ---------------- */
 const QS = new URLSearchParams(location.search);
