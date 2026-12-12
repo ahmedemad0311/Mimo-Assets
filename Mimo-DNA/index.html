@@ -245,7 +245,7 @@ function loop(now){
 
 /* ---------- ui ---------- */
 $('gen').onclick=function(){
-  var v=($('nm').value||'').trim()||'ميمو';
+  var v=($('nm').value||'').trim()||'Mimo';
   setCreature(v);
   sfx('confirm');
 };
@@ -257,7 +257,7 @@ $('rand').onclick=function(){
   sfx('pop');
 };
 $('cp').onclick=function(){
-  var url=location.origin+location.pathname+'?dna='+encodeURIComponent(name||'ميمو');
+  var url=location.origin+location.pathname+'?dna='+encodeURIComponent(name||'Mimo');
   var done=function(){
     var s=$('share');s.textContent='اتنسخ اللينك ✅';s.classList.add('on');
     setTimeout(function(){s.classList.remove('on')},1800);
@@ -279,7 +279,7 @@ cv.addEventListener('pointerdown',function(e){
 });
 
 var q=new URLSearchParams(location.search);
-var startName=q.get('dna')||'ميمو';
+var startName=q.get('dna')||'Mimo';
 setCreature(startName,q.has('dna'));
 window.MimoDNA={genes:function(){return G},set:function(n){setCreature(n)},state:function(){return {name:name,age:G.age,segs:G.segs,hue:G.hue}}};
 requestAnimationFrame(loop);

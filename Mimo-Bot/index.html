@@ -54,7 +54,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 <div class="chat">
 <div id="msgs"></div>
 <div class="chips" id="chips"></div>
-<div class="input"><input id="msg" placeholder="اكتب لميمو..."><button class="btn" id="send">إرسال</button></div>
+<div class="input"><input id="msg" placeholder="اكتب لMimo..."><button class="btn" id="send">إرسال</button></div>
 </div>
 
 </div>
@@ -75,7 +75,7 @@ function bubble(text,who,typing){
 }
 function renderAll(){
   $('#msgs').innerHTML='';
-  if(!hist.length){bubble('أهلا! أنا ميمو 🤖\nأقدر أحسبلك أي معادلة، أقولك الوقت والتاريخ، أنصحك، أو أعرّفك على مشاريع Mimo. اكتب / لتعرف الأوامر.','bot')}
+  if(!hist.length){bubble('أهلا! أنا Mimo 🤖\nأقدر أحسبلك أي معادلة، أقولك الوقت والتاريخ، أنصحك، أو أعرّفك على مشاريع Mimo. اكتب / لتعرف الأوامر.','bot')}
   hist.forEach(function(h){bubble(h.t,h.w)});
 }
 function calc(expr){
@@ -111,7 +111,7 @@ function reply(text){
     return 'عندي دلوقتي '+PROJECTS.length+' مشروع زي: '+PROJECTS.slice(0,6).join('، ')+' وغيرهم كتير. كلهم في البورتفوليو: https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/';
   }
   if(low==='/عنك'||low.indexOf('مين انت')>-1||low.indexOf('اسمك')>-1){
-    return 'أنا ميمو، بوت شغال جوه المتصفح بالكامل من غير أي سيرفر. بفهم أوامر، بحسب معادلات، وبرد على طول من غير انتظار.';
+    return 'أنا Mimo، بوت شغال جوه المتصفح بالكامل من غير أي سيرفر. بفهم أوامر، بحسب معادلات، وبرد على طول من غير انتظار.';
   }
   if(low==='/مساعدة'||low==='/'||low.indexOf('مساعدة')>-1){
     return 'الأوامر: /وقت /تاريخ /احسب /نكتة /نصيحة /مشاريع /عنك /مسح';
@@ -126,7 +126,7 @@ function send(text){
   $('#msg').value='';
   if(t.toLowerCase()==='/مسح'){hist=[];save();renderAll();return}
   hist.push({w:'user',t:t});bubble(t,'user');save();
-  const ty=bubble('ميمو بيكتب...','bot',true);
+  const ty=bubble('Mimo بيكتب...','bot',true);
   setTimeout(function(){
     ty.remove();
     const r=reply(t);

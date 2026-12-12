@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo WordBeat | حوّل أي كلمة لموسيقى</title>
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}body{min-height:100vh;background:#06070f;color:#fff;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:clamp(16px,4vw,36px) clamp(12px,4vw,24px);display:flex;flex-direction:column;gap:clamp(12px,3vw,20px);align-items:center;min-height:100vh}
+h1{font-size:clamp(28px,8vw,52px);text-align:center;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);background-size:300% 100%;-webkit-background-clip:text;color:transparent;animation:flow 6s linear infinite}@keyframes flow{to{background-position:300% 0}}
+.sub{color:#9aa4c8;text-align:center;line-height:1.8;font-size:clamp(13px,3.6vw,16px)}
+.box{width:100%;display:flex;gap:8px}input{flex:1;min-width:0;background:#10132a;border:2px solid #2b3160;color:#fff;border-radius:16px;padding:clamp(12px,3vw,16px);font-size:clamp(16px,4.5vw,22px);text-align:center;font-family:inherit;outline:none;transition:.2s}input:focus{border-color:#a78bfa;box-shadow:0 0 30px #a78bfa44}
+button{border:0;border-radius:16px;padding:0 clamp(16px,4vw,26px);background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:800;font-size:clamp(14px,4vw,18px);cursor:pointer;font-family:inherit;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:active{transform:scale(.96)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.chips span{background:#10132a;border:1px solid #2b3160;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:clamp(12px,3.4vw,14px);transition:.2s}.chips span:hover{border-color:#22d3ee;transform:translateY(-2px)}
+.panel{width:100%;background:#0d1024cc;border:1px solid #2b3160;border-radius:22px;padding:clamp(14px,4vw,24px);backdrop-filter:blur(8px);display:none;flex-direction:column;gap:14px;animation:pop .5s cubic-bezier(.2,1.3,.3,1)}.panel.on{display:flex}@keyframes pop{from{transform:scale(.9) translateY(20px);opacity:0}}
+canvas#vis{width:100%;height:clamp(120px,28vw,200px);border-radius:14px;background:#06070f}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.info div{background:#10132a;border-radius:12px;padding:10px;text-align:center;font-size:clamp(11px,3vw,13px);color:#9aa4c8}.info b{display:block;color:#fff;font-size:clamp(14px,4vw,18px);margin-top:4px}
+.notes{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;direction:ltr}.notes i{font-style:normal;background:#10132a;border:1px solid #2b3160;border-radius:8px;padding:4px 9px;font-size:clamp(11px,3vw,14px);transition:.12s}.notes i.on{background:#a78bfa;color:#000;transform:scale(1.25);border-color:#fff}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.row button{padding:12px 22px}.row .g{background:#1b1f45;border:1px solid #2b3160}
+a.back{color:#7a84b0;font-size:13px;text-decoration:none;margin-top:auto;padding:10px}
+</style></head><body><canvas id="bg"></canvas>
+<div class="wrap"><h1>🎼 Mimo WordBeat</h1><p class="sub">اكتب أي كلمة أو اسم، وهتتحول لتراك موسيقي مختلف. نفس الكلمة بتدي نفس التراك دايماً.</p>
+<div class="box"><input id="w" placeholder="اكتب كلمة..." maxlength="24" autocomplete="off"><button id="go">▶ شغّل</button></div>
+<div class="chips" id="ch"></div>
+<div class="panel" id="p"><canvas id="vis"></canvas><div class="notes" id="nt"></div><div class="info" id="in"></div><div class="row"><button id="st" class="g">⏹ إيقاف</button><button id="sh" class="g">🔗 انسخ اللينك</button></div></div>
+<a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتوفوليو</a></div>
+<script>
+const $=id=>document.getElementById(id);let AC,an,master,playing=false,timer=null,cur=null;
+const SC={'Major':[0,2,4,5,7,9,11],'Minor':[0,2,3,5,7,8,10],'Dorian':[0,2,3,5,7,9,10],'Pentatonic':[0,2,4,7,9],'Blues':[0,3,5,6,7,10],'Phrygian':[0,1,3,5,7,8,10],'Lydian':[0,2,4,6,7,9,11]};
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],WV=['sine','triangle','sawtooth','square'];
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function make(word){const h=hash(word.trim().toLowerCase()),r=rng(h),sn=Object.keys(SC),sc=sn[h%sn.length],root=48+(h>>3)%12,bpm=84+(h>>7)%76,wave=WV[(h>>11)%4],S=SC[sc];
+const ch=[...word.trim()].filter(c=>c.trim());const mel=[];for(let i=0;i<16;i++){const c=ch[i%ch.length].codePointAt(0);const deg=(c+i*(1+(h>>5)%3))%S.length;const oct=(c>>3)%2;mel.push(r()<.14?null:root+12+S[deg]+12*oct)}
+const bass=[0,0,3,4].map(d=>root-12+S[d%S.length]);const kick=[...Array(16)].map((_,i)=>i%4==0||(r()<.18&&i%2==1)),hat=[...Array(16)].map((_,i)=>i%2==0||r()<.3),snare=[...Array(16)].map((_,i)=>i%8==4);
+return{word,sc,root,bpm,wave,mel,bass,kick,hat,snare}}
+function f(m){return 440*Math.pow(2,(m-69)/12)}
+function tone(t,fr,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function drum(t,k){const b=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=AC.createBufferSource(),g=AC.createGain(),fl=AC.createBiquadFilter();s.buffer=b;fl.type=k=='h'?'highpass':'bandpass';fl.frequency.value=k=='h'?7000:1800;g.gain.value=k=='h'?.05:.12;g.gain.exponentialRampToValueAtTime(.0001,t+(k=='h'?.05:.15));s.connect(fl);fl.connect(g);g.connect(master);s.start(t)}
+function kickd(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
+let step=0,nextT=0;
+function sched(){const T=cur,sd=60/T.bpm/4;while(nextT<AC.currentTime+.25){const s=step%16,t=nextT;if(T.kick[s])kickd(t);if(T.snare[s])drum(t,'s');if(T.hat[s])drum(t,'h');const m=T.mel[s];if(m!=null){tone(t,f(m),sd*1.8,T.wave,.1);tone(t,f(m)*1.005,sd*1.8,'sine',.05)}if(s%4==0)tone(t,f(T.bass[(s/4)|0]),sd*3.5,'triangle',.22);const idx=s;setTimeout(()=>hl(idx),Math.max(0,(t-AC.currentTime)*1000));nextT+=sd;step++}}
+function hl(i){document.querySelectorAll('#nt i').forEach((e,k)=>e.classList.toggle('on',k==i))}
+function play(word){word=word.trim();if(!word){$('w').focus();return}if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.7;an=AC.createAnalyser();an.fftSize=256;master.connect(an);an.connect(AC.destination)}if(AC.state=='suspended')AC.resume();stop();cur=make(word);step=0;nextT=AC.currentTime+.1;playing=true;timer=setInterval(sched,60);sched();
+$('p').classList.add('on');$('nt').innerHTML=cur.mel.map(m=>'<i>'+(m==null?'·':NN[m%12]+(Math.floor(m/12)-1))+'</i>').join('');$('in').innerHTML=`<div>السلم<b>${cur.sc}</b></div><div>السرعة<b>${cur.bpm} BPM</b></div><div>النغمة<b>${NN[cur.root%12]}</b></div><div>الصوت<b>${cur.wave}</b></div>`;history.replaceState(null,'','?w='+encodeURIComponent(word))}
+function stop(){playing=false;clearInterval(timer);hl(-1)}
+$('go').onclick=()=>play($('w').value);$('w').onkeydown=e=>{if(e.key=='Enter')play($('w').value)};$('st').onclick=stop;
+$('sh').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);$('sh').textContent='✔ اتنسخ';setTimeout(()=>$('sh').textContent='🔗 انسخ اللينك',1500)};
+['مصر','Mimo','أحمد','Cairo','قهوة','Sunrise','حب','Pyramid'].forEach(w=>{const s=document.createElement('span');s.textContent=w;s.onclick=()=>{$('w').value=w;play(w)};$('ch').appendChild(s)});
+const q=new URLSearchParams(location.search).get('w');if(q)$('w').value=q;
+// visuals
+const bg=$('bg'),bx=bg.getContext('2d'),vs=$('vis'),vx=vs.getContext('2d');let P=[];function rs(){bg.width=innerWidth;bg.height=innerHeight;const d=devicePixelRatio||1;vs.width=vs.clientWidth*d;vs.height=vs.clientHeight*d}addEventListener('resize',rs);rs();
+for(let i=0;i<60;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+1,s:Math.random()*.0004+.0001,h:Math.random()*360});
+function draw(t){let lv=0,data=new Uint8Array(128);if(an){an.getByteFrequencyData(data);lv=data.reduce((a,b)=>a+b,0)/data.length/255}
+bx.fillStyle='rgba(6,7,15,.25)';bx.fillRect(0,0,bg.width,bg.height);for(const p of P){p.y-=p.s*(1+lv*20);if(p.y<0)p.y=1;bx.fillStyle=`hsla(${p.h+t/30},80%,65%,${.3+lv})`;bx.beginPath();bx.arc(p.x*bg.width,p.y*bg.height,p.r*(1+lv*3),0,7);bx.fill()}
+if($('p').classList.contains('on')){vx.clearRect(0,0,vs.width,vs.height);const n=64,w=vs.width/n;for(let i=0;i<n;i++){const v=playing?Math.max(data[i]/255,.1+.07*Math.sin(i*.45+t/180)):.03,h=Math.max(3,v*vs.height*.95);vx.fillStyle=`hsl(${190+i*3+t/20},85%,60%)`;vx.fillRect(i*w+1,vs.height-h,w-2,h)}}
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
+</script></body></html>
