@@ -57,6 +57,12 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .btn.ghost{background:transparent}
 .btn .ico{font-size:14px;line-height:1}
 .btn .lbl{font-size:11px}
+@media(max-width:430px){
+  #bSave{display:none}
+  .btn{min-width:30px;padding:0 5px;height:31px}
+  .topbar{gap:5px}
+  .tools{gap:4px}
+}
 @media(max-width:760px){
   .btn .lbl{display:none}
   .btn{padding:0 7px;height:32px;min-width:32px}
@@ -153,6 +159,18 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
   .info .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
   .info .rx i{font-style:normal;font-size:9px;padding:2px 6px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:#cfcfda}
 }
+
+
+.help{position:fixed;inset:0;z-index:75;background:rgba(4,4,8,.74);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.help.on{display:grid}
+.hcard{width:min(520px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#15151f,#0b0b11);
+  border:1px solid var(--line);border-radius:18px;padding:15px 15px 13px;box-shadow:var(--shadow)}
+.hcard h3{margin:0 0 10px;font-size:15px}
+.hcard ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.hcard li{font-size:12.5px;line-height:1.5;color:#cfcfda;background:rgba(255,255,255,.04);
+  border:1px solid var(--line2);border-radius:10px;padding:7px 10px}
+.hcard li b{color:#fff;font-weight:700}
+#helpClose{width:100%;height:38px;margin-top:2px}
 
 #diag{position:fixed;inset:0;background:#050508;color:#9ef;font:12px/1.5 monospace;padding:14px;z-index:99;overflow:auto;white-space:pre;display:none;direction:ltr;text-align:left}
 </style>
@@ -277,6 +295,7 @@ build();
       <button class="btn" id="bSound" title="الصوت"><span class="ico">🔊</span><span class="lbl">صوت</span></button>
       <button class="btn" id="bScene" title="مشهد تجريبي"><span class="ico">✦</span><span class="lbl">مشهد</span></button>
       <button class="btn" id="bSave" title="حفظ صورة"><span class="ico">↓</span><span class="lbl">حفظ</span></button>
+      <button class="btn" id="bHelp" title="جرّب دي (H)"><span class="ico">؟</span><span class="lbl">جرّب</span></button>
     </div>
   </header>
   <main>
@@ -297,6 +316,22 @@ build();
       <div class="foot">مسافة = إيقاف · C = تفريغ · M = صوت · E = ممحاة · N = مشهد · [ ] = حجم الفرشاة</div>
     </aside>
   </main>
+</div>
+<div id="help" class="help">
+  <div class="hcard">
+    <h3>جرّب دي</h3>
+    <ul>
+      <li><b>مية</b> على <b>حمم</b> = حجر وبخار</li>
+      <li><b>حمض</b> على <b>معدن</b> = غاز وحرارة</li>
+      <li><b>نار</b> على <b>بارود</b> أو <b>ديناميت</b> = انفجار</li>
+      <li><b>ملح</b> على <b>مية</b> = ماء مالح، وعلى <b>تلج</b> = سايح</li>
+      <li><b>بذرة</b> أو <b>نبات</b> في <b>مية</b> = نبات بيكبر</li>
+      <li><b>بطارية</b> على <b>سلك</b> = شرارة بتمشي</li>
+      <li><b>يورانيوم</b> في <b>نار</b> أو <b>حمم</b> = يبقى أزرق، وبعدها شرارة = سلسلة</li>
+      <li><b>ثلج جاف</b> أو <b>نيتروجين سايل</b> = تجميد كل حاجة</li>
+    </ul>
+    <button class="btn" id="helpClose">تمام</button>
+  </div>
 </div>
 <pre id="diag"></pre>
 <script>
@@ -324,17 +359,17 @@ function def(key, ar, en, cat, st, o){
     glow: o.glow || 0, heat: o.heat || 0,
     acid: o.acid === undefined ? 1 : o.acid,
     rule: o.rule || '', spread: o.spread || 0, hard: o.hard || 0,
-    negGrav: o.negGrav || 0, hidden: o.hidden || 0, tag: o.tag || '', note: o.note || ''};
+    negGrav: o.negGrav || 0, hidden: o.hidden || 0, hot: o.hot || 0, tag: o.tag || '', note: o.note || ''};
   E[key] = d.id; EL.push(d); return d;
 }
 def('EMPTY','فراغ','empty','-','x',{note:''});
 /* powders */
-def('SAND','رمل','sand','بودرة','p',{dens:1600,col:[216,180,112],col2:[186,150,86],melt:1250,meltTo:E.GLASS,note:'بيتكوم ويبقى كدسة، ولو سخن أوي بيتحول زجاج'});
+def('SAND','رمل','sand','بودرة','p',{hot:12,dens:1600,col:[216,180,112],col2:[186,150,86],melt:1250,meltTo:E.GLASS,note:'بيتكوم ويبقى كدسة، ولو سخن أوي بيتحول زجاج'});
 def('GRAVEL','حصى','gravel','بودرة','p',{dens:2000,col:[132,130,126],col2:[110,108,104],melt:1400,meltTo:E.LAVA,note:'تقيل، بيهبط تحت الرمل والمية'});
 def('DIRT','تراب','dirt','بودرة','p',{dens:1500,col:[112,82,56],col2:[92,66,44],note:'بيتقلب طين لما يلمس مية'});
 def('SALT','ملح','salt','بودرة','p',{dens:1400,col:[232,232,242],col2:[210,210,222],rule:'SALT',note:'بيوب في المية ويبقى ماء مالح، وبيسيح التلج'});
 def('ASH','رماد','ash','بودرة','p',{dens:700,col:[112,108,106],col2:[92,88,88],note:'اللي بيفضل بعد ما النار تخلص'});
-def('GUNPOWDER','بارود','gunpowder','بودرة','p',{dens:1300,col:[58,58,64],col2:[76,76,82],rule:'EXPLODE',ign:200,note:'أي شرارة عليه = انفجار'});
+def('GUNPOWDER','بارود','gunpowder','بودرة','p',{hot:5,dens:1300,col:[58,58,64],col2:[76,76,82],rule:'EXPLODE',ign:200,note:'أي شرارة عليه = انفجار'});
 def('TNT','ديناميت','tnt','بودرة','p',{dens:1200,col:[198,58,48],col2:[160,44,36],rule:'EXPLODE_BIG',ign:220,note:'انفجار كبير بيسيب نار'});
 def('FLOUR','طحين','flour','بودرة','p',{dens:600,col:[236,230,214],col2:[214,206,190],rule:'EXPLODE_DUST',ign:260,flam:.6,note:'غبار بيولع بسرعة زي مصنع طحين'});
 def('SNOW','تلج ناعم','snow','بودرة','p',{dens:400,col:[236,246,255],col2:[214,230,248],heat:-8,melt:28,meltTo:E.WATER,note:'بيسيح بسرعة لأي حرارة'});
@@ -346,9 +381,9 @@ def('FIREWORK','ألعاب نارية','firework','بودرة','p',{dens:800,col
 def('FOAM','رغوة','foam','بودرة','p',{dens:200,col:[240,240,246],col2:[214,214,226],note:'خفيفة، بتطير مع الهوا'});
 def('SANDSTONE','حجر رملي','sandstone','صلبة','s',{dens:2400,col:[202,172,122],col2:[180,150,104],melt:1450,meltTo:E.LAVA,note:'حجر من الرمل، بيتحمل الحمم شوية'});
 /* liquids */
-def('WATER','مية','water','سوائل','l',{dens:1000,col:[56,120,222],col2:[38,96,198],boil:100,boilTo:E.STEAM,condTo:E.ICE,condT:-3,rule:'WATER',spread:6,note:'بتطفي النار، بتبرّد الحمم، وبتخلي النبات ينمو'});
+def('WATER','مية','water','سوائل','l',{hot:11,dens:1000,col:[56,120,222],col2:[38,96,198],boil:100,boilTo:E.STEAM,condTo:E.ICE,condT:-3,rule:'WATER',spread:6,note:'بتطفي النار، بتبرّد الحمم، وبتخلي النبات ينمو'});
 def('SALTWATER','ماء مالح','salt water','سوائل','l',{dens:1100,col:[66,142,196],col2:[48,120,172],boil:104,boilTo:E.STEAM,condTo:E.ICE,condT:-9,rule:'SALTWATER',spread:6,note:'تقيل عن المية، وبيتبقى منه ملح لو غلي'});
-def('OIL','زيت','oil','سوائل','l',{dens:820,col:[96,74,42],col2:[74,56,30],flam:.8,ign:240,spread:5,rule:'FLAM_L',note:'بيطفو فوق المية وبيولع بسرعة'});
+def('OIL','زيت','oil','سوائل','l',{hot:7,dens:820,col:[96,74,42],col2:[74,56,30],flam:.8,ign:240,spread:5,rule:'FLAM_L',note:'بيطفو فوق المية وبيولع بسرعة'});
 def('PETROL','بنزين','petrol','سوائل','l',{dens:760,col:[196,178,120],col2:[168,150,96],flam:.97,ign:180,spread:7,rule:'FLAM_L',note:'أسرع حاجة بتولع'});
 def('ALCOHOL','كحول','alcohol','سوائل','l',{dens:790,col:[188,200,236],col2:[164,176,214],flam:.9,ign:210,spread:6,rule:'FLAM_L',note:'بيولع بلهب أزرق'});
 def('TAR','قطران','tar','سوائل','l',{dens:1200,col:[36,32,32],col2:[26,22,22],flam:.45,ign:380,spread:1,rule:'FLAM_L',note:'تقيل وبطيء، بيحترق بدخان كتير'});
@@ -356,9 +391,9 @@ def('HONEY','عسل','honey','سوائل','l',{dens:1420,col:[222,162,42],col2:[
 def('SLIME','سلايم','slime','سوائل','l',{dens:1100,col:[128,228,120],col2:[104,200,98],spread:1,note:'لزج وبيتنطط'});
 def('GLUE','غراء','glue','سوائل','l',{dens:1050,col:[222,222,184],col2:[200,200,164],spread:1,note:'بيلزق الحبيبات مكانها'});
 def('MUD','طين','mud','سوائل','l',{dens:1800,col:[94,72,54],col2:[76,58,42],spread:1,boil:95,boilTo:E.DIRT,note:'تراب + مية، بينشف بالحرارة'});
-def('ACID','حمض','acid','سوائل','l',{dens:1150,col:[142,255,96],col2:[110,224,72],rule:'ACID',spread:5,acid:1,note:'بياكل الحجر والمعدن والخشب'});
+def('ACID','حمض','acid','سوائل','l',{hot:4,dens:1150,col:[142,255,96],col2:[110,224,72],rule:'ACID',spread:5,acid:1,note:'بياكل الحجر والمعدن والخشب'});
 def('BASE','قاعدة','base','سوائل','l',{dens:1120,col:[124,192,255],col2:[100,164,236],rule:'BASE',spread:5,note:'بتعادل الحمض وتبقى ماء مالح'});
-def('LAVA','حمم','lava','سوائل','l',{dens:2400,col:[255,96,24],col2:[226,64,12],heat:1480,condTo:E.STONE,condT:720,rule:'LAVA',spread:2,glow:1,note:'بتسيح كل حاجة، وبتتحول حجر لما تبرد'});
+def('LAVA','حمم','lava','سوائل','l',{hot:6,dens:2400,col:[255,96,24],col2:[226,64,12],heat:1480,condTo:E.STONE,condT:720,rule:'LAVA',spread:2,glow:1,note:'بتسيح كل حاجة، وبتتحول حجر لما تبرد'});
 def('MOLTEN_GLASS','زجاج منصهر','molten glass','سوائل','l',{dens:2300,col:[255,196,120],col2:[240,160,80],heat:1400,condTo:E.GLASS,condT:900,spread:2,glow:.6,note:'بيبرد ويبقى زجاج صلب'});
 def('MERCURY','زئبق','mercury','سوائل','l',{dens:13000,col:[182,188,198],col2:[158,164,176],spread:4,cond:.8,note:'أتقل سايل، بيوصل الكهربا'});
 def('INK','حبر','ink','سوائل','l',{dens:1050,col:[60,50,110],col2:[44,36,88],spread:5,note:'بيلوّن المية'});
@@ -379,12 +414,12 @@ def('BUBBLE','فقاعة','bubble','غازات','g',{dens:.1,col:[204,232,255],c
 def('BALLOON','بالون','balloon','غازات','g',{dens:.08,col:[255,124,152],col2:[255,176,80],note:'بيفضل طاير فوق'});
 /* solids */
 def('WALL','جدار','wall','صلبة','s',{dens:9000,col:[70,70,84],col2:[54,54,66],hard:1,note:'ما بيتكسرش ولا بيتأثر بأي حاجة'});
-def('STONE','حجر','stone','صلبة','s',{dens:2600,col:[122,122,134],col2:[100,100,112],melt:1320,meltTo:E.LAVA,note:'بيتحمل كتير، وبيسيح في الحمم'});
-def('WOOD','خشب','wood','صلبة','s',{dens:700,col:[124,84,50],col2:[100,66,38],flam:.55,ign:300,note:'بيحترق ويبقى فحم ورماد'});
+def('STONE','حجر','stone','صلبة','s',{hot:9,dens:2600,col:[122,122,134],col2:[100,100,112],melt:1320,meltTo:E.LAVA,note:'بيتحمل كتير، وبيسيح في الحمم'});
+def('WOOD','خشب','wood','صلبة','s',{hot:8,dens:700,col:[124,84,50],col2:[100,66,38],flam:.55,ign:300,note:'بيحترق ويبقى فحم ورماد'});
 def('COAL','فحم','coal','صلبة','s',{dens:1400,col:[46,44,46],col2:[32,30,32],flam:.4,ign:420,note:'بيحترق ببطء وحرارة عالية'});
-def('PLANT','نبات','plant','صلبة','s',{dens:500,col:[62,152,72],col2:[44,124,56],flam:.5,ign:320,rule:'PLANT',note:'بينمو في المية، وبيولع بسرعة'});
+def('PLANT','نبات','plant','صلبة','s',{hot:2,dens:500,col:[62,152,72],col2:[44,124,56],flam:.5,ign:320,rule:'PLANT',note:'بينمو في المية، وبيولع بسرعة'});
 def('MOSS','طحالب','moss','صلبة','s',{dens:450,col:[52,112,62],col2:[40,92,50],flam:.45,ign:340,rule:'PLANT',note:'بينمو على الحجر جنب المية'});
-def('ICE','تلج','ice','صلبة','s',{dens:920,col:[152,206,240],col2:[128,182,220],heat:-10,melt:30,meltTo:E.WATER,note:'بيجمّد المية اللي حواليه وبيسيح بالنار'});
+def('ICE','تلج','ice','صلبة','s',{hot:3,dens:920,col:[152,206,240],col2:[128,182,220],heat:-10,melt:30,meltTo:E.WATER,note:'بيجمّد المية اللي حواليه وبيسيح بالنار'});
 def('GLASS','زجاج','glass','صلبة','s',{dens:2500,col:[188,220,236],col2:[160,196,216],melt:1750,meltTo:E.MOLTEN_GLASS,note:'بيتكسر بالانفجار وبيسيح بحرارة عالية',acid:0});
 def('METAL','معدن','metal','صلبة','s',{dens:4500,col:[152,158,172],col2:[128,134,148],melt:1400,meltTo:E.LAVA,cond:.9,note:'بيوصّل الكهربا وبيوصّل الحرارة',acid:0.45});
 def('STEEL','فولاذ','steel','صلبة','s',{dens:4800,col:[178,186,200],col2:[152,160,176],melt:1500,meltTo:E.LAVA,cond:.85,note:'أقوى من المعدن، بيسيح متأخر',acid:0.45});
@@ -414,9 +449,9 @@ def('ENRICHED','يورانيوم مخصّب','enriched uranium','خاصة','s',{
 def('THERMITE','ثرمايت','thermite','صلبة','s',{dens:1900,col:[226,140,60],col2:[200,110,44],rule:'THERMITE',ign:300,flam:.2,note:'بيحرق بدرجة عالية جداً بتسيح المعدن'});
 EL[E.URANIUM].melt = 300; EL[E.URANIUM].meltTo = E.ENRICHED;
 /* energy + special */
-def('FIRE','نار','fire','طاقة','e',{dens:.35,col:[255,138,42],col2:[255,86,24],life:58,decayTo:E.SMOKE,heat:780,glow:1,rule:'FIRE',note:'بتولّع كل حاجة قابلة للحرق'});
+def('FIRE','نار','fire','طاقة','e',{hot:10,dens:.35,col:[255,138,42],col2:[255,86,24],life:58,decayTo:E.SMOKE,heat:780,glow:1,rule:'FIRE',note:'بتولّع كل حاجة قابلة للحرق'});
 def('BLUE_FIRE','لهب أزرق','blue flame','طاقة','e',{dens:.3,col:[92,178,255],col2:[60,140,240],life:44,decayTo:E.SMOKE,heat:1250,glow:1,rule:'FIRE',note:'أحر من النار العادية'});
-def('SPARK','شرارة','spark','طاقة','e',{dens:.2,col:[152,226,255],col2:[110,190,240],life:26,rule:'SPARK',glow:1,note:'بتمشي في السلك والمعدن'});
+def('SPARK','شرارة','spark','طاقة','e',{hot:1,dens:.2,col:[152,226,255],col2:[110,190,240],life:26,rule:'SPARK',glow:1,note:'بتمشي في السلك والمعدن'});
 def('LIGHTNING','برق','lightning','طاقة','e',{dens:.1,col:[204,238,255],col2:[160,210,255],life:7,rule:'SPARK',glow:1,note:'شرارة قوية بتفريع'});
 def('LASER','ليزر','laser','طاقة','e',{dens:.1,col:[255,72,120],col2:[255,140,180],life:18,rule:'LASER',glow:1,note:'شعاع بيحرق طول ما هو ماشي'});
 def('PLASMA','بلازما','plasma','طاقة','e',{dens:.2,col:[255,182,255],col2:[226,140,255],life:42,decayTo:E.FIRE,heat:3000,glow:1,note:'أحر حالة في اللعبة'});
@@ -810,6 +845,7 @@ const RULES = {
 /* ---------------- movement ---------------- */
 function moveDown(x,y,i,e){
   if (y+1 >= gh) return false;
+  if (y+2 < gh && typ[i+gw] === 0 && typ[i+2*gw] === 0){ swap(i, i+2*gw); return true; }
   const b = i+gw;
   if (canGo(i,b)){ swap(i,b); return true; }
   const d = Math.random()<0.5 ? 1 : -1;
@@ -845,6 +881,7 @@ function moveLiquid(x,y,i,e){
   return false;
 }
 function moveGas(x,y,i,e){
+  if (y-2 >= 0 && typ[i-gw] === 0 && typ[i-2*gw] === 0){ swap(i, i-2*gw); return true; }
   if (y-1 >= 0){
     const b = i-gw;
     if (canGo(i,b)){ swap(i,b); return true; }
@@ -1006,7 +1043,7 @@ function draw(){
     ctx.drawImage(glowCv, 0, 0, view.w, view.h);
     ctx.restore();
   }
-  if (pointer.inside && !pointer.down) drawCursor(ctx);
+  if (pointer.inside) drawCursor(ctx);
 }
 function drawCursor(ctx){
   const r = Math.max(3, brush * view.cellPx);
@@ -1244,7 +1281,8 @@ function buildChips(){
     er.onclick = () => { eraseMode = true; cur = EM; refreshSel(); };
     chipsEl.appendChild(er);
   }
-  for (const e of EL){
+  const order = EL.slice().sort((a,b) => (b.hot||0) - (a.hot||0));
+  for (const e of order){
     if (!e.id || e.hidden) continue;
     if (activeCat !== 'الكل' && e.cat !== activeCat) continue;
     if (q && !(e.ar.includes(q) || e.en.toLowerCase().includes(q) || e.key.toLowerCase().includes(q))) continue;
@@ -1351,6 +1389,44 @@ const SCENES = [
     circ(0.44,0.15,0.03,E.CLOUD);
     fillR(0.30,0.28,0.34,0.31,E.SEED);
     circ(0.36,0.77,0.02,E.GRAVEL);
+    fillR(0.03, 0.695, 0.34, 0.70, E.WOOD);
+    fillR(0.33, g-0.02, 0.39, g, E.OIL);
+    fillR(0.35, g-0.03, 0.36, g-0.02, E.FIRE);
+    fillR(0.66, g-0.05, 0.70, g, E.TNT);
+    fillR(0.70, g-0.01, 0.73, g, E.GUNPOWDER);
+    fillR(cx-0.012, apex+0.005, cx+0.012, apex+0.028, E.URANIUM);
+  },
+  function playground(){
+    const g = 0.88;
+    fillR(0, g, 1, 1, E.DIRT);
+    fillR(0, 0.95, 1, 1, E.STONE);
+    // lake + sand dune
+    fillR(0.02, g-0.09, 0.12, g, E.WATER);
+    circ(0.19, g-0.02, 0.08, E.SAND);
+    // upper shelf: ice, lamp, wood, heater
+    fillR(0.04, 0.40, 0.38, 0.42, E.STONE);
+    fillR(0.06, 0.36, 0.12, 0.40, E.ICE);
+    fillR(0.15, 0.37, 0.17, 0.40, E.LAMP);
+    fillR(0.22, 0.34, 0.26, 0.40, E.WOOD);
+    fillR(0.30, 0.35, 0.33, 0.40, E.HEATER);
+    // lower shelf: explosives
+    fillR(0.52, 0.66, 0.96, 0.68, E.STONE);
+    fillR(0.56, 0.62, 0.60, 0.66, E.TNT);
+    fillR(0.64, 0.65, 0.74, 0.66, E.GUNPOWDER);
+    fillR(0.80, 0.63, 0.84, 0.66, E.SODIUM);
+    // ground: oil + candle, lava basin with uranium, plants, ice
+    fillR(0.40, g-0.02, 0.50, g, E.OIL);
+    fillR(0.44, g-0.03, 0.45, g-0.02, E.FIRE);
+    fillR(0.56, g-0.05, 0.66, g, E.STONE);
+    fillR(0.57, g-0.07, 0.65, g-0.05, E.LAVA);
+    fillR(0.60, g-0.09, 0.62, g-0.07, E.URANIUM);
+    fillR(0.72, g-0.01, 0.90, g, E.SEED);
+    fillR(0.70, g-0.04, 0.71, g, E.PLANT);
+    fillR(0.93, g-0.06, 0.97, g, E.ICE);
+    // sky
+    circ(0.18, 0.10, 0.05, E.CLOUD);
+    circ(0.60, 0.08, 0.045, E.CLOUD);
+    circ(0.86, 0.16, 0.035, E.CLOUD);
   },
   function lab(){
     const g = 0.86;
@@ -1416,11 +1492,21 @@ function updateHud(){
   hCells.textContent = particles.toLocaleString('en-US');
   hEls.textContent = EL.filter(e => e.id && !e.hidden).length;
 }
+let tickNo = 0, slowRun = 0;
 function loop(now){
   requestAnimationFrame(loop);
-  if (last){ acc += now-last; frames++; if (acc > 420){ fpsAvg = 1000*frames/acc; acc = 0; frames = 0; updateHud(); } }
+  if (last){
+    const dt = now-last;
+    acc += dt; frames++;
+    if (acc > 420){ fpsAvg = 1000*frames/acc; acc = 0; frames = 0; updateHud(); }
+    slowRun = dt > 21 ? Math.min(slowRun+1, 60) : Math.max(slowRun-2, 0);
+  }
   last = now;
-  if (!paused) step();
+  if (!paused){
+    tickNo++;
+    const every = slowRun > 30 ? 3 : (slowRun > 12 ? 2 : 1);
+    if (every === 1 || (tickNo % every) === 0) step();
+  }
   draw();
 }
 /* ---------------- buttons ---------------- */
@@ -1461,6 +1547,16 @@ bSave.onclick = () => {
   a.href = cv.toDataURL('image/png');
   a.click();
 };
+const bHelp = document.getElementById('bHelp');
+const helpEl = document.getElementById('help');
+const helpClose = document.getElementById('helpClose');
+function toggleHelp(v){
+  const on = (v === undefined) ? !helpEl.classList.contains('on') : v;
+  helpEl.classList.toggle('on', on);
+}
+bHelp.onclick = () => toggleHelp();
+helpClose.onclick = () => toggleHelp(false);
+helpEl.addEventListener('pointerdown', e => { if (e.target === helpEl) toggleHelp(false); });
 window.addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT') return;
   const k = e.key.toLowerCase();
@@ -1469,6 +1565,7 @@ window.addEventListener('keydown', e => {
   else if (k === 'm'){ SND.init(); setMute(!SND.muted); }
   else if (k === 'e'){ setErase(!eraseMode); }
   else if (k === 'n'){ loadScene(sceneIdx+1, 0); }
+  else if (k === 'h'){ toggleHelp(); }
   else if (k === '[' || k === ']'){
     brush = Math.max(1, Math.min(40, brush + (k===']'?1:-1)));
     brushEl.value = brush; brushVal.textContent = brush;
@@ -1582,6 +1679,9 @@ if (window.ResizeObserver){
   const ro = new ResizeObserver(() => { if (fit._t) cancelAnimationFrame(fit._t); fit._t = requestAnimationFrame(() => { fit._t = 0; fit(); }); });
   ro.observe(stage);
 }
+const coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+brush = coarse ? 11 : 7;
+brushEl.value = brush; brushVal.textContent = brush;
 buildCats(); buildChips(); refreshSel(); updateHud();
 try { setMute(localStorage.getItem('mimobox.mute') === '1'); } catch(_){ setMute(false); }
 window.MB = {EL, E, step, setAt, clearWorld, loadScene, fit, cnt,
