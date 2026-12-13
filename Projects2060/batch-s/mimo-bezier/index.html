@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>منحنى بيزييه · Mimo</title>
+<meta name="description" content="اسحب نقاط التحكم وشوف المنحنى بيتشكل، واقرا طوله ومعادلته جاهزة للنسخ.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>منحنى بيزييه</h1><span class="en">Mimo Bezier</span></header>
+<p class="lead">أربع نقاط: نقطتين في الأطراف ونقطتين بتشد المنحنى. اسحب أي واحدة بإيدك، وحرّك t عشان تشوف نقطة على المنحنى والمماس بتاعها.</p>
+<section class="panel"><div class="phead"><h2>اللوحة</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="1000" height="520"></canvas>
+<div class="row" style="margin-top:12px"><div style="flex:1;min-width:150px"><label>الموضع على المنحنى t</label><input id="t" type="range" min="0" max="100" value="50"><div style="font-size:.8rem;color:var(--dim)" id="tn">0.50</div></div>
+<button id="reset">من الأول</button><button id="sym">اعكس</button></div></section>
+<section class="panel"><div class="phead"><h2>المعادلة</h2><div class="line"></div><span class="idx">02</span></div>
+<input id="path" type="text" readonly>
+<div class="kpis"><div class="kpi"><b id="k_len">0</b><span>طول المنحنى</span></div><div class="kpi"><b id="k_pts">4</b><span>نقاط تحكم</span></div></div></section>
+<footer><span>Mimo · Mimo Bezier</span><span>mimo-bezier · batch-s</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
+var P=[{x:120,y:H-120},{x:320,y:80},{x:680,y:H-80},{x:880,y:120}];
+var drag=-1,tEl=document.getElementById('t');
+function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+function bez(t){var u=1-t;
+  return {x:u*u*u*P[0].x+3*u*u*t*P[1].x+3*u*t*t*P[2].x+t*t*t*P[3].x,
+          y:u*u*u*P[0].y+3*u*u*t*P[1].y+3*u*t*t*P[2].y+t*t*t*P[3].y};}
+function dbez(t){var u=1-t;
+  return {x:3*u*u*(P[1].x-P[0].x)+6*u*t*(P[2].x-P[1].x)+3*t*t*(P[3].x-P[2].x),
+          y:3*u*u*(P[1].y-P[0].y)+6*u*t*(P[2].y-P[1].y)+3*t*t*(P[3].y-P[2].y)};}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#1c1c22';cx.lineWidth=1;
+  for(var x=0;x<W;x+=50){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();}
+  for(var y=0;y<H;y+=50){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();}
+  cx.strokeStyle='#3b3b46';cx.lineWidth=1.5;cx.setLineDash([6,6]);
+  cx.beginPath();cx.moveTo(P[0].x,P[0].y);cx.lineTo(P[1].x,P[1].y);cx.moveTo(P[3].x,P[3].y);cx.lineTo(P[2].x,P[2].y);cx.stroke();
+  cx.setLineDash([]);
+  cx.strokeStyle='#ff4757';cx.lineWidth=4;cx.beginPath();
+  for(var i=0;i<=120;i++){var p=bez(i/120);i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y);}
+  cx.stroke();
+  var len=0,prev=bez(0);
+  for(var i=1;i<=200;i++){var p=bez(i/200);len+=Math.hypot(p.x-prev.x,p.y-prev.y);prev=p;}
+  document.getElementById('k_len').textContent=Math.round(len);
+  var t=parseInt(tEl.value)/100;document.getElementById('tn').textContent=t.toFixed(2);
+  var pt=bez(t),d=dbez(t),m=Math.hypot(d.x,d.y)||1;
+  cx.strokeStyle='#ffa53b';cx.lineWidth=2;cx.beginPath();
+  cx.moveTo(pt.x-d.x/m*70,pt.y-d.y/m*70);cx.lineTo(pt.x+d.x/m*70,pt.y+d.y/m*70);cx.stroke();
+  cx.beginPath();cx.arc(pt.x,pt.y,9,0,6.29);cx.fillStyle='#fff';cx.fill();
+  P.forEach(function(p,i){
+    cx.beginPath();cx.arc(p.x,p.y,11,0,6.29);
+    cx.fillStyle=(i===1||i===2)?'#ffa53b':'#ff4757';cx.fill();
+    cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();
+    cx.fillStyle='#0d0d0d';cx.font='700 11px Cairo,sans-serif';cx.textAlign='center';cx.fillText('P'+i,p.x,p.y+4);
+  });
+  document.getElementById('path').value='M '+Math.round(P[0].x)+' '+Math.round(P[0].y)+' C '+Math.round(P[1].x)+' '+Math.round(P[1].y)+', '+Math.round(P[2].x)+' '+Math.round(P[2].y)+', '+Math.round(P[3].x)+' '+Math.round(P[3].y);
+}
+cv.addEventListener('pointerdown',function(e){var p=pos(e);var best=-1,bd=1e9;
+  P.forEach(function(q,i){var d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=i;}});
+  if(bd<46){drag=best;window.MIMO_SFX.beep(600,.08);} });
+cv.addEventListener('pointermove',function(e){if(drag<0)return;var p=pos(e);
+  P[drag].x=Math.max(20,Math.min(W-20,p.x));P[drag].y=Math.max(20,Math.min(H-20,p.y));draw();});
+window.addEventListener('pointerup',function(){drag=-1;});
+tEl.oninput=draw;
+document.getElementById('reset').onclick=function(){P=[{x:120,y:H-120},{x:320,y:80},{x:680,y:H-80},{x:880,y:120}];draw();};
+document.getElementById('sym').onclick=function(){P=[{x:W-P[3].x,y:P[3].y},{x:W-P[2].x,y:P[2].y},{x:W-P[1].x,y:P[1].y},{x:W-P[0].x,y:P[0].y}];draw();};
+draw();
+
+</script>
+</body>
+</html>

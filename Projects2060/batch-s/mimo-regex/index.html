@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مختبر التعبيرات · Mimo</title>
+<meta name="description" content="اكتب تعبير نمطي ونص، وشوف المطابقات بتتلوّن في نفس اللحظة مع عددها ووقت التنفيذ.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مختبر التعبيرات</h1><span class="en">Mimo Regex Lab</span></header>
+<p class="lead">التعبير النمطي بيدور على نمط جوه النص. اكتب النمط والعلامات، والنص بيتلوّن: كل مطابقة بلون، والمجموعات بتظهر في الجدول.</p>
+<style>.ta{font-family:inherit;width:100%;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.9rem;line-height:1.7;resize:vertical}.preview{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:.9rem;line-height:2;direction:rtl;white-space:pre-wrap;word-break:break-word}.preview mark{background:#ff4757;color:#fff;border-radius:4px;padding:0 3px}.mlist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:240px;overflow:auto}.mrow{display:flex;align-items:center;gap:10px;direction:ltr;background:#101016;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:.8rem}.mrow b{color:var(--ac);min-width:22px}.mrow code{color:var(--ink);font-family:ui-monospace,monospace}.mrow span{color:var(--dim);margin-inline-start:auto}.mrow i{color:#ffa53b;font-style:normal}</style><section class="panel"><div class="phead"><h2>النمط</h2><div class="line"></div><span class="idx">01</span></div>
+<div><label>التعبير</label><input id="pat" type="text" dir="ltr" value="\b\w+@\w+\.\w+"></div>
+<div class="row" style="margin-top:10px"><span style="font-size:.78rem;color:var(--dim)">العلامات:</span><label style="display:inline;margin:0"><input id="fg" type="checkbox" checked> g</label><label style="display:inline;margin:0"><input id="fi" type="checkbox"> i</label><label style="display:inline;margin:0"><input id="fm" type="checkbox"> m</label></div>
+<div style="margin-top:10px"><label>النص</label><textarea id="txt" rows="5" class="ta">اكتب لـ ahmed@example.com أو support@mimo.dev، والأرقام زي 2026 و 12/12.</textarea></div></section>
+<section class="panel"><div class="phead"><h2>المطابقات</h2><div class="line"></div><span class="idx">02</span></div>
+<div id="out" class="preview"></div>
+<div class="kpis"><div class="kpi"><b id="k_n">0</b><span>مطابقة</span></div><div class="kpi"><b id="k_g">0</b><span>مجموعات</span></div><div class="kpi"><b id="k_ms">0</b><span>مللي ثانية</span></div></div>
+<div id="list" class="mlist"></div></section>
+<footer><span>Mimo · Mimo Regex Lab</span><span>mimo-regex · batch-s</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var patEl=document.getElementById('pat'),txtEl=document.getElementById('txt'),
+    fg=document.getElementById('fg'),fi=document.getElementById('fi'),fm=document.getElementById('fm'),
+    out=document.getElementById('out'),list=document.getElementById('list');
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function run(){
+  var src=txtEl.value,pat=patEl.value,flags=(fg.checked?'g':'')+(fi.checked?'i':'')+(fm.checked?'m':'');
+  out.innerHTML='';list.innerHTML='';
+  document.getElementById('k_n').textContent=0;document.getElementById('k_g').textContent=0;document.getElementById('k_ms').textContent=0;
+  if(!pat){out.textContent=src;return;}
+  var re;
+  try{ re=new RegExp(pat,flags.indexOf('g')<0?flags+'g':flags); }
+  catch(e){ out.innerHTML='<span style="color:#ff4757">التعبير فيه خطأ: '+esc(e.message)+'</span>'; return; }
+  var t0=performance.now(),m,last=0,count=0,groups=0,rows='',html='';
+  while((m=re.exec(src))!==null){
+    if(m.index===re.lastIndex)re.lastIndex++;
+    html+=esc(src.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';
+    last=m.index+m[0].length;count++;
+    var gs=m.slice(1).filter(function(g){return g!==undefined;});
+    groups+=gs.length;
+    rows+='<div class="mrow"><b>'+count+'</b><code dir="ltr">'+esc(m[0]||'(فاضي)')+'</code><span>@'+m.index+'</span>'+(gs.length?'<i dir="ltr">'+esc(gs.join(' | '))+'</i>':'')+'</div>';
+    if(count>400)break;
+    if(!re.global)break;
+  }
+  var ms=performance.now()-t0;
+  html+=esc(src.slice(last));
+  out.innerHTML=html;list.innerHTML=rows;
+  document.getElementById('k_n').textContent=count;
+  document.getElementById('k_g').textContent=groups;
+  document.getElementById('k_ms').textContent=ms.toFixed(2);
+  if(count)window.MIMO_SFX.beep(520+Math.min(count,20)*12,.06);
+}
+[patEl,txtEl,fg,fi,fm].forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run);});
+run();
+
+</script>
+</body>
+</html>

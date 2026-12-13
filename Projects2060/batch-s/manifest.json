@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "mimo-fretboard",
+    "title_en": "Mimo Fretboard",
+    "title_ar": "لوحة الجيتار",
+    "desc_ar": "اختار المقام والجذر وشوف النغمات على زند الجيتار، واسمعلها طالعة بالترتيب.",
+    "tags": [
+      "موسيقى",
+      "جيتار",
+      "مقامات",
+      "ويب اوديو"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🎸",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-s/mimo-fretboard/",
+    "bytes": 9619
+  },
+  {
+    "slug": "mimo-bezier",
+    "title_en": "Mimo Bezier",
+    "title_ar": "منحنى بيزييه",
+    "desc_ar": "اسحب نقاط التحكم وشوف المنحنى بيتشكل، واقرا طوله ومعادله جاهزه للنسخ.",
+    "tags": [
+      "رياضيات",
+      "رسومات",
+      "SVG",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "✒️",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-s/mimo-bezier/",
+    "bytes": 8425
+  },
+  {
+    "slug": "mimo-regex",
+    "title_en": "Mimo Regex Lab",
+    "title_ar": "مختبر التعبيرات",
+    "desc_ar": "اكتب تعبير نمطي ونص، وشوف المطابقات بتتلوّن في نفس اللحظة مع عددها ووقت التنفيذ.",
+    "tags": [
+      "برمجة",
+      "نصوص",
+      "تعابير نمطية",
+      "أدوات"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🔍",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-s/mimo-regex/",
+    "bytes": 8514
+  },
+  {
+    "slug": "mimo-primes",
+    "title_en": "Mimo Primes",
+    "title_ar": "الأعداد الأولية",
+    "desc_ar": "شوف غربال إراتوستينس بيشتغل قدامك: كل عدد أولي بيشطب مضاعفاته، والعدّاد بيحسب الأولية لحد ما توصل.",
+    "tags": [
+      "رياضيات",
+      "أعداد",
+      "خوارزميات",
+      "تعليم"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🔢",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-s/mimo-primes/",
+    "bytes": 8031
+  },
+  {
+    "slug": "mimo-pipes",
+    "title_en": "Mimo Pipes",
+    "title_ar": "المواسير",
+    "desc_ar": "لف القطع ووصّل المية من المصدر للحنفية، والعدّاد بيحسب حركاتك ووقتك.",
+    "tags": [
+      "لعبة",
+      "شبكات",
+      "منطق",
+      "ألغاز"
+    ],
+    "accent": "#ff4757",
+    "category": "ألعاب",
+    "icon": "🔧",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-s/mimo-pipes/",
+    "bytes": 9646
+  },
+  {
+    "slug": "mimo-braille",
+    "title_en": "Mimo Braille",
+    "title_ar": "مدرب برايل",
+    "desc_ar": "اتعلم خلايا برايل السداسية: الحرف بيظهر، وانت بتضغط النقط الصح، والنتيجة بتتحسب على طول.",
+    "tags": [
+      "تعليم",
+      "برايل",
+      "إتاحة",
+      "تدريب"
+    ],
+    "accent": "#ff4757",
+    "category": "تطبيقات",
+    "icon": "⠿",
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-s/mimo-braille/",
+    "bytes": 8325
+  }
+]

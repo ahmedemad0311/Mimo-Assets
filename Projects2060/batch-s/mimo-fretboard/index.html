@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>لوحة الجيتار · Mimo</title>
+<meta name="description" content="اختار المقام والجذر وشوف النغمات على زند الجيتار، واسمعلها طالعة بالترتيب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>لوحة الجيتار</h1><span class="en">Mimo Fretboard</span></header>
+<p class="lead">اختار الجذر والمقام والضبط، والزند بيوضّح كل نغمة في مكانها: الجذر بالأحمر والباقي رمادي. زرار التشغيل بيعزف المقام من الأول للآخر.</p>
+<section class="panel"><div class="phead"><h2>الإعدادات</h2><div class="line"></div><span class="idx">01</span></div>
+<div class="row"><div style="flex:1;min-width:130px"><label>الجذر</label><select id="root" class="sel" style="width:100%;font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem"></select></div>
+<div style="flex:1;min-width:130px"><label>المقام</label><select id="scale" class="sel" style="width:100%;font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem"></select></div>
+<div style="flex:1;min-width:130px"><label>الضبط</label><select id="tune" class="sel" style="width:100%;font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem"></select></div></div>
+<div class="row" style="margin-top:12px"><button id="play" class="on">شغّل المقام</button><button id="rand">جذر عشوائي</button></div></section>
+<section class="panel"><div class="phead"><h2>الزند</h2><div class="line"></div><span class="idx">02</span></div>
+<canvas id="cv" width="1000" height="640"></canvas>
+<div class="kpis"><div class="kpi"><b id="k_n">0</b><span>نغمات المقام</span></div><div class="kpi"><b id="k_f">0</b><span>أعلى فريت</span></div><div class="kpi"><b id="k_s">0</b><span>نغمات بتعزف</span></div></div></section>
+<footer><span>Mimo · Mimo Fretboard</span><span>mimo-fretboard · batch-s</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var NAMES=['C','C\u266F','D','D\u266F','E','F','F\u266F','G','G\u266F','A','A\u266F','B'];
+var SCALES={'الكبير':[0,2,4,5,7,9,11],'الصغير':[0,2,3,5,7,8,10],'خماسي':[0,2,4,7,9],'دوريان':[0,2,3,5,7,9,10],'حجاز':[0,1,4,5,7,8,11]};
+var TUNES={'قياسي':[4,9,2,7,11,4],'درجة D':[2,9,2,7,11,4],'نصف درجة':[4,9,3,8,12,4]};
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
+var rootEl=document.getElementById('root'),scEl=document.getElementById('scale'),tuEl=document.getElementById('tune');
+var FRETS=13,playing=false;
+Object.keys(NAMES).forEach(function(i){var o=document.createElement('option');o.value=i;o.textContent=NAMES[i];rootEl.appendChild(o);});
+Object.keys(SCALES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;scEl.appendChild(o);});
+Object.keys(TUNES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;tuEl.appendChild(o);});
+rootEl.value='0';scEl.value='حجاز';tuEl.value='قياسي';
+function state(){
+  var root=parseInt(rootEl.value),sc=SCALES[scEl.value],tu=TUNES[tuEl.value];
+  var set={};sc.forEach(function(d){set[(root+d)%12]=1;});
+  return {root:root,set:set,tu:tu,sc:sc};
+}
+function draw(){
+  var s=state();
+  cx.clearRect(0,0,W,H);cx.direction='ltr';
+  var padL=64,padR=24,top=40,rowH=(H-top-40)/6, fretW=(W-padL-padR)/FRETS;
+  cx.strokeStyle='#26262e';cx.lineWidth=2;
+  for(var f=0;f<=FRETS;f++){var x=padL+f*fretW;cx.beginPath();cx.moveTo(x,top-8);cx.lineTo(x,H-40);cx.stroke();}
+  cx.font='600 13px Cairo,sans-serif';cx.fillStyle='#9aa1a9';cx.textAlign='center';
+  for(var f=1;f<=FRETS;f++)cx.fillText(f,padL+(f-0.5)*fretW,H-18);
+  var count=0,maxF=0;
+  for(var st=0;st<6;st++){
+    var y=top+st*rowH;
+    cx.strokeStyle='#3a3a46';cx.lineWidth=1+ (5-st)*0.5;
+    cx.beginPath();cx.moveTo(padL,y);cx.lineTo(W-padR,y);cx.stroke();
+    cx.fillStyle='#6b7280';cx.font='600 12px Cairo,sans-serif';cx.textAlign='right';
+    cx.fillText(NAMES[s.tu[st]%12],padL-10,y+4);
+    for(var f=0;f<=FRETS;f++){
+      var semi=(s.tu[st]+f)%12;
+      if(s.set[semi]){
+        var isRoot=semi===s.root;
+        cx.beginPath();cx.arc(padL+(f-0.5)*fretW,y,isRoot?9:6,0,6.29);
+        cx.fillStyle=isRoot?'#ff4757':'#3b3b46';cx.fill();
+        if(isRoot){cx.strokeStyle='#ff8a94';cx.lineWidth=2;cx.stroke();}
+        count++;if(f>maxF)maxF=f;
+        if(f>0||st<6){
+          cx.fillStyle=isRoot?'#fff':'#9aa1a9';cx.font='700 10px Cairo,sans-serif';cx.textAlign='center';
+          cx.fillText(NAMES[semi],padL+(f-0.5)*fretW,y-14);
+        }
+      }
+    }
+  }
+  document.getElementById('k_n').textContent=count;
+  document.getElementById('k_f').textContent=maxF;
+  return s;
+}
+function play(){
+  if(playing)return;playing=true;
+  var s=draw(),seq=[];
+  for(var f=0;f<=FRETS;f++){var semi=(s.tu[5]+f)%12;if(s.set[semi])seq.push({semi:semi,f:f});}
+  document.getElementById('k_s').textContent=seq.length;
+  seq.forEach(function(n,k){
+    setTimeout(function(){
+      window.MIMO_SFX.beep(261.63*Math.pow(2,(n.semi+12)/12),.22,'triangle');
+      cx.save();var padL=64,padR=24,fretW=(W-padL-padR)/FRETS,top=40,rowH=(H-top-40)/6;
+      cx.beginPath();cx.arc(padL+(n.f-0.5)*fretW,top+5*rowH,14,0,6.29);
+      cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();cx.restore();
+    },k*180);
+  });
+  setTimeout(function(){playing=false;draw();},seq.length*180+300);
+}
+document.getElementById('play').onclick=play;
+document.getElementById('rand').onclick=function(){rootEl.value=Math.floor(Math.random()*12);draw();window.MIMO_SFX.beep(520,.12);};
+[rootEl,scEl,tuEl].forEach(function(e){e.onchange=draw;});
+draw();
+
+</script>
+</body>
+</html>
