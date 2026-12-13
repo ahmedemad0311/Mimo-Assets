@@ -575,7 +575,7 @@ async function loadProjects({ force = false } = {}) {
     await fetchLive();
   } catch (err) {
     console.warn('[projects] live fetch failed, using snapshot:', err?.message || err);
-    if (!state.list.length) apply(FALLBACK_PROJECTS, 'snapshot', 0);
+    if (!state.list.length) apply((window.MIMO_PROJECTS && window.MIMO_PROJECTS.length) ? window.MIMO_PROJECTS : FALLBACK_PROJECTS, 'snapshot', 0);
   }
   return state;
 }
