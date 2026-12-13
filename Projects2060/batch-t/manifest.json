@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "mimo-lissajous",
+    "title_en": "Mimo Lissajous",
+    "title_ar": "لوحة ليساجو",
+    "desc_ar": "حرّك فرق الطور والنسبة والسرعة وشوف منحنى ليساجو بيتحوّل ويتقفل على نفسه، مع عدد الدورات.",
+    "tags": [
+      "رياضيات",
+      "منحنيات",
+      "حركة",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🌀",
+    "bytes": 9345,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-t/mimo-lissajous/"
+  },
+  {
+    "slug": "mimo-morse",
+    "title_en": "Mimo Morse",
+    "title_ar": "مدرب المورس",
+    "desc_ar": "حوّل أي نص لمورس واسمعه بسرعة تختارها، واختبر نفسك في سماع الحروف مع نتيجة ودقة وسلسلة.",
+    "tags": [
+      "مورس",
+      "تعليم",
+      "صوت",
+      "تدريب"
+    ],
+    "accent": "#ff4757",
+    "category": "تطبيقات",
+    "icon": "📡",
+    "bytes": 10871,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-t/mimo-morse/"
+  }
+]

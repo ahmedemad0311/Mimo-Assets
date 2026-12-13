@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مدرب المورس · Mimo</title>
+<meta name="description" content="حوّل أي نص لمورس واسمعه بسرعة تختارها، واختبر نفسك في سماع الحروف مع نتيجة ودقة وسلسلة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مدرب المورس</h1><span class="en">MIMO MORSE</span></header>
+<p class="lead">اكتب أي كلمة واسمعها بالمورس، وبعد كده اختبر نفسك: الحرف بيتشغّل بالصوت وانت تكتبه، والنتيجة والدقة بتتحسب على طول.</p>
+<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}</style>
+<section class="panel"><div class="phead"><h2>من نص لمورس</h2><div class="line"></div><span class="idx">01</span></div>
+<div class="row">
+  <div style="flex:2;min-width:200px"><label>النص</label><input id="txt" type="text" value="MIMO" maxlength="40"></div>
+  <div style="flex:1;min-width:120px"><label>السرعة <b id="wv">18</b> WPM</label><input id="wpm" type="range" min="8" max="30" value="18"></div>
+</div>
+<div id="code" dir="ltr" style="font-family:ui-monospace,monospace;font-size:.95rem;line-height:1.9;color:var(--ac2);background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-top:10px;min-height:44px;word-break:break-word"></div>
+<div class="row" style="margin-top:10px">
+  <button id="play" class="on">شغّل</button>
+  <button id="stop">وقف</button>
+</div>
+<div class="kpis">
+  <div class="kpi"><b id="k_ch">4</b><span>حروف</span></div>
+  <div class="kpi"><b id="k_wd">1</b><span>كلمات</span></div>
+  <div class="kpi"><b id="k_dur">0.0</b><span>ثانية</span></div>
+  <div class="kpi"><b id="k_wpm2">18</b><span>كلمة/دقيقة</span></div>
+</div>
+</section>
+<section class="panel"><div class="phead"><h2>اختبر نفسك</h2><div class="line"></div><span class="idx">02</span></div>
+<div class="row" style="align-items:center">
+  <div style="flex:1;min-width:90px"><label>الحرف</label><div id="letter" style="font-size:2.6rem;font-weight:900;color:var(--ac);text-align:center;line-height:1.2">?</div></div>
+  <div style="flex:2;min-width:170px"><label>إجابتك</label><input id="ans" type="text" maxlength="1" placeholder="اكتب الحرف"></div>
+</div>
+<div class="row" style="margin-top:10px">
+  <button id="hear">اسمع الحرف</button>
+  <button id="check">تحقق</button>
+  <button id="next">حرف جديد</button>
+</div>
+<div id="fb" style="margin-top:10px;font-size:.85rem;color:var(--dim);min-height:22px"></div>
+<div class="kpis">
+  <div class="kpi"><b id="k_ok">0</b><span>صح</span></div>
+  <div class="kpi"><b id="k_no">0</b><span>غلط</span></div>
+  <div class="kpi"><b id="k_st">0</b><span>السلسلة</span></div>
+  <div class="kpi"><b id="k_acc">0%</b><span>الدقة</span></div>
+</div>
+</section>
+
+<footer><span>Mimo · MIMO MORSE</span><span>mimo-morse · batch-t</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',
+K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',
+U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+'0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....',
+'6':'-....','7':'--...','8':'---..','9':'----.'};
+
+var timers=[],dotMs=1200/18;
+var ok=0,no=0,streak=0,tries=0,cur=null,answered=false;
+
+function stopAll(){
+  timers.forEach(clearTimeout);timers=[];
+  document.getElementById('play').classList.remove('on');
+}
+function seqFor(text){
+  var s=[],i,j,ch,m;
+  text=text.toUpperCase();
+  for(i=0;i<text.length;i++){
+    ch=text[i];
+    if(ch===' '){s.push(['off',dotMs*7]);continue;}
+    m=M[ch];if(!m)continue;
+    for(j=0;j<m.length;j++){
+      s.push(['on',m[j]==='.'?dotMs:dotMs*3]);
+      if(j<m.length-1)s.push(['off',dotMs]);
+    }
+    s.push(['off',dotMs*3]);
+  }
+  return s;
+}
+function playText(text){
+  stopAll();
+  var s=seqFor(text),t=0;
+  s.forEach(function(step){
+    if(step[0]==='on'){
+      (function(delay,ms){timers.push(setTimeout(function(){window.MIMO_SFX.beep(620,ms/1000,'sine');},delay));})(t,step[1]);
+    }
+    t+=step[1];
+  });
+  timers.push(setTimeout(function(){document.getElementById('play').classList.add('on');},t));
+  return t;
+}
+function render(){
+  var text=document.getElementById('txt').value.toUpperCase();
+  var out=[],total=0;
+  text.split('').forEach(function(ch){
+    if(ch===' '){out.push('/');return;}
+    if(M[ch])out.push(M[ch]);
+  });
+  document.getElementById('code').textContent=out.join('  ')||'—';
+  var s=seqFor(text);s.forEach(function(x){total+=x[1];});
+  document.getElementById('k_ch').textContent=text.replace(/\s/g,'').length;
+  document.getElementById('k_wd').textContent=text.trim()?text.trim().split(/\s+/).length:0;
+  document.getElementById('k_dur').textContent=(total/1000).toFixed(1);
+  document.getElementById('k_wpm2').textContent=Math.round(1200/dotMs);
+}
+document.getElementById('txt').oninput=function(){render();};
+document.getElementById('wpm').oninput=function(e){
+  dotMs=1200/(+e.target.value);document.getElementById('wv').textContent=e.target.value;render();
+};
+document.getElementById('play').onclick=function(){playText(document.getElementById('txt').value);};
+document.getElementById('stop').onclick=stopAll;
+
+function pick(){
+  var L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  cur=L[Math.floor(Math.random()*26)];answered=false;
+  document.getElementById('letter').textContent='?';
+  document.getElementById('ans').value='';
+  document.getElementById('fb').textContent='دوس "اسمع الحرف" واكتب اللي سمعته.';
+  document.getElementById('fb').style.color='var(--dim)';
+  playText(cur);
+}
+document.getElementById('hear').onclick=function(){playText(cur);};
+document.getElementById('next').onclick=pick;
+document.getElementById('check').onclick=function(){
+  if(!cur)return;
+  if(answered){document.getElementById('fb').textContent='خد حرف جديد.';return;}
+  var v=(document.getElementById('ans').value||'').trim().toUpperCase();
+  tries++;
+  if(v===cur){
+    ok++;streak++;answered=true;
+    document.getElementById('letter').textContent=cur;
+    document.getElementById('fb').textContent='صح: '+cur+' = '+M[cur];
+    document.getElementById('fb').style.color='#3ecf8e';
+    window.MIMO_SFX.beep(760,.12,'triangle');
+  }else{
+    no++;streak=0;answered=true;
+    document.getElementById('letter').textContent=cur;
+    document.getElementById('fb').textContent='مش صح. الصح: '+cur+' = '+M[cur];
+    document.getElementById('fb').style.color='#ff8a94';
+    window.MIMO_SFX.beep(220,.18,'sawtooth');
+  }
+  document.getElementById('k_ok').textContent=ok;
+  document.getElementById('k_no').textContent=no;
+  document.getElementById('k_st').textContent=streak;
+  document.getElementById('k_acc').textContent=Math.round(ok/tries*100)+'%';
+};
+document.getElementById('ans').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('check').click();});
+render();pick();window.__ok=1;
+
+</script>
+</body>
+</html>
