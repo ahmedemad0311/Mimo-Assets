@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "mimo-gradient",
+    "title_en": "Mimo Gradient",
+    "title_ar": "مختبر التدرجات",
+    "desc_ar": "ظبّط الزاوية والمحطات وشوف التدرج بيتغيّر في نفس اللحظة، وخد كود CSS جاهز للنسخ.",
+    "tags": [
+      "تدرج",
+      "CSS",
+      "تصميم",
+      "ألوان"
+    ],
+    "accent": "#ff4757",
+    "category": "إبداعي",
+    "icon": "🎨",
+    "bytes": 9208,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-u/mimo-gradient/"
+  },
+  {
+    "slug": "mimo-unit-circle",
+    "title_en": "Mimo Unit Circle",
+    "title_ar": "دائرة الوحدة",
+    "desc_ar": "حرّك الزاوية وشوف النقطة بتلف على الدائرة، وقيم الجيب والجيب التمام والظل بتتغيّر معاها، واعرف الربع اللي فيه الزاوية.",
+    "tags": [
+      "رياضيات",
+      "مثلثات",
+      "دائرة",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "⭕",
+    "bytes": 8317,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-v/mimo-unit-circle/"
+  },
+  {
+    "slug": "mimo-number-base",
+    "title_en": "Mimo Number Base",
+    "title_ar": "قواعد الأرقام",
+    "desc_ar": "اكتب رقم في أي قاعدة وشوفه في الباقي في نفس اللحظة: ثنائي، ثماني، عشري، ست عشري، وعدد البتات والبايتات اللي محتاجها.",
+    "tags": [
+      "أرقام",
+      "قواعد",
+      "ثنائي",
+      "أدوات"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🔢",
+    "bytes": 7060,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-v/mimo-number-base/"
+  },
+  {
+    "slug": "mimo-metronome",
+    "title_en": "Mimo Metronome",
+    "title_ar": "مترونوم",
+    "desc_ar": "اضبط السرعة وعدد الضربات في المقياس واضغط تشغيل: النقرة الأولى بتختلف عن الباقي، وفيه ضبط بالإيقاع لو مش عارف السرعة.",
+    "tags": [
+      "موسيقى",
+      "إيقاع",
+      "صوت",
+      "تدريب"
+    ],
+    "accent": "#ff4757",
+    "category": "تطبيقات",
+    "icon": "🥁",
+    "bytes": 8380,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-v/mimo-metronome/"
+  },
+  {
+    "slug": "mimo-fourier",
+    "title_en": "Mimo Fourier",
+    "title_ar": "متسلسلة فورييه",
+    "desc_ar": "زوّد التوافقيات وشوف الموجة المربعة بتتقرب خطوة خطوة، والخطأ بيقل قدامك كل ما تزوّد حد.",
+    "tags": [
+      "رياضيات",
+      "فورييه",
+      "موجات",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "〰️",
+    "bytes": 7588,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-v/mimo-fourier/"
+  }
+]

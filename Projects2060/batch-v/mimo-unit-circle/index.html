@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>دائرة الوحدة · Mimo</title>
+<meta name="description" content="دائرة الوحدة تفاعلية: حرّك الزاوية وشوف sin و cos و tan والربع اللي فيه الزاوية على الرسم.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>دائرة الوحدة</h1><span class="en">MIMO UNIT CIRCLE</span></header>
+<p class="lead">حرّك الزاوية وشوف النقطة بتلف على الدائرة، وقيم الجيب والجيب التمام والظل بتتغيّر معاها في نفس اللحظة.</p>
+<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.85rem;line-height:1.8;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all}</style>
+<section class="panel"><div class="phead"><h2>الدائرة</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="1000" height="620"></canvas>
+</section>
+<section class="panel"><div class="phead"><h2>الزاوية</h2><div class="line"></div><span class="idx">02</span></div>
+<div class="row">
+  <div style="flex:2;min-width:180px"><label>الزاوية <b id="dv">30°</b></label><input id="ang" type="range" min="0" max="360" value="30"></div>
+  <div style="flex:1;min-width:120px"><label>خطوة</label><select id="step"><option value="1">1°</option><option value="5">5°</option><option value="15" selected>15°</option><option value="30">30°</option></select></div>
+</div>
+<div class="row" style="margin-top:10px">
+  <button id="spin">لف</button>
+  <button id="mirror">الزاوية السالبة</button>
+</div>
+<div class="kpis">
+  <div class="kpi"><b id="k_sin">0.500</b><span>sin</span></div>
+  <div class="kpi"><b id="k_cos">0.866</b><span>cos</span></div>
+  <div class="kpi"><b id="k_tan">0.577</b><span>tan</span></div>
+  <div class="kpi"><b id="k_quad">الأول</b><span>الربع</span></div>
+</div>
+</section>
+
+<footer><span>Mimo · MIMO UNIT CIRCLE</span><span>mimo-unit-circle · batch-v</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W=cv.width,H=cv.height,R=Math.min(W,H)*0.40,ox=W/2,oy=H/2;
+var deg=30,spinning=false,last=performance.now();
+function pt(d){var r=d*Math.PI/180;return [ox+R*Math.cos(r),oy-R*Math.sin(r)];}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#22222c';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(ox-R-40,oy);cx.lineTo(ox+R+40,oy);cx.moveTo(ox,oy-R-40);cx.lineTo(ox,oy+R+40);cx.stroke();
+  cx.beginPath();cx.arc(ox,oy,R,0,6.2832);cx.stroke();
+  var p=pt(deg);
+  cx.strokeStyle='#ff4757';cx.lineWidth=3;
+  cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p[0],p[1]);cx.stroke();
+  cx.strokeStyle='rgba(255,165,59,.85)';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0],oy);cx.stroke();
+  cx.strokeStyle='rgba(62,207,142,.85)';
+  cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(ox,p[1]);cx.stroke();
+  cx.beginPath();cx.arc(p[0],p[1],8,0,6.2832);cx.fillStyle='#ff4757';cx.fill();
+  cx.fillStyle='#9aa1a9';cx.font='16px Cairo,sans-serif';
+  cx.fillText('cos',(p[0]+ox)/2,oy+24);cx.fillText('sin',p[0]+10,(p[1]+oy)/2);
+}
+function kpi(){
+  var r=deg*Math.PI/180,s=Math.sin(r),c=Math.cos(r);
+  document.getElementById('k_sin').textContent=s.toFixed(3);
+  document.getElementById('k_cos').textContent=c.toFixed(3);
+  var t=Math.abs(c)<1e-9?'∞':(s/c).toFixed(3);
+  document.getElementById('k_tan').textContent=t;
+  var q=deg%360;
+  document.getElementById('k_quad').textContent=q<90?'الأول':q<180?'التاني':q<270?'التالت':'الرابع';
+  document.getElementById('dv').textContent=deg+'°';
+}
+function loop(now){
+  var dt=now-last;last=now;
+  if(spinning){deg=(deg+dt*0.06)%360;document.getElementById('ang').value=Math.round(deg);draw();kpi();}
+  requestAnimationFrame(loop);
+}
+document.getElementById('ang').oninput=function(e){deg=+e.target.value;draw();kpi();};
+document.getElementById('step').onchange=function(e){
+  document.getElementById('ang').step=e.target.value;
+};
+document.getElementById('spin').onclick=function(e){spinning=!spinning;e.target.classList.toggle('on',spinning);};
+document.getElementById('mirror').onclick=function(){
+  deg=(360-deg)%360;document.getElementById('ang').value=Math.round(deg);draw();kpi();
+  window.MIMO_SFX.beep(600,.08,'triangle');
+};
+draw();kpi();requestAnimationFrame(loop);window.__ok=1;
+
+</script>
+</body>
+</html>
