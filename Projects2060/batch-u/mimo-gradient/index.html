@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مختبر التدرجات · Mimo</title>
+<meta name="description" content="ابنِ تدرج لوني بالزاوية والمحطات اللي تختارها، وشوف كود CSS جاهز للنسخ مع عينة مباشرة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مختبر التدرجات</h1><span class="en">MIMO GRADIENT</span></header>
+<p class="lead">ظبّط الزاوية والمحطات وشوف التدرج بيتغيّر في نفس اللحظة، وخد كود CSS جاهز للنسخ.</p>
+<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}textarea{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.9rem;width:100%;resize:vertical}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:170px;overflow:auto}</style>
+<section class="panel"><div class="phead"><h2>العينة</h2><div class="line"></div><span class="idx">01</span></div>
+<div id="prev" style="height:200px;border-radius:12px;border:1px solid var(--ln)"></div>
+<div class="row" style="margin-top:12px">
+  <button id="rnd">تدرج عشوائي</button>
+  <button id="copy">انسخ CSS</button>
+  <span id="toast" style="font-size:.78rem;color:#3ecf8e"></span>
+</div>
+</section>
+<section class="panel"><div class="phead"><h2>التحكم</h2><div class="line"></div><span class="idx">02</span></div>
+<div class="row">
+  <div style="flex:1;min-width:130px"><label>النوع</label><select id="kind"><option value="linear">خطي</option><option value="radial">دائري</option></select></div>
+  <div style="flex:1;min-width:130px"><label>الزاوية <b id="av">135°</b></label><input id="angle" type="range" min="0" max="360" value="135"></div>
+</div>
+<div class="row" style="margin-top:10px">
+  <div style="flex:1;min-width:90px"><label>لون 1</label><input id="c1" type="color" value="#ff4757" style="width:100%;height:40px;background:none;border:1px solid var(--ln);border-radius:10px"></div>
+  <div style="flex:1;min-width:90px"><label>لون 2</label><input id="c2" type="color" value="#ffa53b" style="width:100%;height:40px;background:none;border:1px solid var(--ln);border-radius:10px"></div>
+  <div style="flex:1;min-width:90px"><label>لون 3</label><input id="c3" type="color" value="#1b1b22" style="width:100%;height:40px;background:none;border:1px solid var(--ln);border-radius:10px"></div>
+</div>
+<div class="row" style="margin-top:10px">
+  <div style="flex:1;min-width:130px"><label>موضع 2 <b id="s2v">50%</b></label><input id="s2" type="range" min="0" max="100" value="50"></div>
+  <div style="flex:1;min-width:130px"><label>موضع 3 <b id="s3v">100%</b></label><input id="s3" type="range" min="0" max="100" value="100"></div>
+</div>
+<code class="out" id="css" style="margin-top:12px"></code>
+<div class="kpis">
+  <div class="kpi"><b id="k_stops">3</b><span>محطات</span></div>
+  <div class="kpi"><b id="k_len">0</b><span>حرف في الكود</span></div>
+</div>
+</section>
+
+<footer><span>Mimo · MIMO GRADIENT</span><span>mimo-gradient · batch-u</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var kind='linear',angle=135,s2=50,s3=100;
+function val(id){return document.getElementById(id).value;}
+function build(){
+  var c1=val('c1'),c2=val('c2'),c3=val('c3');
+  var stops=c1+' 0%, '+c2+' '+s2+'%, '+c3+' '+s3+'%';
+  var css=kind==='linear'
+    ? 'linear-gradient('+angle+'deg, '+stops+')'
+    : 'radial-gradient(circle at 50% 50%, '+stops+')';
+  document.getElementById('prev').style.background=css;
+  var out='background: '+css+';';
+  document.getElementById('css').textContent=out;
+  document.getElementById('k_len').textContent=out.length;
+  document.getElementById('av').textContent=angle+'°';
+  document.getElementById('s2v').textContent=s2+'%';
+  document.getElementById('s3v').textContent=s3+'%';
+}
+['c1','c2','c3'].forEach(function(id){document.getElementById(id).oninput=build;});
+document.getElementById('angle').oninput=function(e){angle=+e.target.value;build();};
+document.getElementById('s2').oninput=function(e){s2=+e.target.value;build();};
+document.getElementById('s3').oninput=function(e){s3=+e.target.value;build();};
+document.getElementById('kind').onchange=function(e){kind=e.target.value;build();};
+document.getElementById('rnd').onclick=function(){
+  function hex(){return '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');}
+  document.getElementById('c1').value=hex();document.getElementById('c2').value=hex();document.getElementById('c3').value=hex();
+  angle=Math.floor(Math.random()*360);document.getElementById('angle').value=angle;
+  s2=20+Math.floor(Math.random()*40);document.getElementById('s2').value=s2;
+  build();window.MIMO_SFX.beep(660,.08,'triangle');
+};
+document.getElementById('copy').onclick=function(){
+  var t=document.getElementById('css').textContent;
+  var done=function(){document.getElementById('toast').textContent='اتنسخ';setTimeout(function(){document.getElementById('toast').textContent='';},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}else{done();}
+  window.MIMO_SFX.beep(820,.07,'triangle');
+};
+build();window.__ok=1;
+
+</script>
+</body>
+</html>

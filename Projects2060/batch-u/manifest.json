@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "mimo-cellular",
+    "title_en": "Mimo Cellular",
+    "title_ar": "الخلايا الآلية",
+    "desc_ar": "اختار القاعدة وشوف صف بيتولّد من الصف اللي قبله: قاعدة واحدة بسيطة بتطلع أنماط معقدة زي مثلث سيربينسكي.",
+    "tags": [
+      "خلايا آلية",
+      "رياضيات",
+      "أنماط",
+      "كانفس"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🔺",
+    "bytes": 8277,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-u/mimo-cellular/"
+  },
+  {
+    "slug": "mimo-gradient",
+    "title_en": "Mimo Gradient",
+    "title_ar": "مختبر التدرجات",
+    "desc_ar": "ظبّط الزاوية والمحطات وشوف التدرج بيتغيّر في نفس اللحظة، وخد كود CSS جاهز للنسخ.",
+    "tags": [
+      "تدرج",
+      "CSS",
+      "تصميم",
+      "ألوان"
+    ],
+    "accent": "#ff4757",
+    "category": "إبداعي",
+    "icon": "🎨",
+    "bytes": 9208,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-u/mimo-gradient/"
+  },
+  {
+    "slug": "mimo-base64",
+    "title_en": "Mimo Base64",
+    "title_ar": "مبدل بيس 64",
+    "desc_ar": "حوّل أي نص لبيس 64 وارجعه تاني، بالعربي والإنجليزي والإيموجي، وشوف حجم الناتج قبل ما تستخدمه.",
+    "tags": [
+      "base64",
+      "نصوص",
+      "ترميز",
+      "أدوات"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🔐",
+    "bytes": 8081,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-u/mimo-base64/"
+  },
+  {
+    "slug": "mimo-typing",
+    "title_en": "Mimo Typing",
+    "title_ar": "سرعة الكتابة",
+    "desc_ar": "اكتب الجملة زي ما هي وشوف سرعتك بالكلمة في الدقيقة ودقتك، والوقت بيبدأ من أول حرف.",
+    "tags": [
+      "كتابة",
+      "سرعة",
+      "تدريب",
+      "دقة"
+    ],
+    "accent": "#ff4757",
+    "category": "تطبيقات",
+    "icon": "⌨️",
+    "bytes": 7750,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-u/mimo-typing/"
+  },
+  {
+    "slug": "mimo-maze",
+    "title_en": "Mimo Maze",
+    "title_ar": "متاهة",
+    "desc_ar": "متاهة بتتولّد قدامك كل مرة بشكل جديد، ودوس حل وشوف الطريق من البداية للنهاية بيتكشف خطوة خطوة.",
+    "tags": [
+      "متاهة",
+      "خوارزميات",
+      "ألغاز",
+      "كانفس"
+    ],
+    "accent": "#ff4757",
+    "category": "ألعاب",
+    "icon": "🧩",
+    "bytes": 9357,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-u/mimo-maze/"
+  }
+]

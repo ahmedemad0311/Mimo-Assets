@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مبدل بيس 64 · Mimo</title>
+<meta name="description" content="تحويل النص لبيس 64 والعكس في نفس اللحظة، مع حجم البايتات ونسبة الزيادة ودعم العربي والإيموجي.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مبدل بيس 64</h1><span class="en">MIMO BASE64</span></header>
+<p class="lead">حوّل أي نص لبيس 64 وارجعه تاني، بالعربي والإنجليزي والإيموجي، وشوف حجم الناتج قبل ما تستخدمه.</p>
+<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}textarea{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.9rem;width:100%;resize:vertical}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:170px;overflow:auto}</style>
+<section class="panel"><div class="phead"><h2>النص</h2><div class="line"></div><span class="idx">01</span></div>
+<textarea id="src" rows="4">مرحبا Mimo</textarea>
+<div class="row" style="margin-top:10px">
+  <button id="mode" class="on">تحويل لـ Base64</button>
+  <button id="swap">بدّل الناتج بالمصدر</button>
+  <button id="clear">امسح</button>
+</div>
+</section>
+<section class="panel"><div class="phead"><h2>الناتج</h2><div class="line"></div><span class="idx">02</span></div>
+<code class="out" id="out" style="min-height:60px"></code>
+<div class="row" style="margin-top:10px"><button id="copy">انسخ الناتج</button><span id="toast" style="font-size:.78rem;color:#3ecf8e"></span></div>
+<div class="kpis">
+  <div class="kpi"><b id="k_in">0</b><span>بايت الدخل</span></div>
+  <div class="kpi"><b id="k_out">0</b><span>حرف الناتج</span></div>
+  <div class="kpi"><b id="k_pct">0%</b><span>الزيادة</span></div>
+  <div class="kpi"><b id="k_st">جاهز</b><span>الحالة</span></div>
+</div>
+</section>
+
+<footer><span>Mimo · MIMO BASE64</span><span>mimo-base64 · batch-u</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var enc=true;
+function bytes(s){return new TextEncoder().encode(s);}
+function toB64(s){
+  var b=bytes(s),bin='';
+  for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);
+  return btoa(bin);
+}
+function fromB64(s){
+  var bin=atob(s.replace(/\s/g,'')),b=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(b);
+}
+function run(){
+  var src=document.getElementById('src').value,out='',st='جاهز';
+  try{ out=enc?toB64(src):fromB64(src); }
+  catch(e){ out=''; st='نص مش صالح لـ Base64'; }
+  document.getElementById('out').textContent=out||'—';
+  var bin=bytes(src).length;
+  document.getElementById('k_in').textContent=bin;
+  document.getElementById('k_out').textContent=out.length;
+  document.getElementById('k_pct').textContent=bin?Math.round((out.length-bin)/bin*100)+'%':'0%';
+  document.getElementById('k_st').textContent=st;
+}
+document.getElementById('src').oninput=run;
+document.getElementById('mode').onclick=function(e){
+  enc=!enc;e.target.classList.toggle('on',enc);
+  e.target.textContent=enc?'تحويل لـ Base64':'فك من Base64';run();
+};
+document.getElementById('swap').onclick=function(){
+  var o=document.getElementById('out').textContent;
+  if(o&&o!=='—'){document.getElementById('src').value=o;enc=!enc;
+    var b=document.getElementById('mode');b.classList.toggle('on',enc);
+    b.textContent=enc?'تحويل لـ Base64':'فك من Base64';run();}
+};
+document.getElementById('clear').onclick=function(){document.getElementById('src').value='';run();};
+document.getElementById('copy').onclick=function(){
+  var t=document.getElementById('out').textContent;
+  var done=function(){document.getElementById('toast').textContent='اتنسخ';setTimeout(function(){document.getElementById('toast').textContent='';},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}else{done();}
+  window.MIMO_SFX.beep(820,.07,'triangle');
+};
+run();window.__ok=1;
+
+</script>
+</body>
+</html>
