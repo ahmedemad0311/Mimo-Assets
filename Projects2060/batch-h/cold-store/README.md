@@ -6,4 +6,4 @@ A cold storage energy calculator. Set the cold room size, the insulation, the ou
 
 > حاسبة طاقة التخزين البارد: حدّد حجم غرفة التبريد والعزل والحرارة برة وعدد مرات فتح الباب، وتشوف كام كيلوواط ساعة في اليوم والفاتورة الشهرية.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

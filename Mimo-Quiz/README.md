@@ -6,4 +6,4 @@ A twelve-question general knowledge quiz in Arabic. Fifteen seconds a question w
 
 > مسابقة 12 سؤال عام بالعربي، كل سؤال 15 ثانية والعدّاد بيجري، بنقاط ونتيجة نهائية في الآخر وزرار بدء قبل ما تبدأ.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A digestion log. It records daily fibre, water and yoghurt and turns them into o
 
 > دفتر الهضم: يسجّل أكل الألياف والموية والزبادي كل يوم ويحوّلهم لدرجة متابعة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

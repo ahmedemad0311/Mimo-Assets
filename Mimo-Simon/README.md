@@ -6,4 +6,4 @@ Simon. A colour and sound sequence that grows every round and you repeat in the 
 
 > لعبة سيمون: تسلسل ألوان وأصوات بيطول كل دور وبتكرره بنفس الترتيب، بأربع نغمات مختلفة وأحسن دور محفوظ في المتصفح — اختبار تركيز وذاكرة سمعي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

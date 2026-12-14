@@ -6,4 +6,4 @@ A piano roll. A full octave grid over 16 steps, place the notes by clicking and 
 
 > بيانو رول: شبكة أوكتاف كامل بستاشر خطوة، تركّب النغمات بالضغط وتشغّلها بمذبذب مثلثي، مع مقامات وسرعة متغيرة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Tap speed. A circle lights at a random spot and shrinks with time, and you tap i
 
 > سرعة اللمس: دايرة بتنور في مكان عشوائي وبتصغر مع الوقت: المسها بأسرع ما يمكن، واللعبة بتحسب متوسط رد فعلك بالملي ثانية وتقييمك في الآخر.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

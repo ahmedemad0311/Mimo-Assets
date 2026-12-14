@@ -6,4 +6,4 @@ A household food waste ledger. It logs what the kitchen bought and what it cost,
 
 > دفتر هدر الأكل: يسجّل أكل البيت وقيمته ويكشف اللي بيترمى وكم كلّفك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

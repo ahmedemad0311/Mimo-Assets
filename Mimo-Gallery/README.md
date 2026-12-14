@@ -6,4 +6,4 @@ Your photo gallery. Upload pictures from your device and keep them, a large view
 
 > معرض صورك: ارفع صور من جهازك وبتفضل محفوظة، عرض كبير بالسابق والتالي ولوحة المفاتيح، بحث وتحميل وحذف.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

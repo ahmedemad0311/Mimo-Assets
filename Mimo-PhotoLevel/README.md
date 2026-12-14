@@ -6,4 +6,4 @@ Upload any photo and it becomes a level you play. The picture is the map, the da
 
 > ارفع أي صورة وهي تتحول لمرحلة تلعبها: الصورة نفسها هي الخريطة، الأجزاء الغامقة حواجز، وانت بتمشي تجمع الجواهر وتوصل للنهاية.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

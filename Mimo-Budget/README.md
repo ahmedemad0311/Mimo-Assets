@@ -6,4 +6,4 @@ Expense tracking. Log income and spending by category, see the total and what is
 
 > متابعة مصاريفك: تسجل دخل ومصروف بأقسام، تشوف الإجمالي والفاضل، رسمة بالأقسام، وحد شهري بيحذرك لما تقرب توصله.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

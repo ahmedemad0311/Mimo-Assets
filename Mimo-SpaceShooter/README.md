@@ -6,4 +6,4 @@ A space shooter. Your ship follows the mouse or finger and fires with space, ene
 
 > لعبة فضاء: مركبتك بتتحرك بالماوس أو الإصبع وبتضرب بـ space، موجات أعداء بتزيد سرعتها كل موجة، نوعين أعداء، انفجارات جزيئات، تلات حيوات وأفضل نتيجة محفوظة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 320 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
