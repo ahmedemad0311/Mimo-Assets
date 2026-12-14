@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>أنظمة إل · Mimo</title>
+<meta name="description" content="أنظمة لِنـدنماير: اختار قاعدة وزاوية وعدد تكرارات وشوف الشكل النباتي بيتولّد ويتفصص على الكانفس.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>أنظمة إل</h1><span class="en">MIMO L-SYSTEM</span></header>
+<p class="lead">قواعد بسيطة بتتكرر على نفسها بتطلع شكل نبات أو ندفة تلج: زوّد التكرارات وشوف الشكل بينمو.</p>
+<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:150px;overflow:auto}textarea{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.9rem;width:100%;resize:vertical}</style>
+<section class="panel"><div class="phead"><h2>الشكل</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="1000" height="620"></canvas>
+</section>
+<section class="panel"><div class="phead"><h2>التحكم</h2><div class="line"></div><span class="idx">02</span></div>
+<div class="row">
+  <div style="flex:1;min-width:150px"><label>النظام</label><select id="preset">
+    <option value="plant" selected>نبات</option><option value="koch">ندفة كوخ</option>
+    <option value="dragon">تنين</option><option value="tree">شجرة</option>
+  </select></div>
+  <div style="flex:1;min-width:130px"><label>التكرارات <b id="gv">4</b></label><input id="gen" type="range" min="1" max="6" value="4"></div>
+  <div style="flex:1;min-width:130px"><label>الزاوية <b id="angv">25°</b></label><input id="angle" type="range" min="5" max="90" value="25"></div>
+</div>
+<div class="kpis">
+  <div class="kpi"><b id="k_len">0</b><span>حروف</span></div>
+  <div class="kpi"><b id="k_gen">4</b><span>تكرارات</span></div>
+  <div class="kpi"><b id="k_seg">0</b><span>خطوط</span></div>
+</div>
+</section>
+
+<footer><span>Mimo · MIMO L-SYSTEM</span><span>mimo-l-system · batch-w</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W=cv.width,H=cv.height;
+var RULES={
+  plant:{ax:'X',rules:{X:'F+[[X]-X]-F[-FX]+X',F:'FF'},angle:25,gen:4},
+  koch:{ax:'F',rules:{F:'F+F-F-F+F'},angle:90,gen:3},
+  dragon:{ax:'FX',rules:{X:'X+YF+',Y:'-FX-Y'},angle:90,gen:9},
+  tree:{ax:'F',rules:{F:'FF+[+F-F-F]-[-F+F+F]'},angle:22,gen:3}
+};
+var cur='plant',gen=4,angle=25;
+function build(){
+  var R=RULES[cur],s=R.ax,g=cur==='dragon'?Math.min(gen*2,14):gen;
+  for(var i=0;i<g;i++){
+    var out='';
+    for(var k=0;k<s.length;k++){
+      var ch=s[k];out+=R.rules[ch]!==undefined?R.rules[ch]:ch;
+      if(out.length>120000)break;
+    }
+    s=out;
+  }
+  return s;
+}
+function draw(){
+  var s=build(),i,x=W/2,y=H*0.96,a=-Math.PI/2,stack=[],segs=0;
+  var step=cur==='dragon'?H/Math.pow(1.55,Math.min(gen*2,14)):H/Math.pow(1.75,gen);
+  step=Math.max(2,Math.min(step,26));
+  cx.clearRect(0,0,W,H);
+  cx.lineWidth=Math.max(1,1.9-gen*0.15);cx.strokeStyle='#ff4757';cx.lineCap='round';
+  cx.beginPath();cx.moveTo(x,y);
+  for(i=0;i<s.length;i++){
+    var ch=s[i];
+    if(ch==='F'||ch==='G'){x+=Math.cos(a)*step;y+=Math.sin(a)*step;cx.lineTo(x,y);segs++;}
+    else if(ch==='+')a+=angle*Math.PI/180;
+    else if(ch==='-')a-=angle*Math.PI/180;
+    else if(ch==='[')stack.push([x,y,a]);
+    else if(ch===']'){var p=stack.pop();if(p){x=p[0];y=p[1];a=p[2];cx.moveTo(x,y);}}
+  }
+  cx.stroke();
+  document.getElementById('k_len').textContent=s.length;
+  document.getElementById('k_seg').textContent=segs;
+  document.getElementById('k_gen').textContent=gen;
+  document.getElementById('gv').textContent=gen;
+  document.getElementById('angv').textContent=angle+'°';
+}
+document.getElementById('preset').onchange=function(e){
+  cur=e.target.value;var R=RULES[cur];
+  angle=R.angle;gen=Math.min(R.gen,6);
+  document.getElementById('angle').value=angle;document.getElementById('gen').value=gen;
+  draw();
+};
+document.getElementById('gen').oninput=function(e){gen=+e.target.value;draw();};
+document.getElementById('angle').oninput=function(e){angle=+e.target.value;draw();};
+draw();window.__ok=1;
+
+</script>
+</body>
+</html>

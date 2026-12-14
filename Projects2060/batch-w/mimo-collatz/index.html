@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سلسلة كولاتز · Mimo</title>
+<meta name="description" content="سلسلة كولاتز: اختار رقم وشوف الخطوات لحد 1 على رسم بياني، مع عدد الخطوات وأعلى قيمة وصلها الرقم.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سلسلة كولاتز</h1><span class="en">MIMO COLLATZ</span></header>
+<p class="lead">اختار رقم وشوف سلسلة كولاتز بتاعته: لو زوجي اقسمه على 2، ولو فردي اضربه في 3 وزوّد 1، وشوف لحد ما توصل لـ1.</p>
+<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:200px;overflow:auto;white-space:pre-wrap}textarea{font-family:ui-monospace,monospace;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.85rem;width:100%;resize:vertical;direction:ltr;text-align:left}</style>
+<section class="panel"><div class="phead"><h2>الرسم</h2><div class="line"></div><span class="idx">01</span></div>
+<canvas id="cv" width="1000" height="520"></canvas>
+</section>
+<section class="panel"><div class="phead"><h2>التحكم</h2><div class="line"></div><span class="idx">02</span></div>
+<div class="row">
+  <div style="flex:2;min-width:170px"><label>الرقم</label><input id="num" type="number" inputmode="numeric" value="27" min="1" max="1000000"></div>
+  <div style="flex:1;min-width:130px"><label>عشوائي</label><button id="rnd">رقم عشوائي</button></div>
+</div>
+<div class="kpis">
+  <div class="kpi"><b id="k_steps">0</b><span>خطوات</span></div>
+  <div class="kpi"><b id="k_max">0</b><span>أعلى قيمة</span></div>
+  <div class="kpi"><b id="k_end">1</b><span>آخر رقم</span></div>
+</div>
+</section>
+
+<footer><span>Mimo · MIMO COLLATZ</span><span>mimo-collatz · batch-w</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W=cv.width,H=cv.height;
+function seq(n){
+  var out=[n],guard=0;
+  while(n!==1&&guard<2000){
+    n=n%2===0?n/2:n*3+1;
+    out.push(n);guard++;
+  }
+  return out;
+}
+function draw(){
+  var n=Math.max(1,Math.min(1000000,parseInt(document.getElementById('num').value)||1));
+  var s=seq(n),mx=Math.max.apply(null,s),i;
+  cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#1d1d25';cx.lineWidth=1;
+  for(i=0;i<=4;i++){var y=H*i/4;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();}
+  cx.beginPath();
+  for(i=0;i<s.length;i++){
+    var x=s.length>1?i/(s.length-1)*W:W/2, y=H-10-(s[i]/mx)*(H-30);
+    i?cx.lineTo(x,y):cx.moveTo(x,y);
+  }
+  cx.strokeStyle='#ff4757';cx.lineWidth=2;cx.shadowColor='rgba(255,71,87,.55)';cx.shadowBlur=8;cx.stroke();cx.shadowBlur=0;
+  cx.beginPath();cx.arc(W-4,H-10-(1/mx)*(H-30),5,0,6.2832);cx.fillStyle='#3ecf8e';cx.fill();
+  document.getElementById('k_steps').textContent=s.length-1;
+  document.getElementById('k_max').textContent=mx.toLocaleString('en-US');
+  document.getElementById('k_end').textContent=s[s.length-1];
+}
+document.getElementById('num').oninput=draw;
+document.getElementById('rnd').onclick=function(){
+  document.getElementById('num').value=Math.floor(Math.random()*900)+2;draw();
+  window.MIMO_SFX.beep(680,.07,'triangle');
+};
+draw();window.__ok=1;
+
+</script>
+</body>
+</html>

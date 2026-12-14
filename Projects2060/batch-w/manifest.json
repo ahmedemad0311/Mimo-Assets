@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "mimo-mandelbrot",
+    "title_en": "Mimo Mandelbrot",
+    "title_ar": "ماندلبرو",
+    "desc_ar": "كبّر في مجموعة ماندلبرو وشوف التفاصيل بتتكرر على كل مقياس: اسحب بإيدك للتحريك، وزوّد التكرارات عشان تطلع تفاصيل أكتر.",
+    "tags": [
+      "فركتال",
+      "كانفس",
+      "رياضيات",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🌀",
+    "bytes": 8559,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-mandelbrot/"
+  },
+  {
+    "slug": "mimo-boids",
+    "title_en": "Mimo Boids",
+    "title_ar": "أسراب",
+    "desc_ar": "ميّة طير بيطيروا مع بعض من غير قائد: كل واحد بيتبع تلات قواعد بسيطة، والنظام كله بيتصرف كأنه حي.",
+    "tags": [
+      "محاكاة",
+      "أسراب",
+      "فيزياء",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🐦",
+    "bytes": 8953,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-boids/"
+  },
+  {
+    "slug": "mimo-l-system",
+    "title_en": "Mimo L-System",
+    "title_ar": "أنظمة إل",
+    "desc_ar": "قواعد بسيطة بتتكرر على نفسها بتطلع شكل نبات أو ندفة تلج: زوّد التكرارات وشوف الشكل بينمو.",
+    "tags": [
+      "فركتال",
+      "رسم",
+      "نباتات",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🌿",
+    "bytes": 8237,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-l-system/"
+  },
+  {
+    "slug": "mimo-sliding-puzzle",
+    "title_en": "Mimo Sliding Puzzle",
+    "title_ar": "لغز الانزلاق",
+    "desc_ar": "رتّب الأرقام من 1 لـ15: حرّك أي قطعة جنب الفراغ، والعدّاد بيحسب حركاتك ووقتك لحد ما ترتّبهم كلهم.",
+    "tags": [
+      "لغز",
+      "لعبة",
+      "أرقام",
+      "لوحة"
+    ],
+    "accent": "#ff4757",
+    "category": "لعبة",
+    "icon": "🧩",
+    "bytes": 8538,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-sliding-puzzle/"
+  },
+  {
+    "slug": "mimo-flex-playground",
+    "title_en": "Mimo Flex Playground",
+    "title_ar": "ملعب فليكس",
+    "desc_ar": "غيّر اتجاه ومحاذاة العناصر وشوف الصندوق بيتصرّف في نفس اللحظة، وخد كود CSS النهائي جاهز للنسخ.",
+    "tags": [
+      "CSS",
+      "تخطيط",
+      "تصميم",
+      "كود"
+    ],
+    "accent": "#ff4757",
+    "category": "إبداعي",
+    "icon": "🎛️",
+    "bytes": 8479,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-flex-playground/"
+  },
+  {
+    "slug": "mimo-json-formatter",
+    "title_en": "Mimo JSON Formatter",
+    "title_ar": "منسّق JSON",
+    "desc_ar": "الصق أي JSON وشوفه منظّم أو مضغوط في نفس اللحظة، ولو فيه غلط بيقولك السطر والعمود بالظبط.",
+    "tags": [
+      "JSON",
+      "أدوات",
+      "برمجة",
+      "تنسيق"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "📋",
+    "bytes": 8425,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-json-formatter/"
+  },
+  {
+    "slug": "mimo-text-diff",
+    "title_en": "Mimo Text Diff",
+    "title_ar": "مقارنة نصوص",
+    "desc_ar": "حط نسختين من نفس النص وشوف اللي اتغيّر سطر بسطر: المحذوف بالأحمر والمضاف بالأخضر، مع عدد التغييرات.",
+    "tags": [
+      "نصوص",
+      "مقارنة",
+      "أدوات",
+      "تحرير"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🔀",
+    "bytes": 8136,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-text-diff/"
+  },
+  {
+    "slug": "mimo-pascal",
+    "title_en": "Mimo Pascal",
+    "title_ar": "مثلث باسكال",
+    "desc_ar": "شوف مثلث باسكال بيتكوّن سطر ورا سطر: كل رقم مجموع اللي فوقه، والأسطر دي هي معاملات مفكوك (a+b)ⁿ.",
+    "tags": [
+      "رياضيات",
+      "مثلث",
+      "أنماط",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🔺",
+    "bytes": 7537,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-pascal/"
+  },
+  {
+    "slug": "mimo-vat",
+    "title_en": "Mimo VAT",
+    "title_ar": "حاسبة الضريبة",
+    "desc_ar": "احسب ضريبة القيمة المضافة على أي مبلغ: زوّد الضريبة على السعر أو استخرجها من سعر شامل، بالنسب الشائعة أو نسبة تختارها.",
+    "tags": [
+      "حساب",
+      "ضريبة",
+      "مال",
+      "أدوات"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🧾",
+    "bytes": 8336,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-vat/"
+  },
+  {
+    "slug": "mimo-collatz",
+    "title_en": "Mimo Collatz",
+    "title_ar": "سلسلة كولاتز",
+    "desc_ar": "اختار رقم وشوف سلسلة كولاتز بتاعته: لو زوجي اقسمه على 2، ولو فردي اضربه في 3 وزوّد 1، وشوف لحد ما توصل لـ1.",
+    "tags": [
+      "رياضيات",
+      "أرقام",
+      "رسم",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "📈",
+    "bytes": 7295,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-w/mimo-collatz/"
+  }
+]
