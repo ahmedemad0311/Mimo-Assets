@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تعرية · Mimo</title>
+<meta name="description" content="أرض جبلية بتتولّد، وبعدين مطر بينحت فيها قطرة قطرة: شوف الوديان بتتعمل والرواسب بتستقر، مع مقارنة قبل وبعد.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تعرية</h1><span class="en">MIMO EROSION</span></header>
+<p class="lead">التضاريس اللي بتتولّد بالضوضاء بتبان ناعمة ومش حقيقية، لأن مفيش حاجة نحتتها. هنا المطر بينحت: كل قطرة بتنزل وتشيل رمل وتحطه في مكان تاني، وبعد آلاف القطرات بيطلع وديان وحواف.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التضاريس</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="new" class="on">أرض جديدة</button><button id="erode" class="on">شغّل تعرية</button><button id="wipe">قبل / بعد</button>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التحكم</h2><div class="line"></div></div>
+  <div style="margin-bottom:10px"><label>قطرات المطر <span id="v_drops">60000</span></label><input id="drops" type="range" min="2000" max="120000" step="2000" value="60000"></div>
+  <div><label>قوة النحت <span id="v_power">1.6</span></label><input id="power" type="range" min="2" max="30" value="16"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_hi">0</b><span>أعلى قمة</span></div>
+    <div class="kpi"><b id="k_lo">0</b><span>أوطى نقطة</span></div>
+    <div class="kpi"><b id="k_drops">0</b><span>خطوة قطرة</span></div>
+    <div class="kpi"><b id="k_cut">0</b><span>فرق النحت</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO EROSION</span><span>mimo-erosion · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=128, hmap=new Float32Array(N*N), orig=null, drops=60000, power=1.6, wipe=false, rendered=0;
+  var seed=1;
+  function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+  function gen(){
+    hmap=new Float32Array(N*N);
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      var v=0, amp=1, freq=1, norm=0;
+      for(var o=0;o<5;o++){
+        v+=amp*valueNoise(x/N*freq*6, y/N*freq*6, o*31);
+        norm+=amp; amp*=0.5; freq*=2;
+      }
+      hmap[y*N+x]=v/norm;
+    }
+    orig=hmap.slice();
+    document.getElementById('k_drops').textContent=0;
+    document.getElementById('k_cut').textContent=0;
+    draw();
+  }
+  function hash(ix,iy,s){
+    var n=(ix*374761393+iy*668265263+s*144269)|0;
+    n=(n^(n>>13))*1274126177;
+    return ((n^(n>>16))>>>0)/4294967295;
+  }
+  function smooth(t){ return t*t*(3-2*t); }
+  function valueNoise(x,y,s){
+    var xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+    var a=hash(xi,yi,s), b=hash(xi+1,yi,s), c=hash(xi,yi+1,s), d=hash(xi+1,yi+1,s);
+    var u=smooth(xf), v=smooth(yf);
+    return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v;
+  }
+  function height(x,y){
+    x=Math.max(0,Math.min(N-1,x)); y=Math.max(0,Math.min(N-1,y));
+    var xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+    var x1=Math.min(N-1,xi+1), y1=Math.min(N-1,yi+1);
+    var a=hmap[yi*N+xi], b=hmap[yi*N+x1], c=hmap[y1*N+xi], d=hmap[y1*N+x1];
+    return (a*(1-xf)+b*xf)*(1-yf)+(c*(1-xf)+d*xf)*yf;
+  }
+  function gradient(x,y){
+    var gx=height(x+1,y)-height(x-1,y), gy=height(x,y+1)-height(x,y-1);
+    return [gx,gy];
+  }
+  function brush(cx,cy,amount){
+    var r=3, total=0, wsum=0, dx, dy, w, i;
+    for(dy=-r;dy<=r;dy++) for(dx=-r;dx<=r;dx++){
+      var x=Math.round(cx+dx), y=Math.round(cy+dy);
+      if(x<0||y<0||x>=N||y>=N) continue;
+      w=Math.max(0,1-(Math.sqrt(dx*dx+dy*dy)/r));
+      total+=w; wsum+=w*hmap[y*N+x];
+    }
+    if(!total) return;
+    var avg=wsum/total;
+    for(dy=-r;dy<=r;dy++) for(dx=-r;dx<=r;dx++){
+      var x2=Math.round(cx+dx), y2=Math.round(cy+dy);
+      if(x2<0||y2<0||x2>=N||y2>=N) continue;
+      w=Math.max(0,1-(Math.sqrt(dx*dx+dy*dy)/r));
+      if(w>0){ var k=y2*N+x2; hmap[k]+= amount*w/total; }
+    }
+  }
+  function blurMap(passes){
+    var tmp=new Float32Array(hmap.length), k, x, y, p;
+    for(p=0;p<passes;p++){
+      for(y=0;y<N;y++) for(x=0;x<N;x++){
+        var s=0, c=0;
+        for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){
+          var xx=x+dx, yy=y+dy;
+          if(xx<0||yy<0||xx>=N||yy>=N) continue;
+          var wgt = (dx===0&&dy===0)?4:1;
+          s+=hmap[yy*N+xx]*wgt; c+=wgt;
+        }
+        tmp[y*N+x]=s/c;
+      }
+      hmap.set(tmp);
+    }
+  }
+  function runErosion(count){
+    var inertia=0.05, capacityF=4.0, minCap=0.01, erodeSpeed=0.3, depositSpeed=0.3, evap=0.02, gravity=4;
+    var done=0;
+    for(var d=0;d<count;d++){
+      var posX=rnd()*(N-1), posY=rnd()*(N-1);
+      var dirX=0, dirY=0, speed=1, water=1, sediment=0;
+      for(var life=0;life<30;life++){
+        var nodeX=Math.floor(posX), nodeY=Math.floor(posY);
+        var cellX=posX-nodeX, cellY=posY-nodeY;
+        var g=gradient(posX,posY);
+        dirX=dirX*inertia - g[0]*(1-inertia);
+        dirY=dirY*inertia - g[1]*(1-inertia);
+        var len=Math.sqrt(dirX*dirX+dirY*dirY);
+        if(len<1e-6){ dirX=rnd()*2-1; dirY=rnd()*2-1; len=Math.sqrt(dirX*dirX+dirY*dirY)||1; }
+        dirX/=len; dirY/=len;
+        posX+=dirX; posY+=dirY;
+        if(posX<0||posX>=N-1||posY<0||posY>=N-1) break;
+        var newH=height(posX,posY);
+        var deltaH=newH-height(posX-dirX,posY-dirY);
+        var capacity=Math.max(-deltaH*speed*water*capacityF*power, minCap);
+        if(sediment>capacity || deltaH>0){
+          var amount = deltaH>0 ? Math.min(deltaH, sediment) : (sediment-capacity)*depositSpeed;
+          sediment-=amount;
+          brush(posX-dirX,posY-dirY, amount);
+        } else {
+          var erodeAmt=Math.min((capacity-sediment)*erodeSpeed, -deltaH);
+          brush(posX-dirX,posY-dirY, -erodeAmt);
+          sediment+=erodeAmt;
+        }
+        speed=Math.sqrt(Math.max(0, speed*speed + deltaH*gravity));
+        water*=(1-evap);
+        done++;
+      }
+    }
+    blurMap(1);
+    rendered=done;
+    document.getElementById('k_drops').textContent=done;
+  }
+  function shade(){
+    var sw=N, img=new ImageData(sw,sw);
+    var lo=Infinity, hi=-Infinity, i;
+    for(i=0;i<hmap.length;i++){ if(hmap[i]<lo) lo=hmap[i]; if(hmap[i]>hi) hi=hmap[i]; }
+    for(var y=0;y<sw;y++) for(var x=0;x<sw;x++){
+      var k=y*sw+x, v=(hmap[k]-lo)/(hi-lo||1);
+      var lx=height(x-1,y)-height(x+1,y), ly=height(x,y-1)-height(x,y+1);
+      var light=Math.max(0,Math.min(1, 0.55 + lx*9 + ly*9));
+      var shadev=0.35+0.65*light;
+      var r=Math.round((40+v*190)*shadev), g2=Math.round((30+v*130)*shadev), b=Math.round((36+v*70)*shadev);
+      img.data[k*4]=Math.min(255,r); img.data[k*4+1]=Math.min(255,g2); img.data[k*4+2]=Math.min(255,b); img.data[k*4+3]=255;
+    }
+    return {img:img, lo:lo, hi:hi};
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    var sh=shade();
+    var off=document.createElement('canvas'); off.width=N; off.height=N;
+    off.getContext('2d').putImageData(sh.img,0,0);
+    cx.clearRect(0,0,W,H);
+    cx.imageSmoothingEnabled=true;
+    if(wipe && orig){
+      var half=Math.floor(W/2);
+      cx.save(); cx.beginPath(); cx.rect(0,0,half,H); cx.clip();
+      var off2=document.createElement('canvas'); off2.width=N; off2.height=N;
+      var save=hmap; hmap=orig; var sh2=shade(); hmap=save;
+      off2.getContext('2d').putImageData(sh2.img,0,0);
+      cx.drawImage(off2,0,0,W,H);
+      cx.restore();
+      cx.drawImage(off,half,0,W-half,H, half,0,W-half,H);
+      cx.strokeStyle='#ff4757'; cx.lineWidth=2;
+      cx.beginPath(); cx.moveTo(half,0); cx.lineTo(half,H); cx.stroke();
+    } else {
+      cx.drawImage(off,0,0,W,H);
+    }
+    document.getElementById('k_hi').textContent=sh.hi.toFixed(3);
+    document.getElementById('k_lo').textContent=sh.lo.toFixed(3);
+    var cut=0;
+    if(orig){ for(var i=0;i<hmap.length;i++) cut+=Math.abs(hmap[i]-orig[i]); cut=cut/hmap.length; }
+    document.getElementById('k_cut').textContent=cut.toFixed(4);
+    window.__probe={lo:+sh.lo.toFixed(3),hi:+sh.hi.toFixed(3),droplets:rendered,
+                    carved:+(cut*1000).toFixed(2),size:N};
+  }
+  document.getElementById('new').onclick=function(){ seed=(Math.random()*1e6|0)+1; gen(); if(window.MIMO_SFX) MIMO_SFX.beep(440,.08); };
+  document.getElementById('erode').onclick=function(){
+    var n=+document.getElementById('drops').value;
+    runErosion(n); draw(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1);
+  };
+  document.getElementById('wipe').onclick=function(){ wipe=!wipe; this.classList.toggle('on',wipe); draw(); };
+  document.getElementById('drops').oninput=function(){ drops=+this.value; document.getElementById('v_drops').textContent=drops; };
+  document.getElementById('power').oninput=function(){ power=+this.value/10; document.getElementById('v_power').textContent=power.toFixed(1); };
+  function fit(){ view=window.fitCanvas(cv,0.78); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); gen(); runErosion(60000); draw();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

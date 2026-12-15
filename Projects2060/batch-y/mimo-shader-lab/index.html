@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ملعب شيدر · Mimo</title>
+<meta name="description" content="شيدر WebGL حقيقي بيشتغل قدامك: عدّل كود GLSL وشوف الصورة بتتغيّر، ولو فيه خطأ الصفحة بتقولك السطر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ملعب شيدر</h1><span class="en">MIMO SHADER LAB</span></header>
+<p class="lead">الشيدر برنامج صغير بيتنفّذ على كل بكسل في نفس اللحظة، وده اللي بيخلي الشكل ده ممكن. عدّل الكود على الشمال وشوف الصورة بتتغيّر، ولو غلطت هتقولك السطر اللي فيه المشكلة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الشاشة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="play" class="on">إيقاف</button>
+    <button id="p1">بلازما</button><button id="p2">نفق</button><button id="p3">فركتال</button>
+    <span id="err" style="font-size:.78rem;color:#ff8a94"></span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_fps">0</b><span>إطار/ثانية</span></div>
+    <div class="kpi"><b id="k_state">جاهز</b><span>المترجم</span></div>
+    <div class="kpi"><b id="k_res">0×0</b><span>دقة الرسم</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>كود الشيدر</h2><div class="line"></div></div>
+  <textarea id="src" spellcheck="false" style="width:100%;min-height:230px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;line-height:1.6;background:#101016;color:#e6e9ee;border:1px solid var(--ln);border-radius:10px;padding:10px;direction:ltr;text-align:left;resize:vertical"></textarea>
+  <div class="row" style="margin-top:10px"><button id="compile" class="on">ترجمة وتشغيل</button></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>المتغيّرات</h2><div class="line"></div></div>
+  <div style="margin-bottom:10px"><label>المقياس <span id="v_scale">3.0</span></label><input id="scale" type="range" min="5" max="120" value="30"></div>
+  <div><label>السرعة <span id="v_speed">1.0</span></label><input id="speed" type="range" min="0" max="30" value="10"></div>
+</div>
+
+<footer><span>Mimo · MIMO SHADER LAB</span><span>mimo-shader-lab · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), ta=document.getElementById('src');
+  var gl=null, prog=null, buf=null, uT=null, uS=null, uR=null;
+  var running=true, t0=performance.now(), speed=1.0, scale=3.0, frames=0, fpsT=0, lastProg=null;
+
+  var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  var PRESETS = {
+    plasma: 'precision highp float;\nuniform vec2 u_res;\nuniform float u_time;\nuniform float u_scale;\n\nvoid main(){\n  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;\n  float t = u_time * 0.6;\n  float v = sin(uv.x*u_scale + t);\n  v += sin((uv.y*u_scale + t) * 0.5);\n  v += sin((uv.x*u_scale + uv.y*u_scale + t) * 0.5);\n  float d = length(uv);\n  v += sin(d*u_scale*2.0 - t*2.0);\n  v *= 0.25;\n  vec3 col = vec3(0.5 + 0.5*sin(3.14*v + vec3(0.0,0.4,0.8)));\n  col *= 1.0 - 0.35*smoothstep(0.2, 1.1, d);\n  gl_FragColor = vec4(col, 1.0);\n}',
+    tunnel: 'precision highp float;\nuniform vec2 u_res;\nuniform float u_time;\nuniform float u_scale;\n\nvoid main(){\n  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;\n  float r = length(uv);\n  float a = atan(uv.y, uv.x);\n  float t = u_time * 0.7;\n  float z = 0.6 / max(r, 0.001) + t;\n  float band = fract(z * (u_scale*0.35));\n  float ring = smoothstep(0.45, 0.5, band) * smoothstep(0.55, 0.5, band);\n  float twist = sin(a*6.0 + z*0.8) * 0.5 + 0.5;\n  vec3 col = mix(vec3(0.08,0.02,0.06), vec3(1.0,0.28,0.34), ring);\n  col += vec3(0.25,0.05,0.12) * twist * (1.0 - smoothstep(0.0,0.7,r));\n  gl_FragColor = vec4(col, 1.0);\n}',
+    fractal: 'precision highp float;\nuniform vec2 u_res;\nuniform float u_time;\nuniform float u_scale;\n\nvoid main(){\n  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;\n  float zoom = 1.0 + 0.3*sin(u_time*0.2);\n  vec2 c = uv * (3.0/u_scale) / zoom + vec2(-0.72, 0.06);\n  vec2 z = vec2(0.0);\n  float i = 0.0;\n  for(int k=0;k<140;k++){\n    z = vec2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + c;\n    if(dot(z,z) > 4.0) break;\n    i += 1.0;\n  }\n  float d = max(dot(z,z), 1.0001);\n  float sm = (i - log2(log(d))) / 140.0;\n  vec3 col = 0.5 + 0.5*cos(6.2831*(vec3(0.02,0.34,0.68) + sm*6.5));\n  col *= 0.95;\n  float inside = step(0.999, i/140.0);\n  col = mix(col, vec3(0.02,0.01,0.04), inside);\n  gl_FragColor = vec4(col, 1.0);\n}'
+  };
+
+  function compile(src){
+    if(!gl) return false;
+    var sh=gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+      var log=gl.getShaderInfoLog(sh)||'خطأ في الترجمة';
+      var m=log.match(/ERROR:\s*\d+:(\d+)/i);
+      document.getElementById('err').textContent = m ? ('خطأ في السطر '+m[1]) : 'خطأ في الترجمة';
+      document.getElementById('k_state').textContent='خطأ';
+      gl.deleteShader(sh);
+      window.__probe = {webgl:1, compiled:0, line: m?+m[1]:0};
+      return false;
+    }
+    var p=gl.createProgram();
+    var vs=gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(vs, VS); gl.compileShader(vs);
+    gl.attachShader(p, vs); gl.attachShader(p, sh); gl.linkProgram(p);
+    if(!gl.getProgramParameter(p, gl.LINK_STATUS)){
+      document.getElementById('err').textContent='فشل الربط';
+      document.getElementById('k_state').textContent='خطأ';
+      return false;
+    }
+    prog=p; uT=gl.getUniformLocation(p,'u_time'); uS=gl.getUniformLocation(p,'u_scale');
+    uR=gl.getUniformLocation(p,'u_res');
+    document.getElementById('err').textContent='';
+    document.getElementById('k_state').textContent='شغال';
+    window.__probe = {webgl:1, compiled:1, chars:src.length};
+    return true;
+  }
+
+  function sizeCanvas(){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240, cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*0.56);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+  }
+  function init(){
+    sizeCanvas();
+    document.getElementById('k_res').textContent=cv.width+'×'+cv.height;
+    gl = cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true}) || cv.getContext('experimental-webgl');
+    if(!gl){
+      document.getElementById('k_state').textContent='متصفح بلا WebGL';
+      document.getElementById('err').textContent='المتصفح ده مش بيدعم WebGL';
+      window.__probe={webgl:0,compiled:0};
+      return;
+    }
+    buf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    compile(ta.value);
+    loop();
+  }
+
+  function loop(now){
+    now = now || performance.now();
+    if(!gl) return;
+    if(running && prog){
+      gl.viewport(0,0,cv.width,cv.height);
+      gl.useProgram(prog);
+      var loc=gl.getAttribLocation(prog,'p');
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      if(uT) gl.uniform1f(uT, (now-t0)/1000*speed);
+      if(uS) gl.uniform1f(uS, scale);
+      if(uR) gl.uniform2f(uR, cv.width, cv.height);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      frames++;
+    }
+    if(now-fpsT>500){
+      document.getElementById('k_fps').textContent=Math.round(frames*1000/(now-fpsT));
+      frames=0; fpsT=now;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  document.getElementById('compile').onclick=function(){
+    if(compile(ta.value) && window.MIMO_SFX) MIMO_SFX.beep(620,.08);
+  };
+  document.getElementById('play').onclick=function(){
+    running=!running;
+    this.textContent=running?'إيقاف':'تشغيل';
+    this.classList.toggle('on',running);
+  };
+  document.getElementById('scale').oninput=function(){ scale=+this.value/10; document.getElementById('v_scale').textContent=scale.toFixed(1); };
+  document.getElementById('speed').oninput=function(){ speed=+this.value/10; document.getElementById('v_speed').textContent=speed.toFixed(1); };
+  document.getElementById('p1').onclick=function(){ ta.value=PRESETS.plasma; compile(ta.value); };
+  document.getElementById('p2').onclick=function(){ ta.value=PRESETS.tunnel; compile(ta.value); };
+  document.getElementById('p3').onclick=function(){ ta.value=PRESETS.fractal; compile(ta.value); };
+  ta.value=PRESETS.fractal;
+  window.addEventListener('resize',function(){ init(); });
+  init();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

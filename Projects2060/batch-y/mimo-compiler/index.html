@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مترجم صغير · Mimo</title>
+<meta name="description" content="اكتب برنامج صغير وشوفه بيعدّي على كل المراحل: توكنات، شجرة، تعليمات، وتنفيذ خطوة بخطوة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مترجم صغير</h1><span class="en">MIMO COMPILER</span></header>
+<p class="lead">أي لغة بتتحوّل لخطوات: تقطيع، تحليل، تعليمات، تنفيذ. اكتب برنامج صغير وشوف كل مرحلة، ودوس خطوة عشان تشوف العدّاد والمتغيّرات بيتغيّروا.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>البرنامج</h2><div class="line"></div></div>
+  <textarea id="src" spellcheck="false" style="width:100%;min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.7;background:#101016;color:#e6e9ee;border:1px solid var(--ln);border-radius:10px;padding:10px;direction:ltr;text-align:left;resize:vertical"></textarea>
+  <div class="row" style="margin-top:10px"><button id="build" class="on">ترجمة</button><button id="step">خطوة</button><button id="run">تشغيل</button><button id="reset">تصفير</button></div>
+  <div id="err" style="margin-top:8px;font-size:.8rem;color:#ff8a94"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>المراحل</h2><div class="line"></div></div>
+  <div class="row" style="margin-bottom:10px">
+    <button data-tab="tokens" class="on">التوكنات</button><button data-tab="ast">الشجرة</button>
+    <button data-tab="code">التعليمات</button><button data-tab="vars">المتغيّرات</button>
+  </div>
+  <div id="pane" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.8;background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px;min-height:180px;direction:ltr;text-align:left;overflow:auto"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_tok">0</b><span>توكن</span></div>
+    <div class="kpi"><b id="k_ins">0</b><span>تعليمة</span></div>
+    <div class="kpi"><b id="k_pc">0</b><span>العدّاد</span></div>
+    <div class="kpi"><b id="k_out">-</b><span>الخرج</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO COMPILER</span><span>mimo-compiler · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var ta=document.getElementById('src'), pane=document.getElementById('pane');
+  var tokens=[], ast=null, code=[], vars={}, stack=[], pc=0, output=[], tab='tokens', errLine=0;
+
+  function tokenize(s){
+    var out=[], i=0;
+    while(i<s.length){
+      var c=s[i];
+      if(c==='\n'||c===' '||c==='\t'||c==='\r'){ i++; continue; }
+      if(c==='#'){ while(i<s.length && s[i]!=='\n') i++; continue; }
+      if(/[0-9]/.test(c)){
+        var n='';
+        while(i<s.length && /[0-9.]/.test(s[i])){ n+=s[i]; i++; }
+        out.push({t:'num',v:parseFloat(n)}); continue;
+      }
+      if(/[A-Za-z_]/.test(c)){
+        var id='';
+        while(i<s.length && /[A-Za-z0-9_]/.test(s[i])){ id+=s[i]; i++; }
+        out.push({t: id==='print'?'print':'id', v:id}); continue;
+      }
+      if('+-*/=();'.indexOf(c)>=0){ out.push({t:c, v:c}); i++; continue; }
+      throw {msg:'حرف غير معروف: '+c, at:i};
+    }
+    out.push({t:'eof'});
+    return out;
+  }
+
+  var P=0;
+  function peek(){ return tokens[P]; }
+  function eat(t){ if(tokens[P].t===t){ P++; return true; } return false; }
+
+  function parseExpr(){
+    var node=parseTerm();
+    while(peek().t==='+'||peek().t==='-'){
+      var op=tokens[P++].t;
+      node={k:op, l:node, r:parseTerm()};
+    }
+    return node;
+  }
+  function parseTerm(){
+    var node=parseFactor();
+    while(peek().t==='*'||peek().t==='/'){
+      var op=tokens[P++].t;
+      node={k:op, l:node, r:parseFactor()};
+    }
+    return node;
+  }
+  function parseFactor(){
+    var tk=peek();
+    if(tk.t==='num'){ P++; return {k:'num', v:tk.v}; }
+    if(tk.t==='id'){ P++; return {k:'var', v:tk.v}; }
+    if(tk.t==='('){ P++; var e=parseExpr(); if(!eat(')')) throw {msg:'قوس مش مقفول'}; return e; }
+    if(tk.t==='-'){ P++; return {k:'neg', l:parseFactor()}; }
+    throw {msg:'توقعت رقم أو متغيّر'};
+  }
+  function parse(){
+    var stmts=[];
+    while(peek().t!=='eof'){
+      if(peek().t==='print'){ P++; stmts.push({k:'print', e:parseExpr()}); }
+      else if(peek().t==='id'){
+        var name=tokens[P++].v;
+        if(!eat('=')) throw {msg:'توقعت = بعد '+name};
+        stmts.push({k:'set', name:name, e:parseExpr()});
+      } else throw {msg:'جملة غير مفهومة'};
+      if(!eat(';')) throw {msg:'نسيت ; في آخر الجملة'};
+    }
+    return {k:'block', body:stmts};
+  }
+
+  function gen(node){
+    if(node.k==='num'){ code.push({op:'PUSH', a:node.v}); return; }
+    if(node.k==='var'){ code.push({op:'LOAD', a:node.v}); return; }
+    if(node.k==='neg'){ gen(node.l); code.push({op:'NEG'}); return; }
+    if(node.k==='+'||node.k==='-'||node.k==='*'||node.k==='/'){
+      gen(node.l); gen(node.r);
+      code.push({op:{'+':'ADD','-':'SUB','*':'MUL','/':'DIV'}[node.k]});
+      return;
+    }
+    if(node.k==='set'){ gen(node.e); code.push({op:'STORE', a:node.name}); return; }
+    if(node.k==='print'){ gen(node.e); code.push({op:'PRINT'}); return; }
+    if(node.k==='block'){ node.body.forEach(gen); return; }
+  }
+
+  function build(){
+    var src=ta.value;
+    document.getElementById('err').textContent='';
+    tokens=[]; ast=null; code=[]; vars={}; stack=[]; output=[]; pc=0; errLine=0;
+    try{
+      tokens=tokenize(src);
+      P=0;
+      ast=parse();
+      gen(ast);
+      code.push({op:'HALT'});
+    }catch(e){
+      document.getElementById('err').textContent='خطأ: '+(e.msg||'مشكلة في البرنامج');
+      window.__probe={tokens:tokens.length,ins:0,error:1};
+      render(); return false;
+    }
+    render();
+    window.__probe={tokens:tokens.length-1,ins:code.length,out:output.slice(),error:0};
+    return true;
+  }
+
+  function runStep(){
+    if(pc>=code.length) return false;
+    var ins=code[pc], a, b;
+    if(ins.op==='PUSH') stack.push(ins.a);
+    else if(ins.op==='LOAD') stack.push(vars[ins.a]||0);
+    else if(ins.op==='STORE'){ vars[ins.a]=stack.pop(); }
+    else if(ins.op==='ADD'||ins.op==='SUB'||ins.op==='MUL'||ins.op==='DIV'){
+      b=stack.pop(); a=stack.pop();
+      stack.push(ins.op==='ADD'?a+b:ins.op==='SUB'?a-b:ins.op==='MUL'?a*b:(b?a/b:0));
+    }
+    else if(ins.op==='NEG'){ stack.push(-stack.pop()); }
+    else if(ins.op==='PRINT'){ output.push(stack.pop()); }
+    else if(ins.op==='HALT'){ pc++; render(); return false; }
+    pc++;
+    render();
+    return true;
+  }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function render(){
+    var html='';
+    if(tab==='tokens'){
+      html=tokens.filter(function(t){return t.t!=='eof';}).map(function(t,i){
+        return '<span style="display:inline-block;margin:0 6px 4px 0;padding:1px 7px;border-radius:6px;background:#1b1b22;color:'+
+          (t.t==='num'?'#ffa53b':t.t==='id'?'#63b3ff':'#9aa1a9')+'">'+esc(t.t==='num'?t.v:t.v)+'</span>';
+      }).join('');
+    } else if(tab==='ast'){
+      function node(n,d){
+        var pad='<span style="color:#3a3a46">'+'│  '.repeat(d)+'</span>';
+        if(!n) return '';
+        if(n.k==='block') return pad+'<b style="color:#ff8a94">block</b><br>'+n.body.map(function(s){return node(s,d+1);}).join('');
+        if(n.k==='set') return pad+'<b style="color:#7ee787">set '+esc(n.name)+'</b><br>'+node(n.e,d+1);
+        if(n.k==='print') return pad+'<b style="color:#c084fc">print</b><br>'+node(n.e,d+1);
+        if(n.k==='num') return pad+'<span style="color:#ffa53b">'+n.v+'</span><br>';
+        if(n.k==='var') return pad+'<span style="color:#63b3ff">'+esc(n.v)+'</span><br>';
+        if(n.k==='neg') return pad+'<b>neg</b><br>'+node(n.l,d+1);
+        return pad+'<b style="color:#ff8a94">'+n.k+'</b><br>'+node(n.l,d+1)+node(n.r,d+1);
+      }
+      html=ast?node(ast,0):'';
+    } else if(tab==='code'){
+      html=code.map(function(ins,i){
+        var cur=i===pc;
+        return '<div style="'+(cur?'background:#2a1116;color:#ff8a94':'')+'">'+String(i).padStart(2,'0')+'  '+esc(ins.op)+(ins.a!==undefined?'  '+esc(ins.a):'')+'</div>';
+      }).join('');
+    } else {
+      var ks=Object.keys(vars);
+      html=ks.length?ks.map(function(k){return '<div>'+esc(k)+' = <b style="color:#ffa53b">'+vars[k]+'</b></div>';}).join(''):'<span style="color:#6a6f78">مفيش متغيّرات لسه</span>';
+      if(stack.length) html+='<div style="margin-top:8px;color:#9aa1a9">stack: ['+stack.join(', ')+']</div>';
+      if(output.length) html+='<div style="margin-top:6px;color:#7ee787">out: '+output.join(', ')+'</div>';
+    }
+    pane.innerHTML=html;
+    document.getElementById('k_tok').textContent=Math.max(0,tokens.length-1);
+    document.getElementById('k_ins').textContent=code.length;
+    document.getElementById('k_pc').textContent=pc;
+    document.getElementById('k_out').textContent=output.length?output[output.length-1]:'-';
+  }
+
+  document.getElementById('build').onclick=function(){ build(); if(window.MIMO_SFX) MIMO_SFX.beep(600,.08); };
+  document.getElementById('step').onclick=function(){ runStep(); };
+  document.getElementById('run').onclick=function(){
+    var guard=0; while(runStep() && guard++<4000){}
+    if(window.MIMO_SFX) MIMO_SFX.beep(760,.1);
+  };
+  document.getElementById('reset').onclick=function(){ build(); };
+  [].forEach.call(document.querySelectorAll('button[data-tab]'),function(b){
+    b.onclick=function(){
+      tab=b.getAttribute('data-tab');
+      [].forEach.call(document.querySelectorAll('button[data-tab]'),function(x){ x.classList.toggle('on',x===b); });
+      render();
+    };
+  });
+  ta.value='x = 2;\ny = 3;\nz = x * y + 10;\nprint z;\nprint (z - 4) / 2;';
+  build();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

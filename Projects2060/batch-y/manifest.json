@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-shader-lab",
+  "title_en": "Mimo Shader Lab",
+  "title_ar": "ملعب شيدر",
+  "desc_en": "Edit the GLSL behind a live fragment shader and watch every pixel change at once, with compile errors reported by line and three presets to start from.",
+  "desc_ar": "الشيدر برنامج صغير بيتنفّذ على كل بكسل في نفس اللحظة، وده اللي بيخلي الشكل ده ممكن. عدّل الكود على الشمال وشوف الصورة بتتغيّر، ولو غلطت هتقولك السطر اللي فيه المشكلة.",
+  "tags": [
+   "شيدر",
+   "ويب جي إل",
+   "رسومات",
+   "كود"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🌈",
+  "bytes": 12987,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-y/mimo-shader-lab/"
+ },
+ {
+  "slug": "mimo-compiler",
+  "title_en": "Mimo Compiler",
+  "title_ar": "مترجم صغير",
+  "desc_en": "Write a tiny program and follow it through every stage: tokens, parse tree, stack bytecode, then a virtual machine you step one instruction at a time.",
+  "desc_ar": "أي لغة بتتحوّل لخطوات: تقطيع، تحليل، تعليمات، تنفيذ. اكتب برنامج صغير وشوف كل مرحلة، ودوس خطوة عشان تشوف العدّاد والمتغيّرات بيتغيّروا.",
+  "tags": [
+   "مترجم",
+   "لغات",
+   "تحليل",
+   "آلة افتراضية"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🧩",
+  "bytes": 14062,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-y/mimo-compiler/"
+ },
+ {
+  "slug": "mimo-pathfinder",
+  "title_en": "Mimo Pathfinder",
+  "title_ar": "إيجاد المسار",
+  "desc_en": "Race A*, Dijkstra and greedy search across the same weighted grid and watch the explored-cell counts and the paths they return differ.",
+  "desc_ar": "تلات خوارزميات على نفس الخريطة: A* بتوازن بين البعد والمسار، دايكسترا بتفحص كل حاجة حواليها، والجشع بيجري ورا الهدف. ارسم حواجز وشوف الفرق في عدد النقط اللي كل واحدة فحصتها.",
+  "tags": [
+   "خوارزمية",
+   "مسارات",
+   "رسم بياني",
+   "مقارنة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🧭",
+  "bytes": 12114,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-y/mimo-pathfinder/"
+ },
+ {
+  "slug": "mimo-erosion",
+  "title_en": "Mimo Erosion",
+  "title_ar": "تعرية",
+  "desc_en": "Rain droplets run downhill over a noise heightmap, carrying sediment until they drop it, carving valleys and ridges you can wipe away to compare with the raw terrain.",
+  "desc_ar": "التضاريس اللي بتتولّد بالضوضاء بتبان ناعمة ومش حقيقية، لأن مفيش حاجة نحتتها. هنا المطر بينحت: كل قطرة بتنزل وتشيل رمل وتحطه في مكان تاني، وبعد آلاف القطرات بيطلع وديان وحواف.",
+  "tags": [
+   "تضاريس",
+   "محاكاة",
+   "ضوضاء",
+   "ماء"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🏔️",
+  "bytes": 13363,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-y/mimo-erosion/"
+ },
+ {
+  "slug": "mimo-genetic-cars",
+  "title_en": "Mimo Genetic Cars",
+  "title_ar": "سيارات جينية",
+  "desc_en": "Cars driven by small neural nets learn a loop track over generations, reading sensors and passing their weights to the next generation, with a live fitness chart.",
+  "desc_ar": "مفيش حد بيقول للعربية تلف إزاي. كل واحدة عندها شبكة عصبية صغيرة بتقرا حساساتها، واللي بيوصل أبعد بيسيب نسله في الجيل اللي بعده. سيبها شوية وشوف السواقة بتتحسن.",
+  "tags": [
+   "خوارزمية جينية",
+   "شبكات عصبية",
+   "محاكاة",
+   "تعلّم"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🧬",
+  "bytes": 14458,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-y/mimo-genetic-cars/"
+ }
+]
