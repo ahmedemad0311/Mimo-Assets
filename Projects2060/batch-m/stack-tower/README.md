@@ -6,4 +6,4 @@ A balancing tower. A block slides left and right and you stop it on the one belo
 
 > برج متوازن: بلوك بيتحرك يمين وشمال وانت بتوقفه باللمس فوق اللي قبله. كل ما تظبطه أكتر البلوك يفضل عريض، والبرج يطول والسقف يبعد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

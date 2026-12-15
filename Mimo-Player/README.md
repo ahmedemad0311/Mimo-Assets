@@ -6,4 +6,4 @@ A video and audio player. Open your files by drag or from the device, a playlist
 
 > مشغل فيديو وصوت: افتح ملفاتك بالسحب أو من الجهاز، قائمة تشغيل وتنقل بينها، تقديم وتأخير، سرعة، تكرار، شاشة كاملة، واختصارات كيبورد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

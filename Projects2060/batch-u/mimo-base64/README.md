@@ -6,4 +6,4 @@ Turn any text into Base64 and back, Arabic, English and emoji included, and see 
 
 > حوّل أي نص لبيس 64 وارجعه تاني، بالعربي والإنجليزي والإيموجي، وشوف حجم الناتج قبل ما تستخدمه.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 330 live web projects.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 340 live web projects.

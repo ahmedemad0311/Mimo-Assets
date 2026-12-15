@@ -6,4 +6,4 @@ Solar inverter sizing. Enter the house consumption, the number of panels and the
 
 > تحجيم إنفرتر شمسي: تدخل استهلاك البيت وعدد الألواح وساعات الشمس، فيطلعلك حجم الإنفرتر والبطاريات، ومنحنى ٢٤ ساعة بيوضّح إمتى بتصدّر للشبكة وإمتى بتسحب منها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

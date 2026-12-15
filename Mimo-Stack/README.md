@@ -6,4 +6,4 @@ A tower game. Blocks slide left and right and you drop them on the one below, an
 
 > لعبة برج: القطع بتتحرك يمين وشمال وانت بتنزلها فوق بعض، وكل جزء بيطلع برة القطعة اللي تحته بيتكسر ويتطاير. أنيميشن ثلاثي الأبعاد، السرعة بتزيد مع الطول، وبيرفكت كومبو لما تحط القطعة بالظبط.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

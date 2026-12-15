@@ -6,4 +6,4 @@ Sound drawing. Move the frequency, the volume and the fade and see the sound dra
 
 > رسم الصوت: تحرّك التردد والعلو والتلاشي وتشوف الصوت مرسوم شرايط، وتسمع النغمة اللي رسمتها بنفسك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A noise map. It draws sound levels at every point of a neighbourhood and finds t
 
 > خريطة الضوضاء: يرسم مستوى الضوضاء في كل نقطة من الحي ويحدد ارتفاع الحواجز اللي ترجّع الشارع تحت الحد القانوني.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

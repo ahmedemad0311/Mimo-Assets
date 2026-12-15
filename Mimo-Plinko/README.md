@@ -6,4 +6,4 @@ Plinko. A ball falls through pegs and lands in a slot with a multiplier from x0.
 
 > بلينكو: كورة بتنزل بين دبابيس وتقف في خانة بمضاعف من x0.6 لحد x10، وتقدر تنزّل كورات ورا بعض أو تدوس على اللوحة، والنتيجة بتتجمع قدامك مع صوت كل هبوط.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 330 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
