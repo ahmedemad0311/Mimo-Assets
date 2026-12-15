@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بوابات منطقية · Mimo</title>
+<meta name="description" content="بوابة منطقية بتدخلين: غيّر A وB وجرّب AND وOR وXOR، وشوف الخرج وجدول الحقيقة بيتغيّروا في نفس اللحظة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>بوابات منطقية</h1><span class="en">MIMO LOGIC GATES</span></header>
+<p class="lead">كل بوابة بتاخد بتّين وتطلع بت واحد. بدّل بين الست بوابات وغيّر المدخلات، وشوف السلك بينوّر لما تكون القيمة 1.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>البوابة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="a" class="on">A = 1</button>
+    <button id="b">B = 0</button>
+    <select id="gate" style="font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.85rem">
+      <option value="AND">AND</option><option value="OR">OR</option><option value="XOR">XOR</option>
+      <option value="NAND">NAND</option><option value="NOR">NOR</option><option value="XNOR">XNOR</option>
+    </select>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>جدول الحقيقة</h2><div class="line"></div></div>
+  <div id="tt" style="font-size:.85rem;line-height:2.1;font-variant-numeric:tabular-nums"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_out">1</b><span>الخرج</span></div>
+    <div class="kpi"><b id="k_ones">0</b><span>حالات الخرج 1</span></div>
+    <div class="kpi"><b id="k_gate">AND</b><span>البوابة</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO LOGIC GATES</span><span>mimo-logic-gates · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var A=1,B=0,G='AND';
+  function calc(a,b,g){
+    if(g==='AND') return a&&b?1:0;
+    if(g==='OR') return a||b?1:0;
+    if(g==='XOR') return a!==b?1:0;
+    if(g==='NAND') return a&&b?0:1;
+    if(g==='NOR') return a||b?0:1;
+    if(g==='XNOR') return a===b?1:0;
+    return 0;
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var out=calc(A,B,G);
+    function wire(x1,y1,x2,y2,val){
+      cx.strokeStyle=val?'#ff4757':'#3a3a46'; cx.lineWidth=3;
+      cx.beginPath(); cx.moveTo(x1,y1); cx.lineTo(x2,y2); cx.stroke();
+    }
+    function dot(x,y,val,label){
+      cx.beginPath(); cx.arc(x,y,18,0,7);
+      cx.fillStyle=val?'#2a1116':'#141419'; cx.fill();
+      cx.strokeStyle=val?'#ff4757':'#3a3a46'; cx.lineWidth=2; cx.stroke();
+      cx.fillStyle=val?'#ff8a94':'#9aa1a9'; cx.font='bold 14px Cairo,sans-serif';
+      cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(label,x,y);
+    }
+    var gx=W*0.52, gy=H*0.46, gw=Math.min(90,W*0.22), gh=Math.min(76,H*0.5);
+    wire(52,gy-gh/2,gx-gw/2,gy-gh/3,A); wire(52,gy+gh/2,gx-gw/2,gy+gh/3,B);
+    cx.beginPath();
+    cx.moveTo(gx-gw/2,gy-gh/2); cx.lineTo(gx+gw*0.1,gy-gh/2);
+    cx.quadraticCurveTo(gx+gw*0.62,gy,gx+gw*0.1,gy+gh/2);
+    cx.lineTo(gx-gw/2,gy+gh/2); cx.closePath();
+    cx.fillStyle='#141419'; cx.fill(); cx.strokeStyle='#ff4757'; cx.lineWidth=2; cx.stroke();
+    cx.fillStyle='#ff8a94'; cx.font='bold 13px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+    cx.fillText(G,gx-gw*0.12,gy);
+    wire(gx+gw*0.34,gy,W-64,gy,out);
+    dot(52,gy-gh/2,A,'A'); dot(52,gy+gh/2,B,'B'); dot(W-46,gy,out,'Y');
+    cx.fillStyle='#9aa1a9'; cx.font='12px Cairo,sans-serif';
+    cx.fillText('A='+A+'  B='+B+'  →  Y='+out,W/2,H-12);
+  }
+  function render(){
+    var out=calc(A,B,G), rows=[], ones=0;
+    [[0,0],[0,1],[1,0],[1,1]].forEach(function(p){
+      var v=calc(p[0],p[1],G); if(v) ones++;
+      rows.push('<div style="display:flex;justify-content:space-between;gap:14px;padding:2px 10px;border-radius:8px;'+
+        (p[0]===A&&p[1]===B?'background:#1b1b22;color:#fff':'')+'"><span>'+p[0]+'</span><span>'+p[1]+'</span><b style="color:'+(v?'#ff8a94':'#9aa1a9')+'">'+v+'</b></div>');
+    });
+    document.getElementById('tt').innerHTML='<div style="display:flex;justify-content:space-between;gap:14px;padding:2px 10px;color:#9aa1a9"><span>A</span><span>B</span><span>Y</span></div>'+rows.join('');
+    document.getElementById('k_out').textContent=out;
+    document.getElementById('k_ones').textContent=ones;
+    document.getElementById('k_gate').textContent=G;
+    draw();
+    window.__probe={out:out,gate:G,ones:ones,a:A,b:B};
+  }
+  document.getElementById('a').onclick=function(){ A=A?0:1; this.textContent='A = '+A; this.classList.toggle('on',!!A); render(); };
+  document.getElementById('b').onclick=function(){ B=B?0:1; this.textContent='B = '+B; this.classList.toggle('on',!!B); render(); };
+  document.getElementById('gate').onchange=function(){ G=this.value; render(); if(window.MIMO_SFX) MIMO_SFX.beep(480,.06,'square'); };
+  function fit(){ view=window.fitCanvas(cv,0.5); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); render();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

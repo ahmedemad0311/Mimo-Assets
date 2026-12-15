@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "mimo-huffman",
+    "title_en": "Mimo Huffman",
+    "title_ar": "ترميز هوفمان",
+    "desc_en": "Type any text and watch the Huffman tree grow from letter counts, with each letter's code and the bits it saves.",
+    "desc_ar": "اكتب نص وشوف شجرة هوفمان بتتبني من تكرار الحروف، وكود كل حرف، والبت اللي بيتوفر.",
+    "tags": [
+      "ضغط",
+      "أكواد",
+      "بيانات",
+      "خوارزمية"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🗜️",
+    "bytes": 11587,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-huffman/"
+  },
+  {
+    "slug": "mimo-turing",
+    "title_en": "Mimo Turing",
+    "title_ar": "آلة تورينج",
+    "desc_en": "A Turing machine with a real tape: the head moves and the state changes step by step, from binary increment to the three-state busy beaver.",
+    "desc_ar": "آلة تورينج بشريط حقيقي: شوف الرأس بيتحرك والحالة بتتغيّر خطوة بخطوة، من زيادة رقم ثنائي لقندس مشغول.",
+    "tags": [
+      "حوسبة",
+      "آلة",
+      "حالات",
+      "تعليمي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🤖",
+    "bytes": 10255,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-turing/"
+  },
+  {
+    "slug": "mimo-logic-gates",
+    "title_en": "Mimo Logic Gates",
+    "title_ar": "بوابات منطقية",
+    "desc_en": "A two-input logic gate: flip A and B and switch between AND, OR and XOR, with the output and the truth table updating together.",
+    "desc_ar": "بوابة منطقية بتدخلين: غيّر A وB وجرّب AND وOR وXOR، وشوف الخرج وجدول الحقيقة بيتغيّروا في نفس اللحظة.",
+    "tags": [
+      "منطق",
+      "بوابات",
+      "دوائر",
+      "تعليمي"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "🔌",
+    "bytes": 9350,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-logic-gates/"
+  },
+  {
+    "slug": "mimo-quadtree",
+    "title_en": "Mimo Quadtree",
+    "title_ar": "شجرة رباعية",
+    "desc_en": "Points on a plane and a quadtree that splits space into four cells as points pile up, with a range query that only touches what it needs.",
+    "desc_ar": "نقاط على المستوى وشجرة رباعية بتقسم الفراغ لأربع خلايا كل ما تزيد النقط، مع استعلام بيلاقي اللي جوه مربع بسرعة.",
+    "tags": [
+      "بنية بيانات",
+      "فراغ",
+      "استعلام",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🔲",
+    "bytes": 9350,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-quadtree/"
+  },
+  {
+    "slug": "mimo-perlin-field",
+    "title_en": "Mimo Perlin Field",
+    "title_ar": "حقل بيرلين",
+    "desc_en": "Layered Perlin noise: change the scale, the octaves and the persistence and watch the field go from soft cloud to sharp terrain.",
+    "desc_ar": "ضوضاء بيرلين بطبقات: غيّر المقياس وعدد الطبقات والثبات وشوف الحقل بيتغيّر من سحابة ناعمة لتضاريس حادة.",
+    "tags": [
+      "ضوضاء",
+      "إجرائية",
+      "تضاريس",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🌫️",
+    "bytes": 8923,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-perlin-field/"
+  },
+  {
+    "slug": "mimo-markov",
+    "title_en": "Mimo Markov",
+    "title_ar": "نص ماركوف",
+    "desc_en": "A Markov chain learns the rhythm of a text and writes a new one: change the chain length and watch the result hold together differently.",
+    "desc_ar": "سلسلة ماركوف بتتعلّم من نص وتولّد نص جديد بنفس الإيقاع: غيّر طول السلسلة وشوف الناتج بيتغيّر.",
+    "tags": [
+      "نصوص",
+      "توليد",
+      "إحصاء",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "إبداعي",
+    "icon": "✒️",
+    "bytes": 8919,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-markov/"
+  },
+  {
+    "slug": "mimo-convex-hull",
+    "title_en": "Mimo Convex Hull",
+    "title_ar": "الغلاف المحدب",
+    "desc_en": "Drop points on a plane and watch the convex hull close around them, with the vertex count and the hull's perimeter.",
+    "desc_ar": "حط نقط على المستوى وشوف الغلاف المحدب بيتقفل حواليها، مع عدد الرؤوس ومحيط الغلاف.",
+    "tags": [
+      "هندسة",
+      "خوارزمية",
+      "نقط",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "📐",
+    "bytes": 8431,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-convex-hull/"
+  },
+  {
+    "slug": "mimo-chladni",
+    "title_en": "Mimo Chladni",
+    "title_ar": "أشكال شلادني",
+    "desc_en": "Chladni figures from two frequencies: move m and n and watch the nodal lines draw themselves the way sand settles on a vibrating plate.",
+    "desc_ar": "أنماط شلادني من ترددين: حرّك m و n وشوف خطوط العقد بتترسم على اللوح زي ما بتحصل مع الرمل على لوح معدني.",
+    "tags": [
+      "موجات",
+      "أنماط",
+      "فيزياء",
+      "تفاعلي"
+    ],
+    "accent": "#ff4757",
+    "category": "تجارب",
+    "icon": "🎶",
+    "bytes": 8018,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-chladni/"
+  },
+  {
+    "slug": "mimo-big-o",
+    "title_en": "Mimo Big-O",
+    "title_ar": "نمو الخوارزميات",
+    "desc_en": "Compare log n, n, n log n, n² and 2ⁿ on one axis and see where they part ways at a given input size.",
+    "desc_ar": "قارن منحنيات النمو log n و n و n log n و n² و 2ⁿ على نفس المحور، وشوف الفرق عند حجم إدخال معيّن.",
+    "tags": [
+      "خوارزميات",
+      "تعقيد",
+      "أداء",
+      "تعليمي"
+    ],
+    "accent": "#ff4757",
+    "category": "أدوات",
+    "icon": "📉",
+    "bytes": 8940,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-big-o/"
+  },
+  {
+    "slug": "mimo-lights-out",
+    "title_en": "Mimo Lights Out",
+    "title_ar": "أطفئ الأنوار",
+    "desc_en": "A lights-out puzzle: every tap flips a square and its neighbours, and the board has to go dark in as few moves as you can.",
+    "desc_ar": "لعبة إطفاء الأنوار: كل ضغطة بتقلب المربع واللي حواليه، والمطلوب تطفي اللوحة كلها في أقل حركات.",
+    "tags": [
+      "لغز",
+      "لعبة",
+      "منطق",
+      "شبكة"
+    ],
+    "accent": "#ff4757",
+    "category": "لعبة",
+    "icon": "💡",
+    "bytes": 8997,
+    "has_card": true,
+    "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-x/mimo-lights-out/"
+  }
+]

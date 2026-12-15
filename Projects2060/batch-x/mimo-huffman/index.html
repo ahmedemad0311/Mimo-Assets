@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ترميز هوفمان · Mimo</title>
+<meta name="description" content="اكتب نص وشوف شجرة هوفمان بتتبني من تكرار الحروف، وكود كل حرف، والبت اللي بيتوفر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ترميز هوفمان</h1><span class="en">MIMO HUFFMAN</span></header>
+<p class="lead">الضغط بيبدأ من التكرار: الحرف الشائع بياخد كود قصير والنادر كود طويل، والشجرة بتوضح إزاي القرار ده اتاخد. اكتب أي نص وشوف الفرق في عدد البت.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النص</h2><div class="line"></div></div>
+  <textarea id="txt" rows="3" style="width:100%;font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.88rem;resize:vertical;line-height:1.8">الضغط بيشتغل على التكرار: الحرف اللي بيتكرر كتير بياخد كود قصير، واللي نادر بياخد كود طويل، والمجموع بيطلع أصغر من 8 بت لكل حرف.</textarea>
+  <div class="row" style="margin-top:10px"><button id="go" class="on">احسب الترميز</button><button id="demo">نص تاني</button></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الشجرة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>الأكواد</h2><div class="line"></div></div>
+  <div id="tbl" style="font-size:.8rem;line-height:1.9;font-variant-numeric:tabular-nums"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_orig">0</b><span>بت بترميز ثابت 8</span></div>
+    <div class="kpi"><b id="k_enc">0</b><span>بت بهوفمان</span></div>
+    <div class="kpi"><b id="k_save">0%</b><span>التوفير</span></div>
+    <div class="kpi"><b id="k_sym">0</b><span>رمز مختلف</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO HUFFMAN</span><span>mimo-huffman · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, res=null, last='';
+  var DEMOS=[
+    'الضغط بيشتغل على التكرار: الحرف اللي بيتكرر كتير بياخد كود قصير، واللي نادر بياخد كود طويل، والمجموع بيطلع أصغر من 8 بت لكل حرف.',
+    'aaaa bbbb cc dd e f g h i j k l m n o p q r s t u v w x y z 12345',
+    'مشروع ميمو: كل صفحة بتتحسب من الأول، والتفاصيل الصغيرة هي اللي بتفرق.'
+  ];
+  var di=0;
+  function build(s){
+    var f={},i,c;
+    for(i=0;i<s.length;i++){c=s[i]; f[c]=(f[c]||0)+1;}
+    var keys=Object.keys(f).sort(function(a,b){ return f[b]-f[a] || (a<b?-1:1); });
+    if(!keys.length) return null;
+    var main=keys.slice(0,12), rest=keys.slice(12), nodes=[];
+    main.forEach(function(k){ nodes.push({ch:k,w:f[k],orig:f[k]}); });
+    if(rest.length){
+      var rw=0; rest.forEach(function(k){ rw+=f[k]; });
+      nodes.push({ch:'…',w:rw,orig:rw,agg:rest.length});
+    }
+    if(nodes.length===1) nodes.push({ch:'',w:0,l:null,r:null});
+    while(nodes.length>1){
+      nodes.sort(function(a,b){return a.w-b.w;});
+      var a=nodes.shift(), b=nodes.shift();
+      nodes.push({ch:'',w:a.w+b.w,l:a,r:b});
+    }
+    var root=nodes[0], codes={}, weights={};
+    (function walk(n,pre){ if(n.ch!==''){ codes[n.ch]=pre||'0'; weights[n.ch]=n.w; return; } walk(n.l,pre+'0'); walk(n.r,pre+'1'); })(root,'');
+    return {root:root,codes:codes,weights:weights,freq:f};
+  }
+  function depth(n){ return n?(1+Math.max(depth(n.l),depth(n.r))):0; }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    if(!res) return;
+    var leaves=[];
+    (function inorder(n,d){ if(!n) return; inorder(n.l,d+1); if(n.ch!=='') leaves.push({n:n,d:d}); inorder(n.r,d+1); })(res.root,0);
+    var D=Math.max(1,depth(res.root)-1), padX=16, stepX=leaves.length>1?(W-padX*2)/(leaves.length-1):0;
+    var pos={}, top=26, span=H-52;
+    function key(n){ if(!n.__id) n.__id='n'+(Math.random()*1e9|0); return n.__id; }
+    (function walk(n){ if(!n) return; key(n); walk(n.l); walk(n.r); })(res.root);
+    leaves.forEach(function(o,i){ pos[key(o.n)]=[padX+i*stepX, top+span*(o.d/Math.max(1,D))]; });
+    (function place(n,d){ if(!n||pos[key(n)]) return; place(n.l,d+1); place(n.r,d+1);
+      var a=pos[key(n.l)], b=pos[key(n.r)];
+      pos[key(n)]=[(a[0]+b[0])/2, top+span*(d/Math.max(1,D))];
+    })(res.root,0);
+    cx.strokeStyle='#2c2c36'; cx.lineWidth=1.2;
+    (function edges(n){ if(!n) return; var p=pos[key(n)];
+      [n.l,n.r].forEach(function(c){ if(!c) return; var q=pos[key(c)];
+        cx.beginPath(); cx.moveTo(p[0],p[1]); cx.lineTo(q[0],q[1]); cx.stroke(); edges(c); }); })(res.root);
+    var R=Math.max(8,Math.min(12,stepX*0.32));
+    (function nodes(n){ if(!n) return; var p=pos[key(n)], leaf=n.ch!=='';
+      cx.beginPath(); cx.arc(p[0],p[1],leaf?R:R*0.7,0,7);
+      cx.fillStyle=leaf?'#ff4757':'#1b1b22'; cx.fill();
+      cx.strokeStyle=leaf?'#ff8a94':'#3a3a46'; cx.lineWidth=1; cx.stroke();
+      if(leaf){
+        cx.fillStyle='#fff'; cx.font='bold '+Math.round(R*0.95)+'px Cairo,sans-serif';
+        cx.textAlign='center'; cx.textBaseline='middle';
+        cx.fillText(n.ch===' '?'␣':n.ch,p[0],p[1]);
+      }
+      cx.fillStyle='#9aa1a9'; cx.font='9px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='top';
+      cx.fillText(n.w,p[0],p[1]+(leaf?R+3:2));
+      nodes(n.l); nodes(n.r); })(res.root);
+  }
+  function render(){
+    var s=document.getElementById('txt').value;
+    res=build(s); last=s;
+    var orig=s.length*8, enc=0, sym=0;
+    if(res){
+      for(var k in res.codes){ sym++; enc+=res.weights[k]*res.codes[k].length; }
+      var rows=Object.keys(res.codes).map(function(k){return {k:k,c:res.codes[k],n:res.freq[k]};})
+        .sort(function(a,b){return a.c.length-b.c.length||b.n-a.n;}).slice(0,10);
+      document.getElementById('tbl').innerHTML=
+        '<div style="display:flex;justify-content:space-between;color:#9aa1a9"><span>الرمز</span><span>الكود</span><span>التكرار</span></div>'+
+        rows.map(function(r){
+          return '<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1b1b22;padding:1px 0">'+
+            '<span>'+(r.k===' '?'␣ مسافة':r.k)+'</span><b style="color:#ff8a94;letter-spacing:1px">'+r.c+'</b><span style="color:#9aa1a9">'+r.n+'</span></div>';
+        }).join('');
+    }
+    draw();
+    document.getElementById('k_orig').textContent=orig;
+    document.getElementById('k_enc').textContent=enc;
+    document.getElementById('k_save').textContent=(orig?Math.round((1-enc/orig)*100):0)+'%';
+    document.getElementById('k_sym').textContent=sym;
+    window.__probe={orig:orig,enc:enc,sym:sym,len:s.length};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.72); draw(); }
+  document.getElementById('go').onclick=function(){ render(); if(window.MIMO_SFX) MIMO_SFX.beep(520,.1); };
+  document.getElementById('demo').onclick=function(){ di=(di+1)%DEMOS.length; document.getElementById('txt').value=DEMOS[di]; render(); };
+  window.addEventListener('resize',fit);
+  fit(); render();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

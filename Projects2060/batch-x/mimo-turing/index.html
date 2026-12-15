@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>آلة تورينج · Mimo</title>
+<meta name="description" content="آلة تورينج بشريط حقيقي: شوف الرأس بيتحرك والحالة بتتغيّر خطوة بخطوة، من زيادة رقم ثنائي لقندس مشغول.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>آلة تورينج</h1><span class="en">MIMO TURING</span></header>
+<p class="lead">آلة بحالة واحدة وشريط لا نهائي بتقدر تحسب أي حاجة. جرّب زيادة رقم ثنائي أو قندس مشغول ٣ حالات، وشوف كل خطوة على الشريط.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الشريط</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <select id="preset" style="font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.85rem">
+      <option value="inc">زيادة رقم ثنائي</option>
+      <option value="dec">نقصان رقم ثنائي</option>
+      <option value="bb3">قندس مشغول ٣ حالات</option>
+    </select>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التحكم</h2><div class="line"></div></div>
+  <div class="row"><button id="step" class="on">خطوة</button><button id="run">تشغيل</button><button id="reset">تصفير</button></div>
+  <div style="margin-top:12px"><label>السرعة</label><input id="speed" type="range" min="1" max="30" value="8"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_state">q0</b><span>الحالة</span></div>
+    <div class="kpi"><b id="k_steps">0</b><span>خطوات</span></div>
+    <div class="kpi"><b id="k_head">0</b><span>موضع الرأس</span></div>
+    <div class="kpi"><b id="k_ones">0</b><span>آحاد على الشريط</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO TURING</span><span>mimo-turing · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var B='\u2423';
+  var PRESETS={
+    inc:{name:'زيادة',tape:'1011',start:'q0',halt:'q4',rules:{
+      'q0,1':'q0,1,R','q0,0':'q0,0,R','q0,\u2423':'q1,\u2423,L',
+      'q1,1':'q1,0,L','q1,0':'q2,1,L','q1,\u2423':'q2,1,L',
+      'q2,0':'q3,0,L','q2,1':'q3,1,L','q2,\u2423':'q3,1,L',
+      'q3,0':'q4,0,L','q3,1':'q4,1,L','q3,\u2423':'q4,0,L'}},
+    dec:{name:'نقصان',tape:'1011',start:'q0',halt:'q3',rules:{
+      'q0,1':'q0,1,R','q0,0':'q0,0,R','q0,\u2423':'q1,\u2423,L',
+      'q1,1':'q2,0,L','q1,0':'q1,1,L','q1,\u2423':'q3,\u2423,L',
+      'q2,0':'q3,0,L','q2,1':'q3,1,L','q2,\u2423':'q3,\u2423,L'}},
+    bb3:{name:'قندس',tape:'',start:'A',halt:'H',rules:{
+      'A,0':'B,1,R','A,1':'H,1,R',
+      'B,0':'C,0,R','B,1':'B,1,R',
+      'C,0':'C,1,L','C,1':'A,1,L'}}
+  };
+  var P=PRESETS.inc, tape=[], head=0, state='q0', steps=0, timer=null;
+  function init(){
+    P=PRESETS[document.getElementById('preset').value];
+    tape=P.tape.split('');
+    var pad=[]; for(var i=0;i<40;i++) pad.push(B);
+    tape=pad.concat(tape.length?tape:[B],pad);
+    head=40; state=P.start; steps=0;
+    draw(); kpi();
+  }
+  function read(){ return tape[head]||B; }
+  function step(){
+    if(state===P.halt) return false;
+    var r=P.rules[state+','+read()];
+    if(!r){ state=P.halt; draw(); kpi(); return false; }
+    var parts=r.split(','), ns=parts[0], w=parts[1], mv=parts[2];
+    tape[head]=w; state=ns; head+=(mv==='R'?1:-1);
+    if(head<1){ tape.unshift(B); head++; } if(head>tape.length-2) tape.push(B);
+    steps++; draw(); kpi();
+    if(window.MIMO_SFX && steps%5===0) MIMO_SFX.beep(660,.05,'square');
+    return true;
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var cw=Math.max(30,Math.min(46,W/9)), gap=4, n=Math.floor((W-8)/(cw+gap)), start=head-Math.floor(n/2);
+    var y=54, ch2=Math.round(cw*1.15);
+    for(var i=0;i<n;i++){
+      var idx=start+i, x=4+i*(cw+gap), ch=tape[idx]||B, isHead=idx===head;
+      cx.fillStyle=isHead?'#2a1116':'#141419';
+      cx.strokeStyle=isHead?'#ff4757':'#26262e'; cx.lineWidth=isHead?2:1;
+      cx.beginPath(); cx.roundRect(x,y,cw,ch2,8); cx.fill(); cx.stroke();
+      cx.fillStyle=isHead?'#ff8a94':'#eceff2';
+      cx.font='bold '+Math.round(cw*0.46)+'px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+      cx.fillText(ch===B?'·':ch,x+cw/2,y+ch2/2);
+    }
+    cx.textAlign='center'; cx.textBaseline='middle';
+    cx.fillStyle='#9aa1a9'; cx.font='12px Cairo,sans-serif';
+    cx.fillText('الحالة '+state+'  ·  خطوات '+steps, W/2, 24);
+    cx.fillStyle=state===P.halt?'#7ee787':'#ffa53b'; cx.font='bold 12px Cairo,sans-serif';
+    cx.fillText(state===P.halt?'توقفت':'شغالة', W/2, H-14);
+  }
+  function kpi(){
+    document.getElementById('k_state').textContent=state;
+    document.getElementById('k_steps').textContent=steps;
+    document.getElementById('k_head').textContent=head-40;
+    var ones=tape.filter(function(c){return c==='1';}).length;
+    document.getElementById('k_ones').textContent=ones;
+    window.__probe={steps:steps,state:state,ones:ones,head:head-40};
+  }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} document.getElementById('run').classList.remove('on'); }
+  document.getElementById('step').onclick=function(){ stop(); step(); };
+  document.getElementById('run').onclick=function(){
+    if(timer){ stop(); return; }
+    this.classList.add('on');
+    timer=setInterval(function(){ if(!step()) stop(); }, 1000/(+document.getElementById('speed').value||8));
+  };
+  document.getElementById('reset').onclick=function(){ stop(); init(); };
+  document.getElementById('preset').onchange=function(){ stop(); init(); };
+  document.getElementById('speed').oninput=function(){ if(timer){ stop(); document.getElementById('run').click(); } };
+  function fit(){ view=window.fitCanvas(cv,0.42); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); init();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

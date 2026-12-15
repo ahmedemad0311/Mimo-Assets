@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>شجرة رباعية · Mimo</title>
+<meta name="description" content="نقاط على المستوى وشجرة رباعية بتقسم الفراغ لأربع خلايا كل ما تزيد النقط، مع استعلام بيلاقي اللي جوه مربع بسرعة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>شجرة رباعية</h1><span class="en">MIMO QUADTREE</span></header>
+<p class="lead">لو عندك نقط كتير، مش منطقي تفحصها كلها عشان تلاقي اللي جوه مربع. الشجرة الرباعية بتقسم الفراغ وبتخلي الاستعلام يلمس جزء صغير. دوس على المستوى وزوّد نقط.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التقسيم</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="add">٦٠ نقطة</button><button id="query" class="on">استعلام</button><button id="clear">تصفير</button>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القراءة</h2><div class="line"></div></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_pts">0</b><span>نقطة</span></div>
+    <div class="kpi"><b id="k_cells">0</b><span>خلية</span></div>
+    <div class="kpi"><b id="k_depth">0</b><span>أقصى عمق</span></div>
+    <div class="kpi"><b id="k_hits">0</b><span>داخل الاستعلام</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO QUADTREE</span><span>mimo-quadtree · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, CAP=4;
+  var pts=[], root=null, query=null;
+  function Node(x,y,w,h,d){ this.x=x;this.y=y;this.w=w;this.h=h;this.d=d;this.pts=[];this.kids=null; }
+  function inside(n,p){ return p.x>=n.x&&p.x<=n.x+n.w&&p.y>=n.y&&p.y<=n.y+n.h; }
+  function sub(n){
+    var hw=n.w/2, hh=n.h/2;
+    n.kids=[new Node(n.x,n.y,hw,hh,n.d+1), new Node(n.x+hw,n.y,hw,hh,n.d+1),
+            new Node(n.x,n.y+hh,hw,hh,n.d+1), new Node(n.x+hw,n.y+hh,hw,hh,n.d+1)];
+    var old=n.pts; n.pts=[];
+    old.forEach(function(p){ insert(n,p); });
+  }
+  function insert(n,p){
+    if(!inside(n,p)) return false;
+    if(n.kids){ for(var i=0;i<4;i++) if(insert(n.kids[i],p)) return true; return false; }
+    n.pts.push(p);
+    if(n.pts.length>CAP && n.w>0.02) sub(n);
+    return true;
+  }
+  function rebuild(){
+    root=new Node(0,0,1,1,0);
+    pts.forEach(function(p){ insert(root,p); });
+  }
+  function cells(n,out){
+    out=out||[];
+    if(n.kids){ out.push(n); n.kids.forEach(function(k){ cells(k,out); }); }
+    return out;
+  }
+  function maxDepth(n){ if(!n.kids) return n.d; return Math.max.apply(null,n.kids.map(maxDepth)); }
+  function hits(n){
+    if(!query) return 0;
+    var q=query, count=0;
+    if(n.x>q.x+q.w||n.x+n.w<q.x||n.y>q.y+q.h||n.y+n.h<q.y) return 0;
+    if(n.kids){ n.kids.forEach(function(k){ count+=hits(k); }); return count; }
+    n.pts.forEach(function(p){ if(p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h) count++; });
+    return count;
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    if(root){
+      cells(root).forEach(function(n){
+        cx.strokeStyle='rgba(255,71,87,'+Math.min(.6,.18+n.d*.09)+')'; cx.lineWidth=1;
+        cx.strokeRect(n.x*W+.5,n.y*H+.5,n.w*W-1,n.h*H-1);
+      });
+      if(query){
+        cx.fillStyle='rgba(255,165,59,.10)'; cx.strokeStyle='#ffa53b'; cx.lineWidth=2;
+        cx.fillRect(query.x*W,query.y*H,query.w*W,query.h*H); cx.strokeRect(query.x*W,query.y*H,query.w*W,query.h*H);
+      }
+      pts.forEach(function(p){
+        var inQ=query&&p.x>=query.x&&p.x<=query.x+query.w&&p.y>=query.y&&p.y<=query.y+query.h;
+        cx.beginPath(); cx.arc(p.x*W,p.y*H,inQ?4:2.6,0,7);
+        cx.fillStyle=inQ?'#ffa53b':'#ff4757'; cx.fill();
+      });
+    }
+    var cl=root?cells(root).length:0, d=root?maxDepth(root):0, hh=root?hits(root):0;
+    document.getElementById('k_pts').textContent=pts.length;
+    document.getElementById('k_cells').textContent=cl;
+    document.getElementById('k_depth').textContent=d;
+    document.getElementById('k_hits').textContent=hh;
+    window.__probe={pts:pts.length,cells:cl,depth:d,hits:hh};
+  }
+  function addRandom(n){
+    for(var i=0;i<n;i++) pts.push({x:0.03+Math.random()*0.94,y:0.03+Math.random()*0.94});
+    rebuild(); draw();
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    pts.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});
+    rebuild(); draw(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.04);
+  });
+  document.getElementById('add').onclick=function(){ addRandom(60); };
+  document.getElementById('query').onclick=function(){
+    query={x:0.18+Math.random()*0.3,y:0.16+Math.random()*0.3,w:0.3,h:0.3};
+    draw(); if(window.MIMO_SFX) MIMO_SFX.beep(520,.08);
+  };
+  document.getElementById('clear').onclick=function(){ pts=[]; query=null; rebuild(); draw(); };
+  function fit(){ view=window.fitCanvas(cv,0.62); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); addRandom(60);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

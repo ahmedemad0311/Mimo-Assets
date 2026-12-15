@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>نمو الخوارزميات · Mimo</title>
+<meta name="description" content="قارن منحنيات النمو log n و n و n log n و n² و 2ⁿ على نفس المحور، وشوف الفرق عند حجم إدخال معيّن.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>نمو الخوارزميات</h1><span class="en">MIMO BIG-O</span></header>
+<p class="lead">الخوارزمية اللي شغالة على ٢٠ عنصر ممكن تفشل على ٢٠ ألف. قارن المنحنيات على نفس المحور، وحرّك n وشوف الأرقام بتتفرّق إمتى.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المنحنيات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button data-k="logn" class="on">log n</button><button data-k="n" class="on">n</button>
+    <button data-k="nlogn" class="on">n log n</button><button data-k="n2" class="on">n²</button>
+    <button data-k="exp">2ⁿ</button>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>عند n</h2><div class="line"></div></div>
+  <div><label>حجم الإدخال n = <span id="v_n">24</span></label><input id="n" type="range" min="4" max="64" value="24"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_logn">0</b><span>log n</span></div>
+    <div class="kpi"><b id="k_n2v">0</b><span>n²</span></div>
+    <div class="kpi"><b id="k_exp">0</b><span>2ⁿ</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO BIG-O</span><span>mimo-big-o · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=24, on={logn:1,n:1,nlogn:1,n2:1,exp:0};
+  var COL={logn:'#7ee787',n:'#63b3ff',nlogn:'#ffa53b',n2:'#ff4757',exp:'#c084fc'};
+  var LAB={logn:'log n',n:'n',nlogn:'n log n',n2:'n²',exp:'2ⁿ'};
+  function f(k,x){
+    if(k==='logn') return Math.log2(Math.max(2,x));
+    if(k==='n') return x;
+    if(k==='nlogn') return x*Math.log2(Math.max(2,x));
+    if(k==='n2') return x*x;
+    return Math.pow(2,x);
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var padL=40, padR=10, padT=14, padB=26;
+    var maxY=0;
+    Object.keys(on).forEach(function(k){ if(on[k]) maxY=Math.max(maxY,f(k,64)); });
+    maxY=Math.max(maxY,2);
+    cx.strokeStyle='#20202a'; cx.lineWidth=1;
+    for(var i=0;i<=4;i++){
+      var yy=padT+(H-padT-padB)*i/4;
+      cx.beginPath(); cx.moveTo(padL,yy); cx.lineTo(W-padR,yy); cx.stroke();
+    }
+    cx.fillStyle='#6a6f78'; cx.font='10px Cairo,sans-serif'; cx.textAlign='right'; cx.textBaseline='middle';
+    for(var j=0;j<=4;j++){
+      var yy2=padT+(H-padT-padB)*j/4;
+      cx.fillText(sig(maxY*(1-j/4)), padL-6, yy2);
+    }
+    Object.keys(on).forEach(function(k){
+      if(!on[k]) return;
+      cx.beginPath(); cx.strokeStyle=COL[k]; cx.lineWidth=2;
+      for(var x=4;x<=64;x+=1){
+        var px=padL+(W-padL-padR)*(x-4)/60;
+        var py=padT+(H-padT-padB)*(1-Math.min(1,f(k,x)/maxY));
+        x===4?cx.moveTo(px,py):cx.lineTo(px,py);
+      }
+      cx.stroke();
+    });
+    var mx=padL+(W-padL-padR)*(N-4)/60;
+    cx.strokeStyle='rgba(255,255,255,.35)'; cx.setLineDash([4,4]);
+    cx.beginPath(); cx.moveTo(mx,padT); cx.lineTo(mx,H-padB); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle='#9aa1a9'; cx.textAlign='center'; cx.textBaseline='top';
+    cx.fillText('n', W/2, H-padB+6);
+    var lx=padL+6;
+    Object.keys(on).forEach(function(k){
+      if(!on[k]) return;
+      cx.fillStyle=COL[k]; cx.textAlign='left'; cx.fillRect(lx,padT+2,10,3);
+      cx.fillText(LAB[k], lx+14, padT-2); lx+=14+cx.measureText(LAB[k]).width+14;
+    });
+    document.getElementById('k_logn').textContent=Math.round(f('logn',N));
+    document.getElementById('k_n2v').textContent=Math.round(f('n2',N)).toLocaleString('en');
+    document.getElementById('k_exp').textContent=Math.round(f('exp',N)).toLocaleString('en');
+    window.__probe={n:N,logn:+f('logn',N).toFixed(1),n2:Math.round(f('n2',N)),exp:Math.round(f('exp',N)),shown:Object.keys(on).filter(function(k){return on[k];}).length};
+  }
+  function sig(v){
+    if(v>=1e6) return (v/1e6).toFixed(1)+'M';
+    if(v>=1e3) return (v/1e3).toFixed(1)+'k';
+    return Math.round(v);
+  }
+  document.getElementById('n').oninput=function(){ N=+this.value; document.getElementById('v_n').textContent=N; draw(); };
+  [].forEach.call(document.querySelectorAll('button[data-k]'),function(b){
+    b.onclick=function(){ var k=b.getAttribute('data-k'); on[k]=on[k]?0:1; b.classList.toggle('on',!!on[k]); draw(); };
+  });
+  function fit(){ view=window.fitCanvas(cv,0.56); draw(); }
+  window.addEventListener('resize',fit);
+  fit();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
