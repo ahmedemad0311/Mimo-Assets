@@ -6,4 +6,4 @@ A storyboard. Every frame is a canvas you draw on, you add and order the frames,
 
 > ستوري بورد: كل كادر كانفس ترسم فيه بإيدك، تضيف وترتّب الكوادر، والشريط بيحمّل مصغّرات حقيقية مرقّمة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

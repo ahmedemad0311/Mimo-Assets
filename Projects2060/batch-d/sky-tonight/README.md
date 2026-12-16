@@ -6,4 +6,4 @@ Tonight's observatory. It orders tonight's telescope targets by altitude, air ma
 
 > مرصد الليلة: رتّب أهداف التلسكوب الليلة حسب ارتفاعها وكثافة الهواء أمامها وبعدها عن القمر من موقعك في القاهرة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 340 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
