@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بايثون في المتصفح · Mimo</title>
+<meta name="description" content="ملعب بايثون حقيقي في المتصفح: بايثون 3 كامل عن طريق Pyodide، تشغيل فوري، مخرجات في لوحة منفصلة، وأي خطأ بيظهر بالسطر اللي جاي منه.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#151515;--p2:#101014;--ln:#262626;--ink:#eaeaea;--dim:#a4b0be;--ac:#ff4757;--ac2:#ffa502;--ok:#2ed573;--bad:#ff6b81}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:16px 16px 82px;max-width:1240px;margin:0 auto;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:56vh;pointer-events:none;z-index:0;background:radial-gradient(58% 58% at 72% 0%,rgba(255,71,87,.16),transparent 70%),radial-gradient(48% 48% at 16% 8%,rgba(255,165,2,.09),transparent 70%);animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2%,0) scale(1.09)}}
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--ac),#ff7a63);display:grid;place-items:center;font-weight:900;font-size:1rem;color:#fff;box-shadow:0 8px 22px -10px rgba(255,71,87,.95)}
+.brand b{font-size:1.02rem;font-weight:900;letter-spacing:-.2px}
+.brand small{display:block;font-size:.66rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(1.35rem,3.6vw,2rem);margin:0;font-weight:900;letter-spacing:-.5px}
+h1 span{color:var(--ac)}
+.lead{position:relative;z-index:1;color:var(--dim);font-size:.86rem;line-height:1.7;margin:6px 0 14px;max-width:78ch}
+.bar{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:9px 11px;margin-bottom:12px}
+.seg{display:flex;gap:4px;background:#0b0b0e;border:1px solid var(--ln);border-radius:999px;padding:3px}
+.seg button{border:none;background:transparent;border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:700;color:var(--dim);cursor:pointer;transition:.18s}
+.seg button.on{background:linear-gradient(135deg,var(--ac),#ff7a63);color:#fff;box-shadow:0 6px 16px -8px rgba(255,71,87,.9)}
+button{font-family:inherit;font-size:.8rem;font-weight:700;color:var(--ink);background:#1b1b20;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.16s}
+button:hover{border-color:var(--ac);color:#fff;transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:transparent;color:#fff;padding:9px 20px;font-size:.86rem;box-shadow:0 8px 20px -10px rgba(255,71,87,.95)}
+.spacer{flex:1}
+.pill{font-size:.7rem;color:var(--dim);border:1px solid var(--ln);border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:6px}
+.pill i{width:7px;height:7px;border-radius:50%;background:#3a3a45;display:block}
+.pill.ready i{background:var(--ok)}
+.pill.busy i{background:var(--ac2);animation:pop .6s ease infinite alternate}
+.pill.err i{background:var(--bad)}
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1.4)}}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:16px;overflow:hidden;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.card .head{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--ln);background:#131317}
+.card .head h2{margin:0;font-size:.84rem;font-weight:800}
+.card .head .dot{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.card .head .sp{flex:1}
+.card .head .hint{font-size:.68rem;color:var(--dim)}
+.editor{display:flex;direction:ltr;background:var(--p2);max-height:56vh;min-height:300px;overflow:hidden}
+.gutter{flex:0 0 auto;padding:10px 6px 10px 10px;text-align:right;color:#4a4a56;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;line-height:1.62;user-select:none;background:#0c0c10;border-right:1px solid #1d1d24;overflow:hidden;white-space:pre}
+#src{flex:1;border:none;outline:none;resize:none;background:transparent;color:#e6e9ee;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.62;padding:10px 12px;tab-size:2;white-space:pre;overflow:auto;min-width:0}
+.con{background:var(--p2);padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.62;direction:ltr;text-align:left;min-height:300px;max-height:56vh;overflow:auto}
+.line{padding:1px 0;white-space:pre-wrap;word-break:break-word;opacity:0;animation:fin .25s ease forwards}
+@keyframes fin{to{opacity:1}}
+.line.cmd{color:#6f6f7a}.line.cmd::before{content:"$ ";color:var(--ac)}
+.line.out{color:#d8f5e3}
+.line.err{color:#ff9aa6}.line.err::before{content:"× ";font-weight:800}
+.line.warn{color:#ffd166}.line.warn::before{content:"! "}
+.line.info{color:#74c0fc}
+.line.meta{color:#6f6f7a;font-style:italic}
+.line.empty{color:var(--dim);opacity:1;animation:none}
+.preview{width:100%;height:100%;min-height:300px;border:none;background:#fff;display:block}
+.hidden{display:none!important}
+.foot{position:relative;z-index:1;margin-top:16px;color:var(--dim);font-size:.7rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:9;width:44px;height:44px;padding:0;font-size:1.05rem;border-radius:50%;background:#17171d}
+.prog{height:3px;background:#1d1d24;overflow:hidden;display:none}
+.prog.on{display:block}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.editor,.con{max-height:44vh}}
+@media(max-width:520px){body{padding:13px 12px 82px}.lead{font-size:.8rem}.bar{gap:7px;padding:8px}.seg button{padding:6px 10px;font-size:.74rem}#src{font-size:.74rem}.gutter{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">
+    <span class="logo">M</span>
+    <span><b>أحمد قنانة</b><small>Mimo</small></span>
+  </a>
+  <h1>بايثون في <span>المتصفح</span></h1>
+  <span class="spacer"></span>
+  <span class="pill" id="runtime"><i></i><span id="runtimetxt">بيحمّل بايثون…</span></span>
+</div>
+<p class="lead">بايثون 3 حقيقي جوه الصفحة، مش محاكاة: Pyodide بيحمّل مترجم بايثون كامل متحوّل لـ WebAssembly، والكود بتاعك بيتنفّذ على المترجم ده ويطلع مخرجاته في اللوحة اللي جنبه. أي خطأ بيظهر بالسطر اللي جاي منه مع نوع الخطأ.</p>
+
+<div class="bar">
+  <div class="seg" id="snips">
+    <button data-snip="0" class="on">الأساسيات</button>
+    <button data-snip="1">فيبوناتشي</button>
+    <button data-snip="2">نصوص وقوائم</button>
+  </div>
+  <button class="run" id="run">تشغيل ▶</button>
+  <button id="reset">إعادة الكود</button>
+  <span class="spacer"></span>
+  <span class="pill" id="stat"><i></i><span id="statxt">مستني بايثون</span></span>
+</div>
+<div class="prog" id="prog"><i></i></div>
+
+<div class="grid">
+  <div class="card">
+    <div class="head"><span class="dot"></span><h2>الكود</h2><span class="sp"></span><span class="hint">Python 3 · Pyodide</span></div>
+    <div class="editor" id="editor">
+      <pre class="gutter" id="gutter">1</pre>
+      <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="محرر بايثون"></textarea>
+    </div>
+  </div>
+  <div class="card" id="outcard">
+    <div class="head"><span class="dot"></span><h2>المخرجات</h2><span class="sp"></span><span class="hint" id="outmeta">لسه ما شغّلتش</span></div>
+    <div class="con" id="con"><div class="line empty">اكتب بايثون ودوس «تشغيل».</div></div>
+  </div>
+</div>
+
+<div class="foot"><span>أحمد قنانة (Mimo) · بايثون في المتصفح</span><span>mimo-python · batch-z</span></div>
+<button id="mute" aria-label="الصوت" aria-pressed="true">🔊</button>
+<script>
+(function(){
+  var on = true, ctx = null, KEY = 'mimo_python_sound';
+  try{ if(localStorage.getItem(KEY) === '0') on = false; }catch(e){}
+  var b = document.getElementById('mute');
+  function paint(){ b.textContent = on ? '🔊' : '🔇'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function ac(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f, d, type, vol){
+    if(!on) return; var c = ac(); if(!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    var t = c.currentTime, v = vol || .13;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + (d || .14));
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + (d || .14) + .02);
+  }
+  window.MIMO_SFX = {beep: beep, on: function(){ return on; }};
+  b.onclick = function(){ on = !on; try{ localStorage.setItem(KEY, on ? '1' : '0'); }catch(e){} paint(); if(on) beep(660, .08); };
+  paint();
+  window.addEventListener('pointerdown', function(){ ac(); }, {once: true});
+})();
+</script>
+<script>
+(function(){
+  var src = document.getElementById('src'), gutter = document.getElementById('gutter');
+  var con = document.getElementById('con'), prog = document.getElementById('prog');
+  var runBtn = document.getElementById('run'), resetBtn = document.getElementById('reset');
+  var statPill = document.getElementById('stat'), statxt = document.getElementById('statxt');
+  var runPill = document.getElementById('runtime'), runtxt = document.getElementById('runtimetxt');
+  var outmeta = document.getElementById('outmeta');
+
+  var SNIPS = [
+    '# بايثون 3 شغال جوه المتصفح\nname = "أحمد"\nnumbers = [3, 8, 15, 22, 7]\n\nprint("أهلاً", name)\nprint("المجموع:", sum(numbers))\nprint("الأكبر:", max(numbers))\nprint("المتوسط:", round(sum(numbers) / len(numbers), 2))\n\nfor i in range(1, 4):\n    print("سطر", i, "->", i * i)\n',
+    'def fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nfor i in range(12):\n    print(f"fib({i}) = {fib(i)}")\n\ntotal = sum(fib(i) for i in range(12))\nprint("مجموع أول 12 رقم:", total)\n',
+    'words = ["بايثون", "بيشتغل", "جوه", "المتصفح"]\nsentence = " ".join(words)\nprint(sentence)\nprint("عدد الحروف:", len(sentence))\nprint("معكوسة:", sentence[::-1])\n\nsquares = {n: n * n for n in range(1, 6)}\nprint("المربعات:", squares)\nprint("أكبر مربع:", max(squares.values()))\n'
+  ];
+  var cur = 0;
+
+  function setStat(kind, text){ statPill.className = 'pill' + (kind ? ' ' + kind : ''); statxt.textContent = text; }
+  function say(kind, text){
+    var d = document.createElement('div');
+    d.className = 'line ' + kind;
+    d.textContent = text;
+    con.appendChild(d);
+    requestAnimationFrame(function(){ con.scrollTop = con.scrollHeight; });
+  }
+  function paintGutter(){
+    var n = src.value.split('\n').length, out = [];
+    for(var i = 1; i <= n; i++) out.push(i);
+    gutter.textContent = out.join('\n');
+    gutter.scrollTop = src.scrollTop;
+  }
+  src.addEventListener('input', paintGutter);
+  src.addEventListener('scroll', function(){ gutter.scrollTop = src.scrollTop; });
+  src.addEventListener('keydown', function(e){
+    if(e.key === 'Tab'){
+      e.preventDefault();
+      var s = src.selectionStart, en = src.selectionEnd;
+      src.value = src.value.slice(0, s) + '    ' + src.value.slice(en);
+      src.selectionStart = src.selectionEnd = s + 4;
+      paintGutter();
+    }
+    if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(); }
+  });
+
+  function setSnip(i){
+    cur = i;
+    Array.prototype.forEach.call(document.querySelectorAll('#snips button'), function(b){
+      b.classList.toggle('on', +b.getAttribute('data-snip') === i);
+    });
+    src.value = SNIPS[i];
+    paintGutter();
+    con.innerHTML = '<div class="line empty">الكود جاهز. دوس «تشغيل».</div>';
+    outmeta.textContent = 'لسه ما شغّلتش';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#snips button'), function(b){
+    b.onclick = function(){ if(window.MIMO_SFX) MIMO_SFX.beep(520, .06); setSnip(+b.getAttribute('data-snip')); };
+  });
+  resetBtn.onclick = function(){
+    setSnip(cur);
+    if(window.MIMO_SFX) MIMO_SFX.beep(460, .06);
+  };
+
+  /* ---------- Pyodide: real CPython in WebAssembly ---------- */
+  var PY_URL = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
+  var pyState = {ready:null, py:null};
+  var HARNESS = [
+    'import io, sys, traceback, json',
+    '__buf = io.StringIO()',
+    '__ok = True',
+    '__real = sys.stdout',
+    'sys.stdout = __buf',
+    'try:',
+    '    exec(compile(__mimo_src, "<program>", "exec"), {"__name__": "__main__"})',
+    'except SystemExit:',
+    '    pass',
+    'except BaseException:',
+    '    __ok = False',
+    '    traceback.print_exc(file=__buf)',
+    'finally:',
+    '    sys.stdout = __real',
+    'json.dumps({"ok": __ok, "out": __buf.getvalue()})'
+  ].join('\n');
+
+  function loadPy(){
+    if(pyState.ready) return pyState.ready;
+    pyState.ready = new Promise(function(resolve, reject){
+      runtxt.textContent = 'بيحمّل بايثون…';
+      runPill.className = 'pill busy';
+      prog.classList.add('on');
+      prog.firstElementChild.style.width = '25%';
+      var s = document.createElement('script');
+      s.src = PY_URL + 'pyodide.js';
+      s.onerror = function(){ reject(new Error('مش قادر أحمّل Pyodide من الإنترنت')); };
+      s.onload = function(){
+        prog.firstElementChild.style.width = '60%';
+        runtxt.textContent = 'بيجهّز مترجم بايثون…';
+        window.loadPyodide({indexURL: PY_URL}).then(function(py){
+          pyState.py = py;
+          prog.firstElementChild.style.width = '100%';
+          runtxt.textContent = 'بايثون جاهز · Pyodide';
+          runPill.className = 'pill ready';
+          setStat('ready', 'جاهز');
+          setTimeout(function(){ prog.classList.remove('on'); prog.firstElementChild.style.width = '0'; }, 600);
+          resolve(py);
+        }).catch(reject);
+      };
+      document.head.appendChild(s);
+    });
+    return pyState.ready;
+  }
+
+  var busy = false;
+  function run(){
+    if(busy) return Promise.resolve(false);
+    busy = true;
+    runBtn.disabled = true;
+    if(window.MIMO_SFX) MIMO_SFX.beep(520, .07);
+    con.innerHTML = '';
+    setStat('busy', 'بيشتغل');
+    outmeta.textContent = 'بيشتغل…';
+    var code = src.value;
+    var t0 = performance.now();
+    return loadPy().then(function(py){
+      py.globals.set('__mimo_src', code);
+      return py.runPythonAsync(HARNESS).then(function(raw){
+        var data;
+        try{ data = JSON.parse(raw); }catch(e){ data = {ok:false, out:String(raw)}; }
+        var text = (data.out || '').replace(/\s+$/, '');
+        text.split('\n').forEach(function(ln){
+          if(!ln) return;
+          if(/<exec>/.test(ln)) return;
+          if(data.ok) say('out', ln);
+          else if(/^Traceback|^\s+File |^\s{2,}/.test(ln)) say('meta', ln);
+          else if(/^\w*(\.\w+)?(Error|Exception):/.test(ln)) say('err', ln);
+          else say('out', ln);
+        });
+        if(!text) say('meta', '(الكود خلص من غير مخرجات)');
+        if(!data.ok){
+          var re = /"<program>", line (\d+)/g, m, last = null;
+          while((m = re.exec(text)) !== null) last = m[1];
+          say('err', last ? ('خطأ في السطر ' + last) : 'خطأ في بايثون');
+        }
+        var ms = Math.round(performance.now() - t0);
+        outmeta.textContent = ms + ' مللي · ' + (data.ok ? 'تمام' : 'فيه خطأ');
+        setStat(data.ok ? 'ready' : 'err', data.ok ? 'تم التشغيل' : 'خطأ');
+        if(window.MIMO_SFX) MIMO_SFX.beep(data.ok ? 880 : 170, data.ok ? .1 : .22, data.ok ? 'sine' : 'sawtooth');
+        window.__mimoLastOk = data.ok;
+        busy = false;
+        runBtn.disabled = false;
+        return data.ok;
+      });
+    }).catch(function(err){
+      say('err', 'مشكلة في تحميل بايثون: ' + (err && err.message ? err.message : err));
+      say('meta', 'اتأكد إن النت شغال. بايثون بيتحمّل أول مرة بس وبعدها بيبقى في الكاش.');
+      runtxt.textContent = 'بايثون مش جاهز';
+      runPill.className = 'pill err';
+      prog.classList.remove('on');
+      setStat('err', 'فشل التحميل');
+      busy = false;
+      runBtn.disabled = false;
+      return false;
+    });
+  }
+
+  runBtn.onclick = run;
+  window.__mimoPy = {
+    run: run,
+    setCode: function(c){ src.value = c; paintGutter(); },
+    getOutput: function(){
+      return Array.prototype.map.call(con.querySelectorAll('.line'), function(l){ return l.className.replace('line ', '') + ': ' + l.textContent; }).join('\n');
+    },
+    setSnip: setSnip,
+    ready: function(){ return !!pyState.py; },
+    load: loadPy
+  };
+  setSnip(0);
+  setTimeout(function(){ loadPy(); }, 400);
+})();
+</script>
+</body>
+</html>

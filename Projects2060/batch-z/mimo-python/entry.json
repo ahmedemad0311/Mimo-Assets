@@ -1,0 +1,19 @@
+{
+ "slug": "mimo-python",
+ "title_en": "Mimo Python",
+ "title_ar": "بايثون في المتصفح",
+ "desc_en": "A focused Python playground: full CPython in the browser through Pyodide, three starter snippets, and an output pane that shows the line of any error.",
+ "desc_ar": "ملعب بايثون مركّز: بايثون 3 كامل جوه المتصفح عن طريق Pyodide، تلات أمثلة جاهزة، ولوحة مخرجات بتوريك سطر أي خطأ.",
+ "tags": [
+  "بايثون",
+  "كود",
+  "متصفح",
+  "بايثون في الويب"
+ ],
+ "accent": "#ff4757",
+ "category": "أدوات",
+ "icon": "🐍",
+ "bytes": 18437,
+ "has_card": true,
+ "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-python/"
+}
