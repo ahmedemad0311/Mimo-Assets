@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>جسم طري · Mimo</title>
+<meta name="description" content="شبكة نقط متوصلة بسوست: ارميه وشوفه بيتنطط ويسيب الشكل، والشد بيظهر على السوست لحظة بلحظة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>جسم طري</h1><span class="en">MIMO SOFT BODY</span></header>
+<p class="lead">مفيش شكل ثابت هنا، فيه نقط وسوست بينها. كل نقطة بتتحرك بالسرعة اللي كانت عليها، وكل سلك بيحاول يرجع لطوله الأصلي. اسحب أي نقطة بإيدك وشوف باقي الجسم بيرد عليها.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الجسم</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="kick" class="on">ارميه</button><button id="wind">هزة هواء</button><button id="reset">رجّعه</button></div>
+  <div style="margin-top:12px"><label>الجذب <span id="v_g">0.6</span></label><input id="g" type="range" min="0" max="2" step="0.1" value="0.6"></div>
+  <div><label>الصلابة <span id="v_k">4</span></label><input id="k" type="range" min="1" max="8" step="1" value="4"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_p">0</b><span>نقطة</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>سلك</span></div>
+    <div class="kpi"><b id="k_stretch">0%</b><span>أقصى شد</span></div>
+    <div class="kpi"><b id="k_low">0</b><span>أوطى نقطة</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO SOFT BODY</span><span>mimo-soft-body · batch-z</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var pts=[], springs=[], grav=0.6, iters=4, drag=null, GRID=9;
+  function build(){
+    pts=[]; springs=[];
+    var R=0.34, cx=0.5, cy=0.34;
+    for(var gy=0; gy<GRID; gy++) for(var gx=0; gx<GRID; gx++){
+      var u=(gx/(GRID-1)-0.5)*2*R, v=(gy/(GRID-1)-0.5)*2*R;
+      if(u*u+v*v > R*R) { pts.push(null); continue; }
+      pts.push({x:cx+u, y:cy+v, ox:cx+u, oy:cy+v});
+    }
+    function id(gx,gy){ return pts[gy*GRID+gx]; }
+    for(var y=0;y<GRID;y++) for(var x=0;x<GRID;x++){
+      var a=id(x,y); if(!a) continue;
+      [[1,0],[0,1],[1,1],[1,-1]].forEach(function(d){
+        var b=id(x+d[0],y+d[1]);
+        if(b) springs.push({a:a,b:b,len:Math.hypot(a.x-b.x,a.y-b.y)});
+      });
+    }
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var maxStretch=0, low=0;
+    springs.forEach(function(s){
+      var d=Math.hypot(s.a.x-s.b.x, s.a.y-s.b.y);
+      var st=Math.abs(d-s.len)/s.len; if(st>maxStretch) maxStretch=st;
+      var k=Math.min(1, st*6);
+      cx.strokeStyle='rgba('+Math.round(120+135*k)+','+Math.round(70-40*k)+','+Math.round(87-20*k)+','+(0.25+0.6*k)+')';
+      cx.lineWidth=1;
+      cx.beginPath(); cx.moveTo(s.a.x*W,s.a.y*H); cx.lineTo(s.b.x*W,s.b.y*H); cx.stroke();
+    });
+    pts.forEach(function(p){
+      if(!p) return;
+      if(p.y>low) low=p.y;
+      cx.beginPath(); cx.arc(p.x*W,p.y*H,2.6,0,6.2832);
+      cx.fillStyle='#eceff2'; cx.fill();
+    });
+    var n=pts.filter(function(p){return !!p;}).length;
+    document.getElementById('k_p').textContent=n;
+    document.getElementById('k_s').textContent=springs.length;
+    document.getElementById('k_stretch').textContent=Math.round(maxStretch*100)+'%';
+    document.getElementById('k_low').textContent=Math.round(low*100);
+    window.__probe={particles:n, springs:springs.length, stretch:+(maxStretch*100).toFixed(1), low:+low.toFixed(3), grav:grav, iters:iters};
+  }
+  function phys(){
+    var G=0.0009*grav;
+    pts.forEach(function(p){
+      if(!p) return;
+      var vx=(p.x-p.ox)*0.985, vy=(p.y-p.oy)*0.985;
+      p.ox=p.x; p.oy=p.y;
+      p.x+=vx; p.y+=vy+G;
+      if(p.y>0.98){ p.y=0.98; p.oy=p.y; }
+      if(p.y<0.02){ p.y=0.02; p.oy=p.y; }
+      if(p.x<0.03){ p.x=0.03; p.ox=p.x; }
+      if(p.x>0.97){ p.x=0.97; p.ox=p.x; }
+    });
+    for(var it=0; it<iters; it++){
+      springs.forEach(function(s){
+        var dx=s.b.x-s.a.x, dy=s.b.y-s.a.y, d=Math.hypot(dx,dy)||1e-6;
+        var diff=(d-s.len)/d*0.5*0.85;
+        s.a.x+=dx*diff; s.a.y+=dy*diff;
+        s.b.x-=dx*diff; s.b.y-=dy*diff;
+      });
+    }
+    if(drag){ drag.x=drag.tx; drag.y=drag.ty; drag.ox=drag.tx; drag.oy=drag.ty; }
+  }
+  function loop(){ phys(); draw(); requestAnimationFrame(loop); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height, best=null, bd=1;
+    pts.forEach(function(p){ if(!p) return; var d=Math.hypot(p.x-x,p.y-y); if(d<bd){ bd=d; best=p; } });
+    if(best) drag={x:best.x,y:best.y,ox:best.ox,oy:best.oy,tx:x,ty:y};
+    if(window.MIMO_SFX) MIMO_SFX.beep(500,.06);
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var r=cv.getBoundingClientRect(); drag.tx=(e.clientX-r.left)/r.width; drag.ty=(e.clientY-r.top)/r.height;
+  });
+  window.addEventListener('pointerup',function(){ drag=null; });
+  document.getElementById('kick').onclick=function(){
+    pts.forEach(function(p){ if(!p) return; p.ox=p.x-(Math.random()*0.03+0.01); p.oy=p.y-(Math.random()*0.05+0.02); });
+    if(window.MIMO_SFX) MIMO_SFX.beep(600,.08);
+  };
+  document.getElementById('wind').onclick=function(){
+    pts.forEach(function(p){ if(!p) return; p.ox=p.x-(Math.random()-0.5)*0.06; });
+    if(window.MIMO_SFX) MIMO_SFX.beep(320,.12);
+  };
+  document.getElementById('reset').onclick=function(){ build(); };
+  document.getElementById('g').oninput=function(){ grav=+this.value; document.getElementById('v_g').textContent=grav.toFixed(1); };
+  document.getElementById('k').oninput=function(){ iters=+this.value; document.getElementById('v_k').textContent=iters; };
+  function fit(){ view=window.fitCanvas(cv,0.95); draw(); }
+  window.addEventListener('resize',fit);
+  build(); fit(); document.getElementById('kick').onclick();
+  requestAnimationFrame(loop);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

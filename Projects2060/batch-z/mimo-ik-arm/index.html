@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ذراع IK · Mimo</title>
+<meta name="description" content="ذراع بمفاصل بتوصل لنقطة بإيدك: خوارزمية FABRIK بتعدّل الزوايا في كل إطار، وشوف الخطأ والمدى.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ذراع IK</h1><span class="en">MIMO IK ARM</span></header>
+<p class="lead">عايز الذراع توصل لنقطة معينة، بس إنت مش بتحدد الزوايا، إنت بتحدد الهدف. FABRIK بيرجع من الهدف للقاعدة وبعدين للهدف تاني، لحد ما المفاصل تلاقي وضعها. جرّب تبعد الهدف عن المدى وشوف الذراع بتعمل إيه.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الذراع</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="follow" class="on">يتبع الماوس</button><button id="limits">حدود الزوايا</button><button id="reset">رجّع</button></div>
+  <div style="margin-top:12px"><label>عدد القطع <span id="v_n">6</span></label><input id="n" type="range" min="2" max="10" step="1" value="6"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_it">0</b><span>تكرار</span></div>
+    <div class="kpi"><b id="k_err">0</b><span>خطأ (بكسل)</span></div>
+    <div class="kpi"><b id="k_reach">0</b><span>مدى الذراع</span></div>
+    <div class="kpi"><b id="k_state">-</b><span>الحالة</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO IK ARM</span><span>mimo-ik-arm · batch-z</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=6, nodes=[], seg=0, tx=0.72, ty=0.55, follow=true, useLimits=false, iters=0, err=0;
+  function build(){
+    nodes=[]; var bx=0.5, by=0.82;
+    for(var i=0;i<=N;i++) nodes.push({x:bx, y:by-i*0.09});
+    seg = 0.5/N;
+  }
+  function stepTo(i, from){
+    var dx=nodes[i].x-nodes[from].x, dy=nodes[i].y-nodes[from].y, d=Math.hypot(dx,dy)||1e-6;
+    nodes[i].x=nodes[from].x+dx/d*seg;
+    nodes[i].y=nodes[from].y+dy/d*seg;
+  }
+  function clampAll(){
+    for(var i=1;i<=N;i++){
+      var a=nodes[i-1], b=nodes[i];
+      var base=(i===1? -Math.PI/2 : Math.atan2(nodes[i-1].y-nodes[i-2].y, nodes[i-1].x-nodes[i-2].x));
+      var ang=Math.atan2(b.y-a.y, b.x-a.x);
+      var rel=ang-base;
+      while(rel>Math.PI) rel-=2*Math.PI;
+      while(rel<-Math.PI) rel+=2*Math.PI;
+      var lim=0.7;
+      var cl=Math.max(-lim,Math.min(lim,rel));
+      b.x=a.x+Math.cos(base+cl)*seg; b.y=a.y+Math.sin(base+cl)*seg;
+    }
+  }
+  function fabrik(){
+    var base={x:nodes[0].x,y:nodes[0].y};
+    var reach=seg*N;
+    var dx=tx-base.x, dy=ty-base.y, d=Math.hypot(dx,dy)||1e-6;
+    var target={x:tx,y:ty};
+    if(d>reach){ target={x:base.x+dx/d*reach*0.999, y:base.y+dy/d*reach*0.999}; }
+    iters=0;
+    for(var it=0; it<12; it++){
+      nodes[N].x=target.x; nodes[N].y=target.y;
+      for(var i=N-1;i>=0;i--) stepTo(i,i+1);
+      nodes[0].x=base.x; nodes[0].y=base.y;
+      for(var j=0;j<N;j++) stepTo(j+1,j);
+      if(useLimits) clampAll();
+      iters++;
+      var e=Math.hypot(nodes[N].x-target.x, nodes[N].y-target.y);
+      if(e<0.2) break;
+    }
+    err=Math.hypot(nodes[N].x-tx, nodes[N].y-ty)*100;
+  }
+  function draw(){
+    if(!view || !nodes.length) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var reach=seg*N;
+    cx.strokeStyle='rgba(255,255,255,.08)'; cx.lineWidth=1; cx.setLineDash([4,6]);
+    cx.beginPath(); cx.arc(nodes[0].x*W, nodes[0].y*H, reach*Math.min(W,H), 0, 6.2832); cx.stroke(); cx.setLineDash([]);
+    cx.strokeStyle='#ff4757'; cx.lineWidth=5; cx.lineJoin='round'; cx.lineCap='round';
+    cx.beginPath(); cx.moveTo(nodes[0].x*W, nodes[0].y*H);
+    for(var i=1;i<=N;i++) cx.lineTo(nodes[i].x*W, nodes[i].y*H);
+    cx.stroke();
+    for(var j=0;j<=N;j++){
+      cx.beginPath(); cx.arc(nodes[j].x*W, nodes[j].y*H, j===0?7:4.5, 0, 6.2832);
+      cx.fillStyle = j===0? '#eceff2' : '#ffa53b'; cx.fill();
+    }
+    cx.beginPath(); cx.arc(tx*W, ty*H, 8, 0, 6.2832);
+    cx.strokeStyle='#7ee787'; cx.lineWidth=2; cx.stroke();
+    document.getElementById('k_it').textContent=iters;
+    document.getElementById('k_err').textContent=err.toFixed(0);
+    document.getElementById('k_reach').textContent=Math.round(reach*100);
+    document.getElementById('k_state').textContent = (Math.hypot(tx-nodes[0].x,ty-nodes[0].y)>reach*1.01)? 'بعيد عن المدى' : 'في المدى';
+    window.__probe={segments:N, iters:iters, err:+err.toFixed(1), reach:+reach.toFixed(3), limits:useLimits?1:0};
+  }
+  function loop(){ fabrik(); draw(); requestAnimationFrame(loop); }
+  cv.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();
+    if(follow){ tx=(e.clientX-r.left)/r.width; ty=(e.clientY-r.top)/r.height; }
+  });
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width; ty=(e.clientY-r.top)/r.height;
+    if(window.MIMO_SFX) MIMO_SFX.beep(560,.06);
+  });
+  document.getElementById('follow').onclick=function(){ follow=!follow; this.classList.toggle('on',follow); };
+  document.getElementById('limits').onclick=function(){ useLimits=!useLimits; this.classList.toggle('on',useLimits); };
+  document.getElementById('reset').onclick=function(){ build(); tx=0.72; ty=0.55; };
+  document.getElementById('n').oninput=function(){ N=+this.value; document.getElementById('v_n').textContent=N; build(); };
+  function fit(){ view=window.fitCanvas(cv,0.9); draw(); }
+  window.addEventListener('resize',fit);
+  build(); fit(); requestAnimationFrame(loop);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
