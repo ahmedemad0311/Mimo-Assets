@@ -1,10 +1,10 @@
-# Mimo Online Compiler
+# Mimo Code Runner
 
-A real online compiler in the browser: JavaScript runs on the browser's own engine, Python runs on Pyodide's full CPython build, and HTML with CSS gets a live preview. Every error comes back with the line it came from.
+A real code runner in the browser: JavaScript runs on the browser's own engine, Python runs on Pyodide's full CPython build, and HTML with CSS gets a live preview. Every error comes back with the line it came from.
 
 **Category:** Tools · **Live:** [Mimo-Assets/Projects2060/batch-z/mimo-compiler/](https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-compiler/)
 
-> مترجم أونلاين حقيقي: جافاسكريبت بتشتغل على محرك المتصفح نفسه، بايثون كامل بيشتغل عن طريق Pyodide، وصفحة HTML و CSS بتتعرض في معاينة مباشرة. أي غلطة بترجعلك بالسطر اللي جاية منه.
+> مشغّل كود حقيقي: جافاسكريبت بتشتغل على محرك المتصفح نفسه، بايثون كامل بيشتغل عن طريق Pyodide، وصفحة HTML و CSS بتتعرض في معاينة مباشرة. أي غلطة بترجعلك بالسطر اللي جاية منه.
 
 Three languages, one page, everything client-side:
 

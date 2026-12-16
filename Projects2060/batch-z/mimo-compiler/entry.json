@@ -1,19 +1,19 @@
 {
  "slug": "mimo-compiler",
- "title_en": "Mimo Online Compiler",
- "title_ar": "مترجم أونلاين",
- "desc_en": "A real online compiler in the browser: JavaScript runs on the browser's own engine, Python runs on Pyodide's full CPython build, and HTML with CSS gets a live preview. Every error comes back with the line it came from.",
- "desc_ar": "مترجم أونلاين حقيقي: جافاسكريبت بتشتغل على محرك المتصفح نفسه، بايثون كامل بيشتغل عن طريق Pyodide، وصفحة HTML و CSS بتتعرض في معاينة مباشرة. أي غلطة بترجعلك بالسطر اللي جاية منه.",
+ "title_en": "Mimo Code Runner",
+ "title_ar": "مشغّل الكود",
+ "desc_en": "A real code runner in the browser: JavaScript runs on the browser's own engine, Python runs on Pyodide's full CPython build, and HTML with CSS gets a live preview. Every error comes back with the line it came from.",
+ "desc_ar": "مشغّل كود حقيقي: جافاسكريبت بتشتغل على محرك المتصفح نفسه، بايثون كامل بيشتغل عن طريق Pyodide، وصفحة HTML و CSS بتتعرض في معاينة مباشرة. أي غلطة بترجعلك بالسطر اللي جاية منه.",
  "tags": [
-  "مترجم",
+  "كود",
   "جافاسكريبت",
   "بايثون",
-  "كود"
+  "مشغّل"
  ],
  "accent": "#ff4757",
  "category": "أدوات",
  "icon": "🖥️",
- "bytes": 26762,
+ "bytes": 26753,
  "has_card": true,
  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-compiler/"
 }
