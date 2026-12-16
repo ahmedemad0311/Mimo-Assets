@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>مشغّل الكود · Mimo</title>
-<meta name="description" content="مشغّل كود حقيقي في المتصفح: جافاسكريبت بتشتغل على محرك المتصفح، بايثون عن طريق Pyodide، وصفحة HTML و CSS بمعاينة مباشرة. الأخطاء بتظهر بالسطر اللي جاية منه.">
+<title>مترجم أونلاين · Mimo</title>
+<meta name="description" content="مترجم أونلاين حقيقي في المتصفح: جافاسكريبت بتشتغل على محرك المتصفح، بايثون عن طريق Pyodide، وصفحة HTML و CSS بمعاينة مباشرة. الأخطاء بتظهر بالسطر اللي جاية منه.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,6 +71,9 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
 @media(max-width:880px){.grid{grid-template-columns:1fr}.editor,.con{max-height:44vh}}
 @media(max-width:520px){body{padding:13px 12px 82px}.lead{font-size:.8rem}.bar{gap:7px;padding:8px}.seg button{padding:6px 10px;font-size:.74rem}#src{font-size:.74rem}.gutter{font-size:.72rem}}
+
+.warn{background:rgba(255,71,87,.10);border:1px solid rgba(255,71,87,.45);color:#ffd9dd;border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.65;margin:0 0 12px}
+.warn b{color:#ff8b96}
 </style>
 </head>
 <body>
@@ -79,7 +82,7 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
     <span class="logo">M</span>
     <span><b>أحمد قنانة</b><small>Mimo</small></span>
   </a>
-  <h1>مشغّل <span>الكود</span></h1>
+  <h1>مترجم <span>أونلاين</span></h1>
   <span class="spacer"></span>
   <span class="pill" id="runtime"><i></i><span id="runtimetxt">محرك جافاسكريبت جاهز</span></span>
 </div>
@@ -97,6 +100,7 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
   <span class="pill" id="stat"><i></i><span id="statxt">جاهز</span></span>
 </div>
 <div class="prog" id="prog"><i></i></div>
+<div class="warn" role="note"><b>خد بالك:</b> الصفحة دي بتشغّل الكود اللي بتكتبه أو بتلصقه فعلاً. متلزقش كود مش فاهمه أو جاي من حد مش واثق فيه.</div>
 
 <div class="grid">
   <div class="card">
@@ -113,7 +117,7 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
   </div>
 </div>
 
-<div class="foot"><span>أحمد قنانة (Mimo) · مشغّل الكود</span><span>mimo-compiler · batch-z</span></div>
+<div class="foot"><span>أحمد قنانة (Mimo) · مترجم أونلاين</span><span>mimo-compiler · batch-z</span></div>
 <button id="mute" aria-label="الصوت" aria-pressed="true">🔊</button>
 <style>
 #outcard.split .preview{min-height:230px;height:230px}
@@ -187,7 +191,7 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
         'print("فيبوناتشي 12:", fib(12))\n' +
         'for i in range(1, 6):\n' +
         '    print("*" * i)\n',
-    html: '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<style>\n  body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0d;font-family:system-ui,sans-serif}\n  .card{padding:26px 34px;border-radius:18px;background:linear-gradient(135deg,#ff4757,#ffa502);color:#fff;text-align:center;animation:pulse 1.6s ease-in-out infinite alternate}\n  .card h1{margin:0 0 6px;font-size:1.5rem}\n  .card p{margin:0;opacity:.9;font-size:.85rem}\n  @keyframes pulse{from{transform:scale(1);box-shadow:0 0 0 0 rgba(255,71,87,.5)}to{transform:scale(1.05);box-shadow:0 0 0 18px rgba(255,71,87,0)}}\n</style>\n</head>\n<body>\n  <div class="card">\n    <h1>أحمد قنانة</h1>\n    <p>معاينة مباشرة من مشغّل الكود Mimo</p>\n  </div>\n  <script>console.log("المعاينة اشتغلت");<\/script>\n</body>\n</html>\n'
+    html: '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<style>\n  body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0d;font-family:system-ui,sans-serif}\n  .card{padding:26px 34px;border-radius:18px;background:linear-gradient(135deg,#ff4757,#ffa502);color:#fff;text-align:center;animation:pulse 1.6s ease-in-out infinite alternate}\n  .card h1{margin:0 0 6px;font-size:1.5rem}\n  .card p{margin:0;opacity:.9;font-size:.85rem}\n  @keyframes pulse{from{transform:scale(1);box-shadow:0 0 0 0 rgba(255,71,87,.5)}to{transform:scale(1.05);box-shadow:0 0 0 18px rgba(255,71,87,0)}}\n</style>\n</head>\n<body>\n  <div class="card">\n    <h1>أحمد قنانة</h1>\n    <p>معاينة مباشرة من مترجم Mimo</p>\n  </div>\n  <script>console.log("المعاينة اشتغلت");<\/script>\n</body>\n</html>\n'
   };
 
   var LANGNAME = {js: 'JavaScript', py: 'Python 3 · Pyodide', html: 'HTML + CSS'};
@@ -298,52 +302,8 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
   }
   function clearAll(){ con.innerHTML = ''; }
 
-  /* ---------- JavaScript: real worker, console shim, exact line numbers ---------- */
   var SHIM = "var __f=function(v){if(typeof v==='string')return v;try{return JSON.stringify(v)}catch(e){return String(v)}};var __post=function(l,t){self.postMessage({k:l,t:String(t)})};\n" +
              "self.console={log:function(){__post('out',[].slice.call(arguments).map(__f).join(' '))},info:function(){__post('info',[].slice.call(arguments).map(__f).join(' '))},warn:function(){__post('warn',[].slice.call(arguments).map(__f).join(' '))},error:function(){__post('err',[].slice.call(arguments).map(__f).join(' '))},debug:function(){__post('out',[].slice.call(arguments).map(__f).join(' '))}};self.onunhandledrejection=function(e){__post('err','Promise rejected: '+__f(e.reason))};\n";
-  var SHIMLINES = SHIM.split('\n').length - 1;
-
-  function runJS(code, t0){
-    return new Promise(function(resolve){
-      var tail = "\nself.postMessage({k:'__done'});\n";
-      var url = URL.createObjectURL(new Blob([SHIM + code + tail], {type:'text/javascript'}));
-      var w, finished = false;
-      function finish(ok){
-        if(finished) return; finished = true;
-        try{ w.terminate(); }catch(e){}
-        var ms = Math.round(performance.now() - t0);
-        outmeta.textContent = ms + ' مللي · ' + (ok ? 'تمام' : 'فيه خطأ');
-        setStat(ok ? 'ready' : 'err', ok ? 'تم التشغيل' : 'خطأ');
-        if(window.MIMO_SFX) MIMO_SFX.beep(ok ? 880 : 170, ok ? .1 : .22, ok ? 'sine' : 'sawtooth');
-        resolve(ok);
-      }
-      try{ w = new Worker(url); }
-      catch(e){ say('err', 'المتصفح رفض تشغيل Worker: ' + e.message); return finish(false); }
-      w.onmessage = function(e){
-        var d = e.data || {};
-        if(d.k === '__done'){ setTimeout(function(){ finish(true); }, 250); return; }
-        if(d.k) say(d.k, d.t);
-      };
-      w.onerror = function(e){
-        var line = e.lineno ? (e.lineno - SHIMLINES) : 0;
-        var msg = String(e.message || 'خطأ').replace(/^Uncaught\s+/, '');
-        if(line > 0) say('err', 'خطأ في السطر ' + line + (e.colno ? '، العمود ' + e.colno : '') + ': ' + msg);
-        else say('err', msg);
-        finish(false);
-        return true;
-      };
-      w.postMessage({go:1});
-      setTimeout(function(){
-        if(finished) return;
-        say('err', 'وقفت التنفيذ بعد 6 ثواني: يمكن فيه حلقة مش بتخلص.');
-        finish(false);
-      }, 6000);
-    });
-  }
-
-  /* ---------- Python: Pyodide from CDN, real CPython in WebAssembly ---------- */
-  var PY_URL = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
-  var pyState = {ready:null, py:null};
   var HARNESS = [
     'import io, sys, traceback, json',
     '__buf = io.StringIO()',
@@ -362,46 +322,159 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
     'json.dumps({"ok": __ok, "out": __buf.getvalue()})'
   ].join('\n');
 
-  function loadPy(){
-    if(pyState.ready) return pyState.ready;
-    pyState.ready = new Promise(function(resolve, reject){
-      runtxt.textContent = 'بيحمّل بايثون…';
-      runPill.className = 'pill busy';
-      prog.classList.add('on');
-      prog.firstElementChild.style.width = '25%';
-      var s = document.createElement('script');
-      s.src = PY_URL + 'pyodide.js';
-      s.onerror = function(){ reject(new Error('مش قادر أحمّل Pyodide من الإنترنت')); };
-      s.onload = function(){
-        prog.firstElementChild.style.width = '60%';
-        runtxt.textContent = 'بيجهّز مترجم بايثون…';
-        window.loadPyodide({indexURL: PY_URL}).then(function(py){
-          pyState.py = py;
-          prog.firstElementChild.style.width = '100%';
-          runtxt.textContent = 'بايثون جاهز · Pyodide';
-          runPill.className = 'pill ready';
-          setTimeout(function(){ prog.classList.remove('on'); prog.firstElementChild.style.width = '0'; }, 600);
-          resolve(py);
-        }).catch(reject);
+  /* ---------- execution host: sandboxed iframe on an opaque origin ----------
+     The runner document has sandbox="allow-scripts" and no allow-same-origin,
+     so everything inside it runs on an opaque origin: it cannot read this
+     page's localStorage, cookies or DOM, even though it is served from the
+     same host. JavaScript runs in a worker inside that frame and Pyodide is
+     loaded inside it too, so no pasted code ever touches the Mimo origin. */
+  var PY_URL = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
+  var sbFrame = null, sbHandler = null, sbSeq = 0;
+
+  function sandboxDoc(){
+    return '<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><\/head><body><script>' + [
+      'function post(m){try{parent.postMessage(m,"*")}catch(e){}}',
+      'var SHIM=' + JSON.stringify(SHIM) + ';',
+      'var SHIMLINES=' + (SHIM.split('\n').length - 1) + ';',
+      'var PY_URL=' + JSON.stringify(PY_URL) + ';',
+      'var HARNESS=' + JSON.stringify(HARNESS) + ';',
+      'var pyReady=null, pyDone=false;',
+      'function loadPy(){ if(pyReady) return pyReady; pyReady=new Promise(function(res,rej){',
+      '  post({k:"__pystatus",s:"loading"});',
+      '  var s=document.createElement("script"); s.src=PY_URL+"pyodide.js";',
+      '  s.onerror=function(){rej(new Error("مش قادر أحمّل Pyodide من الإنترنت"))};',
+      '  s.onload=function(){ post({k:"__pystatus",s:"init"});',
+      '    self.loadPyodide({indexURL:PY_URL}).then(function(py){ pyDone=true; post({k:"__pystatus",s:"ready"}); res(py); }).catch(rej); };',
+      '  document.head.appendChild(s); }); return pyReady; }',
+      'function runJS(code){',
+      '  var url=URL.createObjectURL(new Blob([SHIM+code+"\\nself.postMessage({k:\'__done\'});"],{type:"text/javascript"}));',
+      '  var w; try{ w=new Worker(url); }catch(e){ post({k:"__jserr",line:0,col:0,msg:"المتصفح رفض تشغيل Worker: "+e.message}); return; }',
+      '  w.onmessage=function(e){ var d=e.data||{}; if(d.k==="__done"){ post({k:"__done"}); return; } if(d.k) post({k:d.k,t:d.t}); };',
+      '  w.onerror=function(e){ post({k:"__jserr",line:(e.lineno?e.lineno-SHIMLINES:0),col:e.colno||0,msg:String(e.message||"خطأ").replace(/^Uncaught\\s+/,"")}); };',
+      '}',
+      'function runPY(code){ if(pyDone) post({k:"__pystatus",s:"ready"});',
+      '  loadPy().then(function(py){ py.globals.set("__mimo_src",code);',
+      '    return py.runPythonAsync(HARNESS).then(function(raw){ post({k:"__pyresult",raw:String(raw)}); });',
+      '  }).catch(function(err){ post({k:"__pyfail",msg:(err&&err.message)?err.message:String(err)}); }); }',
+      'addEventListener("message",function(e){ var d=e.data||{}; if(!d||!d.__run) return; if(d.__run==="js") runJS(d.code); else if(d.__run==="py") runPY(d.code); });',
+      'post({k:"__ready"});'
+    ].join('\n') + '<\/script></body></html>';
+  }
+
+  function sbKill(){ if(sbFrame){ try{ sbFrame.remove(); }catch(e){} } sbFrame = null; }
+  function sbNew(cb){
+    sbKill();
+    var f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts');
+    f.setAttribute('title', 'منفّذ الكود المعزول');
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px;top:0';
+    f.onload = function(){ cb(); };
+    f.srcdoc = sandboxDoc();
+    document.body.appendChild(f);
+    sbFrame = f;
+  }
+  function sbPost(m){ try{ sbFrame.contentWindow.postMessage(m, '*'); }catch(e){} }
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!sbFrame || !d || typeof d.k !== 'string') return;
+    if(sbHandler) sbHandler(d);
+  });
+
+  function runJS(code, t0){
+    return new Promise(function(resolve){
+      var finished = false, timer = null;
+      function finish(ok){
+        if(finished) return; finished = true;
+        if(timer) clearTimeout(timer);
+        sbHandler = null;
+        var ms = Math.round(performance.now() - t0);
+        outmeta.textContent = ms + ' مللي · ' + (ok ? 'تمام' : 'فيه خطأ');
+        setStat(ok ? 'ready' : 'err', ok ? 'تم التشغيل' : 'خطأ');
+        if(window.MIMO_SFX) MIMO_SFX.beep(ok ? 880 : 170, ok ? .1 : .22, ok ? 'sine' : 'sawtooth');
+        resolve(ok);
+      }
+      sbHandler = function(d){
+        if(d.k === '__done'){ setTimeout(function(){ finish(true); }, 250); return; }
+        if(d.k === '__jserr'){
+          var line = d.line || 0, msg = String(d.msg || 'خطأ');
+          if(line > 0) say('err', 'خطأ في السطر ' + line + (d.col ? '، العمود ' + d.col : '') + ': ' + msg);
+          else say('err', msg);
+          finish(false);
+          return;
+        }
+        if(d.k.charAt(0) === '_') return;
+        say(d.k, d.t);
       };
-      document.head.appendChild(s);
+      sbNew(function(){ sbPost({__run:'js', code:code}); });
+      timer = setTimeout(function(){
+        if(finished) return;
+        say('err', 'وقفت التنفيذ بعد 6 ثواني: يمكن فيه حلقة مش بتخلص.');
+        sbKill();
+        finish(false);
+      }, 6000);
     });
-    return pyState.ready;
   }
 
   function runPY(code, t0){
-    return loadPy().then(function(py){
-      py.globals.set('__mimo_src', code);
-      return py.runPythonAsync(HARNESS).then(function(raw){
+    return new Promise(function(resolve){
+      var finished = false, started = false, timer = null;
+      function finish(ok){
+        if(finished) return; finished = true;
+        if(timer) clearTimeout(timer);
+        sbHandler = null;
+        var ms = Math.round(performance.now() - t0);
+        outmeta.textContent = ms + ' مللي · ' + (ok ? 'تمام' : 'فيه خطأ');
+        setStat(ok ? 'ready' : 'err', ok ? 'تم التشغيل' : 'خطأ');
+        if(window.MIMO_SFX) MIMO_SFX.beep(ok ? 880 : 170, ok ? .1 : .22, ok ? 'sine' : 'sawtooth');
+        resolve(ok);
+      }
+      function startExec(){
+        if(started) return; started = true;
+        prog.firstElementChild.style.width = '100%';
+        timer = setTimeout(function(){
+          if(finished) return;
+          say('err', 'وقفت التنفيذ بعد 6 ثواني: يمكن فيه حلقة مش بتخلص.');
+          sbKill();
+          finish(false);
+        }, 6000);
+        sbPost({__run:'py', code:code});
+      }
+      function pyFail(msg){
+        say('err', 'مشكلة في تحميل بايثون: ' + msg);
+        say('meta', 'اتأكد إن النت شغال، بايثون بيتحمّل أول مرة بس وبعدها بيبقى في الكاش.');
+        runtxt.textContent = 'بايثون مش جاهز';
+        runPill.className = 'pill err';
+        prog.classList.remove('on');
+        setStat('err', 'فشل التحميل');
+        sbKill();
+        finish(false);
+      }
+      sbHandler = function(d){
+        if(d.k === '__pystatus'){
+          if(d.s === 'loading'){
+            runtxt.textContent = 'بيحمّل بايثون…'; runPill.className = 'pill busy';
+            prog.classList.add('on'); prog.firstElementChild.style.width = '25%';
+          } else if(d.s === 'init'){
+            prog.firstElementChild.style.width = '60%';
+            runtxt.textContent = 'بيجهّز مترجم بايثون…';
+          } else if(d.s === 'ready'){
+            runtxt.textContent = 'بايثون جاهز · Pyodide';
+            runPill.className = 'pill ready';
+            setTimeout(function(){ prog.classList.remove('on'); prog.firstElementChild.style.width = '0'; }, 600);
+            startExec();
+          }
+          return;
+        }
+        if(d.k === '__pyfail'){ pyFail(d.msg); return; }
+        if(d.k === '__pyresult'){ handlePY(String(d.raw || '')); return; }
+        if(d.k.charAt(0) === '_') return;
+        say(d.k, d.t);
+      };
+      function handlePY(raw){
         var data;
         try{ data = JSON.parse(raw); }catch(e){ data = {ok:false, out:String(raw)}; }
         var text = (data.out || '').replace(/\s+$/, '');
         var lines = text ? text.split('\n') : [];
-        var lastErr = null;
-        lines.forEach(function(ln){
-          if(/^Traceback|^\s+File |^\s{2,}/.test(ln) || /^\w*Error:/.test(ln)) lastErr = ln;
-        });
-        var userLines = [];
         lines.forEach(function(ln){
           if(/<exec>/.test(ln)) return;
           if(data.ok) say('out', ln);
@@ -413,26 +486,14 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
           var re = /"<program>", line (\d+)/g, m, last = null;
           while((m = re.exec(text)) !== null) last = m[1];
           if(!last){ var m2 = /line (\d+)/.exec(text); last = m2 ? m2[1] : null; }
-          var head = last ? ('خطأ في السطر ' + last + ' (بايثون)') : 'خطأ في بايثون';
-          say('err', head);
+          say('err', last ? ('خطأ في السطر ' + last + ' (بايثون)') : 'خطأ في بايثون');
         }
-        var ms = Math.round(performance.now() - t0);
-        outmeta.textContent = ms + ' مللي · ' + (data.ok ? 'تمام' : 'فيه خطأ');
-        setStat(data.ok ? 'ready' : 'err', data.ok ? 'تم التشغيل' : 'خطأ');
-        if(window.MIMO_SFX) MIMO_SFX.beep(data.ok ? 880 : 170, data.ok ? .1 : .22, data.ok ? 'sine' : 'sawtooth');
-        return data.ok;
-      });
-    }).catch(function(err){
-      say('err', 'مشكلة في تحميل بايثون: ' + (err && err.message ? err.message : err));
-      say('meta', 'اتأكد إن النت شغال، بايثون بيتحمّل أول مرة بس وبعدها بيبقى في الكاش.');
-      runtxt.textContent = 'بايثون مش جاهز';
-      runPill.className = 'pill err';
-      prog.classList.remove('on');
-      setStat('err', 'فشل التحميل');
-      return false;
+        finish(data.ok);
+      }
+      if(sbFrame) sbPost({__run:'py', code:code});
+      else sbNew(function(){ sbPost({__run:'py', code:code}); });
     });
   }
-
   /* ---------- HTML + CSS: live preview in a sandboxed iframe ---------- */
   var BRIDGE = '<scr' + 'ipt>(function(){function s(k,a){try{parent.postMessage({__mimo:1,k:k,t:[].slice.call(a).map(function(v){try{return typeof v==="string"?v:JSON.stringify(v)}catch(e){return String(v)}}).join(" ")},"*")}catch(e){}}' +
     'var c=window.console||{};["log","info","warn","error"].forEach(function(k){var o=c[k];c[k]=function(){s(k==="log"?"out":k,arguments);if(o){try{o.apply(c,arguments)}catch(e){}}}});' +

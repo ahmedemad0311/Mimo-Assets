@@ -71,6 +71,9 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
 @media(max-width:880px){.grid{grid-template-columns:1fr}.editor,.con{max-height:44vh}}
 @media(max-width:520px){body{padding:13px 12px 82px}.lead{font-size:.8rem}.bar{gap:7px;padding:8px}.seg button{padding:6px 10px;font-size:.74rem}#src{font-size:.74rem}.gutter{font-size:.72rem}}
+
+.warn{background:rgba(255,71,87,.10);border:1px solid rgba(255,71,87,.45);color:#ffd9dd;border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.65;margin:0 0 12px}
+.warn b{color:#ff8b96}
 </style>
 </head>
 <body>
@@ -97,6 +100,7 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
   <span class="pill" id="stat"><i></i><span id="statxt">مستني بايثون</span></span>
 </div>
 <div class="prog" id="prog"><i></i></div>
+<div class="warn" role="note"><b>خد بالك:</b> الصفحة دي بتشغّل الكود اللي بتكتبه أو بتلصقه فعلاً. متلزقش كود مش فاهمه أو جاي من حد مش واثق فيه.</div>
 
 <div class="grid">
   <div class="card">
@@ -198,9 +202,15 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
     if(window.MIMO_SFX) MIMO_SFX.beep(460, .06);
   };
 
-  /* ---------- Pyodide: real CPython in WebAssembly ---------- */
+
+  /* ---------- execution host: sandboxed iframe on an opaque origin ----------
+     sandbox="allow-scripts" without allow-same-origin puts everything in the
+     runner document on an opaque origin: Pyodide and the code you paste can
+     never read this page's localStorage, cookies or DOM. */
   var PY_URL = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
   var pyState = {ready:null, py:null};
+  var sbFrame = null, sbHandler = null;
+
   var HARNESS = [
     'import io, sys, traceback, json',
     '__buf = io.StringIO()',
@@ -219,6 +229,47 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
     'json.dumps({"ok": __ok, "out": __buf.getvalue()})'
   ].join('\n');
 
+  function sandboxDoc(){
+    return '<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><\/head><body><script>' + [
+      'function post(m){try{parent.postMessage(m,"*")}catch(e){}}',
+      'var PY_URL=' + JSON.stringify(PY_URL) + ';',
+      'var HARNESS=' + JSON.stringify(HARNESS) + ';',
+      'var pyReady=null, pyDone=false;',
+      'function loadPy(){ if(pyReady) return pyReady; pyReady=new Promise(function(res,rej){',
+      '  post({k:"__pystatus",s:"loading"});',
+      '  var s=document.createElement("script"); s.src=PY_URL+"pyodide.js";',
+      '  s.onerror=function(){rej(new Error("مش قادر أحمّل Pyodide من الإنترنت"))};',
+      '  s.onload=function(){ post({k:"__pystatus",s:"init"});',
+      '    self.loadPyodide({indexURL:PY_URL}).then(function(py){ pyDone=true; post({k:"__pystatus",s:"ready"}); res(py); }).catch(rej); };',
+      '  document.head.appendChild(s); }); return pyReady; }',
+      'function runPY(code){ if(pyDone) post({k:"__pystatus",s:"ready"});',
+      '  loadPy().then(function(py){ py.globals.set("__mimo_src",code);',
+      '    return py.runPythonAsync(HARNESS).then(function(raw){ post({k:"__pyresult",raw:String(raw)}); });',
+      '  }).catch(function(err){ post({k:"__pyfail",msg:(err&&err.message)?err.message:String(err)}); }); }',
+      'addEventListener("message",function(e){ var d=e.data||{}; if(!d||!d.__run) return; if(d.__run==="load") loadPy().catch(function(){}); else if(d.__run==="py") runPY(d.code); });',
+      'post({k:"__ready"});'
+    ].join('\n') + '<\/script></body></html>';
+  }
+
+  function sbKill(){ if(sbFrame){ try{ sbFrame.remove(); }catch(e){} } sbFrame = null; }
+  function sbNew(cb){
+    sbKill();
+    var f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts');
+    f.setAttribute('title', 'منفّذ الكود المعزول');
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px;top:0';
+    f.onload = function(){ cb(); };
+    f.srcdoc = sandboxDoc();
+    document.body.appendChild(f);
+    sbFrame = f;
+  }
+  function sbPost(m){ try{ sbFrame.contentWindow.postMessage(m, '*'); }catch(e){} }
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!sbFrame || !d || typeof d.k !== 'string') return;
+    if(sbHandler) sbHandler(d);
+  });
+
   function loadPy(){
     if(pyState.ready) return pyState.ready;
     pyState.ready = new Promise(function(resolve, reject){
@@ -226,23 +277,25 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
       runPill.className = 'pill busy';
       prog.classList.add('on');
       prog.firstElementChild.style.width = '25%';
-      var s = document.createElement('script');
-      s.src = PY_URL + 'pyodide.js';
-      s.onerror = function(){ reject(new Error('مش قادر أحمّل Pyodide من الإنترنت')); };
-      s.onload = function(){
-        prog.firstElementChild.style.width = '60%';
-        runtxt.textContent = 'بيجهّز مترجم بايثون…';
-        window.loadPyodide({indexURL: PY_URL}).then(function(py){
-          pyState.py = py;
-          prog.firstElementChild.style.width = '100%';
-          runtxt.textContent = 'بايثون جاهز · Pyodide';
-          runPill.className = 'pill ready';
-          setStat('ready', 'جاهز');
-          setTimeout(function(){ prog.classList.remove('on'); prog.firstElementChild.style.width = '0'; }, 600);
-          resolve(py);
-        }).catch(reject);
+      sbHandler = function(d){
+        if(d.k === '__pystatus'){
+          if(d.s === 'loading'){ prog.firstElementChild.style.width = '25%'; }
+          else if(d.s === 'init'){ prog.firstElementChild.style.width = '60%'; runtxt.textContent = 'بيجهّز مترجم بايثون…'; }
+          else if(d.s === 'ready'){
+            pyState.py = {};
+            prog.firstElementChild.style.width = '100%';
+            runtxt.textContent = 'بايثون جاهز · Pyodide';
+            runPill.className = 'pill ready';
+            setStat('ready', 'جاهز');
+            setTimeout(function(){ prog.classList.remove('on'); prog.firstElementChild.style.width = '0'; }, 600);
+            sbHandler = null;
+            resolve(true);
+          }
+          return;
+        }
+        if(d.k === '__pyfail'){ sbHandler = null; reject(new Error(d.msg || 'فشل تحميل Pyodide')); }
       };
-      document.head.appendChild(s);
+      sbNew(function(){ sbPost({__run:'load'}); });
     });
     return pyState.ready;
   }
@@ -258,9 +311,18 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
     outmeta.textContent = 'بيشتغل…';
     var code = src.value;
     var t0 = performance.now();
-    return loadPy().then(function(py){
-      py.globals.set('__mimo_src', code);
-      return py.runPythonAsync(HARNESS).then(function(raw){
+    return new Promise(function(resolve){
+      var finished = false, timer = null;
+      function finish(ok){
+        if(finished) return; finished = true;
+        if(timer) clearTimeout(timer);
+        sbHandler = null;
+        window.__mimoLastOk = ok;
+        busy = false;
+        runBtn.disabled = false;
+        resolve(ok);
+      }
+      function handlePY(raw){
         var data;
         try{ data = JSON.parse(raw); }catch(e){ data = {ok:false, out:String(raw)}; }
         var text = (data.out || '').replace(/\s+$/, '');
@@ -282,21 +344,38 @@ button.run{background:linear-gradient(135deg,var(--ac),#ff7a63);border-color:tra
         outmeta.textContent = ms + ' مللي · ' + (data.ok ? 'تمام' : 'فيه خطأ');
         setStat(data.ok ? 'ready' : 'err', data.ok ? 'تم التشغيل' : 'خطأ');
         if(window.MIMO_SFX) MIMO_SFX.beep(data.ok ? 880 : 170, data.ok ? .1 : .22, data.ok ? 'sine' : 'sawtooth');
-        window.__mimoLastOk = data.ok;
-        busy = false;
-        runBtn.disabled = false;
-        return data.ok;
+        finish(data.ok);
+      }
+      loadPy().then(function(){
+        sbHandler = function(d){
+          if(d.k === '__pyresult'){ handlePY(String(d.raw || '')); return; }
+          if(d.k === '__pyfail'){
+            say('err', 'مشكلة في تحميل بايثون: ' + (d.msg || ''));
+            say('meta', 'اتأكد إن النت شغال. بايثون بيتحمّل أول مرة بس وبعدها بيبقى في الكاش.');
+            runtxt.textContent = 'بايثون مش جاهز';
+            runPill.className = 'pill err';
+            prog.classList.remove('on');
+            setStat('err', 'فشل التحميل');
+            finish(false);
+          }
+        };
+        timer = setTimeout(function(){
+          if(finished) return;
+          say('err', 'وقفت التنفيذ بعد 6 ثواني: يمكن فيه حلقة مش بتخلص.');
+          sbKill();
+          pyState = {ready:null, py:null};
+          finish(false);
+        }, 6000);
+        sbPost({__run:'py', code:code});
+      }).catch(function(err){
+        say('err', 'مشكلة في تحميل بايثون: ' + (err && err.message ? err.message : err));
+        say('meta', 'اتأكد إن النت شغال. بايثون بيتحمّل أول مرة بس وبعدها بيبقى في الكاش.');
+        runtxt.textContent = 'بايثون مش جاهز';
+        runPill.className = 'pill err';
+        prog.classList.remove('on');
+        setStat('err', 'فشل التحميل');
+        finish(false);
       });
-    }).catch(function(err){
-      say('err', 'مشكلة في تحميل بايثون: ' + (err && err.message ? err.message : err));
-      say('meta', 'اتأكد إن النت شغال. بايثون بيتحمّل أول مرة بس وبعدها بيبقى في الكاش.');
-      runtxt.textContent = 'بايثون مش جاهز';
-      runPill.className = 'pill err';
-      prog.classList.remove('on');
-      setStat('err', 'فشل التحميل');
-      busy = false;
-      runBtn.disabled = false;
-      return false;
     });
   }
 
