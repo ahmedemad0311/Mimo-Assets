@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-compiler",
+  "title_en": "Mimo Code Runner",
+  "title_ar": "مشغّل الكود",
+  "desc_en": "A real code runner in the browser: JavaScript runs on the browser's own engine, Python runs on Pyodide's full CPython build, and HTML with CSS gets a live preview. Every error comes back with the line it came from.",
+  "desc_ar": "مشغّل كود حقيقي: جافاسكريبت بتشتغل على محرك المتصفح نفسه، بايثون كامل بيشتغل عن طريق Pyodide، وصفحة HTML و CSS بتتعرض في معاينة مباشرة. أي غلطة بترجعلك بالسطر اللي جاية منه.",
+  "tags": [
+   "كود",
+   "جافاسكريبت",
+   "بايثون",
+   "مشغّل"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🖥️",
+  "bytes": 26753,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-compiler/"
+ },
+ {
+  "slug": "mimo-python",
+  "title_en": "Mimo Python",
+  "title_ar": "بايثون في المتصفح",
+  "desc_en": "A focused Python playground: full CPython in the browser through Pyodide, three starter snippets, and an output pane that shows the line of any error.",
+  "desc_ar": "ملعب بايثون مركّز: بايثون 3 كامل جوه المتصفح عن طريق Pyodide، تلات أمثلة جاهزة، ولوحة مخرجات بتوريك سطر أي خطأ.",
+  "tags": [
+   "بايثون",
+   "كود",
+   "متصفح",
+   "بايثون في الويب"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🐍",
+  "bytes": 18437,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-python/"
+ },
+ {
+  "slug": "mimo-sudoku",
+  "title_en": "Mimo Sudoku Solver",
+  "title_ar": "حلّال سودوكو",
+  "desc_en": "A backtracking solver that fills the board in front of you, counting every placement and every backtrack it has to undo.",
+  "desc_ar": "الحل بالتراجع: كل خانة بتجرب أرقامها بالترتيب، ولو الطريق كله قفل بترجع خطوة وتجرب غيرها. اللوحة هنا بتتحل قدامك خانة خانة، وشوف كام مرة احتاج يرجع لورا.",
+  "tags": [
+   "سودوكو",
+   "تراجع",
+   "ألغاز",
+   "حل"
+  ],
+  "accent": "#ff4757",
+  "category": "لعبة",
+  "icon": "🔢",
+  "bytes": 9328,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-sudoku/"
+ },
+ {
+  "slug": "mimo-soft-body",
+  "title_en": "Mimo Soft Body",
+  "title_ar": "جسم طري",
+  "desc_en": "A mass-spring lattice with verlet physics: throw it, shake it with wind, or grab any point and watch the rest of the body answer.",
+  "desc_ar": "مفيش شكل ثابت هنا، فيه نقط وسوست بينها. كل نقطة بتتحرك بالسرعة اللي كانت عليها، وكل سلك بيحاول يرجع لطوله الأصلي. اسحب أي نقطة بإيدك وشوف باقي الجسم بيرد عليها.",
+  "tags": [
+   "فيزياء",
+   "سوست",
+   "محاكاة",
+   "تفاعل"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🪀",
+  "bytes": 10250,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-soft-body/"
+ },
+ {
+  "slug": "mimo-ik-arm",
+  "title_en": "Mimo IK Arm",
+  "title_ar": "ذراع IK",
+  "desc_en": "A jointed arm reaches for a target you drag, solved by FABRIK with optional angle limits, showing iterations, error and reach.",
+  "desc_ar": "عايز الذراع توصل لنقطة معينة، بس إنت مش بتحدد الزوايا، إنت بتحدد الهدف. FABRIK بيرجع من الهدف للقاعدة وبعدين للهدف تاني، لحد ما المفاصل تلاقي وضعها. جرّب تبعد الهدف عن المدى وشوف الذراع بتعمل إيه.",
+  "tags": [
+   "حركة",
+   "مفاصل",
+   "خوارزمية",
+   "رسومات"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🦾",
+  "bytes": 9884,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-z/mimo-ik-arm/"
+ }
+]

@@ -1,4 +1,4 @@
-# Mimo Sudoku
+# Mimo Sudoku Solver
 
 A backtracking solver that fills the board in front of you, counting every placement and every backtrack it has to undo.
 
