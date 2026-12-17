@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تبادل المفاتيح · Mimo</title>
+<meta name="description" content="اتنين بيوصلوا لنفس السر المشترك وإنت شايف كل اللي بيتبعت، ومع ذلك مش قادر توصله: جرّب تخمّن السر بنفسك.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تبادل المفاتيح</h1><span class="en">MIMO KEY EXCHANGE</span></header>
+<p class="lead">أحمد وسارة بيتفقوا على سر واحد، وكل اللي بيتبعت على الخط أرقام عادية. اللي بيتنصّت شايف كل حاجة ومش عارف يوصل للسر إلا إنه يجرّب كل الاحتمالات. الأرقام هنا صغيرة عشان تشوف الفكرة، وفي الحقيقة الطول بيخلي التخمين مستحيل.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الأرقام</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div style="margin-top:12px"><label>سر أحمد (a) <span id="v_a">6</span></label><input id="a" type="range" min="2" max="21" step="1" value="6"></div>
+  <div><label>سر سارة (b) <span id="v_b">15</span></label><input id="b" type="range" min="2" max="21" step="1" value="15"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_a">-</b><span>اللي بيتبعت من أحمد</span></div>
+    <div class="kpi"><b id="k_b">-</b><span>اللي بيتبعت من سارة</span></div>
+    <div class="kpi"><b id="k_s">-</b><span>السر المشترك</span></div>
+    <div class="kpi"><b id="k_tries">-</b><span>محاولات التخمين</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO KEY EXCHANGE</span><span>mimo-key-exchange · batch-aa</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var P=23, G=5, a=6, b=15, A=0, B=0, S1=0, S2=0, tries=0;
+  function powmod(g,e,p){ var r=1; for(var i=0;i<e;i++) r=(r*g)%p; return r; }
+  function calc(){
+    A=powmod(G,a,P); B=powmod(G,b,P);
+    S1=powmod(B,a,P); S2=powmod(A,b,P);
+    tries=0;
+    for(var x=1;x<P;x++){ tries++; if(powmod(G,x,P)===A) break; }
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    // curve of g^x mod p across x
+    var maxv=P-1, n=P-1, pad=22;
+    cx.strokeStyle='#26262e'; cx.lineWidth=1;
+    cx.beginPath(); cx.moveTo(pad,H-pad); cx.lineTo(W-pad,H-pad); cx.moveTo(pad,pad); cx.lineTo(pad,H-pad); cx.stroke();
+    var bw=(W-2*pad)/n;
+    for(var x=1;x<=n;x++){
+      var v=powmod(G,x,P);
+      var bh=v*(H-2*pad)/maxv;
+      cx.fillStyle = (x===a||x===b)? 'rgba(255,165,59,.85)' : 'rgba(255,71,87,.45)';
+      cx.fillRect(pad+(x-1)*bw+1, (H-pad)-bh, Math.max(1,bw-2), bh);
+    }
+    function mark(x,color,label){
+      var v=powmod(G,x,P);
+      var px=pad+(x-1)*(W-2*pad)/(n-1), py=(H-pad)-v*(H-2*pad)/maxv;
+      cx.beginPath(); cx.arc(px,py,4.5,0,6.2832); cx.fillStyle=color; cx.fill();
+      cx.fillStyle='#eceff2'; cx.font='10px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(label, px, py-9);
+    }
+    mark(a,'#7ee787','a');
+    mark(b,'#ffa53b','b');
+    cx.fillStyle='#6a6f78'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('g^x mod p لكل x', pad+4, pad+2);
+    document.getElementById('k_a').textContent=A;
+    document.getElementById('k_b').textContent=B;
+    document.getElementById('k_s').textContent=(S1===S2? S1 : 'مختلف!');
+    document.getElementById('k_tries').textContent=tries;
+    window.__probe={p:P,g:G,a:a,b:b,A:A,B:B,shared:S1,match:S1===S2?1:0,tries:tries};
+  }
+  document.getElementById('a').oninput=function(){ a=+this.value; document.getElementById('v_a').textContent=a; calc(); draw(); };
+  document.getElementById('b').oninput=function(){ b=+this.value; document.getElementById('v_b').textContent=b; calc(); draw(); };
+  function fit(){ view=window.fitCanvas(cv,0.55); calc(); draw(); }
+  window.addEventListener('resize',fit);
+  fit();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

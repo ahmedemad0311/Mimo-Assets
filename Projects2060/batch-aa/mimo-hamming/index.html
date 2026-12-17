@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تصحيح الأخطاء · Mimo</title>
+<meta name="description" content="كلمة بيتضاف لها بتات تصحيح، شوّش بت واحد وشوف المستقبل بيلاقيه ويصلّحه لوحده من غير ما يطلب إعادة إرسال.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تصحيح الأخطاء</h1><span class="en">MIMO HAMMING</span></header>
+<p class="lead">البتات بتتغلط في السكة. هنا كل بايت بيتبعت مع أربع بتات زيادة محسوبة منه، ولو بت واحد اتقلب، المستقبل بيحسب الفرق ويعرف مكان الغلط بالظبط ويصلّحه. جرّب تشوّش أكتر من بت وشوف إمتى الطريقة بتسكت.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الكلمة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="rand" class="on">بايت جديد</button><button id="noise">شوّش البت</button><button id="fix">استقبل</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_bits">0</b><span>بت مرسل</span></div>
+    <div class="kpi"><b id="k_par">0</b><span>بت تصحيح</span></div>
+    <div class="kpi"><b id="k_syn">-</b><span>التصحيح</span></div>
+    <div class="kpi"><b id="k_ok">-</b><span>النتيجة</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO HAMMING</span><span>mimo-hamming · batch-aa</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var DATA=8, PAR=4, sent=[], recv=[], base=0, syn=-1, fixed=false, done=false;
+  function build(){
+    base=Math.floor(Math.random()*256);
+    var bits=[];
+    for(var i=0;i<8;i++) bits.push((base>>(7-i))&1);
+    // Hamming(12,8): positions 1,2,4,8 are parity, the rest carry data
+    var w=new Array(13).fill(0), di=0;
+    for(var p=1;p<=12;p++){ if((p&(p-1))!==0) w[p]=bits[di++]; }
+    for(var k=0;k<4;k++){
+      var par=1<<k, s=0;
+      for(var q=1;q<=12;q++) if(q&par) s+=w[q];
+      w[par]=s%2;
+    }
+    sent=w.slice(1); recv=sent.slice(); syn=-1; fixed=false; done=false;
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var n=12, cw=W/n, top=34;
+    for(var i=0;i<n;i++){
+      var p=i+1, isPar=((p&(p-1))===0);
+      var x=i*cw+2, err=recv[i]!==sent[i];
+      cx.fillStyle = err? '#ff4757' : (isPar? '#3a2a2e' : '#1c1c26');
+      cx.fillRect(x, top, cw-4, H-70);
+      cx.fillStyle = (err? '#fff' : '#eceff2');
+      cx.font='bold '+Math.round(cw*0.5)+'px Cairo,sans-serif';
+      cx.textAlign='center'; cx.textBaseline='middle';
+      cx.fillText(String(recv[i]), x+(cw-4)/2, top+(H-70)/2);
+      cx.fillStyle='#6a6f78'; cx.font='9px Cairo,sans-serif';
+      cx.fillText(isPar?'p'+p:'d', x+(cw-4)/2, top-10);
+      cx.fillText('#'+p, x+(cw-4)/2, H-14);
+    }
+    var out = fixed? recv.slice(0,0) : null;
+    document.getElementById('k_bits').textContent=n;
+    document.getElementById('k_par').textContent=PAR;
+    document.getElementById('k_syn').textContent = syn<0? '—' : (syn===0? 'صفر' : 'بت '+syn);
+    document.getElementById('k_ok').textContent = done? (fixed? 'اتصلّح' : 'خطأ') : '—';
+    var okBits=[], value=0;
+    for(var j=0;j<n;j++) if(!((j+1)&j)===false){} // keep order
+    window.__probe={sent:n, parity:PAR, syndrome:syn, corrected:fixed?1:0, received:done?1:0};
+  }
+  function receive(){
+    // syndrome: xor of positions with a 1, using 1-based positions
+    var s=0;
+    for(var i=0;i<12;i++) if(recv[i]) s^=(i+1);
+    syn=s;
+    if(s>0 && s<=12){ recv[s-1]=recv[s-1]?0:1; fixed=true; }
+    done=true;
+    draw();
+    if(window.MIMO_SFX) MIMO_SFX.beep(s>0? 520:880, .1);
+  }
+  document.getElementById('rand').onclick=function(){ build(); draw(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.07); };
+  document.getElementById('noise').onclick=function(){
+    var i=Math.floor(Math.random()*12);
+    recv[i]=recv[i]?0:1; syn=-1; fixed=false; done=false; draw();
+    if(window.MIMO_SFX) MIMO_SFX.beep(300,.1);
+  };
+  document.getElementById('fix').onclick=receive;
+  function fit(){ view=window.fitCanvas(cv,0.42); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); build(); draw();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

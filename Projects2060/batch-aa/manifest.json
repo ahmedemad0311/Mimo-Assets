@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-lz77",
+  "title_en": "Mimo LZ77",
+  "title_ar": "ضغط LZ77",
+  "desc_en": "Type any text and watch it split into literals and back-references: every match points back into the sliding window, with the saving shown as it compresses.",
+  "desc_ar": "الضغط بيشتغل على التكرار: لو نفس الكلمة رجعت تاني قريب، مش محتاج تخزنها من الأول، كفاية تقول ارجع كام خطوة وانسخ كام حرف. هنا كل رمز بيتحسب قدامك وبتشوف النافذة وهي بتتحرك على النص.",
+  "tags": [
+   "ضغط",
+   "نص",
+   "نافذة",
+   "خوارزمية"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "📦",
+  "bytes": 9167,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-aa/mimo-lz77/"
+ },
+ {
+  "slug": "mimo-bloom",
+  "title_en": "Mimo Bloom",
+  "title_ar": "مرشح بلوم",
+  "desc_en": "A 256-bit filter with three hash functions: add keys, query fresh ones, and watch the false positives show up as the bit array fills.",
+  "desc_ar": "مرشح بلوم بيقولك \"مش موجود\" بثقة كاملة، لكن \"موجود\" ممكن يكون غلط. مفيش تخزين للمفاتيح نفسها، بس بتات مشغولة، وده اللي بيخليه رخيص وسريع وبيغلط في اتجاه واحد بس.",
+  "tags": [
+   "هاش",
+   "بتات",
+   "بحث",
+   "احتمالات"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🔎",
+  "bytes": 8056,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-aa/mimo-bloom/"
+ },
+ {
+  "slug": "mimo-hamming",
+  "title_en": "Mimo Hamming",
+  "title_ar": "تصحيح الأخطاء",
+  "desc_en": "A byte goes out with four parity bits, a single bit gets flipped in transit, and the receiver works out exactly which bit it was and fixes it without asking for a resend.",
+  "desc_ar": "البتات بتتغلط في السكة. هنا كل بايت بيتبعت مع أربع بتات زيادة محسوبة منه، ولو بت واحد اتقلب، المستقبل بيحسب الفرق ويعرف مكان الغلط بالظبط ويصلّحه. جرّب تشوّش أكتر من بت وشوف إمتى الطريقة بتسكت.",
+  "tags": [
+   "تصحيح",
+   "بتات",
+   "اتصالات",
+   "كود"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🛡️",
+  "bytes": 8511,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-aa/mimo-hamming/"
+ },
+ {
+  "slug": "mimo-metaballs",
+  "title_en": "Mimo Metaballs",
+  "title_ar": "كرات لزجة",
+  "desc_en": "A field summed from moving balls, outlined with marching squares: change the threshold and watch separate blobs melt into one shape.",
+  "desc_ar": "مفيش شكل مرسوم هنا. كل نقطة في الشبكة بتجمع تأثير الكرات اللي حواليها، وأي نقطة عدّت الحد بتبقى جوه الشكل. الحدود بين جوه وبره بتترسم خطوة خطوة، وده اللي بيعمل الاندماج اللي بتشوفه.",
+  "tags": [
+   "رسومات",
+   "كفاف",
+   "مجال",
+   "تفاعل"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🫧",
+  "bytes": 9550,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-aa/mimo-metaballs/"
+ },
+ {
+  "slug": "mimo-key-exchange",
+  "title_en": "Mimo Key Exchange",
+  "title_ar": "تبادل المفاتيح",
+  "desc_en": "Two sides agree on a shared secret while everything they send is public, and the eavesdropper sees every number yet cannot get the secret without guessing it.",
+  "desc_ar": "أحمد وسارة بيتفقوا على سر واحد، وكل اللي بيتبعت على الخط أرقام عادية. اللي بيتنصّت شايف كل حاجة ومش عارف يوصل للسر إلا إنه يجرّب كل الاحتمالات. الأرقام هنا صغيرة عشان تشوف الفكرة، وفي الحقيقة الطول بيخلي التخمين مستحيل.",
+  "tags": [
+   "تشفير",
+   "أمان",
+   "أرقام",
+   "اتصالات"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🔐",
+  "bytes": 8205,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-aa/mimo-key-exchange/"
+ }
+]

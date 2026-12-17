@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ضغط LZ77 · Mimo</title>
+<meta name="description" content="اكتب نص وشوفه بيتقسم لرموز: حروف عادية ومطابقات بترجع لنافذة قبلها، مع نسبة التوفير لكل نص.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ضغط LZ77</h1><span class="en">MIMO LZ77</span></header>
+<p class="lead">الضغط بيشتغل على التكرار: لو نفس الكلمة رجعت تاني قريب، مش محتاج تخزنها من الأول، كفاية تقول ارجع كام خطوة وانسخ كام حرف. هنا كل رمز بيتحسب قدامك وبتشوف النافذة وهي بتتحرك على النص.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النص</h2><div class="line"></div></div>
+  <textarea id="txt" rows="4" style="font-family:inherit;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:12px;padding:10px;width:100%;font-size:.9rem;line-height:1.6"></textarea>
+  <div class="row" style="margin-top:10px"><button id="run" class="on">اضغط</button><button id="sample">نص تاني</button></div>
+  <div style="margin-top:12px"><label>حجم النافذة <span id="v_win">64</span></label><input id="win" type="range" min="8" max="200" step="8" value="64"></div>
+  <div><label>أقل طول للمطابقة <span id="v_min">3</span></label><input id="min" type="range" min="2" max="8" step="1" value="3"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الرموز</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_tok">0</b><span>رمز</span></div>
+    <div class="kpi"><b id="k_match">0</b><span>مطابقة</span></div>
+    <div class="kpi"><b id="k_in">0</b><span>حرف دخل</span></div>
+    <div class="kpi"><b id="k_ratio">0%</b><span>توفير</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO LZ77</span><span>mimo-lz77 · batch-z</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var txt=document.getElementById('txt'), toks=[], W=64, MIN=3;
+  var BASE='الضغط بيشتغل على التكرار، وكل ما التكرار يزيد الضغط يبقى أحسن. ';
+  var S1=BASE+BASE+'والحاجة اللي بتتكرر بتبقى أرخص من إنك تكتبها من الأول، عشان كده النافذة بتحفظ اللي فات. '+BASE;
+  var S2='the quick brown fox jumps over the lazy dog. the quick brown fox jumps again, and again the quick fox jumps over the lazy dog while the dog sleeps.';
+  var si=1;
+  txt.value=S1;
+
+  function compress(s){
+    var out=[], i=0, n=s.length, win=W, minL=MIN;
+    while(i<n){
+      var bestLen=0, bestDist=0;
+      var start=Math.max(0,i-win);
+      for(var j=start;j<i;j++){
+        var l=0;
+        while(i+l<n && s[j+l]===s[i+l] && l<128) l++;
+        if(l>bestLen){ bestLen=l; bestDist=i-j; }
+      }
+      if(bestLen>=minL){
+        out.push({t:'m', d:bestDist, l:bestLen});
+        i+=bestLen;
+      } else {
+        out.push({t:'l', c:s[i]});
+        i++;
+      }
+    }
+    return out;
+  }
+
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, Wd=view.w, H=view.h;
+    cx.clearRect(0,0,Wd,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,Wd,H);
+    var n=toks.length||1, bw=Wd/n, x=0;
+    var matches=0, outBytes=0, inBytes=0;
+    for(var i=0;i<toks.length;i++){
+      var t=toks[i];
+      if(t.t==='m'){ matches++; outBytes+=3; inBytes+=t.l;
+        var h=Math.min(H-8, 8+t.l*4);
+        cx.fillStyle='#ff4757'; cx.fillRect(x+0.5,H-h-4,Math.max(1,bw-1),h);
+      } else { outBytes+=1; inBytes+=1;
+        cx.fillStyle='#2a2a33'; cx.fillRect(x+0.5,H*0.45,Math.max(1,bw-1),H*0.55-4);
+      }
+      x+=bw;
+    }
+    cx.fillStyle='#6a6f78'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('كل عمود = رمز: أحمر = مطابقة (الطول فوق)', 6, 12);
+    var ratio = inBytes? Math.round((1-outBytes/inBytes)*100):0;
+    document.getElementById('k_tok').textContent=toks.length;
+    document.getElementById('k_match').textContent=matches;
+    document.getElementById('k_in').textContent=inBytes;
+    document.getElementById('k_ratio').textContent=ratio+'%';
+    window.__probe={tokens:toks.length, matches:matches, chars:inBytes, ratio:ratio, window:W, min:MIN};
+  }
+
+  function run(){ toks=compress(txt.value); draw(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); }
+  document.getElementById('run').onclick=run;
+  document.getElementById('sample').onclick=function(){ si=1-si; txt.value=si?S2:S1; run(); };
+  document.getElementById('win').oninput=function(){ W=+this.value; document.getElementById('v_win').textContent=W; run(); };
+  document.getElementById('min').oninput=function(){ MIN=+this.value; document.getElementById('v_min').textContent=MIN; run(); };
+  function fit(){ view=window.fitCanvas(cv,0.34); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); run();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
