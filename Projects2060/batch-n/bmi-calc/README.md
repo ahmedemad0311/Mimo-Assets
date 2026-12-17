@@ -6,4 +6,4 @@ Body mass and burn. Enter weight, height and age to see body mass index, your id
 
 > كتلة الجسم والحرق: تدخل وزنك وطولك وسنك، وتشوف كتلة الجسم ووزنك المثالي وحرق جسمك في الراحة وفي يوم مشغول، من غير ما تفتح أي تطبيق تاني.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ An interactive particle field. Four modes (grid, free, vortex, mouse attract), l
 
 > حقل جزيئات تفاعلي: 4 أنماط (شبكة، حرة، دوامة، جذب للماوس)، خطوط بتوصل الجزيئات القريبة، عدد وسرعة وألوان متغيرة، وزرار انفجار.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

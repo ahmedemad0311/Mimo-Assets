@@ -6,4 +6,4 @@ Voronoi cells. Tap the board to place points and the tool draws the nearest cell
 
 > خلايا فورونوي: دوس على اللوحة تحط نقاط، والأداة ترسم الخلية الأقرب لكل نقطة وتلوّنها بلونها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

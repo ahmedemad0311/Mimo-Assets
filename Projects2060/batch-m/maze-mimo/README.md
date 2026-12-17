@@ -6,4 +6,4 @@ A maze generated fresh every round. Steer with your finger or the arrow keys, co
 
 > متاهة بتتولد جديدة كل جولة: لف بصباعك أو استخدم الأسهم، لمّ التلات نقط وبعدين اطلع من الباب قبل ما الوقت يخلص.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

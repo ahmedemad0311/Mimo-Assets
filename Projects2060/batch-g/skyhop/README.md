@@ -6,4 +6,4 @@ A platform game. One complete level: jump the platforms, collect the coins, reac
 
 > لعبة منصات: لعبة منصة كاملة بمستوى واحد: اقفز على المنصات، اجمع العملات، اوصل العلم، والوقت والقمم بتتحسب.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

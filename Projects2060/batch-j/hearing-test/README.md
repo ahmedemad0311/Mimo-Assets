@@ -6,4 +6,4 @@ A hearing test simulation. Real tones generated in the browser from 250 to 8000 
 
 > اختبار السمع (محاكاة): نغمات حقيقية بتتولّد في المتصفح على ترددات من ٢٥٠ لـ ٨٠٠٠ هرتز. ترفع الصوت لحد ما تسمع، تدوس «سمعتها»، والأداة بترسم لك رسم سمعي على المحور الصح.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

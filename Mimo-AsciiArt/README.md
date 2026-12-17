@@ -6,4 +6,4 @@ Turn any words into an ASCII drawing of letters and symbols. The text is drawn o
 
 > حوّل أي كلام لرسمة ASCII بحروف ورموز: بنرسم النص على كانفس ونحوّل البكسلات لحروف، وتتحكم في عرض الرسمة وتنسخها أو تنزّلها ملف نصي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

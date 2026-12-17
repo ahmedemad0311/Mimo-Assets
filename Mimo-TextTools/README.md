@@ -6,4 +6,4 @@ Paste any text and see word, character, sentence and line counts and reading tim
 
 > الصق أي نص وشوف عدد الكلمات والحروف والجمل والأسطر ووقت القراءة لحظيًا، وحوّله لحروف كبيرة أو صغيرة أو اعكسه أو شيل المسافات والأسطر المكررة وانسخه بضغطة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 350 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
