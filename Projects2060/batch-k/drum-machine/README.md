@@ -6,4 +6,4 @@ A drum machine. A 16-step sequencer with four instruments whose sounds are gener
 
 > الدرم ماشين: سيكوينسر ستاشر خطوة بأربع آلات، أصواتها متولّدة في WebAudio: كيك وسنير وهاي هات وكلاب، مع سوينج وأنماط جاهزة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

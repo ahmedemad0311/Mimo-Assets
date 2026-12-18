@@ -6,4 +6,4 @@ Number bases. Type a number in any base and see it in the others at the same mom
 
 > قواعد الأرقام: اكتب رقم في أي قاعدة وشوفه في الباقي في نفس اللحظة: ثنائي، ثماني، عشري، ست عشري، وعدد البتات والبايتات اللي محتاجها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

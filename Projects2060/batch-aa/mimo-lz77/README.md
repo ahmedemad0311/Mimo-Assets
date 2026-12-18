@@ -6,4 +6,4 @@ Type any text and watch it split into literals and back-references: every match 
 
 > الضغط بيشتغل على التكرار: لو نفس الكلمة رجعت تاني قريب، مش محتاج تخزنها من الأول، كفاية تقول ارجع كام خطوة وانسخ كام حرف. هنا كل رمز بيتحسب قدامك وبتشوف النافذة وهي بتتحرك على النص.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

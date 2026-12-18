@@ -6,4 +6,4 @@ A print cost calculator. It works out the cost per copy for a print shop from pa
 
 > تكلفة الطبعة: يحسب تكلفة النسخة لمطبعة من الورق والحبر والماكينة والتشغيل، ويطلع سعر البيع ونقطة التعادل.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A neuron spike simulator. Fire an action potential and watch the sodium and pota
 
 > محاكي سيال العصبون: تطلق سيال عصبي وتشوف قنوات الصوديوم والبوتاسيوم بتفتح واحدة ورا التانية، والجهد الكهربي بيرتفع وينزل زي ما بيحصل في خلاياك بالظبط.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

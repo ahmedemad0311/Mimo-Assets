@@ -6,4 +6,4 @@ Zoom into the Mandelbrot set and watch the detail repeat at every scale: drag to
 
 > كبّر في مجموعة ماندلبرو وشوف التفاصيل بتتكرر على كل مقياس: اسحب بإيدك للتحريك، وزوّد التكرارات عشان تطلع تفاصيل أكتر.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

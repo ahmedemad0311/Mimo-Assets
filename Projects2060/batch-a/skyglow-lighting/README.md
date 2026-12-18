@@ -6,4 +6,4 @@ A dark-sky lighting plan. It balances street lighting against skyglow and sugges
 
 > مخطط إضاءة يحمي سماء الليل: يوازن إضاءة الشارع مع وهج السماء ويقترح تبديل الكشافات اللي يحافظ على الأمان ويقلل التلوث الضوئي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

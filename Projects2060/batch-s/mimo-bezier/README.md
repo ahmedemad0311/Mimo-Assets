@@ -6,4 +6,4 @@ A Bezier curve. Drag the control points and watch the curve take shape, and read
 
 > منحنى بيزييه: اسحب نقاط التحكم وشوف المنحنى بيتشكل، واقرا طوله ومعادله جاهزه للنسخ.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

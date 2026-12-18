@@ -6,4 +6,4 @@ Word hunt. A letter grid full of hidden Arabic words across and down, drag your 
 
 > صيد الكلمات: شبكة حروف مليانة كلمات عربية مخبّاة أفقي ورأسي: اسحب صباعك على الحروف بالترتيب تطلع الكلمة، وكل كلمة بتضيف وقت و نقط.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

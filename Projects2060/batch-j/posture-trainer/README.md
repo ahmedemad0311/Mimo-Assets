@@ -6,4 +6,4 @@ A posture coach. Six checkpoints down your side (head, shoulders, back, pelvis, 
 
 > مدرب الوقفة: ست نقاط فحص في جسمك من الجنب: راسك، كتافك، ظهرك، حوضك، ركبك ووزنك. تعلّم على اللي عندك، والمجسّم بيتحرك معاك، ويطلعلك سكور وتمرين تصحيح لكل نقطة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A document editor. Headings, lists, colours and alignment, several documents sid
 
 > محرر مستندات: عناوين وقوائم وألوان ومحاذاة، عدة مستندات جنب بعض، حفظ تلقائي، وتحميل HTML أو TXT.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

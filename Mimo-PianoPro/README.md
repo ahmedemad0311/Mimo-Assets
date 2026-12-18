@@ -6,4 +6,4 @@ A piano built entirely from Web Audio with no sound files. 13 keys with their bl
 
 > بيانو متولّد بالكامل من Web Audio من غير أي ملفات صوت: 13 مفتاح بأسودهم، أربع أشكال موجة، تغيير اوكتاف، تسجيل وتشغيل اللي عزفته، مترونوم، وتلات ألحان جاهزة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Write a tiny program and follow it through every stage: tokens, parse tree, stac
 
 > أي لغة بتتحوّل لخطوات: تقطيع، تحليل، تعليمات، تنفيذ. اكتب برنامج صغير وشوف كل مرحلة، ودوس خطوة عشان تشوف العدّاد والمتغيّرات بيتغيّروا.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

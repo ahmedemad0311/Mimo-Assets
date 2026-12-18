@@ -6,4 +6,4 @@ An ASCII camera. A screen that turns into letters with no camera and no permissi
 
 > كاميرا أسكي: شاشة بتتحول لحروف، من غير كاميرا ولا إذن: النقش بيتولّد جوه الصفحة وبيترجم أسكي حرف حرف.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 355 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
