@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مرشّح كالمان · Mimo</title>
+<meta name="description" content="إشارة حقيقية وقياسات مليانة ضجيج، والمرشّح بيرجّح بين اللي متوقع واللي مقاس: شوف الخطأ بيقل إمتى.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مرشّح كالمان</h1><span class="en">MIMO KALMAN</span></header>
+<p class="lead">الحساس بيقرا غلط دايماً. بدل ما تصدّقه أو ترميه، المرشّح بيجمع قراءته مع توقّعه للحركة بوزن محسوب. غيّر ضجيج القياس وثقة الحركة وشوف الفرق بين الخطأ الخام وخطأ المرشّح.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الإشارة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div style="margin-top:12px"><label>ضجيج القياس <span id="v_r">0.35</span></label><input id="r" type="range" min="5" max="90" step="5" value="35"></div>
+  <div><label>ثقة الحركة <span id="v_q">0.010</span></label><input id="q" type="range" min="1" max="60" step="1" value="10"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_raw">0</b><span>خطأ القياس</span></div>
+    <div class="kpi"><b id="k_kal">0</b><span>خطأ المرشّح</span></div>
+    <div class="kpi"><b id="k_gain">0</b><span>الكسب K</span></div>
+    <div class="kpi"><b id="k_better">-</b><span>النتيجة</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO KALMAN</span><span>mimo-kalman · batch-ab</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=140, truth=[], meas=[], est=[], R=0.35, Q=0.01, gain=0, rawErr=0, kalErr=0;
+  function build(){
+    truth=[]; meas=[]; est=[];
+    var x=0, v=0;
+    for(var i=0;i<N;i++){
+      v += (Math.random()-0.5)*0.012;
+      x += v*0.12;
+      truth.push(x);
+      meas.push(x + (Math.random()-0.5)*R);
+    }
+    // 1D Kalman on position
+    var p=1, pos=meas[0], errRaw=0, errKal=0;
+    for(var k=0;k<N;k++){
+      p += Q;
+      var K = p/(p+R*R+1e-9);
+      pos = pos + K*(meas[k]-pos);
+      p = (1-K)*p;
+      est.push(pos);
+      gain=K;
+      errRaw += Math.abs(meas[k]-truth[k]);
+      errKal += Math.abs(pos-truth[k]);
+    }
+    rawErr=errRaw/N; kalErr=errKal/N;
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var lo=Infinity, hi=-Infinity;
+    for(var i=0;i<N;i++){ lo=Math.min(lo,truth[i],meas[i],est[i]); hi=Math.max(hi,truth[i],meas[i],est[i]); }
+    var span=(hi-lo)||1;
+    function px(i){ return 6 + i*(W-12)/(N-1); }
+    function py(v){ return H-10 - (v-lo)/span*(H-20); }
+    cx.strokeStyle='rgba(255,255,255,.18)'; cx.lineWidth=1; cx.beginPath();
+    for(var a=0;a<N;a++){ a?cx.lineTo(px(a),py(truth[a])):cx.moveTo(px(a),py(truth[a])); }
+    cx.stroke();
+    cx.fillStyle='rgba(154,161,169,.75)';
+    for(var b=0;b<N;b++){ cx.fillRect(px(b)-1, py(meas[b])-1, 2.4, 2.4); }
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2; cx.beginPath();
+    for(var c=0;c<N;c++){ c?cx.lineTo(px(c),py(est[c])):cx.moveTo(px(c),py(est[c])); }
+    cx.stroke();
+    cx.fillStyle='#6a6f78'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('أبيض: الحقيقة · رمادي: القياس · أحمر: المرشّح', 8, 14);
+    document.getElementById('k_raw').textContent=rawErr.toFixed(2);
+    document.getElementById('k_kal').textContent=kalErr.toFixed(2);
+    document.getElementById('k_gain').textContent=gain.toFixed(2);
+    document.getElementById('k_better').textContent = kalErr<rawErr? 'أحسن' : 'أوحش';
+    window.__probe={samples:N, rawError:+rawErr.toFixed(3), kalmanError:+kalErr.toFixed(3), gain:+gain.toFixed(3), R:R, Q:Q};
+  }
+  document.getElementById('r').oninput=function(){ R=+this.value/100; document.getElementById('v_r').textContent=R.toFixed(2); build(); draw(); };
+  document.getElementById('q').oninput=function(){ Q=+this.value/1000; document.getElementById('v_q').textContent=Q.toFixed(3); build(); draw(); };
+  function fit(){ view=window.fitCanvas(cv,0.7); build(); draw(); }
+  window.addEventListener('resize',fit);
+  fit();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

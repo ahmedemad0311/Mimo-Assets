@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مصعد · Mimo</title>
+<meta name="description" content="مبنى بمصاعد وطلبات بتوصل مع الوقت: قارن سياسة الأقرب بسياسة الأقدم وشوف متوسط الانتظار بيتغيّر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مصعد</h1><span class="en">MIMO ELEVATOR</span></header>
+<p class="lead">الطلبات بتوصل لوحدها ومفيش مصعد بيعرف اللي جاي. السياسة هي اللي بتحدد مين ياخد الطلب: الأقرب ولا الأقدم. غيّر السياسة وشوف المتوسط وأطول انتظار بيتحركوا في اتجاهين مختلفين.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المبنى</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="req" class="on">طلب جديد</button><button id="run">تشغيل</button><button id="policy">السياسة: الأقرب</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_served">0</b><span>طلب اتخدم</span></div>
+    <div class="kpi"><b id="k_wait">0</b><span>متوسط الانتظار</span></div>
+    <div class="kpi"><b id="k_worst">0</b><span>أطول انتظار</span></div>
+    <div class="kpi"><b id="k_queue">0</b><span>في الانتظار</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO ELEVATOR</span><span>mimo-elevator · batch-ab</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var FLOORS=16, CARS=3, cars=[], queue=[], served=0, waitSum=0, worst=0, tick=0, running=true, policy='near';
+  function reset(){
+    cars=[]; queue=[]; served=0; waitSum=0; worst=0; tick=0;
+    for(var i=0;i<CARS;i++) cars.push({y:0, dir:0, target:0, busy:false});
+  }
+  function addRequest(){
+    var from=Math.floor(Math.random()*FLOORS), to=Math.floor(Math.random()*FLOORS);
+    if(to===from) to=(from+1)%FLOORS;
+    queue.push({from:from, to:to, t:tick, stage:0});
+  }
+  function step(){
+    tick++;
+    queue.forEach(function(q){ if(q.stage===0) q.wait=(tick-q.t); });
+    // assign idle cars
+    cars.forEach(function(c){
+      if(c.busy) return;
+      var best=-1, bestD=999;
+      queue.forEach(function(q,i){
+        if(q.assigned!==undefined) return;
+        var d=Math.abs(c.y-q.from);
+        if(policy==='near'){ if(d<bestD){ bestD=d; best=i; } }
+        else { if(q.t < (queue[best]? queue[best].t:1e9)){ best=i; } }
+      });
+      if(best>=0){ c.busy=true; c.target=queue[best].from; queue[best].assigned=c; c.req=queue[best]; }
+    });
+    // move cars
+    cars.forEach(function(c){
+      if(!c.busy) return;
+      if(c.y < c.target){ c.y++; c.dir=1; }
+      else if(c.y > c.target){ c.y--; c.dir=-1; }
+      else {
+        var q=c.req;
+        if(!q) { c.busy=false; return; }
+        if(q.stage===0){ q.stage=1; c.target=q.to; }
+        else {
+          var waited=tick-q.t;
+          served++; waitSum+=waited; if(waited>worst) worst=waited;
+          queue=queue.filter(function(x){ return x!==q; });
+          c.busy=false; c.req=null;
+        }
+      }
+    });
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var fh=H/FLOORS;
+    for(var f=0;f<FLOORS;f++){
+      var y=H-(f+1)*fh;
+      cx.strokeStyle='rgba(255,255,255,.06)'; cx.lineWidth=1;
+      cx.beginPath(); cx.moveTo(0,y+fh); cx.lineTo(W,y+fh); cx.stroke();
+      cx.fillStyle='#4a4f57'; cx.font='9px Cairo,sans-serif'; cx.textAlign='left';
+      cx.fillText(String(f+1), 3, y+fh-3);
+    }
+    var colW=(W-30)/CARS;
+    cars.forEach(function(c,i){
+      var x=30+i*colW, y=H-(c.y+1)*fh;
+      cx.fillStyle = c.busy? '#ff4757' : '#2a2a33';
+      cx.fillRect(x+4, y+2, colW-8, fh-4);
+    });
+    var waiting=queue.filter(function(q){ return q.stage===0; }).length;
+    document.getElementById('k_served').textContent=served;
+    document.getElementById('k_wait').textContent=(served? (waitSum/served).toFixed(1):'0');
+    document.getElementById('k_worst').textContent=worst;
+    document.getElementById('k_queue').textContent=queue.length;
+    window.__probe={cars:CARS, floors:FLOORS, served:served, waiting:waiting, queue:queue.length,
+                    avgWait:+(served? waitSum/served:0).toFixed(1), policy:policy};
+  }
+  function loop(){
+    if(running){ step(); if(tick%22===0) addRequest(); }
+    draw(); requestAnimationFrame(loop);
+  }
+  document.getElementById('req').onclick=function(){ addRequest(); if(window.MIMO_SFX) MIMO_SFX.beep(560,.05); };
+  document.getElementById('run').onclick=function(){ running=!running; this.textContent= running? 'تشغيل':'إيقاف'; };
+  document.getElementById('policy').onclick=function(){
+    policy = policy==='near'? 'scan':'near';
+    this.textContent = 'السياسة: ' + (policy==='near'? 'الأقرب':'الأقدم');
+  };
+  function fit(){ view=window.fitCanvas(cv,0.9); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); reset(); for(var i=0;i<6;i++) addRequest(); requestAnimationFrame(loop);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

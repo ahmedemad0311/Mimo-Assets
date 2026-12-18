@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-tsp",
+  "title_en": "Mimo TSP",
+  "title_ar": "أقصر دورة",
+  "desc_en": "Scattered cities and one closed tour through all of them: 2-opt keeps reversing segments of the route and the total distance falls in front of you.",
+  "desc_ar": "المشكلة اسمها بائع متجول: لف على كل المدن مرة واحدة وارجع لأول واحدة بأقل مسافة. مفيش حل سريع ليها، بس فيه تحسينات محلية: خد قطعة من الدورة واعكسها، ولو الطول قل خدها. كرّر وده اللي بيحصل قدامك.",
+  "tags": [
+   "تحسين",
+   "مسارات",
+   "خوارزمية",
+   "تجارب"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🗺️",
+  "bytes": 8346,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ab/mimo-tsp/"
+ },
+ {
+  "slug": "mimo-bin-packing",
+  "title_en": "Mimo Bin Packing",
+  "title_ar": "تعبئة الصناديق",
+  "desc_en": "Items of different sizes and bins of one capacity: first-fit, largest-first and best-fit side by side, with the bin count and the wasted space.",
+  "desc_ar": "عندك قطع وصناديق بنفس السعة، وعايز أقل عدد صناديق. المشكلة صعبة، فبتستخدم قواعد بسيطة: أول صندوق يفضى، ولا الأكبر الأول، ولا أحسن صندوق بعدد المساحة الفاضية. الفروق بينهم هي اللي بتفرق في الشغل الحقيقي.",
+  "tags": [
+   "تعبئة",
+   "تحسين",
+   "خوارزمية",
+   "أدوات"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🧱",
+  "bytes": 8682,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ab/mimo-bin-packing/"
+ },
+ {
+  "slug": "mimo-graph-coloring",
+  "title_en": "Mimo Graph Coloring",
+  "title_ar": "تلوين الشبكات",
+  "desc_en": "Color every node so no edge joins two of the same color, then compare greedy ordering against DSATUR on the same random graph.",
+  "desc_ar": "التلوين بيظهر في كل حاجة من جداول الحصص لتوزيع ترددات الشبكات: عايز أقل عدد ألوان من غير ما يتلاقى لونين على خط واحد. الجشع بيمشي بالترتيب، وDSATUR بيبدأ بالنقط اللي عندها أكتر جيران ملونة.",
+  "tags": [
+   "تلوين",
+   "شبكات",
+   "خوارزمية",
+   "مقارنة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🎯",
+  "bytes": 8987,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ab/mimo-graph-coloring/"
+ },
+ {
+  "slug": "mimo-elevator",
+  "title_en": "Mimo Elevator",
+  "title_ar": "مصعد",
+  "desc_en": "A building with three cars and requests arriving on their own: switch between nearest-car and oldest-request policies and watch average and worst wait move.",
+  "desc_ar": "الطلبات بتوصل لوحدها ومفيش مصعد بيعرف اللي جاي. السياسة هي اللي بتحدد مين ياخد الطلب: الأقرب ولا الأقدم. غيّر السياسة وشوف المتوسط وأطول انتظار بيتحركوا في اتجاهين مختلفين.",
+  "tags": [
+   "محاكاة",
+   "جدولة",
+   "طلبات",
+   "مقارنة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🛗",
+  "bytes": 9293,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ab/mimo-elevator/"
+ },
+ {
+  "slug": "mimo-kalman",
+  "title_en": "Mimo Kalman",
+  "title_ar": "مرشّح كالمان",
+  "desc_en": "A moving signal, noisy measurements, and a filter that weighs its own prediction against each reading: tune the noise and watch the error fall.",
+  "desc_ar": "الحساس بيقرا غلط دايماً. بدل ما تصدّقه أو ترميه، المرشّح بيجمع قراءته مع توقّعه للحركة بوزن محسوب. غيّر ضجيج القياس وثقة الحركة وشوف الفرق بين الخطأ الخام وخطأ المرشّح.",
+  "tags": [
+   "إشارات",
+   "ضجيج",
+   "تقدير",
+   "تجارب"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "📉",
+  "bytes": 8432,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ab/mimo-kalman/"
+ }
+]

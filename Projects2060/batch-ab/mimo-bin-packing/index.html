@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تعبئة الصناديق · Mimo</title>
+<meta name="description" content="قطع بأحجام مختلفة وصناديق بسعة واحدة: شوف كل طريقة ترتيب بتستهلك كام صندوق وقد إيه فراغ بيفضل.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تعبئة الصناديق</h1><span class="en">MIMO BIN PACKING</span></header>
+<p class="lead">عندك قطع وصناديق بنفس السعة، وعايز أقل عدد صناديق. المشكلة صعبة، فبتستخدم قواعد بسيطة: أول صندوق يفضى، ولا الأكبر الأول، ولا أحسن صندوق بعدد المساحة الفاضية. الفروق بينهم هي اللي بتفرق في الشغل الحقيقي.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الصناديق</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="run" class="on">وزّع</button><button id="new">قطع جديدة</button><button id="more">قطع أكتر</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_ff">0</b><span>أول صندوق فاضي</span></div>
+    <div class="kpi"><b id="k_ffd">0</b><span>الأكبر الأول</span></div>
+    <div class="kpi"><b id="k_bf">0</b><span>أحسن صندوق</span></div>
+    <div class="kpi"><b id="k_waste">0%</b><span>فراغ</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO BIN PACKING</span><span>mimo-bin-packing · batch-ab</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var CAP=100, items=[], res={ff:[], ffd:[], bf:[]}, shown='ffd';
+  function make(n){
+    items=[];
+    for(var i=0;i<n;i++) items.push(18+Math.floor(Math.random()*48));
+  }
+  function pack(list, mode){
+    var bins=[];
+    list.forEach(function(it){
+      var target=-1;
+      if(mode==='ff'){ for(var i=0;i<bins.length;i++){ if(bins[i].load+it<=CAP){ target=i; break; } } }
+      else if(mode==='bf'){
+        var best=-1, bestLeft=CAP+1;
+        for(var j=0;j<bins.length;j++){ var left=CAP-bins[j].load-it; if(left>=0 && left<bestLeft){ bestLeft=left; best=j; } }
+        target=best;
+      }
+      if(target<0){ bins.push({load:it, items:[it]}); } else { bins[target].load+=it; bins[target].items.push(it); }
+    });
+    return bins;
+  }
+  function runAll(){
+    res.ff = pack(items.slice(), 'ff');
+    var desc=items.slice().sort(function(a,b){return b-a;});
+    res.ffd = pack(desc, 'ff');
+    res.bf = pack(items.slice(), 'bf');
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var bins=res[shown]||[], bw=W/Math.max(1,bins.length), pad=2;
+    bins.forEach(function(b,i){
+      var x=i*bw;
+      cx.fillStyle='#141419'; cx.fillRect(x+pad, 8, Math.max(2,bw-2*pad), H-30);
+      var y=H-22;
+      b.items.forEach(function(it){
+        var h=(it/CAP)*(H-40);
+        cx.fillStyle='#ff4757'; cx.fillRect(x+pad+2, y-h, Math.max(2,bw-2*pad-4), h-1);
+        y-=h+1;
+      });
+      cx.fillStyle='#6a6f78'; cx.font='9px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(String(b.load), x+bw/2, H-8);
+    });
+    var total=items.reduce(function(s,v){return s+v;},0);
+    var waste=Math.round((1-total/(Math.max(1,res.ffd.length)*CAP))*100);
+    document.getElementById('k_ff').textContent=res.ff.length;
+    document.getElementById('k_ffd').textContent=res.ffd.length;
+    document.getElementById('k_bf').textContent=res.bf.length;
+    document.getElementById('k_waste').textContent=waste+'%';
+    window.__probe={items:items.length, capacity:CAP, ff:res.ff.length, ffd:res.ffd.length, bf:res.bf.length, waste:waste};
+  }
+  var NAMES={ff:'أول صندوق فاضي', ffd:'الأكبر الأول', bf:'أحسن صندوق'};
+  function label(){ document.getElementById('run').textContent='اعرض: '+NAMES[shown]; }
+  document.getElementById('run').onclick=function(){
+    shown = shown==='ffd'? 'ff' : (shown==='ff'? 'bf':'ffd');
+    label(); draw(); if(window.MIMO_SFX) MIMO_SFX.beep(640,.07);
+  };
+  document.getElementById('new').onclick=function(){ make(items.length||16); runAll(); draw(); };
+  document.getElementById('more').onclick=function(){ make(Math.min(34,(items.length||16)+4)); runAll(); draw(); };
+  function fit(){ view=window.fitCanvas(cv,0.62); draw(); }
+  window.addEventListener('resize',fit);
+  fit(); make(16); runAll(); label(); draw();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
