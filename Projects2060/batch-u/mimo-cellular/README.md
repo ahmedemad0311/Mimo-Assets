@@ -6,4 +6,4 @@ Pick the rule and watch each row grow from the row before it: one simple rule pr
 
 > اختار القاعدة وشوف صف بيتولّد من الصف اللي قبله: قاعدة واحدة بسيطة بتطلع أنماط معقدة زي مثلث سيربينسكي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 360 live web projects.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 365 live web projects.

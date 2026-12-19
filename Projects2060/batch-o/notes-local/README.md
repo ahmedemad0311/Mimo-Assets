@@ -6,4 +6,4 @@ My notes. Write a note and find it waiting after you close the page and open it 
 
 > ملاحظاتي: بتكتب ملاحظة وتلاقيها مستنياك بعد ما تقفل الصفحة وتفتحها تاني، وكل حاجة بتتخزن في المتصفح نفسه.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

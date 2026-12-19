@@ -6,4 +6,4 @@ A two-input logic gate: flip A and B and switch between AND, OR and XOR, with th
 
 > بوابة منطقية بتدخلين: غيّر A وB وجرّب AND وOR وXOR، وشوف الخرج وجدول الحقيقة بيتغيّروا في نفس اللحظة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

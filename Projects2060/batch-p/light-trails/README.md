@@ -6,4 +6,4 @@ Light trails. Glowing points leaving lines behind them, with speed, trail length
 
 > خطوط الضوء: نقط مضيئة بتسيب وراها خطوط، تحرّك سرعتها وطول أثرها ولونها، وتلفّ صباعك على الشاشة تسوقها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

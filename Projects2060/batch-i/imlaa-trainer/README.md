@@ -6,4 +6,4 @@ A dictation drill. It speaks one word at a time, you type it, and it corrects le
 
 > تدريب الإملاء: بينطقلك كلمة كلمة، تكتبها على طول، وبيصححها حرف حرف ويوريك مكان الغلط بالظبط. كل غلطة بتتسجل في سجل الغلطات عشان تعرف إيه اللي محتاج ترجع له.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Guess a five-letter English word in six tries. Green for the right place, yellow
 
 > خمّن كلمة إنجليزي من 5 حروف في 6 محاولات: أخضر للمكان الصح وأصفر للحرف في مكان تاني، مع كيبورد على الشاشة بيتلوّن وبيشتغل من الموبايل والكيبورد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

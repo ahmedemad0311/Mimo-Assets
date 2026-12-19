@@ -6,4 +6,4 @@ Work out VAT on any amount: add it to a price or pull it back out of a price tha
 
 > احسب ضريبة القيمة المضافة على أي مبلغ: زوّد الضريبة على السعر أو استخرجها من سعر شامل، بالنسب الشائعة أو نسبة تختارها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

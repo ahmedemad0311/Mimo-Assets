@@ -6,4 +6,4 @@ An Egyptian proverbs dictionary. Search living Egyptian proverbs, each with its 
 
 > قاموس الأمثال المصرية: بتبحث في أمثال مصرية شغالة لحد النهارده، وكل مثل معاه معناه الحقيقي و«استخدمها امتى» في موقف محدد، وكمان وسوم عشان تلاقي المثل اللي على لسانك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

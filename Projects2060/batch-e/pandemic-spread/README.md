@@ -6,4 +6,4 @@ An outbreak model. Move R0, vaccination and time to see the infection curve rise
 
 > نموذج انتشار الوباء: تحرّك R0 والتطعيم والزمن وتشوف منحنى العدوى بيطلع وينزل، وخريطة نقط بتتحول من حي للعدوى لشفاء، مع رقم صريح للوفيات المتوقعة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Cloth in the wind. Hang a cloth and let the wind hit it, hold it with your hand 
 
 > قماش في الريح: علّق قماش والرياح بتضربه، امسكه بإيدك، وشوف الخيوط بتشد وبتقطع لما تعدّي مقاومة التمزق.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

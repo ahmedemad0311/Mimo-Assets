@@ -6,4 +6,4 @@ An offline library on the PC. Save files, images, links and notes while you have
 
 > مكتبة أوفلاين على الـPC: تحمّل فيها ملفات وصور وروابط وملاحظات وانت عندك نت، بتتخزن على الجهاز، وتفتحها كلها من غير إنترنت لما الباقة تخلص — مع بحث فوري بالعربي ومساحة المتصفح محسوبة لك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

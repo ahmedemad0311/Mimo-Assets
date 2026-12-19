@@ -6,4 +6,4 @@ A Roman numeral converter both ways. Type a number from 1 to 3999 for its Roman 
 
 > محوّل الأرقام الرومانية في الاتجاهين: اكتب رقم من 1 لـ3999 يطلعلك الروماني، أو العكس، مع جدول الرموز وأمثلة سريعة لسنين زي 1999 و2026.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
