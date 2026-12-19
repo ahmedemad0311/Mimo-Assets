@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>نواة الفلتر · Mimo</title>
+<meta name="description" content="نواة 3×3 صغيرة بتتطبّق على كل بكسل: نفس الصورة بتطلع ناعمة أو حادة أو حواف بس، حسب الأرقام اللي في النواة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>نواة الفلتر</h1><span class="en">MIMO KERNEL</span></header>
+<p class="lead">كل فلتر صورة هو تسعة أرقام. بتضربهم في البكسلات اللي حوالين كل بكسل وتجمع، والناتج هو الصورة الجديدة. التنعيم بيوزّع القيمة، التحديد بيطرّح الجيران، والحواف بتظهر لما الجيران يختلفوا عن بعض.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الصورة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button data-k="blur">تنعيم</button><button data-k="sharp">تحديد</button><button data-k="edge" class="on">حواف</button><button data-k="emboss">نقش</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_size">0</b><span>بكسل</span></div>
+    <div class="kpi"><b id="k_sum">0</b><span>مجموع النواة</span></div>
+    <div class="kpi"><b id="k_ms">0</b><span>مللي ثانية</span></div>
+  </div>
+</div>
+
+<footer><span>Mimo · MIMO KERNEL</span><span>mimo-kernel · batch-ac</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var S=64, src=null, out=null, K=[-1,-1,-1, -1,8,-1, -1,-1,-1], name='edge', ms=0;
+  var KERNELS={
+    blur:[1/9,1/9,1/9, 1/9,1/9,1/9, 1/9,1/9,1/9],
+    sharp:[0,-1,0, -1,5,-1, 0,-1,0],
+    edge:[-1,-1,-1, -1,8,-1, -1,-1,-1],
+    emboss:[-2,-1,0, -1,1,1, 0,1,2]
+  };
+  function build(){
+    src=new Float32Array(S*S);
+    for(var y=0;y<S;y++) for(var x=0;x<S;x++){
+      var v=0.5;
+      var d1=Math.hypot(x-S*0.32, y-S*0.34), d2=Math.hypot(x-S*0.7, y-S*0.66);
+      v += d1<S*0.16? 0.42:0;
+      v -= d2<S*0.12? 0.34:0;
+      v += 0.08*Math.sin(x*0.55)*Math.cos(y*0.5);
+      src[y*S+x]=Math.max(0,Math.min(1,v));
+    }
+    apply();
+  }
+  function apply(){
+    var t0=performance.now();
+    out=new Float32Array(S*S);
+    for(var y=0;y<S;y++) for(var x=0;x<S;x++){
+      var acc=0;
+      for(var ky=-1;ky<=1;ky++) for(var kx=-1;kx<=1;kx++){
+        var yy=Math.max(0,Math.min(S-1,y+ky)), xx=Math.max(0,Math.min(S-1,x+kx));
+        acc += src[yy*S+xx]*K[(ky+1)*3+(kx+1)];
+      }
+      out[y*S+x]=Math.max(0,Math.min(1,acc));
+    }
+    ms=performance.now()-t0;
+  }
+  function draw(){
+    if(!view || !src || !out) return;
+    var cx=view.cx, W=view.w, H=view.h;
+    cx.clearRect(0,0,W,H); cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,W,H);
+    var half=W/2, cell=Math.min(half,H)/S, oy=Math.max(0,(H-cell*S)/2);
+    for(var y=0;y<S;y++) for(var x=0;x<S;x++){
+      var a=src[y*S+x], b=out[y*S+x];
+      cx.fillStyle='rgb('+Math.round(a*255)+','+Math.round(a*180)+','+Math.round(a*120)+')';
+      cx.fillRect(x*cell, oy+y*cell, cell+0.6, cell+0.6);
+      cx.fillStyle='rgb('+Math.round(b*255)+','+Math.round(b*180)+','+Math.round(b*120)+')';
+      cx.fillRect(half+x*cell, oy+y*cell, cell+0.6, cell+0.6);
+    }
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2;
+    cx.beginPath(); cx.moveTo(half,0); cx.lineTo(half,H); cx.stroke();
+    cx.fillStyle='#6a6f78'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('قبل', 6, 14); cx.fillText('بعد', half+6, 14);
+    var sum=K.reduce(function(s,v){return s+v;},0);
+    document.getElementById('k_size').textContent=(S*S).toLocaleString('en');
+    document.getElementById('k_sum').textContent=sum.toFixed(2);
+    document.getElementById('k_ms').textContent=ms.toFixed(1);
+    window.__probe={size:S*S, kernel:name, sum:+sum.toFixed(3), ms:+ms.toFixed(2)};
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function(o){ o.classList.remove('on'); });
+      b.classList.add('on');
+      name=b.getAttribute('data-k'); K=KERNELS[name].slice(); apply(); draw();
+      if(window.MIMO_SFX) MIMO_SFX.beep(640,.07);
+    };
+  });
+  function fit(){ view=window.fitCanvas(cv,0.62); draw(); }
+  window.addEventListener('resize',fit);
+  build(); fit(); draw();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

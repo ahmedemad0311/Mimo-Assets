@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-kernel",
+  "title_en": "Mimo Kernel",
+  "title_ar": "نواة الفلتر",
+  "desc_en": "Nine numbers applied to every pixel: the same image comes out smooth, sharpened or reduced to its edges depending on what is in the 3x3 kernel.",
+  "desc_ar": "كل فلتر صورة هو تسعة أرقام. بتضربهم في البكسلات اللي حوالين كل بكسل وتجمع، والناتج هو الصورة الجديدة. التنعيم بيوزّع القيمة، التحديد بيطرّح الجيران، والحواف بتظهر لما الجيران يختلفوا عن بعض.",
+  "tags": [
+   "صور",
+   "فلتر",
+   "بكسل",
+   "رياضيات"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🔲",
+  "bytes": 8561,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ac/mimo-kernel/"
+ },
+ {
+  "slug": "mimo-knapsack",
+  "title_en": "Mimo Knapsack",
+  "title_ar": "حقيبة الظهر",
+  "desc_en": "Items with weights and values, one bag with a capacity: the table fills cell by cell and ends with the best value and the exact items to take.",
+  "desc_ar": "مش بتختار الأغلى ولا الأخف، بتختار اللي يجيب أعلى قيمة في حدود الوزن. الحل بيتبني من غير ما تجرّب كل التوليفات: كل خانة في الجدول بتسأل سؤال واحد، آخد القطعة دي ولا لأ، وبتشيل أحسن إجابة.",
+  "tags": [
+   "برمجة ديناميكية",
+   "تحسين",
+   "جدول",
+   "خوارزمية"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🎒",
+  "bytes": 8607,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ac/mimo-knapsack/"
+ },
+ {
+  "slug": "mimo-edit-distance",
+  "title_en": "Mimo Edit Distance",
+  "title_ar": "مسافة التحرير",
+  "desc_en": "How many edits separate two words: the matrix fills itself and the backtrace shows the deletions, insertions and swaps that get from one to the other.",
+  "desc_ar": "كل خانة بتسأل: لو عندي أول حرفين من الكلمة الأولى وأول تلاتة من التانية، أقل عدد تعديلات إيه؟ الحل بيتبني من الإجابة اللي قبلها، والطريق بيرجعلك التعديلات نفسها خطوة خطوة.",
+  "tags": [
+   "نصوص",
+   "مقارنة",
+   "جدول",
+   "خوارزمية"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "✏️",
+  "bytes": 8582,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ac/mimo-edit-distance/"
+ },
+ {
+  "slug": "mimo-collision",
+  "title_en": "Mimo Collision",
+  "title_ar": "تصادم",
+  "desc_en": "Two turning shapes moving into each other: the test checks each edge as an axis, and one axis that separates them is enough to prove there is no hit.",
+  "desc_ar": "مفيش صندوق حوالين الشكل هنا. الطريقة بتاخد كل ضلع، تمدّه في محور، وتشوف الشكلين متداخلين على المحور ده ولا لأ. لو فيه محور واحد بيفصلهم، يبقى مفيش تصادم، وخلاص.",
+  "tags": [
+   "ألعاب",
+   "هندسة",
+   "فيزياء",
+   "كشف"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "💥",
+  "bytes": 8522,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ac/mimo-collision/"
+ },
+ {
+  "slug": "mimo-interference",
+  "title_en": "Mimo Interference",
+  "title_ar": "تداخل الموجات",
+  "desc_en": "Two sources side by side: where the waves arrive in step they add, where they are opposite they cancel, and the fringes shift as you move a source.",
+  "desc_ar": "موجتين من مصدرين بيجمعوا في كل نقطة: لو وصلوا في نفس الطور بيتقووا، ولو متعاكسين بيلغوا بعض. النتيجة خطوط ثابتة في المكان، والشكل كله بيتغيّر لو حرّكت مصدر أو غيّرت الطول الموجي.",
+  "tags": [
+   "موجات",
+   "فيزياء",
+   "ضوء",
+   "محاكاة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🌊",
+  "bytes": 7828,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ac/mimo-interference/"
+ }
+]
