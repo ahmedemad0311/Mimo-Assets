@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تنس · Mimo</title>
+<meta name="description" content="ماتش تنس جانبي: حرّك المضرب والكورة بتسرّع مع كل تبادل، والشبكة بترد الكورة اللي تخبط فيها.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تنس</h1><span class="en">MIMO TENNIS</span></header>
+<p class="lead">حرّك المضرب ورا الكورة. كل تبادل بيزوّد السرعة، وأول واحد يوصل سبعة نقط ياخد الماتش.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:none"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">ماتش جديد</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_you">0</b><span>نقطتك</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>الخصم</span></div>
+    <div class="kpi"><b id="k_rally">0</b><span>أطول تبادل</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التبادل</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">حرّك الماوس أو صباعك لفوق وتحت، والمضرب بيلحق المؤشر. الكورة بتسرّع مع كل ضربة، والشبكة في النص لو خبطت فيها بترتد. أول واحد يوصل سبعة ياخد الماتش.</p>
+</div>
+
+<footer><span>Mimo · MIMO TENNIS</span><span>mimo-tennis · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=100, H=60, NET=50, NETTOP=H-22, PW=1.8, PH=13;
+  var ball={x:30,y:30,vx:1.1,vy:-0.5,r:1.7};
+  var pY=30, cY=30, you=0, cpu=0, best=0, rally=0, msg='استعد', trail=[];
+  function serve(dir){
+    ball.x=NET-dir*8; ball.y=16+Math.random()*22;
+    ball.vx=dir*1.05; ball.vy=-0.45-Math.random()*0.4; rally=0; trail=[];
+  }
+  function reset(){ you=0; cpu=0; best=0; trail=[]; msg='استعد'; serve(Math.random()<0.5?-1:1); render(); }
+  function step(){
+    ball.vy+=0.05; ball.x+=ball.vx; ball.y+=ball.vy;
+    trail.push({x:ball.x,y:ball.y}); if(trail.length>16) trail.shift();
+    if(ball.y<2){ ball.y=2; ball.vy=Math.abs(ball.vy)*0.93; window.MIMO_SFX.beep(480,.03); }
+    if(ball.y>H-2){ ball.y=H-2; ball.vy=-Math.abs(ball.vy)*0.93; }
+    if(Math.abs(ball.x-NET)<1.4 && ball.y>NETTOP){ ball.x=NET+(ball.vx>0?-2.4:2.4); ball.vx=-ball.vx*0.82; window.MIMO_SFX.beep(280,.07,'square'); }
+    if(ball.x<9.8 && ball.x>6 && ball.vx<0 && Math.abs(ball.y-pY)<PH/2+1.6){
+      ball.x=9.8; ball.vx=Math.abs(ball.vx)*1.05; ball.vy+=(ball.y-pY)*0.07; rally++; best=Math.max(best,rally); window.MIMO_SFX.beep(640,.05);
+    }
+    if(ball.x>90.2 && ball.x<94 && ball.vx>0 && Math.abs(ball.y-cY)<PH/2+1.6){
+      ball.x=90.2; ball.vx=-Math.abs(ball.vx)*1.05; ball.vy+=(ball.y-cY)*0.07; rally++;
+    }
+    if(ball.x<-3){ cpu++; msg='الخصم سجل'; serve(1); }
+    if(ball.x>W+3){ you++; msg='سجلت'; serve(-1); }
+    cY+=(ball.y-cY)*0.06; cY=Math.max(PH/2,Math.min(H-PH/2,cY));
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h, sx=w/W, sy=h/H;
+    cx.clearRect(0,0,w,h);
+    var g=cx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#121820'); g.addColorStop(1,'#0b1016');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    cx.strokeStyle='#1d2a36'; cx.lineWidth=1;
+    for(var i=1;i<8;i++){ cx.beginPath(); cx.moveTo(i*w/8,0); cx.lineTo(i*w/8,h); cx.stroke(); }
+    cx.fillStyle='#1a2430'; cx.fillRect(0,H-2.5,h?0:0,0);
+    cx.fillStyle='#182330'; cx.fillRect(0,(H-2.5)*sy,w,2.5*sy);
+    cx.strokeStyle='#3a4a5c'; cx.lineWidth=3; cx.beginPath(); cx.moveTo(NET*sx,NETTOP*sy); cx.lineTo(NET*sx,h); cx.stroke();
+    cx.strokeStyle='#26333f'; cx.lineWidth=1;
+    for(var y=NETTOP;y<H;y+=2){ cx.beginPath(); cx.moveTo(NET*sx,y*sy); cx.lineTo(NET*sx,h); cx.stroke(); }
+    for(var i2=0;i2<trail.length;i2++){ var t=trail[i2]; cx.fillStyle='rgba(255,165,59,'+(0.06+i2/trail.length*0.28)+')'; cx.beginPath(); cx.arc(t.x*sx,t.y*sy,ball.r*sx*0.9,0,6.2832); cx.fill(); }
+    cx.fillStyle='#4cd97b'; cx.beginPath();
+    if(cx.roundRect) cx.roundRect(6*sx,(pY-PH/2)*sy,PW*sx,PH*sy,3*sx); else cx.rect(6*sx,(pY-PH/2)*sy,PW*sx,PH*sy);
+    cx.fill();
+    cx.fillStyle='#ff4757'; cx.beginPath();
+    if(cx.roundRect) cx.roundRect((94-PW)*sx,(cY-PH/2)*sy,PW*sx,PH*sy,3*sx); else cx.rect((94-PW)*sx,(cY-PH/2)*sy,PW*sx,PH*sy);
+    cx.fill();
+    cx.fillStyle='#ffa53b'; cx.beginPath(); cx.arc(ball.x*sx,ball.y*sy,ball.r*sx,0,6.2832); cx.fill();
+    cx.fillStyle='rgba(255,255,255,0.85)'; cx.font='900 '+Math.round(w*0.055)+'px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText(you+' : '+cpu, w/2, h*0.13);
+    cx.textAlign='left'; cx.font='600 11px Cairo,sans-serif'; cx.fillStyle='#5d6b7a'; cx.fillText(msg, 8, 16);
+    document.getElementById('k_you').textContent=you;
+    document.getElementById('k_cpu').textContent=cpu;
+    document.getElementById('k_rally').textContent=best;
+    window.__probe={you:you, cpu:cpu, rally:rally, best:best, bx:+ball.x.toFixed(1), by:+ball.y.toFixed(1)};
+  }
+  function move(e){
+    var r=cv.getBoundingClientRect();
+    pY=Math.max(PH/2,Math.min(H-PH/2,(e.clientY-r.top)/r.height*H));
+    render();
+  }
+  cv.addEventListener('pointermove',move);
+  cv.addEventListener('pointerdown',move);
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(460,.1); reset(); };
+  var last=0;
+  (function loop(t){
+    if(!last) last=t;
+    var dt=Math.min(0.06,(t-last)/1000); last=t;
+    if(dt>0.004) step();
+    requestAnimationFrame(loop);
+  })(performance.now());
+  function fit(){ view=window.fitCanvas(cv,0.56); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

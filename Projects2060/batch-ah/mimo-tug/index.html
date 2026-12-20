@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>شد الحبل · Mimo</title>
+<meta name="description" content="حبل بين فريقين: اضغط بسرعة تسحب الحبل ناحيتك، والخصم بيسحب بقوة ثابتة، واللي يوصل النهاية يكسب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>شد الحبل</h1><span class="en">MIMO TUG</span></header>
+<p class="lead">الضغطات المتتابعة أقوى من الضغط المستمر. كل ضغطة بتزيد سرعة السحب، والسحب الثابت بيوازن لو وقفت.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الحبل</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">جولة جديدة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_pos">0</b><span>الموضع</span></div>
+    <div class="kpi"><b id="k_taps">0</b><span>ضغطات</span></div>
+    <div class="kpi"><b id="k_time">0</b><span>ثانية</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الإيقاع</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الضغطات المتتابعة أقوى من الضغط المستمر. الخصم بيسحب بقوة ثابتة، فإنت لازم تضغط أسرع منه. كل ضغطة بتزيد سرعة سحبك، واللي يوصل الحبل لناحيته يكسب.</p>
+</div>
+
+<footer><span>Mimo · MIMO TUG</span><span>mimo-tug · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, pos=0, taps=0, t=0, dead=false;
+  function reset(){ pos=0; taps=0; t=0; dead=false; render(); }
+  function tap(){
+    taps++; pos+=0.055; window.MIMO_SFX.beep(560+Math.random()*80,.04);
+    if(pos>1){ pos=1; dead=true; window.MIMO_SFX.beep(760,.25); }
+    render();
+  }
+  function step(dt){
+    if(dead) return;
+    t+=dt;
+    pos-=dt*0.06;
+    if(pos<-1){ pos=-1; dead=true; }
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#10161c'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#18222c'; cx.fillRect(0,0,w,h*0.3);
+    cx.fillStyle='#2a3a48';
+    for(var i=0;i<24;i++){ cx.beginPath(); cx.arc((i*0.044+0.025)*w, h*0.08+((i%3)*h*0.06), h*0.018,0,6.2832); cx.fill(); }
+    cx.fillStyle='#20303c'; cx.fillRect(0,h*0.3-3,w,3);
+    cx.fillStyle='#1c2a1f'; cx.fillRect(0,h*0.7,w,h*0.3);
+    cx.strokeStyle='#26361f'; cx.lineWidth=1;
+    for(var g=1;g<6;g++){ cx.beginPath(); cx.moveTo(0,h*0.7+g*h*0.05); cx.lineTo(w,h*0.7+g*h*0.05); cx.stroke(); }
+    var mid=w/2+pos*w*0.32;
+    cx.strokeStyle='#c8a165'; cx.lineWidth=4;
+    cx.beginPath(); cx.moveTo(w*0.02,h*0.5); cx.quadraticCurveTo(mid, h*0.5+7, w*0.98, h*0.5); cx.stroke();
+    var gy=h*0.6;
+    for(var k=0;k<3;k++){
+      var lx=w*0.10+k*w*0.052, rx=w*0.90-k*w*0.052;
+      cx.fillStyle='#4cd97b'; cx.beginPath(); cx.arc(lx,gy,8,0,6.2832); cx.fill();
+      cx.fillStyle='#4cd97b'; cx.fillRect(lx-3.5,gy+6,7,13);
+      cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(rx,gy,8,0,6.2832); cx.fill();
+      cx.fillStyle='#ff4757'; cx.fillRect(rx-3.5,gy+6,7,13);
+    }
+    cx.fillStyle='#ffd166'; cx.fillRect(mid-6,h*0.5-11,12,22);
+    cx.fillStyle='#10161c'; cx.fillRect(mid-2,h*0.5-4,4,8);
+    document.getElementById('k_pos').textContent=pos.toFixed(2);
+    document.getElementById('k_taps').textContent=taps;
+    document.getElementById('k_time').textContent=Math.round(t);
+    window.__probe={pos:+pos.toFixed(2), taps:taps, time:Math.round(t), dead:dead?1:0};
+  }
+  cv.addEventListener('pointerdown',tap);
+  document.addEventListener('keydown',function(e){ if(e.key===' '){ tap(); e.preventDefault(); } });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(460,.1); reset(); };
+  var last=0;
+  (function loop(tm){
+    if(!last) last=tm;
+    var dt=Math.min(0.05,(tm-last)/1000); last=tm;
+    step(dt); requestAnimationFrame(loop);
+  })(performance.now());
+  function fit(){ view=window.fitCanvas(cv,0.6); render(); }
+  window.addEventListener('resize',fit);
+  fit(); reset(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

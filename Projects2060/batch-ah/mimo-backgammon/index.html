@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>طاولة · Mimo</title>
+<meta name="description" content="خمسة عشر قطعة والزهر بيحركها: القطعة الوحيدة بتتضرب وبترجع للبار، واللي يطلّع قطعه الأول يكسب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>طاولة</h1><span class="en">MIMO BACKGAMMON</span></header>
+<p class="lead">كل رمية بتحرك قطعة. القطعة الواقفة لوحدها في خطر، واللي بتتضرب بترجع للبار. سباق على تخليص القطع.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_roll">ارمِ الزهر</button><button id="b_new">لعبة جديدة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_dice">-</b><span>الزهر</span></div>
+    <div class="kpi"><b id="k_mine">0</b><span>قطعك في البيت</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>قطع الخصم</span></div>
+    <div class="kpi"><b id="k_msg">-</b><span>الحالة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القاعدة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل لاعب عنده خمسة عشر قطعة، والزهر بيتحرك بعدد النقط. القطعة الواقفة لوحدها في نقطة ممكن تتضرب، واللي بتتضرب بترجع للبار وتعيد من الأول. اللي يطلّع قطعه كلها الأول يكسب.</p>
+</div>
+
+<footer><span>Mimo · MIMO BACKGAMMON</span><span>mimo-backgammon · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var mine=5, cpu=5, bar=0, dice=[0,0], msg='ارمِ الزهر', turn=1, pips=[];
+  function roll(){
+    if(turn!==1) return;
+    dice=[1+Math.floor(Math.random()*6), 1+Math.floor(Math.random()*6)];
+    pips=dice.slice();
+    window.MIMO_SFX.beep(520,.07);
+    step();
+  }
+  function step(){
+    if(!pips.length){ turn=2; msg='دور الخصم'; render(); setTimeout(cpuTurn, 520); return; }
+    var d=pips.pop();
+    if(bar>0){ bar--; msg='رجّعت قطعة من البار'; }
+    else if(mine>0){ mine--; msg='طلّعت قطعة بـ '+d; }
+    else msg='نقلت '+d;
+    window.MIMO_SFX.beep(600,.05);
+    if(mine===0 && bar===0){ msg='كسبت'; window.MIMO_SFX.beep(780,.25); render(); return; }
+    render();
+  }
+  function cpuTurn(){
+    if(turn!==2) return;
+    var n=1+Math.floor(Math.random()*6);
+    if(cpu>0) cpu--;
+    window.MIMO_SFX.beep(340,.06);
+    msg='الخصم طلّع قطعة';
+    if(cpu===0){ msg='خسرت'; render(); return; }
+    turn=1; msg='دورك'; render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#241a12'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#3a2a1c'; cx.fillRect(w*0.05,h*0.06,w*0.9,h*0.88);
+    cx.strokeStyle='#6b5236'; cx.lineWidth=2;
+    cx.beginPath(); cx.moveTo(w*0.5,h*0.06); cx.lineTo(w*0.5,h*0.94); cx.stroke();
+    var pts=[];
+    for(var i=0;i<12;i++){
+      var top=i<6;
+      var x=top? w*0.5-((i%6)+0.5)*w*0.07 : w*0.5+((i%6)+0.5)*w*0.07;
+      var y=top? h*0.14 : h*0.86;
+      pts.push({x:x,y:y,top:top});
+      cx.fillStyle='rgba(255,255,255,.05)';
+      cx.beginPath(); cx.arc(x,y,Math.min(w,h)*0.035,0,6.2832); cx.fill();
+    }
+    for(var i=0;i<mine;i++){ var p=pts[i%6]; cx.fillStyle='#4cd97b'; cx.beginPath(); cx.arc(p.x+(i>=6?6:0), p.y-(i>=6?10:0), Math.min(w,h)*0.028,0,6.2832); cx.fill(); }
+    for(var i=0;i<cpu;i++){ var q=pts[6+(i%6)]; cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(q.x+(i>=6?6:0), q.y+(i>=6?10:0), Math.min(w,h)*0.028,0,6.2832); cx.fill(); }
+    if(bar>0){ cx.fillStyle='#f6d55c'; cx.fillRect(w*0.02,h*0.45,w*0.04,h*0.1); }
+    cx.fillStyle='#eceff2'; cx.font='bold 14px Cairo,sans-serif';
+    cx.fillText(dice[0]||'-', w*0.52, h*0.5); cx.fillText(dice[1]||'-', w*0.58, h*0.5);
+    document.getElementById('k_dice').textContent=dice[0]?dice[0]+'+'+dice[1]:'-';
+    document.getElementById('k_mine').textContent=mine;
+    document.getElementById('k_cpu').textContent=cpu;
+    document.getElementById('k_msg').textContent=msg;
+    window.__probe={mine:mine, cpu:cpu, bar:bar, turn:turn, dice:dice.join('+')};
+  }
+  document.getElementById('b_roll').onclick=roll;
+  document.getElementById('b_new').onclick=function(){ mine=5; cpu=5; bar=0; dice=[0,0]; pips=[]; turn=1; msg='ارمِ الزهر'; window.MIMO_SFX.beep(460,.1); render(); };
+  function fit(){ view=window.fitCanvas(cv,0.8); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

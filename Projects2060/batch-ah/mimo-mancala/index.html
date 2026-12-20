@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>منقلة · Mimo</title>
+<meta name="description" content="اتناشر حفرة وأربع حبات في كل واحدة: اختار حفرة وابذر، ولو آخر حبة نزلت في حفرة فاضية قصادك بتاخد اللي قصادها.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>منقلة</h1><span class="en">MIMO MANCALA</span></header>
+<p class="lead">البذر بيمشي حبة حبة. آخر حبة هي اللي بتحدد: لو نزلت في حفرة فاضية على ناحيتك بتاخدها هي واللي قصادها.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الحُفر</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">لعبة جديدة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_you">0</b><span>حصادك</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>حصاد الخصم</span></div>
+    <div class="kpi"><b id="k_turn">إنت</b><span>الدور</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>البذر</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">اختار حفرة من حفرك، واللي فيها بيتوزع حبة حبة على الحفر اللي بعدها. لو آخر حبة نزلت في حفرة فاضية قصادك، بتاخدها هي واللي قصادها. اللي حصاده أكتر في الآخر يكسب.</p>
+</div>
+
+<footer><span>Mimo · MIMO MANCALA</span><span>mimo-mancala · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, pits=[], you=0, cpu=0, turn=1, msg='دورك';
+  function reset(){
+    pits=[4,4,4,4,4,4, 4,4,4,4,4,4];
+    you=0; cpu=0; turn=1; msg='دورك'; render();
+  }
+  function sow(i){
+    var seeds=pits[i]; if(seeds<=0) return false;
+    pits[i]=0;
+    var j=i;
+    while(seeds>0){
+      j=(j+1)%12;
+      if(j===i) continue;
+      pits[j]++; seeds--;
+    }
+    window.MIMO_SFX.beep(520,.05);
+    // capture: last seed in an empty pit on your side
+    if(j<6 && pits[j]===1){
+      var opp=11-j;
+      if(pits[opp]>0){ you+=pits[opp]+1; pits[opp]=0; pits[j]=0; window.MIMO_SFX.beep(720,.12); }
+    }
+    return true;
+  }
+  function cpuTurn(){
+    var opts=[];
+    for(var i=6;i<12;i++) if(pits[i]>0) opts.push(i);
+    if(!opts.length){ msg='خلصت'; render(); return; }
+    var pick=opts[Math.floor(Math.random()*opts.length)];
+    var seeds=pits[pick]; pits[pick]=0; var j=pick;
+    while(seeds>0){ j=(j+1)%12; if(j===pick) continue; pits[j]++; seeds--; }
+    if(j>=6 && pits[j]===1){
+      var opp=11-j;
+      if(pits[opp]>0){ cpu+=pits[opp]+1; pits[opp]=0; pits[j]=0; }
+    }
+    turn=1; msg='دورك'; render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#1d1408'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#4a3418'; cx.fillRect(w*0.05,h*0.1,w*0.9,h*0.8);
+    var cw=w*0.9/6, ch=h*0.26;
+    for(var i=0;i<12;i++){
+      var top=i>=6;
+      var idx=top?(i-6):i;
+      var x=w*0.05+ (top? (5-idx) : idx)*cw;
+      var y=top? h*0.12 : h*0.58;
+      cx.fillStyle='#2a1d0d'; cx.beginPath();
+      if(cx.roundRect) cx.roundRect(x+cw*0.08,y+cw*0.08,cw*0.84,ch-cw*0.16,10); else cx.rect(x+cw*0.08,y+cw*0.08,cw*0.84,ch-cw*0.16);
+      cx.fill();
+      cx.fillStyle='#f6d55c'; cx.font='bold 13px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(pits[i], x+cw/2, y+ch*0.62);
+      cx.textAlign='start';
+    }
+    cx.fillStyle='#ff4757'; cx.font='bold 14px Cairo,sans-serif';
+    cx.fillText(you, w*0.04, h*0.5); cx.fillText(cpu, w*0.92, h*0.5);
+    document.getElementById('k_you').textContent=you;
+    document.getElementById('k_cpu').textContent=cpu;
+    document.getElementById('k_turn').textContent=turn===1?'إنت':'الخصم';
+    window.__probe={you:you, cpu:cpu, turn:turn, seeds:pits.reduce(function(a,b){return a+b},0)};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    if(turn!==1) return;
+    var r=cv.getBoundingClientRect();
+    var cw=r.width*0.9/6;
+    var x=e.clientX-r.left, y=e.clientY-r.top;
+    if(y>r.height*0.12 && y<r.height*0.5){
+      var idx=Math.floor((x-r.width*0.05)/cw);
+      if(idx<0||idx>5) return;
+      var i=5-idx;
+      if(sow(i)){ turn=2; msg='دور الخصم'; render(); setTimeout(cpuTurn, 620); }
+    }
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(460,.1); reset(); };
+  function fit(){ view=window.fitCanvas(cv,0.72); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

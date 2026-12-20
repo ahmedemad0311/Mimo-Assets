@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بوتشي · Mimo</title>
+<meta name="description" content="ملعب رمل وكورة بيضا: ارمي كراتك وأقرب كورة للبيضا تاخد النقطة، والخصم بيرمي بعدك.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>بوتشي</h1><span class="en">MIMO BOCCE</span></header>
+<p class="lead">دوس في المكان اللي عايز ترمي فيه. الاحتكاك بيوقف الكورة، والقرب من الكورة البيضا هو كل الحكاية.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">جولة جديدة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_left">3</b><span>كراتك</span></div>
+    <div class="kpi"><b id="k_you">0</b><span>نقطتك</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>الخصم</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القرب</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">دوس في المكان اللي عايز ترمي فيه. الكورة بتوقف بالاحتكاك، واللي كراته أقرب للكورة البيضا بتاخد نقطة عن كل كورة أقرب. تلات رميات لكل واحد في الجولة.</p>
+</div>
+
+<footer><span>Mimo · MIMO BOCCE</span><span>mimo-bocce · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=100, H=70, JACK={x:50,y:34};
+  var balls=[], left=3, you=0, cpu=0, turn=1, msg='ارمِ';
+  function d2(b){ return Math.hypot(b.x-JACK.x,b.y-JACK.y); }
+  function reset(){
+    balls=[{x:44,y:30,vx:0,vy:0,c:'#4cd97b',dead:true},{x:58,y:40,vx:0,vy:0,c:'#ff4757',dead:true}];
+    left=3; you=0; cpu=0; turn=1; msg='ارمِ'; render();
+  }
+  function toss(tx,ty,c){
+    var dx=tx-50, dy=ty-64, d=Math.hypot(dx,dy)||1;
+    var sp=Math.min(2.4, 0.7+d/38);
+    balls.push({x:50,y:64,vx:dx/d*sp,vy:dy/d*sp,c:c,dead:false});
+  }
+  function play(tx,ty){
+    if(turn!==1||left<=0) return;
+    toss(tx,ty,'#4cd97b'); left--; msg='ماشية';
+    window.MIMO_SFX.beep(500,.07,'triangle');
+    if(left===0){ turn=2; setTimeout(cpuPlay,800); }
+    render();
+  }
+  function cpuPlay(){
+    var tx=JACK.x+(Math.random()-0.5)*16, ty=JACK.y+(Math.random()-0.5)*14;
+    toss(tx,ty,'#ff4757'); window.MIMO_SFX.beep(420,.07,'triangle');
+    if(balls.filter(function(b){return b.c==='#ff4757'}).length<3) setTimeout(cpuPlay,900);
+    else setTimeout(score,1000);
+    render();
+  }
+  function score(){
+    var mine=balls.filter(function(b){return b.c==='#4cd97b'}).map(d2).sort(function(a,b){return a-b});
+    var th=balls.filter(function(b){return b.c==='#ff4757'}).map(d2).sort(function(a,b){return a-b});
+    var i=0; while(i<mine.length&&mine[i]<(th[i]===undefined?999:th[i])){ you++; i++; }
+    var j=0; while(j<th.length&&th[j]<(mine[j]===undefined?999:mine[j])){ cpu++; j++; }
+    msg=you>cpu?'الجولة لك':(you<cpu?'الجولة للخصم':'تعادل');
+    turn=3; render();
+  }
+  function step(){
+    var moving=false;
+    balls.forEach(function(b){
+      if(b.dead) return;
+      var sp=Math.hypot(b.vx,b.vy);
+      if(sp<0.014){ b.dead=true; return; }
+      moving=true; b.vx*=0.982; b.vy*=0.982; b.x+=b.vx; b.y+=b.vy;
+      if(b.x<4){ b.x=4; b.vx=Math.abs(b.vx)*0.6; }
+      if(b.x>W-4){ b.x=W-4; b.vx=-Math.abs(b.vx)*0.6; }
+      if(b.y<4){ b.y=4; b.vy=Math.abs(b.vy)*0.6; }
+      if(b.y>H-4){ b.y=H-4; b.vy=-Math.abs(b.vy)*0.6; }
+    });
+    if(moving) render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h, sx=w/W, sy=h/H;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#2b2416'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='rgba(255,255,255,0.03)';
+    for(var i=0;i<90;i++){ var px=(i*37%100)*sx, py=(i*53%70)*sy; cx.fillRect(px,py,2,2); }
+    cx.strokeStyle='rgba(200,161,101,0.35)'; cx.lineWidth=2; cx.strokeRect(4*sx,4*sy,(W-8)*sx,(H-8)*sy);
+    cx.strokeStyle='rgba(200,161,101,0.14)'; cx.setLineDash([5,7]);
+    cx.beginPath(); cx.moveTo(50*sx,4*sy); cx.lineTo(50*sx,H-4*sy); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle='#f3f0e6'; cx.beginPath(); cx.arc(JACK.x*sx,JACK.y*sy,2.6*sx,0,6.2832); cx.fill();
+    cx.strokeStyle='rgba(243,240,230,0.35)'; cx.lineWidth=1; cx.beginPath(); cx.arc(JACK.x*sx,JACK.y*sy,7*sx,0,6.2832); cx.stroke();
+    balls.forEach(function(b){
+      cx.fillStyle='rgba(0,0,0,0.35)'; cx.beginPath(); cx.arc((b.x+0.7)*sx,(b.y+0.8)*sy,4.1*sx,0,6.2832); cx.fill();
+      cx.fillStyle=b.c; cx.beginPath(); cx.arc(b.x*sx,b.y*sy,4.1*sx,0,6.2832); cx.fill();
+      cx.fillStyle='rgba(255,255,255,0.55)'; cx.beginPath(); cx.arc((b.x-1.2)*sx,(b.y-1.3)*sy,1.2*sx,0,6.2832); cx.fill();
+    });
+    if(turn===1&&left>0){ cx.fillStyle='rgba(76,217,123,0.8)'; cx.beginPath(); cx.arc(50*sx,64*sy,4.1*sx,0,6.2832); cx.fill(); }
+    cx.fillStyle='#c8a165'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='right';
+    cx.fillText(msg, w-8, h-8); cx.textAlign='left';
+    document.getElementById('k_left').textContent=left;
+    document.getElementById('k_you').textContent=you;
+    document.getElementById('k_cpu').textContent=cpu;
+    window.__probe={left:left, you:you, cpu:cpu, turn:turn, balls:balls.length};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    play((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H);
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(460,.1); reset(); };
+  var last=0;
+  (function loop(t){
+    if(!last) last=t; var dt=Math.min(0.05,(t-last)/1000); last=t;
+    if(dt>0.004) step();
+    requestAnimationFrame(loop);
+  })(performance.now());
+  function fit(){ view=window.fitCanvas(cv,0.72); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

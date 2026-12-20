@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سيراميك · Mimo</title>
+<meta name="description" content="حساب بلاط الأوضة: المساحة وعدد البلاطات والكراتين والتكلفة، مع رسم يوضح القص عند الأطراف.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سيراميك</h1><span class="en">MIMO TILES</span></header>
+<p class="lead">اكتب مقاس الأوضة والبلاطة ونسبة الهالك، وتشوف عدد الكراتين والتكلفة والقص على الحيطة في رسم.</p>
+
+<style>
+.tigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:370px){.tigrid{grid-template-columns:1fr}}
+</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الأوضة</h2><div class="line"></div></div>
+  <div class="tigrid">
+    <label>الطول (متر)<input id="in_l" type="number" value="4" step="0.1" min="0.5"></label>
+    <label>العرض (متر)<input id="in_w" type="number" value="3.2" step="0.1" min="0.5"></label>
+    <label>مقاس البلاطة<input id="in_t" type="number" value="60" step="5" min="10" max="120"></label>
+    <label>الهالك %<input id="in_waste" type="number" value="10" step="1" min="0" max="30"></label>
+    <label>بلاطات في الكرتونة<input id="in_box" type="number" value="4" step="1" min="1" max="20"></label>
+    <label>سعر الكرتونة<input id="in_price" type="number" value="320" step="10" min="0"></label>
+  </div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_area">0</b><span>مساحة م²</span></div>
+    <div class="kpi"><b id="k_tiles">0</b><span>بلاطة</span></div>
+    <div class="kpi"><b id="k_boxes">0</b><span>كرتونة</span></div>
+    <div class="kpi"><b id="k_cost">0</b><span>التكلفة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القص</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">البلاطة اللي على الحيطة بتتقص، فالهالك بيغطي القص والكسر. المربعات الخفيفة في الرسم هي البلاطات الكاملة، والغامقة هي القص عند الأطراف.</p>
+</div>
+
+<footer><span>Mimo · MIMO TILES</span><span>mimo-tiles · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var L=4, Wd=3.2, T=60, waste=10, perBox=4, price=320;
+  function calc(){
+    var ts=T/100;
+    var area=L*Wd;
+    var full=Math.floor(L/ts)*Math.floor(Wd/ts);
+    var nx=Math.ceil(L/ts), ny=Math.ceil(Wd/ts);
+    var tiles=nx*ny;
+    var withW=Math.ceil(tiles*(1+waste/100));
+    var boxes=Math.ceil(withW/perBox);
+    return {area:area, nx:nx, ny:ny, tiles:withW, boxes:boxes, cost:boxes*price, ts:ts};
+  }
+  function render(){
+    var r=calc();
+    document.getElementById('k_area').textContent=r.area.toFixed(2);
+    document.getElementById('k_tiles').textContent=r.tiles;
+    document.getElementById('k_boxes').textContent=r.boxes;
+    document.getElementById('k_cost').textContent=Math.round(r.cost)+' ج';
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var pad=18, availW=w-pad*2, availH=h-pad*2;
+    var sc=Math.min(availW/L, availH/Wd);
+    var rw=L*sc, rh=Wd*sc, x0=(w-rw)/2, y0=(h-rh)/2;
+    cx.fillStyle='#15151c'; cx.fillRect(x0,y0,rw,rh);
+    for(var i=0;i<r.nx;i++){
+      for(var j=0;j<r.ny;j++){
+        var tx=x0+i*r.ts*sc, ty=y0+j*r.ts*sc;
+        var tw=Math.min(r.ts*sc, x0+rw-tx), th=Math.min(r.ts*sc, y0+rh-ty);
+        var cut=(tw<r.ts*sc-0.5)||(th<r.ts*sc-0.5);
+        cx.fillStyle=cut?'#7a2c34':'#2a2a34';
+        cx.fillRect(tx+0.6,ty+0.6,tw-1.2,th-1.2);
+        if(!cut){ cx.strokeStyle='#3a3a46'; cx.lineWidth=1; cx.strokeRect(tx+0.6,ty+0.6,tw-1.2,th-1.2); }
+      }
+    }
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2; cx.strokeRect(x0,y0,rw,rh);
+    cx.fillStyle='#9aa1a9'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText(L+' م', w/2, y0-5);
+    cx.save(); cx.translate(x0-7, h/2); cx.rotate(-Math.PI/2); cx.fillText(Wd+' م', 0, 0); cx.restore();
+    cx.textAlign='left';
+    window.__probe={l:L, w:Wd, tile:T, waste:waste, tiles:r.tiles, boxes:r.boxes, cost:Math.round(r.cost)};
+  }
+  function bind(id, fn){
+    var el=document.getElementById(id);
+    el.oninput=function(){ fn(+this.value); window.MIMO_SFX.beep(560,.03); render(); };
+  }
+  bind('in_l', function(v){ L=Math.max(0.5,v||0.5); });
+  bind('in_w', function(v){ Wd=Math.max(0.5,v||0.5); });
+  bind('in_t', function(v){ T=Math.max(10,Math.min(120,v||60)); });
+  bind('in_waste', function(v){ waste=Math.max(0,Math.min(30,v||0)); });
+  bind('in_box', function(v){ perBox=Math.max(1,v||1); });
+  bind('in_price', function(v){ price=Math.max(0,v||0); });
+  function fit(){ view=window.fitCanvas(cv,0.62); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

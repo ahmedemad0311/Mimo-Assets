@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>كاوستيك · Mimo</title>
+<meta name="description" content="شبكة الضوء اللي بتظهر في قاع المية، مرسومة بموجات جيب متراكبة بتتحرك مع الوقت.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>كاوستيك</h1><span class="en">MIMO CAUSTICS</span></header>
+<p class="lead">موجات متراكبة بترسم خطوط الضوء على القاع. زوّد الكثافة تطلع شبكة أدق، والسرعة بتحدد نبض الحركة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المية</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><label style="flex:1;min-width:140px">الكثافة<input id="r_d" type="range" min="3" max="14" value="7" step="1"></label><label style="flex:1;min-width:140px">السرعة<input id="r_s" type="range" min="0" max="3" value="1" step="1"></label></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_lines">0</b><span>خط</span></div>
+    <div class="kpi"><b id="k_speed">1</b><span>سرعة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الضوء</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الشبكة اللي بتشوفها في قاع حمام السباحة ناتجة عن انكسار الضوء على سطح المية المتحرك. هنا بنرسمها بموجات جيب متراكبة، وكل ما تزود الكثافة تطلع خطوط أكتر وأدق.</p>
+</div>
+
+<footer><span>Mimo · MIMO CAUSTICS</span><span>mimo-caustics · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, t=0, dens=7, speed=1, lines=0;
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var g=cx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#06222e'); g.addColorStop(1,'#04121a');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    cx.globalCompositeOperation='lighter';
+    var step=Math.max(5, Math.round(h/48));
+    lines=0;
+    for(var y=step;y<h;y+=step){
+      cx.beginPath();
+      for(var x=0;x<=w;x+=4){
+        var nx=x/w*6.2832, ny=y/h*6.2832;
+        var off=Math.sin(nx*dens/3+t*0.9+ny*2.2)*h*0.012
+              + Math.sin(nx*(dens/2.2)-t*1.3+ny*3.1)*h*0.008
+              + Math.sin((nx+ny)*dens/4+t*0.5)*h*0.006;
+        var yy=y+off;
+        if(x===0) cx.moveTo(x,yy); else cx.lineTo(x,yy);
+      }
+      var a=0.06+0.09*Math.abs(Math.sin(y*0.02+t*0.6));
+      cx.strokeStyle='rgba(140,230,255,'+a.toFixed(3)+')';
+      cx.lineWidth=1.4; cx.stroke(); lines++;
+    }
+    var stepX=Math.max(7,Math.round(w/30));
+    for(var xx=stepX;xx<w;xx+=stepX){
+      cx.beginPath();
+      for(var yy=0;yy<=h;yy+=4){
+        var nx2=xx/w*6.2832, ny2=yy/h*6.2832;
+        var offx=Math.sin(ny2*dens/2.6-t*0.8+nx2*2.6)*w*0.011
+               + Math.sin(ny2*(dens/2.1)-t*1.15+nx2*3.4)*w*0.007;
+        var px=xx+offx;
+        if(yy===0) cx.moveTo(px,yy); else cx.lineTo(px,yy);
+      }
+      var ax=0.05+0.08*Math.abs(Math.sin(xx*0.021+t*0.5));
+      cx.strokeStyle='rgba(110,215,255,'+ax.toFixed(3)+')';
+      cx.lineWidth=1.3; cx.stroke();
+    }
+    for(var k=0;k<5;k++){
+      var bx=w*(0.15+0.17*k)+Math.sin(t*0.7+k)*w*0.04;
+      var bg=cx.createRadialGradient(bx,h*0.2,2,bx,h*0.2,w*0.3);
+      bg.addColorStop(0,'rgba(180,240,255,0.16)'); bg.addColorStop(1,'rgba(180,240,255,0)');
+      cx.fillStyle=bg; cx.fillRect(0,0,w,h);
+    }
+    cx.globalCompositeOperation='source-over';
+    document.getElementById('k_lines').textContent=lines;
+    document.getElementById('k_speed').textContent=speed;
+    window.__probe={lines:lines, dens:dens, speed:speed, t:+t.toFixed(1)};
+  }
+  var last=0;
+  (function loop(ts){
+    if(!last) last=ts;
+    var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    if(speed>0){ t+=dt*speed; render(); }
+    requestAnimationFrame(loop);
+  })(performance.now());
+  document.getElementById('r_d').oninput=function(){ dens=+this.value; render(); };
+  document.getElementById('r_s').oninput=function(){ speed=+this.value; window.MIMO_SFX.beep(520,.04); render(); };
+  function fit(){ view=window.fitCanvas(cv,0.62); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>كهربا · Mimo</title>
+<meta name="description" content="حساب فاتورة الكهربا من الأجهزة: وات كل جهاز وساعات استخدامه، والناتج كيلووات وتكلفة شهرية.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>كهربا</h1><span class="en">MIMO ELECTRIC</span></header>
+<p class="lead">حدد ساعات كل جهاز في اليوم، والصفحة تحسب الكيلووات في الشهر وتكلفتها بسعر الكيلو عندك.</p>
+
+<style>
+.elrow{display:grid;grid-template-columns:1.4fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d1d25}
+.elrow:last-child{border-bottom:0}
+.elrow b{font-size:.86rem}
+.elrow small{color:#9aa1a9;font-size:.7rem;display:block}
+.elrow .hrs{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.elrow .hrs span{font-size:.75rem;color:#ffa53b;min-width:56px;font-variant-numeric:tabular-nums}
+.elrow .hrs input{flex:1}
+</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الأجهزة</h2><div class="line"></div></div>
+  <div id="rows"></div>
+  <div class="row" style="margin-top:12px">
+    <label style="flex:1;min-width:170px">سعر الكيلووات <input id="in_p" type="number" value="1.75" step="0.05" min="0.2"></label>
+  </div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_kwh">0</b><span>كيلووات / شهر</span></div>
+    <div class="kpi"><b id="k_bill">0</b><span>الفواتير</span></div>
+    <div class="kpi"><b id="k_day">0</b><span>كيلووات / يوم</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الحسبة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الكيلووات = الوات × عدد الساعات × ٣٠ يوم ÷ ١٠٠٠. ظبط الساعات على اللي بيحصل فعلاً عندك، وسعر الكيلو حسب شريحتك، وهتلاقي التكلفة قريبة من الفاتورة.</p>
+</div>
+
+<footer><span>Mimo · MIMO ELECTRIC</span><span>mimo-electric · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, price=1.75;
+  var APPS=[
+    {id:'ac', name:'تكييف', w:1500, h:6},
+    {id:'heat', name:'سخان كهربا', w:2000, h:1},
+    {id:'fridge', name:'تلاجة', w:200, h:24},
+    {id:'wash', name:'غسالة', w:500, h:1},
+    {id:'tv', name:'تليفزيون', w:100, h:5},
+    {id:'light', name:'لمبات', w:60, h:6}
+  ];
+  function kwh(a){ return a.w*a.h*30/1000; }
+  function total(){ var t=0; APPS.forEach(function(a){ t+=kwh(a); }); return t; }
+  function buildRows(){
+    var box=document.getElementById('rows'); box.innerHTML='';
+    APPS.forEach(function(a){
+      var row=document.createElement('div'); row.className='elrow';
+      row.innerHTML='<div><b>'+a.name+'</b><small>'+a.w+' وات</small></div><div style="color:#ffa53b;font-size:.8rem" id="kw_'+a.id+'">0</div>'+
+        '<div class="hrs"><input type="range" min="0" max="24" step="1" value="'+a.h+'" id="sl_'+a.id+'"><span id="hr_'+a.id+'">'+a.h+' ساعة</span></div>';
+      box.appendChild(row);
+      var sl=row.querySelector('input');
+      sl.oninput=function(){ a.h=+this.value; row.querySelector('#hr_'+a.id).textContent=a.h+' ساعة'; window.MIMO_SFX.beep(540,.03); render(); };
+    });
+  }
+  function render(){
+    var t=0;
+    APPS.forEach(function(a){ t+=kwh(a); var el=document.getElementById('kw_'+a.id); if(el) el.textContent=kwh(a).toFixed(0)+' ك.و'; });
+    document.getElementById('k_kwh').textContent=Math.round(t);
+    document.getElementById('k_bill').textContent=Math.round(t*price)+' ج';
+    document.getElementById('k_day').textContent=(t/30).toFixed(1);
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var max=0; APPS.forEach(function(a){ max=Math.max(max,kwh(a)); });
+    var bh=(h-16)/APPS.length;
+    APPS.forEach(function(a,i){
+      var y=8+i*bh;
+      cx.fillStyle='#1b1b22'; cx.fillRect(90, y, w-100, bh-6);
+      var frac=max? kwh(a)/max : 0;
+      var g=cx.createLinearGradient(90,0,w,0); g.addColorStop(0,'#ff4757'); g.addColorStop(1,'#ffa53b');
+      cx.fillStyle=g; cx.fillRect(90, y, (w-100)*frac, bh-6);
+      cx.fillStyle='#9aa1a9'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='right';
+      cx.fillText(a.name, 84, y+bh-10);
+    });
+    cx.textAlign='left';
+    window.__probe={kwh:Math.round(t), bill:Math.round(t*price), price:price, apps:APPS.length, acHours:APPS[0].h};
+  }
+  document.getElementById('in_p').oninput=function(){ price=Math.max(0.2,+this.value||0.2); render(); };
+  function fit(){ view=window.fitCanvas(cv,0.5); render(); }
+  window.addEventListener('resize',fit);
+  buildRows(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

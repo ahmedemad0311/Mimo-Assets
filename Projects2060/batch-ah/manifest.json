@@ -1,0 +1,452 @@
+[
+ {
+  "slug": "mimo-backgammon",
+  "title_en": "Mimo Backgammon",
+  "title_ar": "طاولة",
+  "desc_en": "Backgammon on a 24-point board: roll the dice, move the checkers, and hit a blot before it closes.",
+  "desc_ar": "خمسة عشر قطعة والزهر بيحركها: القطعة الوحيدة بتتضرب وبترجع للبار، واللي يطلّع قطعه الأول يكسب.",
+  "tags": [
+   "طاولة",
+   "زهر",
+   "ستراتجية"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎲",
+  "bytes": 8927,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-backgammon/"
+ },
+ {
+  "slug": "mimo-hanoi",
+  "title_en": "Mimo Hanoi",
+  "title_ar": "أبراج هانوي",
+  "desc_en": "Tower of Hanoi: move the stack between three pegs one disc at a time, never a bigger disc on a smaller one.",
+  "desc_ar": "خمسة أقراص وتلاتة أعمدة: انقل البرج كله لعمود تاني بقرص واحد في المرة ومن غير قرص كبير فوق صغير.",
+  "tags": [
+   "ألغاز",
+   "أبراج",
+   "تخطيط"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🗼",
+  "bytes": 8690,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-hanoi/"
+ },
+ {
+  "slug": "mimo-peg-solitaire",
+  "title_en": "Mimo Peg Solitaire",
+  "title_ar": "القطعة الوحيدة",
+  "desc_en": "Peg solitaire on the English cross: jump a peg to clear it and finish with one peg in the middle.",
+  "desc_ar": "لوحة 33 حفرة: القفز فوق قطعة بيشيلها، والهدف تسيب قطعة واحدة في النص، وكل نقلة بتقلل العدد واحد.",
+  "tags": [
+   "ألغاز",
+   "قفز",
+   "صبر"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🕳️",
+  "bytes": 8697,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-peg-solitaire/"
+ },
+ {
+  "slug": "mimo-mancala",
+  "title_en": "Mimo Mancala",
+  "title_ar": "منقلة",
+  "desc_en": "Mancala with six pits a side: sow the stones, capture across the board, and count what is left.",
+  "desc_ar": "اتناشر حفرة وأربع حبات في كل واحدة: اختار حفرة وابذر، ولو آخر حبة نزلت في حفرة فاضية قصادك بتاخد اللي قصادها.",
+  "tags": [
+   "لوحة",
+   "حصى",
+   "حساب"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🥜",
+  "bytes": 8852,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-mancala/"
+ },
+ {
+  "slug": "mimo-flap",
+  "title_en": "Mimo Flap",
+  "title_ar": "طيران",
+  "desc_en": "A one-tap flier through narrowing gaps: every tap lifts the bird and the walls keep closing.",
+  "desc_ar": "طير بضغطة والجاذبية بتسحبك: عدّي من فتحات بتتحرك كل مرة، ولمسة واحدة في الأرض أو الفتحة تخلص الجولة.",
+  "tags": [
+   "ضغطة",
+   "أنفاق",
+   "سرعة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🐤",
+  "bytes": 8972,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-flap/"
+ },
+ {
+  "slug": "mimo-bowling",
+  "title_en": "Mimo Bowling",
+  "title_ar": "بولينج",
+  "desc_en": "Ten-pin bowling: aim the ball down the lane, set the hook, and clear the rack across ten frames.",
+  "desc_ar": "عشرة أقواس في آخر الممر: اسحب للتصويب والكرة بترتد، وكل قوس بيوقع بيدي نقط أكتر من اللي قبله.",
+  "tags": [
+   "رياضة",
+   "تصويب",
+   "عشر جولات"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎳",
+  "bytes": 9495,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-bowling/"
+ },
+ {
+  "slug": "mimo-dodge",
+  "title_en": "Mimo Dodge",
+  "title_ar": "تفادي",
+  "desc_en": "An asteroid field: steer the ship with the pointer and survive as the rocks speed up.",
+  "desc_ar": "سفينة في ممر حجارة بتزيد سرعتها مع الوقت: حرّك بالمؤشر واصمد أطول وقت، وكل حجرة تعدي بتحسبلك.",
+  "tags": [
+   "فضاء",
+   "مراوغة",
+   "بقاء"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "☄️",
+  "bytes": 8425,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-dodge/"
+ },
+ {
+  "slug": "mimo-slalom",
+  "title_en": "Mimo Slalom",
+  "title_ar": "ملتوي",
+  "desc_en": "A downhill slalom: pass every gate in order while the clock runs and the ice gets slicker.",
+  "desc_ar": "طريق بيتلوي وعربية من فوق: حرّك بالمؤشر وخليك جوه الطريق، والسرعة بتزيد لوحدها كل ما تعدي بوابة.",
+  "tags": [
+   "تزلج",
+   "بوابات",
+   "وقت"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "⛷️",
+  "bytes": 7879,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-slalom/"
+ },
+ {
+  "slug": "mimo-lanes",
+  "title_en": "Mimo Lanes",
+  "title_ar": "حارات",
+  "desc_en": "A highway lane game: switch lanes at speed and thread traffic that keeps closing in.",
+  "desc_ar": "تلات حارات وعربيات جاية في وشك: حرّك بالأسهم أو بالسحب، والسرعة بتزيد كل ما تعدّي، والخبطة بتوقف الجولة.",
+  "tags": [
+   "طريق",
+   "حارات",
+   "سرعة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🛣️",
+  "bytes": 8705,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-lanes/"
+ },
+ {
+  "slug": "mimo-hoops",
+  "title_en": "Mimo Hoops",
+  "title_ar": "حلقة",
+  "desc_en": "A basketball shot game: set the arc and the power, and the rim decides the bounce.",
+  "desc_ar": "حلقة بتلف وكرة لازم تنزل في اللحظة الصح: الضغطة بتطلع كرة والمسافة بينها وبين الحلقة هي اللي بتحسب.",
+  "tags": [
+   "سلة",
+   "قوس",
+   "تصويب"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🏀",
+  "bytes": 8510,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-hoops/"
+ },
+ {
+  "slug": "mimo-juggle",
+  "title_en": "Mimo Juggle",
+  "title_ar": "شقلبة كور",
+  "desc_en": "Juggling three balls: catch each one as it falls and hold the rhythm as the pace picks up.",
+  "desc_ar": "كورات بتقع والضغطة بترد أقربها للأرض: زوّد كورة ووقّت الضربات، والكرة اللي تقع بتتحسب.",
+  "tags": [
+   "إيقاع",
+   "كور",
+   "تركيز"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🤹",
+  "bytes": 7872,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-juggle/"
+ },
+ {
+  "slug": "mimo-dice-poker",
+  "title_en": "Mimo Dice Poker",
+  "title_ar": "زهر بوكر",
+  "desc_en": "Five dice and four rolls: hold what you want, reroll the rest, and build the best hand you can.",
+  "desc_ar": "خمس زهرات وأربع رميات: سيب اللي عايزه وارمِ الباقي، والترتيب من خمسة زي بعض لحد خلاص.",
+  "tags": [
+   "زهر",
+   "بوكر",
+   "قرار"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "♠️",
+  "bytes": 9137,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-dice-poker/"
+ },
+ {
+  "slug": "mimo-catapult",
+  "title_en": "Mimo Catapult",
+  "title_ar": "مقلاع",
+  "desc_en": "A catapult and a distant castle: drag for power, fire at 45 degrees, and correct for the wind.",
+  "desc_ar": "مقلاع وقلعة بعيدة: اسحب للقوة والزاوية خمسة وأربعين، والريح بتحرك المسار فالتصويب بيعوّضها.",
+  "tags": [
+   "قلعة",
+   "زاوية",
+   "ريح"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🏰",
+  "bytes": 10356,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-catapult/"
+ },
+ {
+  "slug": "mimo-sumo",
+  "title_en": "Mimo Sumo",
+  "title_ar": "سومو",
+  "desc_en": "A sumo ring: each tap adds force, the opponent pushes back, and the position decides who leaves the circle.",
+  "desc_ar": "حلبة ودفع: كل ضغطة بتزيد قوتك لحظة، والخصم بيدفع بقوة عشوائية، والموضع بيترجح ناحية الأقوى.",
+  "tags": [
+   "حلبة",
+   "دفع",
+   "قوة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🤼",
+  "bytes": 7430,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-sumo/"
+ },
+ {
+  "slug": "mimo-tug",
+  "title_en": "Mimo Tug",
+  "title_ar": "شد الحبل",
+  "desc_en": "A tug of war: fast taps pull the rope your way while the other side pulls back at a steady rate.",
+  "desc_ar": "حبل بين فريقين: اضغط بسرعة تسحب الحبل ناحيتك، والخصم بيسحب بقوة ثابتة، واللي يوصل النهاية يكسب.",
+  "tags": [
+   "حبل",
+   "إيقاع",
+   "فريقين"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🪢",
+  "bytes": 8367,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-tug/"
+ },
+ {
+  "slug": "mimo-marbles",
+  "title_en": "Mimo Marbles",
+  "title_ar": "كور",
+  "desc_en": "Marbles in a ring: a shot clears every marble near the pointer, and the player left with more wins.",
+  "desc_ar": "كور في حلبة: الضربة بتطيّر الكور اللي حوالين المؤشر، والخصم بيضرب في مكان تاني، واللي يفضل معاه كور أكتر يكسب.",
+  "tags": [
+   "كور",
+   "حلبة",
+   "ضربة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🔮",
+  "bytes": 8539,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-marbles/"
+ },
+ {
+  "slug": "mimo-tennis",
+  "title_en": "Mimo Tennis",
+  "title_ar": "تنس",
+  "desc_en": "A side-view tennis match: move the paddle, the ball speeds up every rally, and the net returns what hits it.",
+  "desc_ar": "ماتش تنس جانبي: حرّك المضرب والكورة بتسرّع مع كل تبادل، والشبكة بترد الكورة اللي تخبط فيها.",
+  "tags": [
+   "تنس",
+   "تبادل",
+   "مضرب"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎾",
+  "bytes": 9955,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-tennis/"
+ },
+ {
+  "slug": "mimo-curling",
+  "title_en": "Mimo Curling",
+  "title_ar": "كيرلنج",
+  "desc_en": "Curling on ice: throw a stone toward the button, let friction stop it, and score the closest stones.",
+  "desc_ar": "حجار على الجليد: دوس ناحية النقطة والحجر يتزحلق ويلف شوية، وأقرب حجر للدايرة ياخد الجولة.",
+  "tags": [
+   "جليد",
+   "انزلاق",
+   "دقة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🥌",
+  "bytes": 11217,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-curling/"
+ },
+ {
+  "slug": "mimo-bocce",
+  "title_en": "Mimo Bocce",
+  "title_ar": "بوتشي",
+  "desc_en": "Bocce on a sand court: throw your balls at the jack and score for every ball closer than the opponent's.",
+  "desc_ar": "ملعب رمل وكورة بيضا: ارمي كراتك وأقرب كورة للبيضا تاخد النقطة، والخصم بيرمي بعدك.",
+  "tags": [
+   "رمل",
+   "رمي",
+   "قرب"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🥎",
+  "bytes": 10131,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-bocce/"
+ },
+ {
+  "slug": "mimo-hijri",
+  "title_en": "Mimo Hijri",
+  "title_ar": "هجري",
+  "desc_en": "A Hijri and Gregorian calendar side by side: today, a month grid, and conversion both ways with a one-day offset.",
+  "desc_ar": "تقويم هجري وميلادي جانب بعض: تاريخ النهارده، شبكة الشهر، وتحويل في الاتجاهين بضبط يوم.",
+  "tags": [
+   "تقويم",
+   "هجري",
+   "تحويل"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🌙",
+  "bytes": 12566,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-hijri/"
+ },
+ {
+  "slug": "mimo-fuel",
+  "title_en": "Mimo Fuel",
+  "title_ar": "وقود",
+  "desc_en": "Trip fuel maths: distance, consumption and price per litre, with the litres, the cost and each passenger's share.",
+  "desc_ar": "حساب بنزين المشوار: المسافة والاستهلاك وسعر اللتر، وتكلفة الرحلة ونصيب كل راكب.",
+  "tags": [
+   "بنزين",
+   "مشوار",
+   "حساب"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "⛽",
+  "bytes": 8865,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-fuel/"
+ },
+ {
+  "slug": "mimo-electric",
+  "title_en": "Mimo Electric",
+  "title_ar": "كهربا",
+  "desc_en": "An electricity bill estimate from your appliances: watts and hours a day, totalled into kilowatt-hours and cost.",
+  "desc_ar": "حساب فاتورة الكهربا من الأجهزة: وات كل جهاز وساعات استخدامه، والناتج كيلووات وتكلفة شهرية.",
+  "tags": [
+   "كهربا",
+   "أجهزة",
+   "فاتورة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "⚡",
+  "bytes": 9048,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-electric/"
+ },
+ {
+  "slug": "mimo-tiles",
+  "title_en": "Mimo Tiles",
+  "title_ar": "سيراميك",
+  "desc_en": "Tile quantity for a room: area, tiles, boxes and cost, with a plan drawing that shows the cut tiles at the edges.",
+  "desc_ar": "حساب بلاط الأوضة: المساحة وعدد البلاطات والكراتين والتكلفة، مع رسم يوضح القص عند الأطراف.",
+  "tags": [
+   "سيراميك",
+   "مساحة",
+   "تكلفة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🧱",
+  "bytes": 9180,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-tiles/"
+ },
+ {
+  "slug": "mimo-truchet",
+  "title_en": "Mimo Truchet",
+  "title_ar": "تروشيه",
+  "desc_en": "Truchet tiles with two arcs each: flip a tile with a tap, change the palette, or let the animation redraw it.",
+  "desc_ar": "بلاطات بأقواس متعاكسة بتكوّن شكل بيتغير: دوس تلف بلاطة، وغيّر اللوحة والألوان.",
+  "tags": [
+   "بلاط",
+   "ألوان",
+   "حركة"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🧩",
+  "bytes": 8721,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-truchet/"
+ },
+ {
+  "slug": "mimo-caustics",
+  "title_en": "Mimo Caustics",
+  "title_ar": "كاوستيك",
+  "desc_en": "The light net seen on a pool floor, drawn from layered sine waves that move over time.",
+  "desc_ar": "شبكة الضوء اللي بتظهر في قاع المية، مرسومة بموجات جيب متراكبة بتتحرك مع الوقت.",
+  "tags": [
+   "ضوء",
+   "موجات",
+   "ماء"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "💧",
+  "bytes": 8475,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ah/mimo-caustics/"
+ }
+]

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>هجري · Mimo</title>
+<meta name="description" content="تقويم هجري وميلادي جانب بعض: تاريخ النهارده، شبكة الشهر، وتحويل في الاتجاهين بضبط يوم.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>هجري</h1><span class="en">MIMO HIJRI</span></header>
+<p class="lead">التاريخ الهجري والميلادي مع بعض، وشبكة الشهر بتتقلب شهر ورا شهر. حوّل أي تاريخ من الميلادي للهجري أو العكس.</p>
+
+<style>
+.hjwrap{display:grid;gap:10px}
+.hjbig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hjbox{background:#101016;border:1px solid #26262e;border-radius:12px;padding:12px}
+.hjbox small{color:#9aa1a9;font-size:.7rem;display:block;margin-bottom:4px}
+.hjbox b{display:block;font-size:1.02rem;line-height:1.5}
+.hjbox span{color:#ffa53b;font-size:.78rem}
+.hjgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.hjgrid div{text-align:center;font-size:.78rem;padding:7px 0;border-radius:8px;background:#101016;border:1px solid #1d1d25}
+.hjgrid .hd{background:transparent;border:0;color:#9aa1a9;font-size:.68rem;padding:2px 0}
+.hjgrid .td{background:#ff4757;border-color:#ff4757;color:#fff;font-weight:800}
+.hjgrid .off{opacity:.25}
+.hjgrid .fri{color:#4cd97b}
+.hjrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النهارده</h2><div class="line"></div></div>
+  <div class="hjbig">
+    <div class="hjbox"><small>ميلادي</small><b id="g_date">-</b><span id="g_wd">-</span></div>
+    <div class="hjbox"><small>هجري</small><b id="h_date">-</b><span id="h_wd">-</span></div>
+  </div>
+  <div class="hjrow"><button id="b_prev">‹ الشهر اللي فات</button><button id="b_today">النهارده</button><button id="b_next">الشهر الجاي ›</button></div>
+  <div class="hjgrid" id="grid"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_month">-</b><span>الشهر</span></div>
+    <div class="kpi"><b id="k_year">-</b><span>السنة</span></div>
+    <div class="kpi"><b id="k_off">0</b><span>ضبط اليوم</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التحويل</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0 0 10px">حوّل أي تاريخ من الميلادي للهجري أو العكس. الحساب بالتقويم الحسابي، ولو الرؤية عندك بفرق يوم استخدم أزرار الضبط.</p>
+  <div class="row">
+    <label style="flex:1;min-width:150px">تاريخ ميلادي<input id="in_g" type="date"></label>
+    <button id="b_g2h">ميلادي ← هجري</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label style="flex:1;min-width:150px">يوم<input id="in_hd" type="number" value="1" min="1" max="30"></label>
+    <label style="flex:1;min-width:110px">شهر<input id="in_hm" type="number" value="1" min="1" max="12"></label>
+    <label style="flex:1;min-width:130px">سنة<input id="in_hy" type="number" value="1448" min="1300" max="1600"></label>
+    <button id="b_h2g">هجري ← ميلادي</button>
+  </div>
+  <div class="hjbox" style="margin-top:10px"><small>النتيجة</small><b id="out_res">-</b><span id="out_note">-</span></div>
+</div>
+
+<footer><span>Mimo · MIMO HIJRI</span><span>mimo-hijri · batch-ah</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  var WD=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var wdShort=['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'];
+  var off=0, view=null, today=null;
+  function g2jd(y,m,d){ if(m<3){y-=1;m+=12;} var a=Math.floor(y/100), b=2-a+Math.floor(a/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+b-1524; }
+  function jd2g(jd){
+    var z=jd, a=z;
+    if(z>=2299161){ var al=Math.floor((z-1867216.25)/36524.25); a=z+1+al-Math.floor(al/4); }
+    var b=a+1524, c=Math.floor((b-122.1)/365.25), d=Math.floor(365.25*c), e=Math.floor((b-d)/30.6001);
+    var day=b-d-Math.floor(30.6001*e), m=(e<14?e-1:e-13), y=(m>2?c-4716:c-4715);
+    return {y:y,m:m,d:day};
+  }
+  function jd2h(jd){
+    var l=jd-1948440+10632, n=Math.floor((l-1)/10631);
+    l=l-10631*n+354;
+    var j=(Math.floor((10985-l)/5316))*(Math.floor((50*l)/17719))+(Math.floor(l/5670))*(Math.floor((43*l)/15238));
+    l=l-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
+    var m=Math.floor((24*l)/709), d=l-Math.floor((709*m)/24), y=30*n+j-30;
+    return {y:y,m:m,d:d};
+  }
+  function h2jd(y,m,d){
+    return Math.floor((11*y+3)/30)+354*y+30*m-Math.floor((m-1)/2)+d+1948440-385;
+  }
+  function hOf(jd){ var h=jd2h(jd+off); return h; }
+  function fmtH(h){ return h.d+' '+HM[h.m-1]+' '+h.y+' هـ'; }
+  function fmtG(g){ return g.d+' '+GM[g.m-1]+' '+g.y; }
+  function drawGrid(){
+    var el=document.getElementById('grid'); el.innerHTML='';
+    var first=h2jd(view.y,view.m,1), next=(view.m===12)? h2jd(view.y+1,1,1) : h2jd(view.y,view.m+1,1);
+    var len=next-first;
+    var g0=jd2g(first);
+    var startWd=(first+1)%7;
+    for(var i=0;i<7;i++){ var d=document.createElement('div'); d.className='hd'; d.textContent=wdShort[i]; el.appendChild(d); }
+    for(var s=0;s<startWd;s++){ var b=document.createElement('div'); b.className='off'; b.textContent='·'; el.appendChild(b); }
+    for(var k=0;k<len;k++){
+      var cell=document.createElement('div'); cell.textContent=k+1;
+      var wd=(startWd+k)%7;
+      if(wd===5) cell.className='fri';
+      if(today && view.y===today.y && view.m===today.m && (k+1)===today.d) cell.className='td';
+      el.appendChild(cell);
+    }
+    document.getElementById('k_month').textContent=HM[view.m-1];
+    document.getElementById('k_year').textContent=view.y;
+    document.getElementById('k_off').textContent=(off>0?'+':'')+off;
+    window.__probe={hy:view.y, hm:view.m, hd:today?today.d:0, off:off, days:len, g0:g0.y+'-'+g0.m+'-'+g0.d};
+  }
+  function showToday(){
+    var now=new Date();
+    var g={y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()};
+    var jd=g2jd(g.y,g.m,g.d);
+    var h=hOf(jd);
+    today=h; view={y:h.y,m:h.m};
+    document.getElementById('g_date').textContent=fmtG(g);
+    document.getElementById('g_wd').textContent=WD[(jd+1)%7];
+    document.getElementById('h_date').textContent=fmtH(h);
+    document.getElementById('h_wd').textContent=WD[(jd+1)%7];
+    var gi=document.getElementById('in_g'); gi.value=(g.y<1000?'0':'')+g.y+'-'+('0'+g.m).slice(-2)+'-'+('0'+g.d).slice(-2);
+    drawGrid();
+  }
+  function shift(n){
+    view.m+=n;
+    if(view.m>12){ view.m=1; view.y++; }
+    if(view.m<1){ view.m=12; view.y--; }
+    window.MIMO_SFX.beep(560,.05); drawGrid();
+  }
+  document.getElementById('b_prev').onclick=function(){ shift(-1); };
+  document.getElementById('b_next').onclick=function(){ shift(1); };
+  document.getElementById('b_today').onclick=function(){ window.MIMO_SFX.beep(600,.06); showToday(); };
+  document.getElementById('b_g2h').onclick=function(){
+    var v=document.getElementById('in_g').value; if(!v) return;
+    var p=v.split('-').map(Number);
+    var jd=g2jd(p[0],p[1],p[2]), h=hOf(jd);
+    document.getElementById('out_res').textContent=fmtH(h);
+    document.getElementById('out_note').textContent=WD[(jd+1)%7]+' · '+fmtG({y:p[0],m:p[1],d:p[2]});
+    view={y:h.y,m:h.m}; drawGrid(); window.MIMO_SFX.beep(620,.06);
+  };
+  document.getElementById('b_h2g').onclick=function(){
+    var d=+document.getElementById('in_hd').value, m=+document.getElementById('in_hm').value, y=+document.getElementById('in_hy').value;
+    if(!(d>=1&&d<=30&&m>=1&&m<=12&&y>1200)) return;
+    var jd=h2jd(y,m,d)-off, g=jd2g(jd);
+    document.getElementById('out_res').textContent=fmtG(g);
+    document.getElementById('out_note').textContent=WD[(jd+1)%7]+' · '+fmtH(jd2h(jd+off));
+    window.MIMO_SFX.beep(620,.06);
+  };
+  showToday(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
