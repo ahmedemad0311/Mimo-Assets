@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>زجاج معشق · Mimo</title>
+<meta name="description" content="شباك زجاج معشق بيتولّد من خلايا شفافة بينها رصاص: كل ما الخلايا تقل، الرسم يبقى أوضح والضوء يبقى أقوى.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>زجاج معشق</h1><span class="en">MIMO STAINED GLASS</span></header>
+<p class="lead">الزجاج بيبان من الضوء اللي بيعدي منه. الخلايا بتتوزع عشوائي وكل واحدة لونها شفاف، والرصاص بيرسم الحدود بينهم.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الشباك</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">زجاج جديد</button><button id="b_lead">الرصاص: ظاهر</button></div>
+  <label style="margin-top:10px">عدد الخلايا <span id="l_cells">90</span></label>
+  <input type="range" id="r_cells" min="30" max="200" value="90" step="10">
+  <div class="kpis">
+    <div class="kpi"><b id="k_cells">0</b><span>خلية</span></div>
+    <div class="kpi"><b id="k_light">0</b><span>نور</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>إزاي بيتقري</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الزجاج المعشق بيبان من الضوء اللي بيعدي منه. كل خلية هنا بتاخد لون زجاجي شفاف، والرصاص بينهم هو اللي بيرسم الحدود. كل ما الخلايا تقل، الرسم يبقى أوضح والضوء يبقى أقوى في كل خلية.</p>
+</div>
+
+<footer><span>Mimo · MIMO STAINED GLASS</span><span>mimo-stained-glass · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, count=90, lead=true, seed=Math.random()*100, light=0;
+  var GLASS=['#c0392b','#e67e22','#f1c40f','#27ae60','#2980b9','#8e44ad','#16a085','#d35400','#2c3e50'];
+  function rnd(i){ var x=Math.sin(i*78.233+seed)*43758.5453; return x-Math.floor(x); }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#07090c'; cx.fillRect(0,0,w,h);
+    var pts=[];
+    for(var i=0;i<count;i++){ pts.push({x:rnd(i*3)*w, y:rnd(i*3+1)*h}); }
+    // simple nearest-site cells approximated with blobs
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], r=Math.min(w,h)/Math.sqrt(count)*1.25;
+      cx.beginPath();
+      for(var a=0;a<6.2832;a+=0.6){
+        var rr=r*(0.6+0.5*rnd(i*11+a));
+        var px=p.x+Math.cos(a)*rr, py=p.y+Math.sin(a)*rr;
+        if(a===0) cx.moveTo(px,py); else cx.lineTo(px,py);
+      }
+      cx.closePath();
+      cx.fillStyle=GLASS[Math.floor(rnd(i*5)*GLASS.length)];
+      cx.globalAlpha=0.55+0.35*rnd(i*9);
+      cx.fill();
+      cx.globalAlpha=1;
+      if(lead){ cx.strokeStyle='#0b0b10'; cx.lineWidth=2.2; cx.stroke(); }
+    }
+    var g=cx.createRadialGradient(w*0.5,h*0.25,10,w*0.5,h*0.25,Math.max(w,h)*0.9);
+    g.addColorStop(0,'rgba(255,244,214,.28)'); g.addColorStop(1,'rgba(255,244,214,0)');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    light=Math.round(count*0.9);
+    document.getElementById('k_cells').textContent=count;
+    document.getElementById('k_light').textContent=light;
+    window.__probe={cells:count, light:light, lead:lead?1:0};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.8); render(); }
+  document.getElementById('b_new').onclick=function(){ seed=Math.random()*100; window.MIMO_SFX.beep(520,.08); render(); };
+  var bl=document.getElementById('b_lead');
+  bl.onclick=function(){ lead=!lead; bl.textContent='الرصاص: '+(lead?'ظاهر':'مخفي'); render(); };
+  var rc=document.getElementById('r_cells');
+  rc.oninput=function(){ count=+rc.value; document.getElementById('l_cells').textContent=count; render(); };
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

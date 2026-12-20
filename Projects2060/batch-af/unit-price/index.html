@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سعر الوحدة · Mimo</title>
+<meta name="description" content="قارن عبوتين بسعرهم للوحدة مش بسعرهم الكلي: الأوفر بيتعلّم أخضر والفرق بالنسبة المئوية بيتحسب لكل واحدة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سعر الوحدة</h1><span class="en">MIMO UNIT PRICE</span></header>
+<p class="lead">السعر الكلي بيضلل. اقسمه على الكمية يطلع السعر للوحدة، والعبوة الكبيرة بتبان أوفر فعلًا ولا لأ في سطر واحد.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المقارنة</h2><div class="line"></div></div>
+  <div class="row">
+    <input type="text" id="i_name" placeholder="اسم المنتج" style="flex:2;min-width:120px">
+    <input type="number" id="i_price" placeholder="السعر" style="max-width:110px">
+    <input type="number" id="i_qty" placeholder="الكمية" style="max-width:100px">
+    <select id="i_unit" style="max-width:120px">
+      <option value="1">جرام</option><option value="1000">كيلو</option>
+      <option value="1000">لتر</option><option value="1">مل</option><option value="1">قطعة</option>
+    </select>
+    <button id="b_add">ضيف</button>
+  </div>
+  <div id="list" style="margin-top:12px"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>إزاي بتقارن</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">السعر لوحده مضلل. السعر لكل وحدة هو اللي بيقارن: بنقسم السعر على الكمية بالوحدة الأساسية (جرام أو مل أو قطعة)، فالعبوة الكبيرة بتطلع أرخص فعلًا لو سعرها للوحدة أقل، ولو مش أرخص يبان فورًا. الفرق بالنسبة المئوية بيوريك مين أوفر قد إيه.</p>
+</div>
+
+<footer><span>Mimo · MIMO UNIT PRICE</span><span>mimo-unit-price · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var items=[];
+  function render(){
+    var box=document.getElementById('list');
+    if(!items.length){ box.innerHTML='<p style="color:#9aa1a9;font-size:.85rem">ضيف منتجين على الأقل عشان المقارنة تبان.</p>'; window.__probe={items:0}; return; }
+    var best=Math.min.apply(null, items.map(function(x){return x.per}));
+    var rows=items.slice().sort(function(a,b){return a.per-b.per});
+    box.innerHTML='';
+    rows.forEach(function(it){
+      var isBest=it.per===best;
+      var row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;margin-bottom:8px;background:'+(isBest?'rgba(76,217,123,.1)':'#101016')+';border:1px solid '+(isBest?'#4cd97b':'#26262e');
+      var diff=Math.round((it.per/best-1)*100);
+      row.innerHTML='<div style="flex:1;min-width:0"><b style="font-size:.9rem">'+it.name+'</b>'+
+        '<div style="font-size:.72rem;color:#9aa1a9">'+it.price+' جنيه لـ '+it.qty+' '+it.unitName+'</div></div>'+
+        '<div style="text-align:left"><b style="font-size:.95rem;color:'+(isBest?'#4cd97b':'#eceff2')+'">'+it.per.toFixed(2)+'</b>'+
+        '<div style="font-size:.7rem;color:#9aa1a9">لكل '+it.base+'</div></div>'+
+        '<div style="font-size:.72rem;color:'+(isBest?'#4cd97b':'#ffa53b')+';min-width:46px;text-align:left">'+(isBest?'الأوفر':'+'+diff+'%')+'</div>';
+      var del=document.createElement('button'); del.textContent='✕'; del.style.padding='4px 9px';
+      del.onclick=function(){ items=items.filter(function(x){return x!==it}); window.MIMO_SFX.beep(280,.07); render(); };
+      row.appendChild(del); box.appendChild(row);
+    });
+    window.__probe={items:items.length, best:+best.toFixed(2)};
+  }
+  document.getElementById('b_add').onclick=function(){
+    var name=document.getElementById('i_name').value.trim()||'منتج';
+    var price=parseFloat(document.getElementById('i_price').value);
+    var qty=parseFloat(document.getElementById('i_qty').value);
+    var unit=parseFloat(document.getElementById('i_unit').value);
+    var unitName=document.getElementById('i_unit').selectedOptions[0].textContent;
+    if(!(price>0)||!(qty>0)) return;
+    var base = unit>=1000 ? (unitName==='لتر'?'لتر':'كيلو') : (unitName==='مل'?'مل':(unitName==='جرام'?'جرام':'قطعة'));
+    items.push({name:name, price:price, qty:qty, unitName:unitName, per:price/(qty), base:unitName});
+    document.getElementById('i_name').value='';
+    document.getElementById('i_price').value='';
+    document.getElementById('i_qty').value='';
+    window.MIMO_SFX.beep(600,.08); render();
+  };
+  items=[{name:'لبن عبوة 1 لتر', price:32, qty:1, unitName:'لتر', per:32, base:'لتر'},
+         {name:'لبن عبوة 2 لتر', price:58, qty:2, unitName:'لتر', per:29, base:'لتر'},
+         {name:'لبن عبوة 4 لتر', price:120, qty:4, unitName:'لتر', per:30, base:'لتر'}];
+  render(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

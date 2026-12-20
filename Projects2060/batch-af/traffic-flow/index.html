@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سير المرور · Mimo</title>
+<meta name="description" content="عربيات على طريق واحد كل واحدة بتقيس اللي قدامها: فرملة صغيرة بتكبر لموجة اختناق بتمشي لورا.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سير المرور</h1><span class="en">MIMO TRAFFIC FLOW</span></header>
+<p class="lead">مفيش سبب واضح للزحمة. عربية تفرمل شوية، واللي وراها تفرمل أكتر، والموجة بتكبر وتتحرك لورا. حرّك الفرملة وشوف الفرق.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الطريق</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_run">إيقاف</button><button id="b_car">عربية زيادة</button></div>
+  <label style="margin-top:10px">احتمال الفرملة <span id="l_p">18</span>%</label>
+  <input type="range" id="r_p" min="0" max="60" value="18">
+  <div class="kpis">
+    <div class="kpi"><b id="k_cars">0</b><span>عربيات</span></div>
+    <div class="kpi"><b id="k_flow">0</b><span>عدّت</span></div>
+    <div class="kpi"><b id="k_speed">0</b><span>متوسط السرعة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الاختناق</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل عربية بتقيس المسافة اللي قدامها وبتفرمل لو قربت. الاختناق مش بيبدأ من ازدحام كبير: عربية واحدة تفرمل شوية، اللي وراها تفرمل أكتر، والموجة بتكبر وتتحرك لورا. ده اللي بيعمل الزحمة من غير سبب واضح.</p>
+</div>
+
+<footer><span>Mimo · MIMO TRAFFIC FLOW</span><span>mimo-traffic-flow · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var cars=[], passed=0, running=true, pBrake=0.18, len=220;
+  function reset(){ cars=[]; passed=0; for(var i=0;i<14;i++) cars.push({x:8+i*13, v:16+Math.random()*8, brake:0}); }
+  function step(){
+    cars.sort(function(a,b){return b.x-a.x});
+    for(var i=0;i<cars.length;i++){
+      var c=cars[i];
+      var ahead=cars[i-1];
+      var gap=ahead? (ahead.x-c.x-7) : 1e9;
+      var target=ahead? Math.min(c.v, Math.max(0, gap*0.9)) : 24;
+      if(Math.random()<pBrake/100) c.brake=6;
+      c.brake=Math.max(0,c.brake-0.35);
+      var acc=(target-c.v)*0.12 - c.brake*0.6;
+      c.v=Math.max(0, Math.min(30, c.v+acc));
+      c.x+=c.v*0.06;
+      if(c.x>len){ c.x=0; c.v=14; passed++; }
+    }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var sx=w/len, sy=h/60;
+    cx.fillStyle='#101418'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#1b232b'; cx.fillRect(0,20*sy,w,20*sy);
+    cx.strokeStyle='#2c3a45'; cx.lineWidth=1; cx.setLineDash([10,8]);
+    cx.beginPath(); cx.moveTo(0,30*sy); cx.lineTo(w,30*sy); cx.stroke(); cx.setLineDash([]);
+    cars.forEach(function(c){
+      cx.fillStyle=c.brake>0.5?'#ff4757':(c.v<6?'#ffa53b':'#3ec1d3');
+      cx.fillRect(c.x*sx, 24*sy, 7*sx, 12*sy);
+    });
+    var avg=cars.length?cars.reduce(function(a,c){return a+c.v},0)/cars.length:0;
+    document.getElementById('k_cars').textContent=cars.length;
+    document.getElementById('k_flow').textContent=passed;
+    document.getElementById('k_speed').textContent=avg.toFixed(1);
+    window.__probe={cars:cars.length, passed:passed, speed:+avg.toFixed(1)};
+  }
+  document.getElementById('b_run').onclick=function(){ running=!running; document.getElementById('b_run').textContent=running?'إيقاف':'كمّل'; };
+  document.getElementById('b_car').onclick=function(){
+    if(cars.length>44) return;
+    cars.push({x:Math.random()*20, v:10, brake:0}); window.MIMO_SFX.beep(520,.05); render();
+  };
+  var rp=document.getElementById('r_p');
+  rp.oninput=function(){ pBrake=+rp.value; document.getElementById('l_p').textContent=pBrake; };
+  function fit(){ view=window.fitCanvas(cv,0.34); render(); }
+  window.addEventListener('resize',fit);
+  fit(); reset();
+  setInterval(function(){ if(!running) return; for(var i=0;i<2;i++) step(); render(); }, 70);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

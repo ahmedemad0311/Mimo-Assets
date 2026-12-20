@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>جولف · Mimo</title>
+<meta name="description" content="ست حفر بعوائق: اسحب من الكرة للتصويب، وطول السحب هو القوة، والكرة بترتد عن العوائق وبتدخل الحفرة لو وصلت بطيئة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>جولف</h1><span class="en">MIMO GOLF</span></header>
+<p class="lead">السحب للخلف والفلت قدام. العوائق بترد الكرة بنفس الزاوية، والنتيجة بتتقاس على البار في كل حفرة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">ملعب جديد</button><button id="b_hint">خط التصويب: ظاهر</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_hole">1</b><span>حفرة</span></div>
+    <div class="kpi"><b id="k_str">0</b><span>ضربات</span></div>
+    <div class="kpi"><b id="k_par">3</b><span>البار</span></div>
+    <div class="kpi"><b id="k_res">-</b><span>النتيجة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الفيزياء</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الكرة بتتحرك بسرعة واحدة في اتجاه واحد، والاحتكاك بيقللها تدريجيًا لحد ما تقف. العوائق بتردها بنفس الزاوية، والحفرة بتسحبها لو عدت من فوقها وهي بطيئة. اسحب من الكرة وطول السحب هو القوة.</p>
+</div>
+
+<footer><span>Mimo · MIMO GOLF</span><span>mimo-golf · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=200, H=300, ball={x:100,y:250,vx:0,vy:0}, hole={x:100,y:40,r:9}, strokes=0, par=3, holeNo=1, dragging=false, drag={x:0,y:0}, power=0, showHint=true;
+  var walls=[], result='-', sunk=false, total=0;
+  function newHole(){
+    holeNo=(holeNo%6)+1;
+    par=3+((holeNo+1)%2);
+    walls=[];
+    var n=2+((holeNo)%3);
+    for(var i=0;i<n;i++){
+      var wx=20+((i*57+holeNo*23)%150), wy=60+((i*71+holeNo*37)%170);
+      if(Math.abs(wx-100)<30 && wy>220) wy=120;
+      walls.push({x:wx,y:wy,w:10+((i*7)%26),h:10+((i*11)%26)});
+    }
+    hole={x:30+((holeNo*37)%140), y:30+((holeNo*23)%70), r:9};
+    ball={x:100,y:270,vx:0,vy:0}; strokes=0; sunk=false; result='-'; power=0;
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var sx=w/W, sy=h/H;
+    cx.fillStyle='#14361f'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#1d4a2b'; cx.fillRect(6*sx,6*sy,(W-12)*sx,(H-12)*sy);
+    walls.forEach(function(wl){
+      cx.fillStyle='#3a3a46'; cx.fillRect(wl.x*sx, wl.y*sy, wl.w*sx, wl.h*sy);
+      cx.fillStyle='rgba(255,255,255,.08)'; cx.fillRect(wl.x*sx, wl.y*sy, wl.w*sx, 3);
+    });
+    cx.fillStyle='#05070a'; cx.beginPath(); cx.arc(hole.x*sx,hole.y*sy,hole.r*sx,0,6.2832); cx.fill();
+    cx.strokeStyle='#eceff2'; cx.lineWidth=1; cx.stroke();
+    if(dragging && showHint){
+      cx.strokeStyle='rgba(255,255,255,.45)'; cx.setLineDash([6,5]); cx.lineWidth=1.5;
+      cx.beginPath(); cx.moveTo(ball.x*sx,ball.y*sy);
+      cx.lineTo(ball.x*sx+(ball.x-drag.x)*2.2*sx, ball.y*sy+(ball.y-drag.y)*2.2*sy); cx.stroke();
+      cx.setLineDash([]);
+    }
+    cx.fillStyle='#eceff2'; cx.beginPath(); cx.arc(ball.x*sx,ball.y*sy,3.4*sx,0,6.2832); cx.fill();
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText('قوة '+Math.round(power*100)+'%', 8, h-6);
+    document.getElementById('k_hole').textContent=holeNo;
+    document.getElementById('k_str').textContent=strokes;
+    document.getElementById('k_par').textContent=par;
+    document.getElementById('k_res').textContent=result;
+    window.__probe={hole:holeNo, strokes:strokes, par:par, power:Math.round(power*100)};
+  }
+  function step(dt){
+    if(sunk) return false;
+    var moved=false;
+    ball.x+=ball.vx*dt; ball.y+=ball.vy*dt;
+    var f=Math.pow(0.22,dt); ball.vx*=f; ball.vy*=f;
+    if(Math.hypot(ball.vx,ball.vy)<2){ ball.vx=0; ball.vy=0; } else moved=true;
+    if(ball.x<8){ ball.x=8; ball.vx=Math.abs(ball.vx)*0.8; }
+    if(ball.x>W-8){ ball.x=W-8; ball.vx=-Math.abs(ball.vx)*0.8; }
+    if(ball.y<8){ ball.y=8; ball.vy=Math.abs(ball.vy)*0.8; }
+    if(ball.y>H-8){ ball.y=H-8; ball.vy=-Math.abs(ball.vy)*0.8; }
+    walls.forEach(function(wl){
+      if(ball.x>wl.x-4 && ball.x<wl.x+wl.w+4 && ball.y>wl.y-4 && ball.y<wl.y+wl.h+4){
+        var dl=ball.x-(wl.x-4), dr=(wl.x+wl.w+4)-ball.x, dt2=ball.y-(wl.y-4), db=(wl.y+wl.h+4)-ball.y;
+        var m=Math.min(dl,dr,dt2,db);
+        if(m===dl){ ball.x=wl.x-4; ball.vx=-Math.abs(ball.vx)*0.8; }
+        else if(m===dr){ ball.x=wl.x+wl.w+4; ball.vx=Math.abs(ball.vx)*0.8; }
+        else if(m===dt2){ ball.y=wl.y-4; ball.vy=-Math.abs(ball.vy)*0.8; }
+        else { ball.y=wl.y+wl.h+4; ball.vy=Math.abs(ball.vy)*0.8; }
+        window.MIMO_SFX.beep(300,.04,'square');
+      }
+    });
+    if(Math.hypot(ball.x-hole.x, ball.y-hole.y)<hole.r*0.9 && Math.hypot(ball.vx,ball.vy)<45){
+      sunk=true; ball.vx=0; ball.vy=0;
+      var diff=strokes-par;
+      result=diff===0?'بار':(diff<0?('تحت البار بـ'+(-diff)):('فوق البار بـ'+diff));
+      total+=strokes;
+      window.MIMO_SFX.beep(720,.25);
+      setTimeout(function(){ newHole(); }, 900);
+    }
+    return moved;
+  }
+  var last=0;
+  (function loop(t){
+    if(!last) last=t;
+    var dt=Math.min(0.05,(t-last)/1000); last=t;
+    if(step(dt)) render();
+    requestAnimationFrame(loop);
+  })(performance.now());
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var p=pos(e);
+    if(Math.hypot(p.x-ball.x,p.y-ball.y)<26){ dragging=true; drag=p; power=0; }
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var p=pos(e); drag=p;
+    power=Math.min(1, Math.hypot(p.x-ball.x,p.y-ball.y)/80); render();
+  });
+  window.addEventListener('pointerup',function(){
+    if(!dragging) return;
+    dragging=false;
+    if(power>0.05){
+      var dx=ball.x-drag.x, dy=ball.y-drag.y, d=Math.hypot(dx,dy)||1;
+      ball.vx=dx/d*power*220; ball.vy=dy/d*power*220;
+      strokes++; window.MIMO_SFX.beep(480,.08,'triangle');
+    }
+    power=0; render();
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(420,.1); newHole(); };
+  var bh=document.getElementById('b_hint');
+  bh.onclick=function(){ showHint=!showHint; bh.textContent='خط التصويب: '+(showHint?'ظاهر':'مخفي'); };
+  function fit(){ view=window.fitCanvas(cv,1.35); render(); }
+  window.addEventListener('resize',fit);
+  newHole(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

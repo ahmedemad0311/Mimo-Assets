@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مصروفي · Mimo</title>
+<meta name="description" content="سجل مصاريفك اليومية بقسم ومبلغ: المجموع والباقي من الميزانية بيتحدثوا فورًا، والأقسام بتترتب بالأكبر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مصروفي</h1><span class="en">MIMO PETTY CASH</span></header>
+<p class="lead">كل مبلغ بيتسجل بقسمه، والمجموع بيتخصم من الميزانية على طول. الأشرطة بتوريك القسم اللي بياكل أكتر من غيره.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>صرف</h2><div class="line"></div></div>
+  <div class="row">
+    <input type="text" id="i_what" placeholder="صرفت على إيه" style="flex:2;min-width:120px">
+    <input type="number" id="i_amt" placeholder="المبلغ" style="max-width:110px">
+    <select id="i_cat" style="max-width:130px">
+      <option>أكل</option><option>مواصلات</option><option>فواتير</option><option>تاني</option>
+    </select>
+    <button id="b_add">سجّل</button>
+  </div>
+  <div class="kpis" style="margin-top:12px">
+    <div class="kpi"><b id="k_spent">0</b><span>المصروف</span></div>
+    <div class="kpi"><b id="k_budget">0</b><span>الميزانية</span></div>
+    <div class="kpi"><b id="k_left">0</b><span>الباقي</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>بالقسم</h2><div class="line"></div></div>
+  <div id="bars"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>آخر الحركات</h2><div class="line"></div></div>
+  <div id="list"></div>
+</div>
+
+<footer><span>Mimo · MIMO PETTY CASH</span><span>mimo-petty-cash · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var rows=[], budget=500;
+  function save(){ try{ localStorage.setItem('mimo_petty', JSON.stringify({rows:rows, budget:budget})); }catch(e){} }
+  function load(){ try{ var s=JSON.parse(localStorage.getItem('mimo_petty')||'null'); if(s){ rows=s.rows||[]; budget=s.budget||500; } }catch(e){} }
+  function seed(){
+    if(rows.length) return;
+    rows=[{what:'فطار', amt:35, cat:'أكل'},{what:'تاكسي', amt:60, cat:'مواصلات'},{what:'كهربا', amt:180, cat:'فواتير'}];
+  }
+  function render(){
+    var spent=rows.reduce(function(a,r){return a+r.amt},0);
+    document.getElementById('k_spent').textContent=spent;
+    document.getElementById('k_budget').textContent=budget;
+    var left=budget-spent;
+    var el=document.getElementById('k_left');
+    el.textContent=left;
+    el.style.color=left<0?'#ff4757':(left<budget*0.2?'#ffa53b':'#4cd97b');
+    var cats={};
+    rows.forEach(function(r){ cats[r.cat]=(cats[r.cat]||0)+r.amt; });
+    var bars=document.getElementById('bars');
+    bars.innerHTML='';
+    var max=Math.max.apply(null, Object.keys(cats).map(function(k){return cats[k]}).concat([1]));
+    Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).forEach(function(k){
+      var pct=Math.round(cats[k]/max*100);
+      var d=document.createElement('div');
+      d.style.cssText='margin-bottom:8px';
+      d.innerHTML='<div style="display:flex;justify-content:space-between;font-size:.76rem;color:#9aa1a9"><span>'+k+'</span><span>'+cats[k]+' ج</span></div>'+
+        '<div style="height:8px;background:#16161d;border-radius:99px;overflow:hidden;margin-top:4px"><div style="width:'+pct+'%;height:100%;background:#ff4757"></div></div>';
+      bars.appendChild(d);
+    });
+    var list=document.getElementById('list');
+    list.innerHTML='';
+    rows.slice().reverse().slice(0,8).forEach(function(r){
+      var d=document.createElement('div');
+      d.style.cssText='display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e1e26;font-size:.85rem';
+      d.innerHTML='<span>'+r.what+' <span style="color:#9aa1a9;font-size:.72rem">· '+r.cat+'</span></span><b>'+r.amt+' ج</b>';
+      list.appendChild(d);
+    });
+    window.__probe={rows:rows.length, spent:spent, left:left, cats:Object.keys(cats).length};
+  }
+  document.getElementById('b_add').onclick=function(){
+    var what=document.getElementById('i_what').value.trim();
+    var amt=parseFloat(document.getElementById('i_amt').value);
+    if(!what||!(amt>0)) return;
+    rows.push({what:what, amt:amt, cat:document.getElementById('i_cat').value});
+    document.getElementById('i_what').value=''; document.getElementById('i_amt').value='';
+    window.MIMO_SFX.beep(600,.08); save(); render();
+  };
+  load(); seed(); render(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

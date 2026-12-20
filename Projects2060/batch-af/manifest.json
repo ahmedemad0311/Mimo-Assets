@@ -1,0 +1,452 @@
+[
+ {
+  "slug": "mimo-connect-four",
+  "title_en": "Mimo Connect Four",
+  "title_ar": "أربعة في صف",
+  "desc_en": "Seven columns and six rows where four in a line wins: the opponent searches its moves and yours to a depth you can raise.",
+  "desc_ar": "سبعة أعمدة وستة صفوف وأربعة في صف تكسب. الخصم بيحسب نقلاته ونقلاتك لعمق معين قبل ما يلعب، وكل ما الصعوبة تزيد العمق يزيد.",
+  "tags": [
+   "ألعاب",
+   "ذكاء",
+   "لوحة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🔴",
+  "bytes": 10522,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-connect-four/"
+ },
+ {
+  "slug": "mimo-reversi",
+  "title_en": "Mimo Reversi",
+  "title_ar": "أقراص",
+  "desc_en": "Eight by eight: every move traps a line of the opponent discs between two of yours and flips them, and the larger count wins.",
+  "desc_ar": "ثمانية في ثمانية. كل نقلة بتحاصر صف من أقراص الخصم بين قرصين وبتقلبه للونك، ولو مفيش حصار مفيش نقلة. اللي عدده أكتر في الآخر يكسب.",
+  "tags": [
+   "ألعاب",
+   "لوحة",
+   "ذكاء"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "⚫",
+  "bytes": 10399,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-reversi/"
+ },
+ {
+  "slug": "mimo-darts",
+  "title_en": "Mimo Darts",
+  "title_ar": "سهام",
+  "desc_en": "Twenty segments with double and triple rings and a bull: every throw is scored by angle and distance, and the match runs 501 to zero.",
+  "desc_ar": "لوحة عشرين قطاع بحلقات الدبل والتريبل والبول. الضربة بتتحسب بالزاوية والمسافة من المركز، والدقة بتتحكم في تشتت السهم، والماتش من 501 لصفر.",
+  "tags": [
+   "ألعاب",
+   "رياضة",
+   "دقة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎯",
+  "bytes": 9703,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-darts/"
+ },
+ {
+  "slug": "mimo-golf",
+  "title_en": "Mimo Golf",
+  "title_ar": "جولف",
+  "desc_en": "Six holes with obstacles: drag from the ball to aim and the drag length is the power, and the ball bounces and drops when it reaches the hole slowly.",
+  "desc_ar": "ست حفر بعوائق. اسحب من الكرة والفلت، وطول السحب هو القوة. الكرة بترتد عن العوائق وبتدخل الحفرة لو وصلت بطيئة، والنتيجة بتتقاس على البار.",
+  "tags": [
+   "ألعاب",
+   "فيزياء",
+   "رياضة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "⛳",
+  "bytes": 11098,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-golf/"
+ },
+ {
+  "slug": "mimo-battleship",
+  "title_en": "Mimo Battleship",
+  "title_ar": "معركة السفن",
+  "desc_en": "Five hidden ships on an eight by eight grid: fire point by point while the opponent hunts the same way, and the first to sink the fleet wins.",
+  "desc_ar": "خمس سفن مخفية على شبكة ثمانية في ثمانية. اضرب نقطة نقطة، والخصم بيصطاد بنفس الطريقة: عشوائي لحد أول إصابة وبعدها بيلف حواليها.",
+  "tags": [
+   "ألعاب",
+   "ذكاء",
+   "شبكة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🚢",
+  "bytes": 10618,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-battleship/"
+ },
+ {
+  "slug": "mimo-pinball",
+  "title_en": "Mimo Pinball",
+  "title_ar": "بين بول",
+  "desc_en": "A ball on a tilted table with bumpers and flippers: gravity pulls it, the flippers throw it back, and every bumper hit raises the multiplier.",
+  "desc_ar": "كرة على طاولة مائلة بمخمدات ومضارب. الجاذبية بتسحبها والمضارب بتردها، والمضمدات بتدي نقط والمضاعف بيزيد كل تلات ضربات على نفس المخمد.",
+  "tags": [
+   "ألعاب",
+   "فيزياء",
+   "طاولة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎱",
+  "bytes": 11422,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-pinball/"
+ },
+ {
+  "slug": "mimo-archery",
+  "title_en": "Mimo Archery",
+  "title_ar": "رماية",
+  "desc_en": "A bow and a ten-ring target: drag to aim and the drag length is the power, while wind and gravity push the arrow before it lands.",
+  "desc_ar": "قوس وهدف بعشر حلقات. اسحب للتصويب والقوة من طول السحب، والريح والجاذبية بيحرّفوا السهم قبل ما يوصل، فالتصويب لازم يسبق الهدف.",
+  "tags": [
+   "ألعاب",
+   "دقة",
+   "فيزياء"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🏹",
+  "bytes": 10319,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-archery/"
+ },
+ {
+  "slug": "mimo-dominoes",
+  "title_en": "Mimo Dominoes",
+  "title_ar": "دومينو",
+  "desc_en": "Tiles from zero to six on one table: play the tile whose end matches the table, draw from the pile when it does not, and empty your hand first.",
+  "desc_ar": "قطع من صفر لستة. العب اللي طرفه بيساوي طرف الطاولة، واسحب من المخزن لو مفيش، والخصم بيلعب بنفس القاعدة. اللي يخلص قطعه الأول يكسب.",
+  "tags": [
+   "ألعاب",
+   "لوحة",
+   "تفكير"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🁫",
+  "bytes": 11408,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-dominoes/"
+ },
+ {
+  "slug": "mimo-unit-price",
+  "title_en": "Mimo Unit Price",
+  "title_ar": "سعر الوحدة",
+  "desc_en": "Compare two packages by price per unit rather than total: the cheaper one turns green and the gap is shown as a percentage.",
+  "desc_ar": "السعر الكلي بيضلل. اقسمه على الكمية يطلع السعر للوحدة، والعبوة الكبيرة بتبان أوفر فعلًا ولا لأ في سطر، والفرق بيتحسب بالنسبة المئوية.",
+  "tags": [
+   "مشتريات",
+   "حساب",
+   "مقارنة"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🧾",
+  "bytes": 9228,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-unit-price/"
+ },
+ {
+  "slug": "mimo-contrast",
+  "title_en": "Mimo Contrast",
+  "title_ar": "تباين الألوان",
+  "desc_en": "Pick a text colour and a background and see the contrast ratio at once, with a verdict for normal and for large text.",
+  "desc_ar": "اختار لون نص ولون خلفية وشوف نسبة التباين على طول. النص العادي محتاج 4.5 والنص الكبير محتاج 3، والأداة بتقولك النتيجة فورًا.",
+  "tags": [
+   "ألوان",
+   "وصول",
+   "تصميم"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🔆",
+  "bytes": 7734,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-contrast/"
+ },
+ {
+  "slug": "mimo-contacts",
+  "title_en": "Mimo Contacts",
+  "title_ar": "دفتر الأسماء",
+  "desc_en": "A phone book in the browser: name, number, tag and a favourite star, search by name or part of the number, and call from the row.",
+  "desc_ar": "دفتر أسماء في المتصفح. كل شخص ليه تصنيف ونجمة مفضلة، والبحث بيلاقيه بالاسم أو بجزء من الرقم، والاتصال بيفتح تطبيق التليفون على طول.",
+  "tags": [
+   "أسماء",
+   "تنظيم",
+   "متصفح"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "📇",
+  "bytes": 9672,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-contacts/"
+ },
+ {
+  "slug": "mimo-grocery",
+  "title_en": "Mimo Grocery",
+  "title_ar": "قائمة السوق",
+  "desc_en": "A shopping list with estimated prices: tick what you bought and it drops down, and the estimate updates before you leave the house.",
+  "desc_ar": "قائمة مشتريات بأسعار تقديرية. علّم اللي اشتريته وهو بينزل تحت، والمجموع التقديري بيتحدث قبل ما تنزل السوق، والأقسام بتخليك تمشي السوق مرة واحدة.",
+  "tags": [
+   "سوق",
+   "تنظيم",
+   "ميزانية"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🛒",
+  "bytes": 9799,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-grocery/"
+ },
+ {
+  "slug": "mimo-journal",
+  "title_en": "Mimo Journal",
+  "title_ar": "يوميات",
+  "desc_en": "A daily entry with date, mood and word count: write what happened, search the old ones, and everything stays in the browser.",
+  "desc_ar": "تدوينة بالتاريخ والمزاج وعدد الكلمات. اكتب اللي حصل، وارجع للقديم بالبحث، وكل حاجة بتقعد في المتصفح بتاعك.",
+  "tags": [
+   "كتابة",
+   "مزاج",
+   "متابعة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "📓",
+  "bytes": 8983,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-journal/"
+ },
+ {
+  "slug": "mimo-chores",
+  "title_en": "Mimo Chores",
+  "title_ar": "عجلة الأدوار",
+  "desc_en": "A wheel that spins and hands out the house chores one person at a time, each with a colour, and the result shows at the end.",
+  "desc_ar": "عجلة بتلف وبتوزع أدوار البيت على الأفراد واحد واحد. ضيف الأفراد والأدوار واضغط لف، والعجلة بتقف عند واحد والنتيجة بتظهر.",
+  "tags": [
+   "بيت",
+   "تنظيم",
+   "قرعة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🎡",
+  "bytes": 9369,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-chores/"
+ },
+ {
+  "slug": "mimo-petty-cash",
+  "title_en": "Mimo Petty Cash",
+  "title_ar": "مصروفي",
+  "desc_en": "Log daily spending by category: the total and what is left of the budget update at once, and the categories sort by the biggest.",
+  "desc_ar": "سجل مصاريفك اليومية بقسم ومبلغ. المجموع والباقي من الميزانية بيتحدثوا فورًا، والأشرطة بتوريك القسم اللي بياكل أكتر من غيره.",
+  "tags": [
+   "فلوس",
+   "ميزانية",
+   "مصاريف"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "💸",
+  "bytes": 8761,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-petty-cash/"
+ },
+ {
+  "slug": "mimo-neon",
+  "title_en": "Mimo Neon",
+  "title_ar": "لافتة نيون",
+  "desc_en": "Type any word and see it as a glowing neon sign: four colours, a glow slider and a flicker, with the letters built from three layers.",
+  "desc_ar": "اكتب أي كلمة وشوفها لافتة نيون. التوهج بيتحسب على تلات طبقات: هالة واسعة وهالة ضيقة وقلب الحرف، والرمشة بتقطع الكهرباء لجزء من الثانية.",
+  "tags": [
+   "نيون",
+   "تصميم",
+   "نص"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🪩",
+  "bytes": 8996,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-neon/"
+ },
+ {
+  "slug": "mimo-mosaic",
+  "title_en": "Mimo Mosaic",
+  "title_ar": "موزاييك",
+  "desc_en": "A mosaic of slightly turned tiles: each tile takes its colour from its place, and the gaps between them are what make it read as stone.",
+  "desc_ar": "لوحة موزاييك من قطع مربعة بتتدوّر شوية. كل قطعة بتاخد لونها من مكانها، والفواصل بينها هي اللي بتخلي الشكل يبان حجري.",
+  "tags": [
+   "موزاييك",
+   "نمط",
+   "فن"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🧩",
+  "bytes": 8081,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-mosaic/"
+ },
+ {
+  "slug": "mimo-stained-glass",
+  "title_en": "Mimo Stained Glass",
+  "title_ar": "زجاج معشق",
+  "desc_en": "A stained glass window built from translucent cells with lead between them: fewer cells means a clearer drawing and stronger light.",
+  "desc_ar": "شباك زجاج معشق من خلايا شفافة بينها رصاص. كل ما الخلايا تقل الرسم يبقى أوضح والضوء يبقى أقوى، والرصاص هو اللي بيرسم الحدود.",
+  "tags": [
+   "زجاج",
+   "فن",
+   "ضوء"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🪟",
+  "bytes": 8160,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-stained-glass/"
+ },
+ {
+  "slug": "mimo-paper-cut",
+  "title_en": "Mimo Paper Cut",
+  "title_ar": "ورق مقصوص",
+  "desc_en": "Layers of cut paper stacked in deepening colours: each layer repeats the shape smaller, and the shadow between them is what gives the depth.",
+  "desc_ar": "طبقات ورق مقصوص فوق بعضها بألوان غامقة بالتدريج. كل طبقة شكلها متكرر بحجم أصغر، والظل بينهم هو اللي بيدي الإحساس بالعمق.",
+  "tags": [
+   "ورق",
+   "فن",
+   "ظل"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🗂️",
+  "bytes": 8489,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-paper-cut/"
+ },
+ {
+  "slug": "mimo-ink-blot",
+  "title_en": "Mimo Ink Blot",
+  "title_ar": "بقعة حبر",
+  "desc_en": "Ink on folded paper: tap to add a blot and it is mirrored on the other half, so the symmetry is the fold rather than a drawing.",
+  "desc_ar": "حبر على ورق مطوي. دوس على الورقة تضيف بقعة، وكل بقعة بتتنسخ على النص التاني بالمرايا، فالتماثل نتيجة الطية مش رسم.",
+  "tags": [
+   "حبر",
+   "تماثل",
+   "فن"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🖤",
+  "bytes": 8527,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-ink-blot/"
+ },
+ {
+  "slug": "mimo-weave",
+  "title_en": "Mimo Weave",
+  "title_ar": "نسيج",
+  "desc_en": "Cloth built from warp and weft threads crossing in a repeating pattern: change the pattern and the density and watch the fabric change.",
+  "desc_ar": "نسيج من خيوط طولية وعرضية بتعدي فوق بعض بنمط متكرر. النمط 3/1 بيدي قماش مائل و2/2 بيدي شكل متساوي، والكثافة بتحدد نعومة القماش.",
+  "tags": [
+   "نسيج",
+   "نمط",
+   "قماش"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🧵",
+  "bytes": 8140,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-weave/"
+ },
+ {
+  "slug": "mimo-ant-colony",
+  "title_en": "Mimo Ant Colony",
+  "title_ar": "مستعمرة النمل",
+  "desc_en": "Seventy ants hunting for food and carrying it home: the pheromone evaporates, so the short path stays marked and the long one fades.",
+  "desc_ar": "سبعين نملة بتدور على الأكل وترجع للعش. الأثر الكيماوي بيتبخر، فالطريق القصير بيتزحم أسرع ويفضل ظاهر. مفيش خريطة ولا قائد.",
+  "tags": [
+   "نمل",
+   "خوارزميات",
+   "محاكاة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🐜",
+  "bytes": 9489,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-ant-colony/"
+ },
+ {
+  "slug": "mimo-traffic-flow",
+  "title_en": "Mimo Traffic Flow",
+  "title_ar": "سير المرور",
+  "desc_en": "Cars on one road each measuring the one ahead: a small brake grows into a jam wave that travels backwards.",
+  "desc_ar": "عربيات على طريق واحد كل واحدة بتقيس اللي قدامها. فرملة صغيرة بتكبر لموجة اختناق بتمشي لورا، والموجة دي هي اللي بتعمل الزحمة من غير سبب.",
+  "tags": [
+   "مرور",
+   "محاكاة",
+   "موجات"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🚗",
+  "bytes": 8462,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-traffic-flow/"
+ },
+ {
+  "slug": "mimo-predator-prey",
+  "title_en": "Mimo Predator Prey",
+  "title_ar": "مفترس وفريسة",
+  "desc_en": "Prey that eats and breeds and predators that hunt them: the two numbers rise and fall in a cycle that the chart below draws as it runs.",
+  "desc_ar": "فريسة بتاكل وتتكاثر ومفترس بيصطادها. العددين بيتنازلوا ويطلعوا في دورة، والرسم بيوريك الدورة دي وهي بتحصل.",
+  "tags": [
+   "أحياء",
+   "محاكاة",
+   "دورة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🐺",
+  "bytes": 9583,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-predator-prey/"
+ },
+ {
+  "slug": "mimo-ising",
+  "title_en": "Mimo Ising",
+  "title_ar": "نموذج إيزينج",
+  "desc_en": "A grid of tiny magnets that want to agree with their neighbours: raise the heat and the domains grow, then break apart.",
+  "desc_ar": "شبكة مغناطيسات صغيرة كل واحدة بتحب تتفق مع جيرانها. الحرارة الواطية بتخلي المناطق تكبر، والعليا بتكسرها، وفوق حرارة معينة المغناطيسية بتختفي.",
+  "tags": [
+   "مغناطيس",
+   "فيزياء",
+   "محاكاة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🧲",
+  "bytes": 7885,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-af/mimo-ising/"
+ }
+]

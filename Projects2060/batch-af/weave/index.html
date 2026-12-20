@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>نسيج · Mimo</title>
+<meta name="description" content="نسيج بيتولّد من خيوط طولية وعرضية بتعدي فوق بعض بنمط متكرر: غيّر النمط والكثافة وشوف القماش بيتغير إزاي.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>نسيج</h1><span class="en">MIMO WEAVE</span></header>
+<p class="lead">كل خيط بيطلع فوق أو بيختفي بنمط. النمط 3/1 بيدي قماش مائل، و2/2 بيدي شكل متساوي، والكثافة بتحدد نعومة القماش.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النسيج</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">نمط جديد</button><button data-w="2">2/2</button><button data-w="3" class="on">3/1</button><button data-w="4">4/4</button></div>
+  <label style="margin-top:10px">كثافة الخيوط <span id="l_d">16</span></label>
+  <input type="range" id="r_d" min="8" max="34" value="16">
+  <div class="kpis">
+    <div class="kpi"><b id="k_threads">0</b><span>خيط</span></div>
+    <div class="kpi"><b id="k_pattern">3/1</b><span>النمط</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التراكب</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">النسيج بيتعمل من خيوط طولية وعرضية بتعدي فوق بعض بنمط متكرر. النمط هنا هو عدد الخيوط اللي بتطلع فوق وعدد اللي بتختفي، وكل ما الخيوط تقرب من بعض النسيج يبان أكثف.</p>
+</div>
+
+<footer><span>Mimo · MIMO WEAVE</span><span>mimo-weave · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, dens=16, over=3, total=4, seed=Math.random()*100;
+  var WARP='#8e2b2b', WEFT='#1f2a44', WARP2='#c0392b', WEFT2='#2c3e6b';
+  function rnd(i){ var x=Math.sin(i*33.1+seed)*43758.5453; return x-Math.floor(x); }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#0e0b09'; cx.fillRect(0,0,w,h);
+    var step=w/dens, sh=h/Math.round(h/step);
+    var threads=0;
+    for(var j=0;j*step<h+step && j<200;j++){
+      for(var i=0;i<dens;i++){
+        var x=i*step, y=j*step;
+        var up=((i+j)%total)<over;
+        cx.fillStyle=up?(rnd(i*7+j)*0.4>0.2?WARP:WARP2):(rnd(i*3+j*11)>0.5?WEFT:WEFT2);
+        cx.globalAlpha=0.9;
+        if(up){ cx.fillRect(x, y+step*0.12, step*0.96, step*0.76); }
+        else { cx.fillRect(x+step*0.12, y, step*0.76, step*0.96); }
+        cx.globalAlpha=1;
+        threads++;
+      }
+    }
+    var g=cx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'rgba(255,255,255,.10)'); g.addColorStop(0.5,'rgba(0,0,0,.18)'); g.addColorStop(1,'rgba(255,255,255,.06)');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    document.getElementById('k_threads').textContent=threads;
+    document.getElementById('k_pattern').textContent=over+'/'+(total-over);
+    window.__probe={threads:threads, pattern:over+'/'+(total-over), density:dens};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.7); render(); }
+  document.getElementById('b_new').onclick=function(){ seed=Math.random()*100; window.MIMO_SFX.beep(480,.08); render(); };
+  document.querySelectorAll('[data-w]').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('[data-w]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var v=+b.getAttribute('data-w');
+      if(v===2){ over=2; total=4; } else if(v===3){ over=3; total=4; } else { over=4; total=8; }
+      window.MIMO_SFX.beep(540,.05); render();
+    };
+  });
+  var rd=document.getElementById('r_d');
+  rd.oninput=function(){ dens=+rd.value; document.getElementById('l_d').textContent=dens; render(); };
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

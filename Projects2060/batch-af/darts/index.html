@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سهام · Mimo</title>
+<meta name="description" content="لوحة عشرين قطاع بحلقات الدبل والتريبل والبول: كل ضربة بتتحسب بالزاوية والمسافة من المركز، والماتش من 501 لصفر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سهام</h1><span class="en">MIMO DARTS</span></header>
+<p class="lead">الزاوية بتحدد القطاع والمسافة بتحدد الحلقة. القلب خمسين والتريبل تلاتة أضعاف، والدقة بتتحكم في تشتت الضربة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">ماتش جديد</button><button id="b_pow">الدقة: عادية</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_score">501</b><span>الباقي</span></div>
+    <div class="kpi"><b id="k_turn">0</b><span>سهم في الدور</span></div>
+    <div class="kpi"><b id="k_last">-</b><span>آخر سهم</span></div>
+    <div class="kpi"><b id="k_avg">0</b><span>متوسط الدور</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>حساب النقاط</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">اللوحة عشرين قطاع، وكل قطاع فيه حلقة خارجية (دبل) وحلقة داخلية (تريبل) وقلب (بول). الضربة بتتحدد بالزاوية والمسافة من المركز، مش بالشكل اللي انت شايفه، فالسهم اللي على الحد بين قطاعين بيتحسب بالأقرب.</p>
+</div>
+
+<footer><span>Mimo · MIMO DARTS</span><span>mimo-darts · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var score=501, darts=0, turnScore=0, turns=0, last='-', acc=0.75, over=false, marks=[];
+  var SEG=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+  function reset(){ score=501; darts=0; turnScore=0; turns=0; last='-'; over=false; marks=[]; render(); }
+  function hitScore(x,y,r){
+    var d=Math.hypot(x,y)/r;
+    if(d>1) return {v:0, label:'بره'};
+    if(d<0.07) return {v:50, label:'بول'};
+    if(d<0.17) return {v:25, label:'بول خارجي'};
+    var ang=Math.atan2(y,x)*180/Math.PI;
+    var idx=Math.floor(((ang+99+360)%360)/18)%20;
+    var base=SEG[idx];
+    if(d>0.62 && d<0.72) return {v:base*3, label:'تريبل '+base};
+    if(d>0.88 && d<0.98) return {v:base*2, label:'دبل '+base};
+    return {v:base, label:''+base};
+  }
+  function throwAt(nx,ny){
+    if(over) return;
+    var err=(1-acc)*0.5;
+    var jx=nx+(Math.random()-0.5)*err, jy=ny+(Math.random()-0.5)*err;
+    var h=hitScore(jx,jy,1);
+    marks.push({x:jx,y:jy});
+    if(marks.length>6) marks.shift();
+    darts++; turnScore+=h.v; last=h.label;
+    score-=h.v;
+    window.MIMO_SFX.beep(h.v>0?620:240,.08);
+    if(score<=0){
+      if(score===0){ over=true; window.MIMO_SFX.beep(760,.3); }
+      else { score+=turnScore; last='فات'; }
+    }
+    if(darts===3 || over){
+      turns++; darts=0; turnScore=0;
+      if(!over && score<=1){ score=501; turns=0; last='رجعت للبداية'; }
+    }
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var R=Math.min(w,h)*0.46, ox=w/2, oy=h/2;
+    cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,w,h);
+    function ring(r1,r2,color){
+      cx.beginPath(); cx.arc(ox,oy,r2,0,6.2832); cx.arc(ox,oy,r1,0,6.2832,true);
+      cx.fillStyle=color; cx.fill('evenodd');
+    }
+    for(var i=0;i<20;i++){
+      var a0=(-99+i*18-9)*Math.PI/180, a1=(-99+i*18+9)*Math.PI/180;
+      cx.beginPath(); cx.moveTo(ox,oy); cx.arc(ox,oy,R*0.98,a0,a1); cx.closePath();
+      cx.fillStyle=(i%2===0)?'#1c1c26':'#e8e8ee'; cx.fill();
+      cx.beginPath(); cx.moveTo(ox,oy); cx.arc(ox,oy,R*0.17,a0,a1); cx.closePath();
+      cx.fillStyle=(i%2===0)?'#0d0d12':'#f6d55c'; cx.fill();
+    }
+    ring(R*0.62,R*0.72,'#ff4757');
+    ring(R*0.88,R*0.98,'#4cd97b');
+    ring(0,R*0.17,'#ff4757');
+    ring(R*0.17,R*0.20,'#1c1c26');
+    cx.fillStyle='#0d0d12'; cx.beginPath(); cx.arc(ox,oy,R*0.07,0,6.2832); cx.fill();
+    marks.forEach(function(m,i){
+      cx.fillStyle='rgba(255,255,255,'+(0.25+0.12*i)+')';
+      cx.beginPath(); cx.arc(ox+m.x*R,oy+m.y*R,2.5,0,6.2832); cx.fill();
+    });
+    document.getElementById('k_score').textContent=over?0:score;
+    document.getElementById('k_turn').textContent=darts;
+    document.getElementById('k_last').textContent=last;
+    document.getElementById('k_avg').textContent=turns?Math.round((501-score)/turns):0;
+    window.__probe={score:score, darts:darts, turns:turns, over:over?1:0};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    var R=Math.min(r.width,r.height)*0.46, ox=r.width/2, oy=r.height/2;
+    var nx=((e.clientX-r.left)-ox)/R, ny=((e.clientY-r.top)-oy)/R;
+    throwAt(nx,ny);
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(460,.1); reset(); };
+  var bp=document.getElementById('b_pow');
+  bp.onclick=function(){
+    acc=acc===0.75?0.92:(acc===0.92?0.55:0.75);
+    bp.textContent='الدقة: '+(acc===0.55?'ضعيفة':(acc===0.75?'عادية':'حادة'));
+  };
+  function fit(){ view=window.fitCanvas(cv,0.95); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

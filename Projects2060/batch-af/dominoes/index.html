@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>دومينو · Mimo</title>
+<meta name="description" content="قطع من صفر لستة على طاولة واحدة: العب اللي طرفه بيساوي طرف الطاولة، واسحب من المخزن لو مفيش، واللي يخلص الأول يكسب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>دومينو</h1><span class="en">MIMO DOMINOES</span></header>
+<p class="lead">الطرف المطابق هو شرط اللعب. لو مفيش قطعة تنفع بتسحب من المخزن، والخصم بيلعب بنفس القاعدة. اللي قطعه تخلص الأول يكسب.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الطاولة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">جولة جديدة</button><button id="b_draw">اسحب من المخزن</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_mine">0</b><span>قطعك</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>قطع الخصم</span></div>
+    <div class="kpi"><b id="k_pool">0</b><span>المخزن</span></div>
+    <div class="kpi"><b id="k_ends">-</b><span>الأطراف</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القاعدة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل قطعة ليها طرفين من صفر لستة. بتلعبها لو طرف منها بيساوي طرف من أطراف الطاولة، والطرف الجديد بيبقى هو الجديد. لو مفيش قطعة تنفع، بتسحب من المخزن. اللي يخلص قطعه الأول يكسب.</p>
+</div>
+
+<footer><span>Mimo · MIMO DOMINOES</span><span>mimo-dominoes · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var mine=[], cpu=[], pool=[], chain=[], left=null, right=null, turn=1, msg='', over=false, sel=-1;
+  function all(){ var a=[]; for(var i=0;i<=6;i++) for(var j=i;j<=6;j++) a.push([i,j]); return a; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function reset(){
+    var a=shuffle(all());
+    mine=a.slice(0,7); cpu=a.slice(7,14); pool=a.slice(14);
+    chain=[]; left=null; right=null; turn=1; over=false; msg=''; sel=-1;
+    // whoever has the highest double starts
+    var d=-1, who=1;
+    mine.forEach(function(t,i){ if(t[0]===t[1] && t[0]>d){ d=t[0]; who=1; } });
+    cpu.forEach(function(t){ if(t[0]===t[1] && t[0]>d){ d=t[0]; who=2; } });
+    if(d>=0){
+      if(who===1){ var idx=mine.findIndex(function(t){return t[0]===d&&t[1]===d}); playMine(idx); }
+      else { var j=cpu.findIndex(function(t){return t[0]===d&&t[1]===d}); playCpu(j); }
+    }
+    render();
+  }
+  function place(tile){
+    if(!chain.length){ chain.push(tile); left=tile[0]; right=tile[1]; return true; }
+    if(tile[0]===right){ chain.push(tile); right=tile[1]; return true; }
+    if(tile[1]===right){ chain.push([tile[1],tile[0]]); right=tile[0]; return true; }
+    if(tile[1]===left){ chain.unshift(tile); left=tile[0]; return true; }
+    if(tile[0]===left){ chain.unshift([tile[1],tile[0]]); left=tile[1]; return true; }
+    return false;
+  }
+  function playMine(i){
+    if(i<0||i>=mine.length) return false;
+    if(!place(mine[i])) return false;
+    mine.splice(i,1); window.MIMO_SFX.beep(560,.07);
+    if(!mine.length){ over=true; msg='كسبت'; window.MIMO_SFX.beep(760,.3); }
+    else turn=2;
+    render();
+    if(!over) setTimeout(cpuTurn, 420);
+    return true;
+  }
+  function playCpu(i){
+    if(i<0||i>=cpu.length) return false;
+    if(!place(cpu[i])) return false;
+    cpu.splice(i,1); window.MIMO_SFX.beep(320,.07);
+    if(!cpu.length){ over=true; msg='خسرت'; }
+    else turn=1;
+    render(); return true;
+  }
+  function cpuTurn(){
+    if(over||turn!==2) return;
+    for(var i=0;i<cpu.length;i++){ if(place(cpu[i])){ playCpu(i); return; } }
+    if(pool.length){ cpu.push(pool.pop()); window.MIMO_SFX.beep(240,.05); setTimeout(cpuTurn, 300); }
+    else { turn=1; render(); }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#0f2418'; cx.fillRect(0,0,w,h);
+    var cw=w/8, ch=cw*0.5;
+    function tile(c,x,y,face,hi){
+      var ww=cw*0.92, hh=ch*0.92;
+      cx.fillStyle=hi?'#ff4757':'#f2f2f2';
+      cx.beginPath();
+      if(cx.roundRect) cx.roundRect(x,y,ww,hh,6); else cx.rect(x,y,ww,hh);
+      cx.fill();
+      cx.strokeStyle='#0d0d12'; cx.lineWidth=1; cx.stroke();
+      cx.beginPath(); cx.moveTo(x+ww/2,y+3); cx.lineTo(x+ww/2,y+hh-3); cx.stroke();
+      function pips(v,ox){
+        var r=Math.min(ww,hh)*0.09, cx0=ox+ww*0.25, cy0=y+hh*0.5;
+        var pos=[[0,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]];
+        var map={0:[],1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],
+                 5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+        (map[v]||[]).forEach(function(p){
+          cx.fillStyle='#0d0d12';
+          cx.beginPath(); cx.arc(cx0+p[0]*ww*0.22, cy0+p[1]*hh*0.24, r,0,6.2832); cx.fill();
+        });
+      }
+      pips(face[0], x); pips(face[1], x+ww/2);
+    }
+    // chain in the middle
+    var n=chain.length, startX=Math.max(4, w/2 - n*cw*0.5);
+    chain.forEach(function(t,i){ tile(cx, startX+i*cw, h*0.34, t, false); });
+    // my hand
+    mine.forEach(function(t,i){
+      var cols=Math.min(4, mine.length);
+      var x=8+(i%cols)*(cw*1.02), y=h-ch*1.1-((i>=cols)?ch*1.05:0);
+      tile(cx, x, y, t, i===sel);
+    });
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText(over?msg:(turn===1?'دورك — دوس على قطعة':'دور الخصم'), 8, 16);
+    cx.fillText('الخصم: '+cpu.length+' قطعة', w-110, 16);
+    document.getElementById('k_mine').textContent=mine.length;
+    document.getElementById('k_cpu').textContent=cpu.length;
+    document.getElementById('k_pool').textContent=pool.length;
+    document.getElementById('k_ends').textContent=chain.length?(left+'-'+right):'-';
+    window.__probe={mine:mine.length, cpu:cpu.length, pool:pool.length, chain:chain.length, turn:turn};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    if(over||turn!==1) return;
+    var r=cv.getBoundingClientRect(), cw=r.width/8, ch=cw*0.5;
+    var cols=Math.min(4, mine.length);
+    var x=e.clientX-r.left, y=e.clientY-r.top;
+    for(var i=0;i<mine.length;i++){
+      var tx=8+(i%cols)*(cw*1.02), ty=r.height-ch*1.1-((i>=cols)?ch*1.05:0);
+      if(x>tx && x<tx+cw && y>ty && y<ty+ch){
+        sel=i; render();
+        if(!playMine(i)){ window.MIMO_SFX.beep(200,.1); sel=-1; render(); }
+        return;
+      }
+    }
+  });
+  document.getElementById('b_draw').onclick=function(){
+    if(over||turn!==1||!pool.length) return;
+    mine.push(pool.pop()); window.MIMO_SFX.beep(300,.06); render();
+  };
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(440,.1); reset(); };
+  function fit(){ view=window.fitCanvas(cv,0.78); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

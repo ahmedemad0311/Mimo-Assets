@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>أربعة في صف · Mimo</title>
+<meta name="description" content="سبعة أعمدة وستة صفوف وأربعة في صف تكسب: الخصم بيحسب نقلاته ونقلاتك لعمق معين وبيقيّم كل وضع قبل ما يلعب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>أربعة في صف</h1><span class="en">MIMO CONNECT FOUR</span></header>
+<p class="lead">دوس على عمود والنقطة بتنزل لآخر مكان فاضي. الخصم بيجرّب الشجرة لعمق معين، وكل ما الصعوبة تزيد العمق يزيد.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">لعبة جديدة</button><button id="b_who">إنت: أحمر</button><button id="b_lvl">صعوبة: متوسطة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_moves">0</b><span>نقلة</span></div>
+    <div class="kpi"><b id="k_win">-</b><span>آخر نتيجة</span></div>
+    <div class="kpi"><b id="k_nodes">0</b><span>عقدة بحث</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>إزاي بتفكر</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الكمبيوتر بيجرّب كل نقلاته ونقلاتك بعده لعمق معين، وبيقيّم كل وضع بعدد الأربعات اللي بتهدده. كل ما العمق يزيد، البحث بيكبر أسيًا، عشان كده الصعوبة بتتحكم في العمق مش في الذكاء.</p>
+</div>
+
+<footer><span>Mimo · MIMO CONNECT FOUR</span><span>mimo-connect-four · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=7, H=6, grid=[], turn=1, moves=0, over=false, nodes=0, human=1, depth=4, lastWin=[];
+  var RED='#ff4757', YEL='#f6d55c';
+  function reset(){ grid=[]; for(var y=0;y<H;y++) grid.push(new Array(W).fill(0)); turn=1; moves=0; over=false; lastWin=[]; nodes=0; render(); if(human===2) aiMove(); }
+  function drop(c,who){
+    for(var y=H-1;y>=0;y--){ if(!grid[y][c]){ grid[y][c]=who; return y; } }
+    return -1;
+  }
+  function win(y,x){
+    var who=grid[y][x]; if(!who) return null;
+    var dirs=[[0,1],[1,0],[1,1],[1,-1]];
+    for(var d=0;d<4;d++){
+      var line=[[y,x]];
+      for(var s=-1;s<=1;s+=2){
+        for(var k=1;k<4;k++){
+          var ny=y+dirs[d][0]*k*s, nx=x+dirs[d][1]*k*s;
+          if(ny<0||ny>=H||nx<0||nx>=W||grid[ny][nx]!==who) break;
+          line.push([ny,nx]);
+        }
+      }
+      if(line.length>=4) return line;
+    }
+    return null;
+  }
+  function legal(){ var a=[]; for(var c=0;c<W;c++) if(!grid[0][c]) a.push(c); return a; }
+  function evalWin(who){
+    var score=0;
+    for(var y=0;y<H;y++) for(var x=0;x<W;x++){
+      if(grid[y][x]!==who) continue;
+      if(y===H-1 || x===3) score+=1;
+      if((x===0||x===6)&&(y===H-1)) score+=1;
+    }
+    return score;
+  }
+  function best(who,d){
+    nodes++;
+    var w=null;
+    for(var y=0;y<H;y++) for(var x=0;x<W;x++){ var l=win(y,x); if(l&&grid[y][x]===who){ w=l; break; } }
+    if(w) return {score: 1000-d*10, col:-1};
+    if(!legal().length) return {score:0, col:-1};
+    if(d===0) return {score: evalWin(who)-evalWin(3-who), col:-1};
+    var cols=legal(), bestScore=-1e9, bestCol=cols[0];
+    for(var i=0;i<cols.length;i++){
+      var c=cols[i], y2=drop(c,who);
+      var r=best(3-who, d-1);
+      grid[y2][c]=0;
+      var sc=-r.score;
+      if(sc>bestScore){ bestScore=sc; bestCol=c; }
+    }
+    return {score:bestScore, col:bestCol};
+  }
+  function aiMove(){
+    if(over) return;
+    var c=best(2, depth).col;
+    if(c<0) return;
+    var y=drop(c,2); var l=y>=0?win(y,c):null;
+    moves++; window.MIMO_SFX.beep(300,.06);
+    if(l){ over=true; lastWin=l; window.MIMO_SFX.beep(180,.3,'sawtooth'); }
+    else turn=1;
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var cell=Math.floor(Math.min(w/W, h/H)), ox=Math.floor((w-cell*W)/2), oy=Math.floor((h-cell*H)/2);
+    cx.fillStyle='#141a2b'; cx.fillRect(ox,oy,cell*W,cell*H);
+    for(var y=0;y<H;y++) for(var x=0;x<W;x++){
+      var cxx=ox+x*cell+cell/2, cyy=oy+y*cell+cell/2, r=cell*0.38;
+      cx.fillStyle='#0a0a0f'; cx.beginPath(); cx.arc(cxx,cyy,r,0,6.2832); cx.fill();
+      if(grid[y][x]){
+        cx.fillStyle=grid[y][x]===1?RED:YEL;
+        cx.beginPath(); cx.arc(cxx,cyy,r*0.92,0,6.2832); cx.fill();
+      }
+    }
+    lastWin.forEach(function(p){
+      cx.strokeStyle='#fff'; cx.lineWidth=3;
+      cx.beginPath(); cx.arc(ox+p[1]*cell+cell/2, oy+p[0]*cell+cell/2, cell*0.34,0,6.2832); cx.stroke();
+    });
+    document.getElementById('k_moves').textContent=moves;
+    document.getElementById('k_win').textContent=over?(lastWin.length?(grid[lastWin[0][0]][lastWin[0][1]]===1?'كسبت':'خسرت'):'تعادل'):(turn===1?'دورك':'دور الخصم');
+    document.getElementById('k_nodes').textContent=nodes;
+    window.__probe={moves:moves, turn:turn, over:over?1:0, nodes:nodes};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    if(over||turn!==1) return;
+    var r=cv.getBoundingClientRect();
+    var cell=Math.min(r.width/W, r.height/H), ox=(r.width-cell*W)/2;
+    var c=Math.floor(((e.clientX-r.left)-ox)/cell);
+    if(c<0||c>=W||grid[0][c]) return;
+    var y=drop(c,1); var l=y>=0?win(y,c):null;
+    moves++; window.MIMO_SFX.beep(520,.06);
+    if(l){ over=true; lastWin=l; window.MIMO_SFX.beep(760,.25); render(); return; }
+    if(!legal().length){ over=true; render(); return; }
+    turn=2; render();
+    setTimeout(aiMove, 260);
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(440,.1); reset(); };
+  var bw=document.getElementById('b_who');
+  bw.onclick=function(){ human=human===1?2:1; bw.textContent='إنت: '+(human===1?'أحمر':'أصفر'); reset(); };
+  var bl=document.getElementById('b_lvl');
+  bl.onclick=function(){
+    depth=depth===4?2:(depth===2?6:4);
+    bl.textContent='صعوبة: '+(depth===2?'سهلة':(depth===4?'متوسطة':'صعبة'));
+  };
+  function fit(){ view=window.fitCanvas(cv,0.86); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

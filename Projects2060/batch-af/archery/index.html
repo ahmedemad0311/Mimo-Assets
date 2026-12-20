@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>رماية · Mimo</title>
+<meta name="description" content="قوس وهدف بعشر حلقات: اسحب للتصويب والقوة من طول السحب، والريح والجاذبية بيحرّفوا السهم قبل ما يوصل.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>رماية</h1><span class="en">MIMO ARCHERY</span></header>
+<p class="lead">السهم بيتأثر بالريح والجاذبية، فالتصويب لازم يسبق الهدف. اسحب من مكان القوس وطول السحب هو القوة، والحلقات من عشرة لواحد.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الهدف</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">جولة جديدة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_score">0</b><span>نقطة</span></div>
+    <div class="kpi"><b id="k_arrows">12</b><span>سهم</span></div>
+    <div class="kpi"><b id="k_wind">0</b><span>ريح</span></div>
+    <div class="kpi"><b id="k_best">-</b><span>أحسن سهم</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الريح والجاذبية</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">السهم بيطير بسرعة ثابتة تقريبًا، والجاذبية بتنزّله شوية، والريح بتزقه يمين أو شمال. عشان كده التصويب لازم يسبق الهدف بمقدار بسيط. القوس بيحسب المسافة بين مكان الضغط ومكان السحب، وكل ما السحب أطول السهم بيطير أسرع.</p>
+</div>
+
+<footer><span>Mimo · MIMO ARCHERY</span><span>mimo-archery · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=100, H=140, arrows=12, score=0, wind=0, best='-', dragging=false, start=null, power=0, aim=null, flying=null, marks=[];
+  function newRound(){ arrows=12; score=0; best='-'; marks=[]; wind=(Math.random()-0.5)*30; flying=null; power=0; render(); }
+  function rings(){ return [{r:16,p:10,c:'#e8e8ee'},{r:11,p:9,c:'#ff4757'},{r:6,p:10,c:'#f6d55c'}]; }
+  function scoreHit(x,y){
+    var target={x:50,y:26};
+    var d=Math.hypot(x-target.x, y-target.y);
+    if(d<6) return 10; if(d<11) return 9; if(d<16) return 8; if(d<24) return 6; return 0;
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var sx=w/W, sy=h/H;
+    function X(v){return v*sx;} function Y(v){return v*sy;}
+    var sky=cx.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#16202b'); sky.addColorStop(1,'#0c1218');
+    cx.fillStyle=sky; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#1d3a2a'; cx.fillRect(0,Y(110),w,h-Y(110));
+    cx.fillStyle='#e8e8ee';
+    for(var i=0;i<3;i++){ cx.globalAlpha=0.9-i*0.2; cx.beginPath(); cx.arc(X(50),Y(26),16*sx*(1+i*0.35),0,6.2832); cx.fill(); }
+    cx.globalAlpha=1;
+    rings().forEach(function(r){ cx.fillStyle=r.c; cx.beginPath(); cx.arc(X(50),Y(26),r.r*sx,0,6.2832); cx.fill(); });
+    cx.fillStyle='#0d0d12'; cx.beginPath(); cx.arc(X(50),Y(26),2.4*sx,0,6.2832); cx.fill();
+    marks.forEach(function(m){
+      cx.fillStyle='rgba(255,255,255,.75)';
+      cx.beginPath(); cx.arc(X(m.x),Y(m.y),1.8*sx,0,6.2832); cx.fill();
+    });
+    if(dragging && start && aim){
+      cx.strokeStyle='rgba(255,255,255,.5)'; cx.setLineDash([4,4]); cx.lineWidth=1.5;
+      cx.beginPath(); cx.moveTo(X(20),Y(112)); cx.lineTo(X(20+(20-start.x)*0.6+power*10),Y(112-power*80)); cx.stroke();
+      cx.setLineDash([]);
+      cx.strokeStyle='#ff4757';
+      cx.beginPath(); cx.arc(X(start.x),Y(start.y),6*sx,0,6.2832); cx.stroke();
+    }
+    if(flying){
+      cx.fillStyle='#ffa53b';
+      cx.beginPath(); cx.arc(X(flying.x),Y(flying.y),2.2*sx,0,6.2832); cx.fill();
+    }
+    cx.strokeStyle='#4cd97b'; cx.lineWidth=3;
+    cx.beginPath(); cx.moveTo(X(16),Y(112)); cx.quadraticCurveTo(X(20),Y(100),X(24),Y(112)); cx.stroke();
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText('الريح '+(wind>0?'→':'←')+' '+Math.abs(Math.round(wind)), 8, h-6);
+    document.getElementById('k_score').textContent=score;
+    document.getElementById('k_arrows').textContent=arrows;
+    document.getElementById('k_wind').textContent=Math.round(wind);
+    document.getElementById('k_best').textContent=best;
+    window.__probe={score:score, arrows:arrows, wind:Math.round(wind), flying:flying?1:0};
+  }
+  function shoot(px,py){
+    if(arrows<=0) return;
+    arrows--;
+    var vx=(px-20)*2.2, vy=(112-py)*2.2;
+    flying={x:20,y:112,vx:vx,vy:vy};
+    window.MIMO_SFX.beep(700,.05,'triangle');
+  }
+  var last=0;
+  (function loop(t){
+    if(!last) last=t;
+    var dt=Math.min(0.05,(t-last)/1000); last=t;
+    if(flying){
+      flying.vy+=40*dt; flying.vx+=wind*dt;
+      flying.x+=flying.vx*dt; flying.y+=flying.vy*dt;
+      if(flying.y<=26+16){
+        var s=scoreHit(flying.x,flying.y);
+        score+=s; marks.push({x:flying.x,y:flying.y});
+        best = (best==='-'||s>parseInt(best))?(''+s):best;
+        window.MIMO_SFX.beep(s>0?640:240,.1);
+        flying=null;
+      }
+      render();
+    }
+    requestAnimationFrame(loop);
+  })(performance.now());
+  function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H}; }
+  cv.addEventListener('pointerdown',function(e){ if(arrows<=0) return; dragging=true; start=pos(e); aim=start; power=0; });
+  cv.addEventListener('pointermove',function(e){ if(!dragging) return; aim=pos(e); power=Math.min(1, Math.hypot(aim.x-start.x, aim.y-start.y)/60); render(); });
+  window.addEventListener('pointerup',function(){
+    if(!dragging) return;
+    dragging=false;
+    if(power>0.05){ shoot(20+power*46, 112-power*92); }
+    power=0; render();
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(460,.1); newRound(); };
+  function fit(){ view=window.fitCanvas(cv,1.35); render(); }
+  window.addEventListener('resize',fit);
+  newRound(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

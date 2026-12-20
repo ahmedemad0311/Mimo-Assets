@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>أقراص · Mimo</title>
+<meta name="description" content="ثمانية في ثمانية: كل نقلة بتحاصر صف من أقراص الخصم بين قرصين وبتقلبه للونك، واللي عدده أكتر في الآخر يكسب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>أقراص</h1><span class="en">MIMO REVERSI</span></header>
+<p class="lead">النقلة لازم تحاصر. المحصور بيتقلب للونك، ولو مفيش حصار مفيش نقلة. الخصم بيلعب على الأركان والحواف قبل الوسط.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">لعبة جديدة</button><button id="b_hint">النقلات المتاحة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_b">2</b><span>إنت</span></div>
+    <div class="kpi"><b id="k_w">2</b><span>الخصم</span></div>
+    <div class="kpi"><b id="k_mv">0</b><span>نقلة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>قاعدة القلب</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">النقلة لازم تحصر صف من أقراص الخصم بين قرصك والقرص اللي هتحطه، في أي اتجاه. المحصور بيتقلب للونك، ولو مقدرتش تحاصر مفيش نقلة. اللعبة بتخلص لما مفيش نقلات للاتنين، واللي عدده أكتر يكسب.</p>
+</div>
+
+<footer><span>Mimo · MIMO REVERSI</span><span>mimo-reversi · batch-af</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=8, b=[], turn=1, moves=0, over=false, showHints=true, human=1;
+  var DIRS=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  function reset(){
+    b=[]; for(var y=0;y<N;y++) b.push(new Array(N).fill(0));
+    b[3][3]=2; b[4][4]=2; b[3][4]=1; b[4][3]=1;
+    turn=1; moves=0; over=false; render();
+  }
+  function flips(y,x,who){
+    if(b[y][x]) return [];
+    var out=[];
+    for(var d=0;d<8;d++){
+      var line=[], ny=y+DIRS[d][0], nx=x+DIRS[d][1];
+      while(ny>=0&&ny<N&&nx>=0&&nx<N&&b[ny][nx]===3-who){ line.push([ny,nx]); ny+=DIRS[d][0]; nx+=DIRS[d][1]; }
+      if(line.length && ny>=0&&ny<N&&nx>=0&&nx<N&&b[ny][nx]===who) out=out.concat(line);
+    }
+    return out;
+  }
+  function legalMoves(who){
+    var a=[];
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){ if(flips(y,x,who).length) a.push([y,x]); }
+    return a;
+  }
+  function counts(){ var c={1:0,2:0}; for(var y=0;y<N;y++) for(var x=0;x<N;x++) if(b[y][x]) c[b[y][x]]++; return c; }
+  function play(y,x,who){
+    var f=flips(y,x,who);
+    if(!f.length) return false;
+    b[y][x]=who; f.forEach(function(p){ b[p[0]][p[1]]=who; });
+    moves++; window.MIMO_SFX.beep(420+Math.random()*80,.06);
+    return true;
+  }
+  function aiMove(){
+    var lm=legalMoves(2);
+    if(!lm.length) return false;
+    var best=lm[0], bestScore=-1e9;
+    lm.forEach(function(m){
+      var save=b.map(function(r){return r.slice();});
+      var f=flips(m[0],m[1],2);
+      b[m[0]][m[1]]=2; f.forEach(function(p){ b[p[0]][p[1]]=2; });
+      var c=counts();
+      var sc=c[2]-c[1];
+      if((m[0]===0||m[0]===N-1)&&(m[1]===0||m[1]===N-1)) sc+=8;
+      if((m[0]===0||m[0]===N-1)||(m[1]===0||m[1]===N-1)) sc+=3;
+      b=save;
+      if(sc>bestScore){ bestScore=sc; best=m; }
+    });
+    play(best[0],best[1],2);
+    return true;
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var cell=Math.floor(Math.min(w,h)/N), ox=Math.floor((w-cell*N)/2), oy=Math.floor((h-cell*N)/2);
+    cx.fillStyle='#123a24'; cx.fillRect(ox,oy,cell*N,cell*N);
+    cx.strokeStyle='#0d2a1a';
+    for(var i=0;i<=N;i++){
+      cx.beginPath(); cx.moveTo(ox+i*cell,oy); cx.lineTo(ox+i*cell,oy+cell*N); cx.stroke();
+      cx.beginPath(); cx.moveTo(ox,oy+i*cell); cx.lineTo(ox+cell*N,oy+i*cell); cx.stroke();
+    }
+    if(showHints && turn===1 && !over){
+      legalMoves(1).forEach(function(m){
+        cx.fillStyle='rgba(255,71,87,.35)';
+        cx.beginPath(); cx.arc(ox+m[1]*cell+cell/2, oy+m[0]*cell+cell/2, cell*0.12,0,6.2832); cx.fill();
+      });
+    }
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      if(!b[y][x]) continue;
+      var cxx=ox+x*cell+cell/2, cyy=oy+y*cell+cell/2, r=cell*0.38;
+      cx.fillStyle=b[y][x]===1?'#ff4757':'#eceff2';
+      cx.beginPath(); cx.arc(cxx,cyy,r,0,6.2832); cx.fill();
+      cx.fillStyle='rgba(0,0,0,.25)';
+      cx.beginPath(); cx.arc(cxx,cyy,r*0.45,0,6.2832); cx.fill();
+    }
+    var c=counts();
+    document.getElementById('k_b').textContent=c[1];
+    document.getElementById('k_w').textContent=c[2];
+    document.getElementById('k_mv').textContent=moves;
+    window.__probe={you:c[1], cpu:c[2], moves:moves, turn:turn, over:over?1:0};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    if(over||turn!==1) return;
+    var r=cv.getBoundingClientRect();
+    var cell=Math.min(r.width,r.height)/N, ox=(r.width-cell*N)/2, oy=(r.height-cell*N)/2;
+    var x=Math.floor(((e.clientX-r.left)-ox)/cell), y=Math.floor(((e.clientY-r.top)-oy)/cell);
+    if(x<0||x>=N||y<0||y>=N) return;
+    if(!play(y,x,1)) return;
+    if(!legalMoves(2).length){
+      if(!legalMoves(1).length){ over=true; render(); return; }
+    } else {
+      turn=2; render(); setTimeout(function(){ aiMove(); nextTurn(); }, 280); return;
+    }
+    render();
+  });
+  function nextTurn(){
+    if(!legalMoves(1).length && !legalMoves(2).length){ over=true; }
+    else if(!legalMoves(1).length){ turn=2; render(); setTimeout(function(){ aiMove(); nextTurn(); }, 260); return; }
+    else turn=1;
+    render();
+  }
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(440,.1); reset(); };
+  var bh=document.getElementById('b_hint');
+  bh.onclick=function(){ showHints=!showHints; bh.textContent=showHints?'النقلات المتاحة':'النقلات مخفية'; render(); };
+  function fit(){ view=window.fitCanvas(cv,0.86); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
