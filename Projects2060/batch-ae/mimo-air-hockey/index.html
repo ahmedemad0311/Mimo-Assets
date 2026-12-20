@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>هوكي الهوا · Mimo</title>
+<meta name="description" content="قرص على ملعب بلا احتكاك تقريبًا: حرك المضرب وضرب القرص، والخصم بيتحرك بنفس الفيزياء، وأول واحد يوصل سبعة يكسب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>هوكي الهوا</h1><span class="en">MIMO AIR HOCKEY</span></header>
+<p class="lead">القرص بيرتد عن الحواف بنفس الزاوية ويفقد سرعته بالاحتكاك. الضربة بتتأثر بحركة مضربك، مش بمكان التلامس بس.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:none"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_reset">ماتش جديد</button><button id="b_fast">سرعة الخصم: عادية</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_you">0</b><span>إنت</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>الخصم</span></div>
+    <div class="kpi"><b id="k_spd">0</b><span>سرعة القرص</span></div>
+    <div class="kpi"><b id="k_hit">0</b><span>ضربة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الفيزياء</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">القرص بيفقد سرعة ببطء من الاحتكاك، وبيرتد عن الحواف بنفس الزاوية. لما المضرب يضربه، السرعة اللي بتتضاف بتعتمد على اتجاه حركة المضرب مش على مكان الضربة بس، عشان كده الضربة المايلة بتبعت القرص في زاوية مختلفة.</p>
+</div>
+
+<footer><span>Mimo · MIMO AIR HOCKEY</span><span>mimo-air-hockey · batch-ae</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=100, H=170, puck={x:50,y:85,vx:0,vy:0,r:4.2}, you={x:50,y:145,r:8,vx:0,vy:0}, cpu={x:50,y:25,r:8};
+  var scoreYou=0, scoreCpu=0, hits=0, running=true, last=0, cpuSpeed=1, trail=[], stall=0;
+  function reset(full){
+    puck.x=50; puck.y=85; puck.vx=(Math.random()-.5)*40; puck.vy=(Math.random()<.5?-1:1)*55;
+    you.x=50; you.y=145; cpu.x=50; cpu.y=25; trail=[];
+    if(full){ scoreYou=0; scoreCpu=0; hits=0; }
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var sx=w/W, sy=h/H;
+    function X(v){ return v*sx; } function Y(v){ return v*sy; }
+    cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,w,h);
+    cx.strokeStyle='#26262e'; cx.lineWidth=2;
+    cx.beginPath(); cx.moveTo(0,Y(H/2)); cx.lineTo(w,Y(H/2)); cx.stroke();
+    cx.beginPath(); cx.arc(w/2,Y(H/2),Y(18),0,6.2832); cx.stroke();
+    cx.strokeStyle='#ff4757';
+    cx.beginPath(); cx.arc(w/2,0,Y(24),0,3.1416); cx.stroke();
+    cx.beginPath(); cx.arc(w/2,h,Y(24),3.1416,6.2832); cx.stroke();
+    trail.forEach(function(p,i){
+      cx.globalAlpha=0.06+0.14*i/Math.max(1,trail.length);
+      cx.fillStyle='#ffa53b';
+      cx.beginPath(); cx.arc(X(p.x),Y(p.y),puck.r*sx*0.9,0,6.2832); cx.fill();
+    });
+    cx.globalAlpha=1;
+    cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(X(cpu.x),Y(cpu.y),cpu.r*sx,0,6.2832); cx.fill();
+    cx.fillStyle='#3ec1d3'; cx.beginPath(); cx.arc(X(you.x),Y(you.y),you.r*sx,0,6.2832); cx.fill();
+    cx.fillStyle='#eceff2'; cx.beginPath(); cx.arc(X(puck.x),Y(puck.y),puck.r*sx,0,6.2832); cx.fill();
+    cx.fillStyle='#9aa1a9'; cx.font='bold 16px Cairo,sans-serif';
+    cx.fillText(scoreCpu, w/2-6, Y(14)); cx.fillText(scoreYou, w/2-6, Y(H-6));
+    document.getElementById('k_you').textContent=scoreYou;
+    document.getElementById('k_cpu').textContent=scoreCpu;
+    document.getElementById('k_spd').textContent=Math.round(Math.hypot(puck.vx,puck.vy));
+    document.getElementById('k_hit').textContent=hits;
+    window.__probe={you:scoreYou, cpu:scoreCpu, hits:hits, speed:Math.round(Math.hypot(puck.vx,puck.vy))};
+  }
+  function collide(pad){
+    var dx=puck.x-pad.x, dy=puck.y-pad.y, d=Math.hypot(dx,dy), min=puck.r+pad.r;
+    if(d<min && d>0.001){
+      var nx=dx/d, ny=dy/d;
+      puck.x=pad.x+nx*min; puck.y=pad.y+ny*min;
+      var pv=(puck.vx-pad.vx)*nx+(puck.vy-pad.vy)*ny;
+      if(pv<0){
+        puck.vx-=2*pv*nx; puck.vy-=2*pv*ny;
+        puck.vx*=1.12; puck.vy*=1.12;
+        hits++; window.MIMO_SFX.beep(300+Math.random()*140,.05,'square');
+      }
+    }
+  }
+  function tick(dt){
+    if(!running) return;
+    // player paddle moves toward pointer target (set in handler), friction on its own velocity
+    you.vx*=0.86; you.vy*=0.86;
+    // cpu tracks puck on its half
+    var target={x:puck.x, y:Math.min(60, Math.max(14, puck.y*0.55))};
+    var dx=target.x-cpu.x, dy=target.y-cpu.y, d=Math.hypot(dx,dy);
+    var spd=52*cpuSpeed;
+    if(d>0.5){ cpu.x+=dx/d*Math.min(d,spd*dt); cpu.y+=dy/d*Math.min(d,spd*dt); }
+    cpu.x=Math.max(9,Math.min(W-9,cpu.x)); cpu.y=Math.max(9,Math.min(H/2-6,cpu.y));
+    // puck
+    puck.x+=puck.vx*dt; puck.y+=puck.vy*dt;
+    var fr=Math.pow(0.88,dt); puck.vx*=fr; puck.vy*=fr;
+    if(puck.x<puck.r){ puck.x=puck.r; puck.vx=Math.abs(puck.vx); }
+    if(puck.x>W-puck.r){ puck.x=W-puck.r; puck.vx=-Math.abs(puck.vx); }
+    if(puck.y<puck.r){
+      if(Math.abs(puck.x-W/2)<24){ scoreYou++; window.MIMO_SFX.beep(700,.25); reset(false); return; }
+      puck.y=puck.r; puck.vy=Math.abs(puck.vy);
+    }
+    if(puck.y>H-puck.r){
+      if(Math.abs(puck.x-W/2)<24){ scoreCpu++; window.MIMO_SFX.beep(180,.3,'sawtooth'); reset(false); return; }
+      puck.y=H-puck.r; puck.vy=-Math.abs(puck.vy);
+    }
+    collide(you); collide(cpu);
+    var sp=Math.hypot(puck.vx,puck.vy);
+    if(sp<6){
+      stall+=dt;
+      if(stall>1.2){ puck.vx+=(Math.random()-.5)*50; puck.vy+=(puck.y<H/2?1:-1)*40; stall=0; }
+    } else stall=0;
+    trail.push({x:puck.x,y:puck.y}); if(trail.length>14) trail.shift();
+    render();
+  }
+  cv.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();
+    var nx=(e.clientX-r.left)/r.width*W, ny=(e.clientY-r.top)/r.height*H;
+    ny=Math.max(H/2+9, Math.min(H-9, ny));
+    nx=Math.max(9, Math.min(W-9, nx));
+    you.vx=(nx-you.x)*3; you.vy=(ny-you.y)*3;
+    you.x=nx; you.y=ny;
+  });
+  document.getElementById('b_reset').onclick=function(){ window.MIMO_SFX.beep(480,.12); reset(true); };
+  var bf=document.getElementById('b_fast');
+  bf.onclick=function(){
+    cpuSpeed=cpuSpeed===1?1.5:(cpuSpeed===1.5?0.7:1);
+    bf.textContent='سرعة الخصم: '+(cpuSpeed===1?'عادية':(cpuSpeed===1.5?'سريعة':'بطيئة'));
+  };
+  function fit(){ view=window.fitCanvas(cv,1.7); render(); }
+  window.addEventListener('resize',fit);
+  fit(); reset(false);
+  (function loop(t){
+    if(!last) last=t;
+    var dt=Math.min(0.05,(t-last)/1000); last=t;
+    tick(dt); requestAnimationFrame(loop);
+  })(performance.now());
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

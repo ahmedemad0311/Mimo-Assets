@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تتريس · Mimo</title>
+<meta name="description" content="سبع قطع بتنزل على لوحة عشرة في عشرين: لف وحط واحفظ قطعة، والصفوف الكاملة بتختفي والمستوى بيطلع والنزول بيسرع.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تتريس</h1><span class="en">MIMO TETRIS</span></header>
+<p class="lead">كل قطعة أربع مربعات، واللوحة عشرة في عشرين. الصف الكامل بيختفي وبيسحب اللي فوقه لتحت، والمستوى بيطلع كل عشرة صفوف.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <div style="display:flex;gap:12px;align-items:flex-start">
+    <canvas id="cv" style="max-width:230px"></canvas>
+    <div style="flex:1;min-width:0">
+      <div class="kpis" style="grid-template-columns:1fr">
+        <div class="kpi"><b id="k_score">0</b><span>نقطة</span></div>
+        <div class="kpi"><b id="k_lines">0</b><span>صف</span></div>
+        <div class="kpi"><b id="k_level">1</b><span>مستوى</span></div>
+      </div>
+      <div style="margin-top:10px;color:#9aa1a9;font-size:.75rem">التالي</div>
+      <canvas id="nx" style="width:100%;max-width:110px;background:#0a0a0f;border-radius:10px"></canvas>
+      <div style="margin-top:8px;color:#9aa1a9;font-size:.75rem">محفوظ</div>
+      <canvas id="hd" style="width:100%;max-width:110px;background:#0a0a0f;border-radius:10px"></canvas>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button data-k="left">◀</button><button data-k="rot">↻</button><button data-k="right">▶</button>
+    <button data-k="down">▼</button><button data-k="drop">إنزال</button><button data-k="hold">حفظ</button>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>إزاي بتلعب</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">القطع بتنزل واحدة واحدة، وكل صف تكتمله بيختفي والنقط بتزيد. المستوى بيطلع كل عشرة صفوف، والنزول بيبقى أسرع. الإنزال السريع بيدي نقط أكتر، والحفظ بيخليك تشيل قطعة وتستعملها بعدين.</p>
+</div>
+
+<footer><span>Mimo · MIMO TETRIS</span><span>mimo-tetris · batch-ae</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), nx=document.getElementById('nx'), hd=document.getElementById('hd');
+  var view=null, W=10, H=20, board=[], cur=null, next=null, held=null, canHold=true;
+  var score=0, lines=0, level=1, dropAcc=0, last=0, over=false, cleared=0;
+  var SHAPES={
+    I:[[1,1,1,1]],
+    O:[[1,1],[1,1]],
+    T:[[0,1,0],[1,1,1]],
+    S:[[0,1,1],[1,1,0]],
+    Z:[[1,1,0],[0,1,1]],
+    J:[[1,0,0],[1,1,1]],
+    L:[[0,0,1],[1,1,1]]
+  };
+  var COLS={I:'#3ec1d3',O:'#f6d55c',T:'#b06ab3',S:'#4cd97b',Z:'#ff4757',J:'#5a8dee',L:'#ffa53b'};
+  var keys=Object.keys(SHAPES);
+  function reset(){
+    board=[]; for(var y=0;y<H;y++){ board.push(new Array(W).fill('')); }
+    score=0; lines=0; level=1; over=false; held=null; canHold=true; cleared=0;
+    next=randPiece(); spawn(); draw();
+  }
+  function randPiece(){
+    var k=keys[Math.floor(Math.random()*keys.length)];
+    return {k:k, m:SHAPES[k].map(function(r){return r.slice()}), c:COLS[k]};
+  }
+  function spawn(){
+    cur=next||randPiece(); next=randPiece();
+    cur.x=Math.floor((W-cur.m[0].length)/2); cur.y=0;
+    if(hit(cur.m,cur.x,cur.y)){ over=true; window.MIMO_SFX.beep(160,.4,'sawtooth'); }
+    drawNext();
+  }
+  function hit(m,px,py){
+    for(var y=0;y<m.length;y++) for(var x=0;x<m[y].length;x++){
+      if(!m[y][x]) continue;
+      var bx=px+x, by=py+y;
+      if(bx<0||bx>=W||by>=H) return true;
+      if(by>=0 && board[by][bx]) return true;
+    }
+    return false;
+  }
+  function merge(){
+    cur.m.forEach(function(row,y){ row.forEach(function(v,x){
+      if(v && cur.y+y>=0) board[cur.y+y][cur.x+x]=cur.c;
+    }); });
+  }
+  function clearLines(){
+    var n=0;
+    for(var y=H-1;y>=0;y--){
+      if(board[y].every(function(c){return c;})){
+        board.splice(y,1); board.unshift(new Array(W).fill('')); n++; y++;
+      }
+    }
+    if(n){
+      cleared+=n;
+      var pts=[0,100,300,500,800][n]*level;
+      score+=pts; lines+=n;
+      level=1+Math.floor(lines/10);
+      window.MIMO_SFX.beep(520+n*80,.18);
+    }
+    return n;
+  }
+  function step(){
+    if(over) return;
+    if(!hit(cur.m,cur.x,cur.y+1)){ cur.y++; }
+    else { merge(); clearLines(); canHold=true; spawn(); }
+    draw();
+  }
+  function move(d){ if(over) return; if(!hit(cur.m,cur.x+d,cur.y)){ cur.x+=d; window.MIMO_SFX.beep(300,.03); draw(); } }
+  function rot(){
+    if(over) return;
+    var m=cur.m, n=m[0].map(function(_,i){ return m.map(function(r){return r[i];}).reverse(); });
+    for(var k=0;k<3;k++){
+      if(!hit(n,cur.x+k,cur.y)){ cur.m=n; cur.x+=k; window.MIMO_SFX.beep(420,.04); draw(); return; }
+      if(!hit(n,cur.x-k,cur.y)){ cur.m=n; cur.x-=k; window.MIMO_SFX.beep(420,.04); draw(); return; }
+    }
+  }
+  function hardDrop(){
+    if(over) return;
+    var d=0;
+    while(!hit(cur.m,cur.x,cur.y+1)){ cur.y++; d++; }
+    score+=d*2; merge(); clearLines(); canHold=true; spawn();
+    window.MIMO_SFX.beep(220,.12,'square'); draw();
+  }
+  function hold(){
+    if(over||!canHold) return;
+    var curk=cur.k, curm=cur.m, curc=cur.c;
+    if(held){ var h=held; held={k:curk,m:curm,c:curc}; cur={k:h.k,m:h.m.map(function(r){return r.slice();}),c:h.c}; cur.x=Math.floor((W-h.m[0].length)/2); cur.y=0; }
+    else { held={k:curk,m:curm,c:curc}; spawn(); }
+    canHold=false; window.MIMO_SFX.beep(600,.08); draw(); drawNext();
+  }
+  function cell(cx,sz,x,y,color,alpha){
+    cx.fillStyle=color; cx.globalAlpha=alpha||1;
+    cx.fillRect(x+1,y+1,sz-2,sz-2);
+    cx.globalAlpha=(alpha||1)*0.35; cx.fillStyle='#fff';
+    cx.fillRect(x+1,y+1,sz-2,Math.max(2,sz*0.16));
+    cx.globalAlpha=1;
+  }
+  function draw(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var sz=Math.floor(Math.min(w/W, h/H));
+    var ox=Math.floor((w-sz*W)/2), oy=Math.floor((h-sz*H)/2);
+    cx.fillStyle='#0a0a0f'; cx.fillRect(ox,oy,sz*W,sz*H);
+    cx.strokeStyle='#1c1c26'; cx.lineWidth=1;
+    for(var x=1;x<W;x++){ cx.beginPath(); cx.moveTo(ox+x*sz,oy); cx.lineTo(ox+x*sz,oy+sz*H); cx.stroke(); }
+    for(var y=1;y<H;y++){ cx.beginPath(); cx.moveTo(ox,oy+y*sz); cx.lineTo(ox+sz*W,oy+y*sz); cx.stroke(); }
+    for(var y=0;y<H;y++) for(var x=0;x<W;x++) if(board[y][x]) cell(cx,sz,ox+x*sz,oy+y*sz,board[y][x]);
+    if(cur && !over){
+      var gy=cur.y; while(!hit(cur.m,cur.x,gy+1)) gy++;
+      cur.m.forEach(function(row,y){ row.forEach(function(v,x){ if(v) cell(cx,sz,ox+(cur.x+x)*sz,oy+(gy+y)*sz,cur.c,0.22); }); });
+      cur.m.forEach(function(row,y){ row.forEach(function(v,x){ if(v && cur.y+y>=0) cell(cx,sz,ox+(cur.x+x)*sz,oy+(cur.y+y)*sz,cur.c); }); });
+    }
+    if(over){
+      cx.fillStyle='rgba(13,13,15,.82)'; cx.fillRect(ox,oy+sz*H/2-30,sz*W,60);
+      cx.fillStyle='#ff4757'; cx.font='bold 18px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText('خلصت',ox+sz*W/2,oy+sz*H/2-4);
+      cx.fillStyle='#9aa1a9'; cx.font='12px Cairo,sans-serif';
+      cx.fillText('دوس من الأول',ox+sz*W/2,oy+sz*H/2+16); cx.textAlign='start';
+    }
+    document.getElementById('k_score').textContent=score;
+    document.getElementById('k_lines').textContent=lines;
+    document.getElementById('k_level').textContent=level;
+    window.__probe={score:score, lines:lines, level:level, cells:board.reduce(function(a,r){return a+r.filter(Boolean).length},0)};
+  }
+  function mini(canvas,p){
+    var c2=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
+    c2.clearRect(0,0,w,h);
+    if(!p) return;
+    var mw=p.m[0].length, mh=p.m.length, s=Math.floor(Math.min(w/(mw+1),h/(mh+1)));
+    var ox=(w-s*mw)/2, oy=(h-s*mh)/2;
+    p.m.forEach(function(row,y){ row.forEach(function(v,x){ if(v) cell(c2,s,ox+x*s,oy+y*s,p.c); }); });
+  }
+  function drawNext(){ mini(nx,next); mini(hd,held); }
+  function fit(){
+    view=window.fitCanvas(cv, 2.0);
+    nx.width=nx.clientWidth*2; nx.height=Math.round(nx.clientWidth*2*0.5);
+    hd.width=hd.clientWidth*2; hd.height=Math.round(hd.clientWidth*2*0.5);
+    draw(); drawNext();
+  }
+  document.querySelectorAll('[data-k]').forEach(function(b){
+    b.onclick=function(){
+      var k=b.getAttribute('data-k');
+      if(k==='left') move(-1); else if(k==='right') move(1);
+      else if(k==='rot') rot(); else if(k==='down') step();
+      else if(k==='drop') hardDrop(); else if(k==='hold') hold();
+    };
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ move(-1); e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ move(1); e.preventDefault(); }
+    else if(e.key==='ArrowDown'){ step(); e.preventDefault(); }
+    else if(e.key==='ArrowUp'){ rot(); e.preventDefault(); }
+    else if(e.key===' '){ hardDrop(); e.preventDefault(); }
+    else if(e.key==='c'||e.key==='C'){ hold(); }
+  });
+  function loop(t){
+    if(!last) last=t;
+    var dt=t-last; last=t;
+    var speed=Math.max(90, 700-(level-1)*70);
+    dropAcc+=dt;
+    if(dropAcc>speed){ dropAcc=0; step(); }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize',fit);
+  reset(); fit(); requestAnimationFrame(loop); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

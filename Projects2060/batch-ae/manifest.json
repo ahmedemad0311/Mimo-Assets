@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-tetris",
+  "title_en": "Mimo Tetris",
+  "title_ar": "تتريس",
+  "desc_en": "Seven pieces on a ten by twenty board: rotate, place and hold, and the complete rows clear while the level and the fall speed climb.",
+  "desc_ar": "سبع قطع بتنزل على لوحة عشرة في عشرين. الصف الكامل بيختفي وبيسحب اللي فوقه، والمستوى بيطلع كل عشرة صفوف فالنزول بيسرع. فيه حفظ للقطعة ومكان القطعة الجاية، ونزول سريع بيدي نقط أكتر.",
+  "tags": [
+   "ألعاب",
+   "ألغاز",
+   "كلاسيك",
+   "لوحة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🟦",
+  "bytes": 13560,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ae/mimo-tetris/"
+ },
+ {
+  "slug": "mimo-air-hockey",
+  "title_en": "Mimo Air Hockey",
+  "title_ar": "هوكي الهوا",
+  "desc_en": "A puck on a low-friction rink: move your paddle and hit it, the opponent moves on the same physics, and seven goals wins.",
+  "desc_ar": "قرص على ملعب بلا احتكاك تقريبًا. حرّك مضربك وضرب القرص، والضربة بتتأثر بحركة المضرب مش بمكان التلامس بس. الخصم بيتحرك بنفس الفيزياء، وأول واحد يوصل سبعة يكسب.",
+  "tags": [
+   "ألعاب",
+   "فيزياء",
+   "رياضة",
+   "تحدي"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🏒",
+  "bytes": 11096,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ae/mimo-air-hockey/"
+ },
+ {
+  "slug": "mimo-pool",
+  "title_en": "Mimo Pool",
+  "title_ar": "بلياردو",
+  "desc_en": "A table, nine balls and six pockets: drag from the cue ball to aim, the drag length is the power, and every collision is resolved on the line between centres.",
+  "desc_ar": "طاولة وتسع كرات وست جيوب. اسحب من الكرة البيضا في الاتجاه المعاكس للتصويب، وطول السحب هو القوة. كل كرة بتتصادم بالزاوية اللي بين مراكزها، والسرعة بتتقسم عليها.",
+  "tags": [
+   "ألعاب",
+   "فيزياء",
+   "بلياردو",
+   "دقة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎱",
+  "bytes": 11202,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ae/mimo-pool/"
+ },
+ {
+  "slug": "mimo-pantry",
+  "title_en": "Mimo Pantry",
+  "title_ar": "مخزن البيت",
+  "desc_en": "What is in the kitchen, how much and until when: items sort by nearest expiry, the ones about to run out get flagged, and everything is saved in the browser.",
+  "desc_ar": "سجل اللي في المطبخ بعدد وتاريخ انتهاء. الحاجات بتترتب بالأقرب انتهاءً، واللي باقي له تلات أيام أو أقل بياخد علامة برتقالي، واللي خلص بيتحط في آخر القائمة. زوّد أو قلّل أو شيل بضغطة.",
+  "tags": [
+   "مطبخ",
+   "مخزون",
+   "تنظيم",
+   "متابعة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🧺",
+  "bytes": 10740,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ae/mimo-pantry/"
+ },
+ {
+  "slug": "mimo-watercolor",
+  "title_en": "Mimo Watercolor",
+  "title_ar": "ألوان مية",
+  "desc_en": "A brush on grainy paper: every dab is transparent and builds up, the wetness lets the edges bleed, and colour darkens where you pass twice.",
+  "desc_ar": "فرشة على ورق خشن. كل لمسة شفافة وبتتراكم، فاللون بيغمق كل ما تعدي على نفس المكان، والبلل بيخلي الحدود تسيح بره. ملمس الورق بيقطع الشفافية عشان تبان حبيبات الصبغة.",
+  "tags": [
+   "رسم",
+   "ألوان",
+   "فن",
+   "فرشة"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🎨",
+  "bytes": 10190,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ae/mimo-watercolor/"
+ }
+]
