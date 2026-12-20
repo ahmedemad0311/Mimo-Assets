@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>الكومة · Mimo</title>
+<meta name="description" content="شجرة الأكبر في الجذر: أضف واسحب وشوف العناصر بتطلع وتنزل، والمصفوفة بتتحرك مع الشجرة في نفس اللحظة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>الكومة</h1><span class="en">MIMO HEAP</span></header>
+<p class="lead">أكبر عنصر دايمًا في الأول، والإضافة والسحب بيمشوا في طريق واحد طوله ارتفاع الشجرة. شوف الشجرة والمصفوفة بيتحركوا مع بعض.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الشجرة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="b_add">أضف قيمة</button><button id="b_pop">اسحب الأكبر</button><button id="b_reset">من الأول</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_size">0</b><span>عنصر</span></div>
+    <div class="kpi"><b id="k_max">0</b><span>الأكبر</span></div>
+    <div class="kpi"><b id="k_cmp">0</b><span>مقارنة</span></div>
+    <div class="kpi"><b id="k_h">0</b><span>ارتفاع</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>المصفوفة</h2><div class="line"></div></div>
+  <div id="arr" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>ليه ده أسرع</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">أكبر عنصر دايمًا في أول المصفوفة، فالسحب بياخد خطوة واحدة. بعد السحب بيتحط آخر عنصر مكانه وينزل لحد ما يبقى أكبر من عياله، والطريق ده طوله بارتفاع الشجرة. الإضافة بتطلع لفوق بنفس الطريقة، فالشغل بيزيد مع لوغاريتم الحجم مش مع الحجم نفسه.</p>
+</div>
+
+<footer><span>Mimo · MIMO HEAP</span><span>mimo-heap · batch-ad</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, h=[], comps=0, hot=-1;
+  function parent(i){ return Math.floor((i-1)/2); }
+  function depth(){ return h.length?Math.floor(Math.log2(h.length))+1:0; }
+  function siftUp(i){
+    while(i>0){
+      var p=parent(i); comps++;
+      if(h[p]<h[i]){ var t=h[p]; h[p]=h[i]; h[i]=t; hot=p; i=p; } else break;
+    }
+  }
+  function siftDown(i){
+    var n=h.length;
+    while(true){
+      var l=2*i+1, r=2*i+2, big=i;
+      if(l<n){ comps++; if(h[l]>h[big]) big=l; }
+      if(r<n){ comps++; if(h[r]>h[big]) big=r; }
+      if(big===i) break;
+      var t=h[big]; h[big]=h[i]; h[i]=t; hot=big; i=big;
+    }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, hh=view.h;
+    cx.clearRect(0,0,w,hh);
+    var n=h.length, d=depth(), lev=[];
+    for(var i=0;i<n;i++){ var dd=Math.floor(Math.log2(i+1)); (lev[dd]=lev[dd]||[]).push(i); }
+    var R=Math.max(9, Math.min(15, Math.min(w/(2*Math.max(1,n)), 22)));
+    var pos={};
+    for(var dd=0;dd<lev.length;dd++){
+      var arr=lev[dd], y=24+dd*(Math.max(36,(hh-44)/Math.max(1,d)));
+      for(var k=0;k<arr.length;k++){ pos[arr[k]]=[w*(k+1)/(arr.length+1), y]; }
+    }
+    cx.lineWidth=1.5;
+    for(var i=1;i<n;i++){
+      var p=parent(i);
+      if(pos[p]){
+        cx.strokeStyle=(i===hot||p===hot)?'#ff4757':'#33333d';
+        cx.beginPath(); cx.moveTo(pos[p][0],pos[p][1]); cx.lineTo(pos[i][0],pos[i][1]); cx.stroke();
+      }
+    }
+    for(var i=0;i<n;i++){
+      var q=pos[i]; if(!q) continue;
+      cx.beginPath(); cx.arc(q[0],q[1],R,0,6.2832);
+      cx.fillStyle=(i===hot)?'#ff4757':(i===0?'#ffa53b':'#1b1b22');
+      cx.fill();
+      cx.strokeStyle=(i===0)?'#ffa53b':'#3a3a46'; cx.lineWidth=1.5; cx.stroke();
+      cx.fillStyle=(i===hot||i===0)?'#0d0d0d':'#eceff2';
+      cx.font='bold '+Math.round(R*0.95)+'px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+      cx.fillText(h[i], q[0], q[1]+1);
+      cx.textAlign='start'; cx.textBaseline='alphabetic';
+    }
+    document.getElementById('k_size').textContent=n;
+    document.getElementById('k_max').textContent=n?h[0]:'-';
+    document.getElementById('k_cmp').textContent=comps;
+    document.getElementById('k_h').textContent=d;
+    var box=document.getElementById('arr');
+    box.innerHTML='';
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      s.textContent=h[i];
+      s.style.cssText='font-size:.8rem;padding:6px 9px;border-radius:8px;border:1px solid '+(i===0?'#ffa53b':'#26262e')+';background:'+(i===0?'rgba(255,165,59,.12)':'#101016')+';font-variant-numeric:tabular-nums';
+      box.appendChild(s);
+    }
+    window.__probe={size:n, max:n?h[0]:0, comps:comps, height:d};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.62); render(); }
+  document.getElementById('b_add').onclick=function(){
+    var v=Math.floor(Math.random()*90)+10;
+    h.push(v); siftUp(h.length-1); window.MIMO_SFX.beep(420+v*4,.08); render();
+  };
+  document.getElementById('b_pop').onclick=function(){
+    if(!h.length) return;
+    var last=h.pop();
+    if(h.length){ h[0]=last; siftDown(0); }
+    window.MIMO_SFX.beep(300,.12); render();
+  };
+  document.getElementById('b_reset').onclick=function(){ h=[]; comps=0; hot=-1; window.MIMO_SFX.beep(360,.1); render(); };
+  window.addEventListener('resize',fit);
+  fit();
+  var seed=[72,58,41,33,29,17,12,9];
+  for(var i=0;i<seed.length;i++){ h.push(seed[i]); siftUp(h.length-1); }
+  hot=-1; render();
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

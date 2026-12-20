@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تمويه الصورة · Mimo</title>
+<meta name="description" content="صورة رمادية بتتحول لنقط سودا وبيضا بمصفوفة مرتبة: حجم الخلية والمصفوفة بيغيّروا التفاصيل والدرجات، وخطأ الظل بيتقاس.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تمويه الصورة</h1><span class="en">MIMO DITHER</span></header>
+<p class="lead">التمويه بيحوّل الصورة لنقطتين بس، لكن العين بتجمع الخلايا فبتشوف رمادي. جرّب المصفوفة وحجم الخلية وشوف التفاصيل بتفضل إمتى.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الصورة والتمويه</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button data-m="2">مصفوفة 2×2</button><button data-m="4" class="on">مصفوفة 4×4</button><button data-m="8">مصفوفة 8×8</button>
+  </div>
+  <label style="margin-top:12px">حجم الخلية <span id="l_cell">6</span> بكسل</label>
+  <input type="range" id="r_cell" min="2" max="12" value="6" step="1">
+  <label style="margin-top:8px">ميل التظليل <span id="l_bias">0</span></label>
+  <input type="range" id="r_bias" min="-60" max="60" value="0" step="1">
+  <div class="kpis">
+    <div class="kpi"><b id="k_cells">0</b><span>خلية</span></div>
+    <div class="kpi"><b id="k_dots">0</b><span>نقطة سوداء</span></div>
+    <div class="kpi"><b id="k_err">0</b><span>خطأ الظل</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>ليه بيبان زي الصورة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل خلية بتتحول لنقطة سودا أو بيضا، لكن العين بتجمع الخلايا اللي جنب بعض، فبتشوف درجات رمادي مش موجودة في الملف. المصفوفة الكبيرة بتدي درجات أكتر، والخلية الصغيرة بتدي تفاصيل أكتر. خطأ الظل بيقيس الفرق بين متوسط كل مربع خلايا في الأصل ومتوسطه بعد التمويه، وكل ما يصغر كل ما الشكل يبان أقرب للأصل.</p>
+</div>
+
+<footer><span>Mimo · MIMO DITHER</span><span>mimo-dither · batch-ad</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var M8=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+  var M={2:[0,2,3,1],4:[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],8:M8};
+  var N={2:2,4:4,8:8};
+  var S=192, src=null, off=null, mat=4, cell=6, bias=0, cells=0, dots=0, err=0;
+  function build(){
+    src=new Float32Array(S*S);
+    for(var y=0;y<S;y++) for(var x=0;x<S;x++){
+      var u=x/S, v=y/S, g=0.14+0.50*v;
+      var d1=Math.hypot(u-0.30,v-0.34), d2=Math.hypot(u-0.68,v-0.66);
+      if(d1<0.15) g=0.92;
+      if(d2<0.19 && d2>0.12) g=0.10;
+      if(u>0.55 && v<0.35 && (Math.floor(u*26)+Math.floor(v*26))%2===0) g=0.85;
+      if(Math.abs(u-v-0.10)<0.035) g=0.06;
+      g+=0.07*Math.sin(u*40.0)*Math.cos(v*34.0);
+      src[y*S+x]=Math.max(0,Math.min(1,g));
+    }
+    off=document.createElement('canvas'); off.width=S; off.height=S;
+    var oc=off.getContext('2d'), id=oc.createImageData(S,S);
+    for(var i=0;i<S*S;i++){ var g2=Math.round(src[i]*255); id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=g2; id.data[i*4+3]=255; }
+    oc.putImageData(id,0,0);
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var half=Math.round(w/2);
+    cx.imageSmoothingEnabled=true;
+    cx.drawImage(off, 0, 0, half, h);
+    var cw=Math.max(2,Math.round(cell*half/S)), nx=Math.ceil(half/cw), ny=Math.ceil(h/cw);
+    var m=M[mat], k=N[mat], levels=k*k;
+    cells=0; dots=0; err=0;
+    var onA=new Float32Array(nx*ny), vA=new Float32Array(nx*ny);
+    for(var j=0;j<ny;j++) for(var i=0;i<nx;i++){
+      var acc=0, n=0;
+      for(var yy=0;yy<cw;yy++) for(var xx=0;xx<cw;xx++){
+        var px=Math.min(half-1,i*cw+xx), py=Math.min(h-1,j*cw+yy);
+        var sxp=Math.min(S-1,Math.floor(px/half*S)), syp=Math.min(S-1,Math.floor(py/h*S));
+        acc+=src[syp*S+sxp]; n++;
+      }
+      var v=acc/n, t=(m[(j%k)*k+(i%k)]+0.5)/levels;
+      var on=v+bias/100 > t;
+      cx.fillStyle=on?'#f3f4f6':'#101015';
+      cx.fillRect(half+i*cw, j*cw, cw-0.6, cw-0.6);
+      cells++; if(on) dots++;
+      onA[j*nx+i]=on?1:0; vA[j*nx+i]=v;
+    }
+    var blocks=0;
+    for(var j=0;j<ny;j+=2) for(var i=0;i<nx;i+=2){
+      var so=0, sv=0, nn=0;
+      for(var dj=0;dj<2;dj++) for(var di=0;di<2;di++){
+        var jj=j+dj, ii=i+di; if(jj>=ny||ii>=nx) continue;
+        so+=onA[jj*nx+ii]; sv+=vA[jj*nx+ii]; nn++;
+      }
+      if(nn){ err+=Math.abs(so/nn - sv/nn); blocks++; }
+    }
+    if(blocks) err=err/blocks;
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2;
+    cx.beginPath(); cx.moveTo(half,0); cx.lineTo(half,h); cx.stroke();
+    cx.fillStyle='rgba(13,13,15,.78)'; cx.fillRect(0,h-24,w,24);
+    cx.fillStyle='#c8ced4'; cx.font='12px Cairo,sans-serif';
+    cx.textAlign='right'; cx.fillText('الأصل',half-12,h-8);
+    cx.textAlign='left'; cx.fillText('بعد التمويه',half+12,h-8);
+    cx.textAlign='start';
+    document.getElementById('k_cells').textContent=cells;
+    document.getElementById('k_dots').textContent=dots;
+    document.getElementById('k_err').textContent=err.toFixed(3);
+    window.__probe={cell:cell, matrix:mat, cells:cells, dots:dots, err:+err.toFixed(3)};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.72); render(); }
+  document.querySelectorAll('[data-m]').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('[data-m]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); mat=+b.getAttribute('data-m');
+      window.MIMO_SFX.beep(520,.08); render();
+    };
+  });
+  var rc=document.getElementById('r_cell');
+  rc.oninput=function(){ cell=+rc.value; document.getElementById('l_cell').textContent=cell; render(); };
+  var rb=document.getElementById('r_bias');
+  rb.oninput=function(){ bias=+rb.value; document.getElementById('l_bias').textContent=bias; render(); };
+  window.addEventListener('resize',fit);
+  build(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

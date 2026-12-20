@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مسألة الملكات · Mimo</title>
+<meta name="description" content="حط N ملكة على لوحة N×N من غير ما يتقابلوا: البحث بيرجع لورا لما يقفل، وبتشوف الخطوات والحلول وهي بتتعد.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مسألة الملكات</h1><span class="en">MIMO N-QUEENS</span></header>
+<p class="lead">الطريقة بتحط ملكة في كل صف وتنزل، وترجع خطوة لورا أول ما تقفل. اللوحة بتتحرك قدامك مع كل قرار.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>لوحة الملكات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button data-n="4">4×4</button><button data-n="5">5×5</button><button data-n="6" class="on">6×6</button><button data-n="7">7×7</button><button data-n="8">8×8</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="b_run">إيقاف</button><button id="b_reset">من الأول</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_steps">0</b><span>خطوة</span></div>
+    <div class="kpi"><b id="k_sol">0</b><span>حل</span></div>
+    <div class="kpi"><b id="k_deep">0</b><span>أعمق صف</span></div>
+    <div class="kpi"><b id="k_back">0</b><span>رجوع</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>البحث بالرجوع</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الطريقة بتحط ملكة في أول صف، وتنزل للصف اللي بعده تجرب أول عمود آمن. لو مفيش عمود آمن، بترجع للصف اللي فات وتحرك ملكته عمود. الشجرة كلها بتتقطع كده من غير ما تتجرب كاملة، وعشان كده بتلاقي الحل في عدد خطوات أقل بكتير من كل التوليفات.</p>
+</div>
+
+<footer><span>Mimo · MIMO N-QUEENS</span><span>mimo-nqueens · batch-ad</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=6, q=[], cursor=[], row=0, steps=0, sols=0, deep=0, back=0, running=true, flash=-1, lastSol=null;
+  function safe(r,c){
+    for(var i=0;i<r;i++){
+      if(q[i]===c) return false;
+      if(Math.abs(q[i]-c)===r-i) return false;
+    }
+    return true;
+  }
+  function reset(){
+    q=[]; cursor=[]; row=0; steps=0; sols=0; deep=0; back=0; flash=-1; running=true; lastSol=null;
+    document.getElementById('b_run').textContent='إيقاف';
+    cursor[0]=0; render();
+  }
+  function step(){
+    if(!running) return;
+    if(row>=N){
+      sols++; lastSol=q.slice(); flash=-1; row=N-1; cursor[row]=(cursor[row]||0)+1; return;
+    }
+    if(cursor[row]===undefined) cursor[row]=0;
+    var placed=-1;
+    while(cursor[row]<N){
+      var c=cursor[row]++; steps++;
+      if(safe(row,c)){ placed=c; break; }
+    }
+    if(placed>=0){
+      q[row]=placed; deep=Math.max(deep,row+1); flash=row; row++; cursor[row]=0;
+    } else {
+      back++; row--;
+      if(row<0){ running=false; document.getElementById('b_run').textContent='خلص'; row=0; flash=-1; render(); return; }
+      for(var k=row+1;k<N;k++) delete q[k];
+    }
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var side=Math.min(w-10,h-36), ox=(w-side)/2, oy=28, s=side/N;
+    for(var r=0;r<N;r++) for(var c=0;c<N;c++){
+      cx.fillStyle=((r+c)%2===0)?'#22222c':'#141419';
+      cx.fillRect(ox+c*s, oy+r*s, s, s);
+    }
+    var show=(!running && lastSol)?lastSol:q;
+    for(var r=0;r<N;r++){
+      if(show[r]===undefined) continue;
+      var c=show[r];
+      cx.fillStyle=(r===flash)?'#ff4757':'#ffa53b';
+      cx.beginPath(); cx.arc(ox+c*s+s/2, oy+r*s+s/2, s*0.30, 0, 6.2832); cx.fill();
+      cx.strokeStyle='rgba(255,71,87,.18)'; cx.lineWidth=1;
+      cx.beginPath(); cx.moveTo(ox, oy+r*s+s/2); cx.lineTo(ox+side, oy+r*s+s/2); cx.stroke();
+      cx.beginPath(); cx.moveTo(ox+c*s+s/2, oy); cx.lineTo(ox+c*s+s/2, oy+side); cx.stroke();
+    }
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2;
+    var ry=oy+Math.min(row,N-1)*s+s/2;
+    cx.beginPath(); cx.moveTo(ox, ry); cx.lineTo(ox+side, ry); cx.stroke();
+    cx.fillStyle='#c8ced4'; cx.font='11px Cairo,sans-serif'; cx.textAlign='right';
+    cx.fillText(running?('صف '+Math.min(row+1,N)+' من '+N):('آخر حل · '+sols+' حل'), ox+side-2, 15);
+    cx.textAlign='start';
+    document.getElementById('k_steps').textContent=steps;
+    document.getElementById('k_sol').textContent=sols;
+    document.getElementById('k_deep').textContent=deep;
+    document.getElementById('k_back').textContent=back;
+    window.__probe={n:N, steps:steps, solutions:sols, depth:deep, back:back};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.86); render(); }
+  document.querySelectorAll('[data-n]').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('[data-n]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); N=+b.getAttribute('data-n');
+      window.MIMO_SFX.beep(540,.08); reset();
+    };
+  });
+  var br=document.getElementById('b_run');
+  br.onclick=function(){
+    if(!running){ running=true; br.textContent='إيقاف'; window.MIMO_SFX.beep(660,.08); return; }
+    running=false; br.textContent='كمّل'; window.MIMO_SFX.beep(380,.08);
+  };
+  document.getElementById('b_reset').onclick=function(){ window.MIMO_SFX.beep(320,.1); reset(); };
+  window.addEventListener('resize',fit);
+  fit();
+  setInterval(function(){
+    if(!running) return;
+    var t0=Date.now();
+    while(Date.now()-t0<70 && running) step();
+  },110);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

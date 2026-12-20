@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "mimo-dither",
+  "title_en": "Mimo Dither",
+  "title_ar": "تمويه الصورة",
+  "desc_en": "One image reduced to black and white dots: the ordered matrix, the cell size and the bias decide how much of the original survives.",
+  "desc_ar": "التمويه بيحوّل الصورة لنقطتين بس، أسود وأبيض، من غير ما تفقد الشكل. كل خلية بتتقارن بقيمة في مصفوفة مرتبة، فالخلايا اللي جنب بعض بتدي درجات رمادي مش موجودة في الملف أصلاً.",
+  "tags": [
+   "صور",
+   "تمويه",
+   "بكسل",
+   "بصريات"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🌗",
+  "bytes": 10617,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ad/mimo-dither/"
+ },
+ {
+  "slug": "mimo-regression",
+  "title_en": "Mimo Regression",
+  "title_ar": "خط الانحدار",
+  "desc_en": "Drop points on a plane and the line draws itself: slope, intercept and R squared update at once, with the residuals drawn to each point.",
+  "desc_ar": "حط نقط والخط بيرسم لوحده. الخط مش بيعدي على النقط، هو اللي بيقلل مجموع مربعات البواقي، وكل نقطة بتسحبه ناحيتها بقدر مربع بعدها. الميل والتقاطع و R² بيتحدثوا مع كل نقطة.",
+  "tags": [
+   "إحصاء",
+   "انحدار",
+   "بيانات",
+   "رسم"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "📈",
+  "bytes": 9586,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ad/mimo-regression/"
+ },
+ {
+  "slug": "mimo-nqueens",
+  "title_en": "Mimo N-Queens",
+  "title_ar": "مسألة الملكات",
+  "desc_en": "N queens on an N by N board with none attacking another: the search places, backtracks and counts every step and every solution it finds.",
+  "desc_ar": "حط ملكات على اللوحة من غير ما يتقابلوا. البحث بيحط ملكة في كل صف وينزل، ويرجع خطوة لورا أول ما يقفل، فبتشوف الشجرة وهي بتتقطع بدل ما تتجرب كاملة.",
+  "tags": [
+   "خوارزميات",
+   "رجوع",
+   "شطرنج",
+   "بحث"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "👑",
+  "bytes": 9908,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ad/mimo-nqueens/"
+ },
+ {
+  "slug": "mimo-heap",
+  "title_en": "Mimo Heap",
+  "title_ar": "الكومة",
+  "desc_en": "A max heap as a tree and an array at the same time: insert and extract and watch the element climb up or sink down to its place.",
+  "desc_ar": "أكبر عنصر دايمًا في الجذر، والصفيف والشجرة بيتحركوا مع بعض. الإضافة بتطلع العنصر لفوق والسحب بينزّل آخر عنصر لحد ما يلاقي مكانه، والطريق طوله بارتفاع الشجرة.",
+  "tags": [
+   "بنية بيانات",
+   "شجرة",
+   "ترتيب",
+   "خوارزميات"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🌳",
+  "bytes": 9768,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ad/mimo-heap/"
+ },
+ {
+  "slug": "mimo-color-vision",
+  "title_en": "Mimo Color Vision",
+  "title_ar": "رؤية الألوان",
+  "desc_en": "The same palette through an eye missing one cone: pick the type, move the severity, and see which colors collapse into each other.",
+  "desc_ar": "لو مستقبل لون واحد ناقص، إشارتين بس بيوصلوا للمخ، وألوان كتير بتفرق عندنا بتتقارب عنده. اختار النوع وحرّك الشدة وشوف الأزواج اللي بقت متشابهة.",
+  "tags": [
+   "ألوان",
+   "وصول",
+   "بصريات",
+   "محاكاة"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "👁️",
+  "bytes": 9424,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ad/mimo-color-vision/"
+ }
+]

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>خط الانحدار · Mimo</title>
+<meta name="description" content="حط نقط والخط بيرسم لوحده: الميل والتقاطع و R² بيتحدثوا فورًا، وخطوط البواقي بتوريك كل نقطة بعيدة قد إيه.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>خط الانحدار</h1><span class="en">MIMO REGRESSION</span></header>
+<p class="lead">الخط اللي بيقلل مجموع مربعات البواقي مش بيعدي على النقط، هو الوسط الحسابي للاتجاه. دوس على اللوحة وضيف نقط وشوف الخط بيميل إزاي.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النقط والخط</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="b_rand">ضيف 6 نقط عشوائية</button>
+    <button id="b_clear">امسح</button>
+    <button id="b_res" class="on">خطوط البواقي</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">0</b><span>نقطة</span></div>
+    <div class="kpi"><b id="k_m">0</b><span>الميل</span></div>
+    <div class="kpi"><b id="k_c">0</b><span>التقاطع</span></div>
+    <div class="kpi"><b id="k_r">0</b><span>R²</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>إزاي الخط بيتحسب</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الخط اللي بيقلل مجموع مربعات البواقي مش بيعدي على كل نقطة، هو الوسط الحسابي للاتجاه. كل نقطة بتسحب الخط ناحيتها بقدر مربع بعدها، فالنقطة الشاذة بتأثر أكتر من اللي جنبها. R² بيقولك نسبة التغير اللي الخط بيفسّره، من صفر لواحد.</p>
+</div>
+
+<footer><span>Mimo · MIMO REGRESSION</span><span>mimo-regression · batch-ad</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, pts=[], showRes=true;
+  var slope=0, icept=0, r2=0;
+  function calc(){
+    var n=pts.length; slope=0; icept=0; r2=0;
+    if(n<2) return;
+    var sx=0,sy=0;
+    for(var i=0;i<n;i++){ sx+=pts[i][0]; sy+=pts[i][1]; }
+    var mx=sx/n, my=sy/n, sxy=0, sxx=0, syy=0;
+    for(var i=0;i<n;i++){ var dx=pts[i][0]-mx, dy=pts[i][1]-my; sxy+=dx*dy; sxx+=dx*dx; syy+=dy*dy; }
+    if(sxx>1e-9) slope=sxy/sxx;
+    icept=my-slope*mx;
+    if(sxx>1e-9 && syy>1e-9) r2=(sxy*sxy)/(sxx*syy);
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var pl=34, pr=12, pt=14, pb=26;
+    var iw=w-pl-pr, ih=h-pt-pb;
+    cx.strokeStyle='#26262e'; cx.lineWidth=1;
+    for(var i=0;i<=4;i++){
+      var gx=pl+iw*i/4, gy=pt+ih*i/4;
+      cx.beginPath(); cx.moveTo(gx,pt); cx.lineTo(gx,pt+ih); cx.stroke();
+      cx.beginPath(); cx.moveTo(pl,gy); cx.lineTo(pl+iw,gy); cx.stroke();
+    }
+    cx.strokeStyle='#3a3a46';
+    cx.beginPath(); cx.moveTo(pl,pt); cx.lineTo(pl,pt+ih); cx.lineTo(pl+iw,pt+ih); cx.stroke();
+    function X(v){ return pl+v*iw; }
+    function Y(v){ return pt+(1-v)*ih; }
+    if(showRes && pts.length>1){
+      cx.strokeStyle='rgba(255,165,59,.55)'; cx.lineWidth=1.5;
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i], yhat=icept+slope*p[0];
+        cx.beginPath(); cx.moveTo(X(p[0]),Y(p[1])); cx.lineTo(X(p[0]),Y(yhat)); cx.stroke();
+      }
+    }
+    if(pts.length>1){
+      cx.strokeStyle='#ff4757'; cx.lineWidth=2.5;
+      cx.beginPath(); cx.moveTo(X(0),Y(icept)); cx.lineTo(X(1),Y(icept+slope)); cx.stroke();
+    }
+    for(var i=0;i<pts.length;i++){
+      cx.fillStyle='#eceff2';
+      cx.beginPath(); cx.arc(X(pts[i][0]),Y(pts[i][1]),4.2,0,6.2832); cx.fill();
+    }
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText('س',w-pr-10,pt+ih+18); cx.fillText('ص',pl-24,pt+8);
+    document.getElementById('k_n').textContent=pts.length;
+    document.getElementById('k_m').textContent=slope.toFixed(3);
+    document.getElementById('k_c').textContent=icept.toFixed(3);
+    document.getElementById('k_r').textContent=r2.toFixed(3);
+    window.__probe={n:pts.length, slope:+slope.toFixed(3), intercept:+icept.toFixed(3), r2:+r2.toFixed(3)};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.72); render(); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    var w=r.width, h=r.height, pl=34, pr=12, pt=14, pb=26;
+    var iw=w-pl-pr, ih=h-pt-pb;
+    var x=(e.clientX-r.left-pl)/iw, y=1-((e.clientY-r.top)-pt)/ih;
+    if(x<0||x>1||y<0||y>1) return;
+    pts.push([x,y]); window.MIMO_SFX.beep(620,.06); calc(); render();
+  });
+  document.getElementById('b_rand').onclick=function(){
+    for(var i=0;i<6;i++){
+      var x=Math.random(), y=Math.min(0.98,Math.max(0.02, 0.12+0.66*x+(Math.random()-0.5)*0.28));
+      pts.push([x,y]);
+    }
+    window.MIMO_SFX.beep(480,.1); calc(); render();
+  };
+  document.getElementById('b_clear').onclick=function(){ pts=[]; window.MIMO_SFX.beep(300,.1); calc(); render(); };
+  var br=document.getElementById('b_res');
+  br.onclick=function(){ showRes=!showRes; br.classList.toggle('on',showRes); render(); };
+  window.addEventListener('resize',fit);
+  pts=[[0.08,0.18],[0.22,0.30],[0.36,0.28],[0.50,0.52],[0.64,0.55],[0.78,0.70],[0.92,0.80]];
+  calc(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>
