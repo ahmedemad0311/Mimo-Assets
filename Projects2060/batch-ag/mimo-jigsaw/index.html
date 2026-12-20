@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>صور مقطعة · Mimo</title>
+<meta name="description" content="صورة متقسمة ستاشر مربع ومخلوطة: بدّل قطعتين لحد ما كل واحدة ترجع مكانها، والأرقام بتوريك المكان الأصلي.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>صور مقطعة</h1><span class="en">MIMO JIGSAW</span></header>
+<p class="lead">دوس على قطعة ودوس على التانية للتبديل. القطعة اللي في مكانها بيبقى إطارها أخضر، والأرقام بتوريك المكان الأصلي.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الصورة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">خلط جديد</button><button id="b_hint">الأرقام: ظاهرة</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_pieces">0</b><span>قطعة</span></div>
+    <div class="kpi"><b id="k_placed">0</b><span>في مكانها</span></div>
+    <div class="kpi"><b id="k_moves">0</b><span>نقلات</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>إزاي بتتحل</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الصورة بتتقسم لمربعات وبتتخلط، وكل نقلة بتبدل قطعتين. الأرقام الصغيرة على كل قطعة بتقولك مكانها الأصلي، فتقدر تحل من غير ما تشوف الصورة كاملة. كل ما تقطعة تروح مكانها، الإطار بيبقى أخضر.</p>
+</div>
+
+<footer><span>Mimo · MIMO JIGSAW</span><span>mimo-jigsaw · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=4, order=[], placed=0, moves=0, sel=-1, hint=true, src=null, S=240;
+  function buildImage(){
+    src=document.createElement('canvas'); src.width=S; src.height=S;
+    var c=src.getContext('2d');
+    var g=c.createLinearGradient(0,0,S,S);
+    g.addColorStop(0,'#d63031'); g.addColorStop(0.5,'#6c5ce7'); g.addColorStop(1,'#00b894');
+    c.fillStyle=g; c.fillRect(0,0,S,S);
+    for(var i=0;i<7;i++){
+      c.beginPath();
+      c.arc(40+i*33, 60+((i*57)%120), 22+i*3, 0, 6.2832);
+      c.fillStyle=['#ffa53b','#fdcb6e','#3ec1d3','#e84393'][i%4];
+      c.globalAlpha=0.75; c.fill();
+    }
+    c.globalAlpha=1;
+    c.fillStyle='#0d0d12'; c.font='bold 46px Cairo,sans-serif'; c.textAlign='center';
+    c.fillText('MIMO', S/2, S*0.55);
+    c.font='16px Cairo,sans-serif'; c.fillText('JIGSAW', S/2, S*0.66);
+    c.textAlign='start';
+  }
+  function reset(){
+    order=[]; for(var i=0;i<N*N;i++) order.push(i);
+    for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+    placed=0; moves=0; sel=-1; count();
+  }
+  function count(){ placed=order.filter(function(v,i){ return v===i; }).length; }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var side=Math.min(w,h), ox=(w-side)/2, oy=(h-side)/2, cell=side/N, ps=S/N;
+    cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,w,h);
+    for(var i=0;i<order.length;i++){
+      var v=order[i], tx=ox+(i%N)*cell, ty=oy+Math.floor(i/N)*cell;
+      var sx=(v%N)*ps, sy=Math.floor(v/N)*ps;
+      cx.drawImage(src, sx, sy, ps, ps, tx, ty, cell-1, cell-1);
+      cx.strokeStyle=(v===i)?'#4cd97b':(i===sel?'#ff4757':'#1c1c26');
+      cx.lineWidth=(v===i||i===sel)?3:1;
+      cx.strokeRect(tx+0.5,ty+0.5,cell-1,cell-1);
+      if(hint){
+        cx.fillStyle='rgba(13,13,15,.7)'; cx.fillRect(tx+3,ty+3,20,16);
+        cx.fillStyle='#eceff2'; cx.font='10px Cairo,sans-serif';
+        cx.fillText(''+(v+1), tx+6, ty+15);
+      }
+    }
+    document.getElementById('k_pieces').textContent=order.length;
+    document.getElementById('k_placed').textContent=placed;
+    document.getElementById('k_moves').textContent=moves;
+    window.__probe={pieces:order.length, placed:placed, moves:moves, solved:placed===order.length?1:0};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    var side=Math.min(r.width,r.height), ox=(r.width-side)/2, oy=(r.height-side)/2, cell=side/N;
+    var x=Math.floor(((e.clientX-r.left)-ox)/cell), y=Math.floor(((e.clientY-r.top)-oy)/cell);
+    if(x<0||x>=N||y<0||y>=N) return;
+    var i=y*N+x;
+    if(sel<0){ sel=i; }
+    else if(sel===i){ sel=-1; }
+    else { var t=order[sel]; order[sel]=order[i]; order[i]=t; sel=-1; moves++; count(); window.MIMO_SFX.beep(520,.05); }
+    render();
+  });
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(480,.1); reset(); render(); };
+  var bh=document.getElementById('b_hint');
+  bh.onclick=function(){ hint=!hint; bh.textContent='الأرقام: '+(hint?'ظاهرة':'مخفية'); render(); };
+  function fit(){ view=window.fitCanvas(cv,1.0); render(); }
+  window.addEventListener('resize',fit);
+  buildImage(); reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

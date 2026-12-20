@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سلسلة كلمات · Mimo</title>
+<meta name="description" content="كلمة تبدأ بآخر حرف في اللي قبلها: إنت واللعبة بالتبادل، وممنوع تكرار، والهدف أطول سلسلة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سلسلة كلمات</h1><span class="en">MIMO WORD CHAIN</span></header>
+<p class="lead">آخر حرف هو بداية الكلمة الجديدة. اللعبة بتحفظ اللي اتقال وترد بكلمة من عندها، ولو الحرف صعب تقولك.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>السلسلة</h2><div class="line"></div></div>
+  <div id="chain" style="display:flex;gap:6px;flex-wrap:wrap;min-height:40px"></div>
+  <div class="row" style="margin-top:10px">
+    <input type="text" id="i_word" placeholder="كلمة بتبدأ بالحرف..." style="flex:2;min-width:140px">
+    <button id="b_play">العب</button><button id="b_new">سلسلة جديدة</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_len">0</b><span>طول السلسلة</span></div>
+    <div class="kpi"><b id="k_next">-</b><span>الحرف المطلوب</span></div>
+    <div class="kpi"><b id="k_msg">ابدأ</b><span>الحالة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القاعدة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل كلمة لازم تبدأ بآخر حرف في اللي قبلها، ومن غير تكرار. اللعبة بتحفظ اللي اتقال، ولو الحرف اللي وصلت له صعب عليها تقولك. الهدف أطول سلسلة من غير ما تقف.</p>
+</div>
+
+<footer><span>Mimo · MIMO WORD CHAIN</span><span>mimo-word-chain · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var chain=[], need='', msg='ابدأ', bank=['شمس','سماء','ماء','مدرسة','كتاب','باب','بحر','رمل','ليمون','نور','راديو','وسادة','درج','جبل','لمبة','حديدة','عسل','ليمون','نجمة','هرم','موز','زيتون','نافذة','تفاح','حوت','تمر','رمان','نعناع','عنب','بيت','تمر','رصيف','فيل','ليمون','نحلة','هدهد','ديك','كرة','ريشة','شمعة','عصفور','رغيف','فانوس','سحابة','ةربان'];
+  function push(w){ chain.push(w); need=w.charAt(w.length-1); renderList(); }
+  function renderList(){
+    var box=document.getElementById('chain');
+    box.innerHTML='';
+    chain.forEach(function(w,i){
+      var s=document.createElement('span');
+      s.textContent=w;
+      s.style.cssText='font-size:.8rem;padding:6px 10px;border-radius:10px;background:'+(i===chain.length-1?'rgba(255,71,87,.18)':'#101016')+';border:1px solid '+(i===chain.length-1?'#ff4757':'#26262e');
+      box.appendChild(s);
+    });
+    document.getElementById('k_len').textContent=chain.length;
+    document.getElementById('k_next').textContent=need||'-';
+    document.getElementById('k_msg').textContent=msg;
+    window.__probe={chain:chain.length, need:need, msg:msg};
+  }
+  function play(){
+    var w=document.getElementById('i_word').value.trim();
+    if(!w){ return; }
+    if(need && w.charAt(0)!==need){ msg='لازم تبدأ بـ '+need; window.MIMO_SFX.beep(220,.1); renderList(); return; }
+    if(chain.indexOf(w)>=0){ msg='اتقالت قبل كده'; window.MIMO_SFX.beep(220,.1); renderList(); return; }
+    push(w); msg='تمام'; window.MIMO_SFX.beep(640,.08);
+    document.getElementById('i_word').value='';
+    setTimeout(function(){
+      var cand=bank.filter(function(x){ return x.charAt(0)===need && chain.indexOf(x)<0; });
+      if(cand.length){ var pick=cand[Math.floor(Math.random()*cand.length)]; push(pick); msg='دورك'; window.MIMO_SFX.beep(460,.06); }
+      else { msg='مفيش كلمة عندي، كمّل إنت'; }
+      renderList();
+    }, 420);
+  }
+  document.getElementById('b_play').onclick=play;
+  document.getElementById('i_word').addEventListener('keydown',function(e){ if(e.key==='Enter') play(); });
+  document.getElementById('b_new').onclick=function(){
+    chain=[]; need=''; msg='ابدأ'; window.MIMO_SFX.beep(500,.1);
+    var first=bank[Math.floor(Math.random()*bank.length)];
+    push(first); msg='دورك'; renderList();
+  };
+  renderList(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

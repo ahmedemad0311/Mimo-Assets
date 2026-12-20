@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>جو · Mimo</title>
+<meta name="description" content="لوحة تسعة في تسعة مع قاعدة الأسر: المجموعة بتتحاصر لما كل نقاطها تبقى محتلة، والأسر بيشيل الحجارة من اللوحة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>جو</h1><span class="en">MIMO GO</span></header>
+<p class="lead">الحجر عايش لو مجموعته ليها نفس فاضي. اقفل الأنفاس والحجارة بتتشال، والخصم بيلعب على الجيران والحواف.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:pointer"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">لعبة جديدة</button><button id="b_pass">مرّر</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_you">0</b><span>أحجارك</span></div>
+    <div class="kpi"><b id="k_cpu">0</b><span>حجر الخصم</span></div>
+    <div class="kpi"><b id="k_cap">0</b><span>أسرت</span></div>
+    <div class="kpi"><b id="k_turn">إنت</b><span>الدور</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الأسر</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الحجر بيتحاصر لما كل نقطة جنبه تبقى محتلة بلون تاني أو على الحد. المجموعة كلها بتتحاصر مع بعض، فلو حجر واحد منها ليه نفس فاضي، المجموعة كلها عايشة. الأسر بيشيل الحجارة المحاصرة من اللوحة.</p>
+</div>
+
+<footer><span>Mimo · MIMO GO</span><span>mimo-go · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=9, b=[], turn=1, captures=0, passes=0, msg='';
+  var DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+  function reset(){ b=[]; for(var y=0;y<N;y++) b.push(new Array(N).fill(0)); turn=1; captures=0; passes=0; msg='دورك'; render(); }
+  function group(y,x){
+    var who=b[y][x], seen={}, stack=[[y,x]], stones=[], libs=0;
+    while(stack.length){
+      var p=stack.pop(), key=p[0]+','+p[1];
+      if(seen[key]) continue; seen[key]=1; stones.push(p);
+      for(var d=0;d<4;d++){
+        var ny=p[0]+DIRS[d][0], nx=p[1]+DIRS[d][1];
+        if(ny<0||ny>=N||nx<0||nx>=N) continue;
+        if(!b[ny][nx]) libs++;
+        else if(b[ny][nx]===who && !seen[ny+','+nx]) stack.push([ny,nx]);
+      }
+    }
+    return {stones:stones, libs:libs, who:who};
+  }
+  function play(y,x,who){
+    if(b[y][x]) return false;
+    b[y][x]=who;
+    var killed=0;
+    for(var d=0;d<4;d++){
+      var ny=y+DIRS[d][0], nx=x+DIRS[d][1];
+      if(ny<0||ny>=N||nx<0||nx>=N) continue;
+      if(b[ny][nx]===3-who){
+        var g=group(ny,nx);
+        if(g.libs===0){ g.stones.forEach(function(s){ b[s[0]][s[1]]=0; }); killed+=g.stones.length; }
+      }
+    }
+    var own=group(y,x);
+    if(own.libs===0){ b[y][x]=0; return false; }
+    if(who===1) captures+=killed;
+    return true;
+  }
+  function cpuMove(){
+    var best=null, bestScore=-1e9;
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      if(b[y][x]) continue;
+      var near=0;
+      for(var d=0;d<4;d++){
+        var ny=y+DIRS[d][0], nx=x+DIRS[d][1];
+        if(ny>=0&&ny<N&&nx>=0&&nx<N&&b[ny][nx]) near++;
+      }
+      var edge=Math.min(y,x,N-1-y,N-1-x);
+      var sc=near*2+Math.min(edge,2)+(Math.random()*1.5);
+      if(sc>bestScore){ bestScore=sc; best=[y,x]; }
+    }
+    if(best) play(best[0],best[1],2);
+    turn=1; msg='دورك'; render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var cell=Math.min(w,h)/(N+1), ox=(w-cell*(N-1))/2, oy=(h-cell*(N-1))/2;
+    cx.fillStyle='#c8a165'; cx.fillRect(0,0,w,h);
+    cx.strokeStyle='#6b4f28'; cx.lineWidth=1;
+    for(var i=0;i<N;i++){
+      cx.beginPath(); cx.moveTo(ox, oy+i*cell); cx.lineTo(ox+(N-1)*cell, oy+i*cell); cx.stroke();
+      cx.beginPath(); cx.moveTo(ox+i*cell, oy); cx.lineTo(ox+i*cell, oy+(N-1)*cell); cx.stroke();
+    }
+    [[2,2],[2,6],[6,2],[6,6],[4,4]].forEach(function(p){
+      cx.fillStyle='#6b4f28'; cx.beginPath(); cx.arc(ox+p[0]*cell, oy+p[1]*cell, 2.6,0,6.2832); cx.fill();
+    });
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      if(!b[y][x]) continue;
+      cx.fillStyle=b[y][x]===1?'#12121a':'#f4f4f8';
+      cx.beginPath(); cx.arc(ox+x*cell, oy+y*cell, cell*0.42,0,6.2832); cx.fill();
+      cx.strokeStyle='#3a3a46'; cx.lineWidth=1; cx.stroke();
+    }
+    cx.fillStyle='#2b2117'; cx.font='11px Cairo,sans-serif';
+    cx.fillText(msg, 8, h-8);
+    var mineCount=0, cpuCount=0;
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){ if(b[y][x]===1) mineCount++; else if(b[y][x]===2) cpuCount++; }
+    document.getElementById('k_you').textContent=mineCount;
+    document.getElementById('k_cpu').textContent=cpuCount;
+    document.getElementById('k_cap').textContent=captures;
+    document.getElementById('k_turn').textContent=turn===1?'إنت':'الخصم';
+    window.__probe={mine:mineCount, cpu:cpuCount, captures:captures, turn:turn};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    if(turn!==1) return;
+    var r=cv.getBoundingClientRect();
+    var cell=Math.min(r.width,r.height)/(N+1), ox=(r.width-cell*(N-1))/2, oy=(r.height-cell*(N-1))/2;
+    var x=Math.round(((e.clientX-r.left)-ox)/cell), y=Math.round(((e.clientY-r.top)-oy)/cell);
+    if(x<0||x>=N||y<0||y>=N) return;
+    if(!play(y,x,1)){ window.MIMO_SFX.beep(200,.08); return; }
+    window.MIMO_SFX.beep(560,.06);
+    turn=2; render();
+    setTimeout(cpuMove, 260);
+  });
+  document.getElementById('b_pass').onclick=function(){ if(turn!==1) return; passes++; turn=2; render(); setTimeout(cpuMove, 260); };
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(440,.1); reset(); };
+  function fit(){ view=window.fitCanvas(cv,1.0); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>سلة · Mimo</title>
+<meta name="description" content="سلة بتتحرك يمين وشمال: ارسم قوس الرمية بالسحب، والجاذبية بتنزّل الكرة، والقوس العالي بيدي وقت أكتر للسلة توصل.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>سلة</h1><span class="en">MIMO BASKETBALL</span></header>
+<p class="lead">اسحب من الكرة للخلف وسيب. الحلقة بتتحرك، فالتوقيت بيفرق زي التصويب. الكرة بتدخل لو عدت من فوق لتحت والحلقة تحتها.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">ماتش جديد</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_score">0</b><span>نقطة</span></div>
+    <div class="kpi"><b id="k_tries">0</b><span>رمية</span></div>
+    <div class="kpi"><b id="k_streak">0</b><span>متتالية</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الفيزياء</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">السلة مش هدف ثابت، هي حلقة بتتحرك يمين وشمال. الكرة بتتحرك بقوس بترسمه بالسحب، والجاذبية بتنزّلها، والحلقة بتقبل الكرة لو عدت من فوقها لتحت في نفس اللحظة. القوس العالي بيسيب وقت أكتر للحلقة توصل.</p>
+</div>
+
+<footer><span>Mimo · MIMO BASKETBALL</span><span>mimo-basketball · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var W=100, H=140, ball={x:50,y:120,vx:0,vy:0}, hoop={x:50,y:34,w:14,t:0}, score=0, tries=0, streak=0, dragging=false, drag={x:0,y:0}, power=0, flying=false, scored=false;
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    var sx=w/W, sy=h/H;
+    function X(v){return v*sx;} function Y(v){return v*sy;}
+    var sky=cx.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#141b28'); sky.addColorStop(1,'#0b1016');
+    cx.fillStyle=sky; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#3a2a18'; cx.fillRect(0,Y(118),w,h-Y(118));
+    cx.strokeStyle='#4a4a56'; cx.lineWidth=3;
+    cx.beginPath(); cx.moveTo(X(hoop.x-12),Y(hoop.y)); cx.lineTo(X(hoop.x+12),Y(hoop.y)); cx.stroke();
+    cx.fillStyle='rgba(255,71,87,.25)';
+    cx.fillRect(X(hoop.x-7),Y(hoop.y),14*sx,10*sy);
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2;
+    cx.beginPath(); cx.moveTo(X(hoop.x-7),Y(hoop.y+10)); cx.lineTo(X(hoop.x+7),Y(hoop.y+10)); cx.stroke();
+    if(dragging){
+      cx.strokeStyle='rgba(255,255,255,.4)'; cx.setLineDash([5,5]);
+      cx.beginPath(); cx.moveTo(X(ball.x),Y(ball.y));
+      cx.lineTo(X(ball.x+(ball.x-drag.x)*1.8),Y(ball.y+(ball.y-drag.y)*1.8)); cx.stroke();
+      cx.setLineDash([]);
+    }
+    cx.fillStyle='#ffa53b'; cx.beginPath(); cx.arc(X(ball.x),Y(ball.y),4*sx,0,6.2832); cx.fill();
+    cx.strokeStyle='#0d0d12'; cx.lineWidth=1; cx.stroke();
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText('قوة '+Math.round(power*100)+'%', 6, h-6);
+    document.getElementById('k_score').textContent=score;
+    document.getElementById('k_tries').textContent=tries;
+    document.getElementById('k_streak').textContent=streak;
+    window.__probe={score:score, tries:tries, streak:streak, flying:flying?1:0};
+  }
+  var last=0;
+  (function loop(t){
+    if(!last) last=t;
+    var dt=Math.min(0.05,(t-last)/1000); last=t;
+    hoop.t+=dt;
+    hoop.x=50+Math.sin(hoop.t*0.9)*22;
+    if(flying){
+      ball.vy+=120*dt;
+      ball.x+=ball.vx*dt; ball.y+=ball.vy*dt;
+      if(!scored && ball.vy>0 && Math.abs(ball.x-hoop.x)<8 && Math.abs(ball.y-hoop.y)<4){
+        scored=true; score+=2; streak++; window.MIMO_SFX.beep(760,.2);
+      }
+      if(ball.y>H+6){
+        flying=false;
+        if(!scored){ streak=0; window.MIMO_SFX.beep(220,.12); }
+        ball.x=50; ball.y=120; ball.vx=0; ball.vy=0; scored=false;
+      }
+      render();
+    } else if(Math.floor(hoop.t*10)%2===0){ render(); }
+    requestAnimationFrame(loop);
+  })(performance.now());
+  function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H}; }
+  cv.addEventListener('pointerdown',function(e){ if(flying) return; dragging=true; drag=pos(e); power=0; });
+  cv.addEventListener('pointermove',function(e){ if(!dragging) return; drag=pos(e); power=Math.min(1, Math.hypot(drag.x-ball.x, drag.y-ball.y)/60); render(); });
+  window.addEventListener('pointerup',function(){
+    if(!dragging) return;
+    dragging=false;
+    if(power>0.05){
+      ball.vx=(ball.x-drag.x)/Math.max(1,power*60)*power*130;
+      ball.vy=(ball.y-drag.y)/Math.max(1,power*60)*power*130;
+      flying=true; scored=false; tries++;
+      window.MIMO_SFX.beep(520,.08,'triangle');
+    }
+    power=0; render();
+  });
+  document.getElementById('b_new').onclick=function(){ score=0; tries=0; streak=0; ball.x=50; ball.y=120; flying=false; window.MIMO_SFX.beep(460,.1); render(); };
+  function fit(){ view=window.fitCanvas(cv,1.4); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

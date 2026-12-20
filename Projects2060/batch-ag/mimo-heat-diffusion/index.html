@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>انتشار الحرارة · Mimo</title>
+<meta name="description" content="صفيحة معدنية بتتسخن نقطة فيها: الحرارة بتزحف للجيران حسب معامل التوصيل، وتقدر تبرّد الطرف وتشوف التدرج.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>انتشار الحرارة</h1><span class="en">MIMO HEAT DIFFUSION</span></header>
+<p class="lead">كل خلية بتاخد من متوسط جيرانها. المعامل العالي بيعمل تدرج أملس، والواطي بيسيب بقع سخنة وباردة جنب بعض.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الصفيحة</h2><div class="line"></div></div>
+  <canvas id="cv" style="cursor:crosshair;touch-action:none"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_run">إيقاف</button><button id="b_reset">من الأول</button><button id="b_cold">برّد الطرف</button></div>
+  <label style="margin-top:10px">معامل التوصيل <span id="l_k">22</span></label>
+  <input type="range" id="r_k" min="2" max="45" value="22">
+  <div class="kpis">
+    <div class="kpi"><b id="k_hot">0</b><span>أعلى حرارة</span></div>
+    <div class="kpi"><b id="k_avg">0</b><span>المتوسط</span></div>
+    <div class="kpi"><b id="k_steps">0</b><span>خطوة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>المعادلة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل خلية بتسخن أو تبرد حسب متوسط جيرانها. لما المعامل يعلى، الحرارة تنتشر أسرع والشكل يبان أملس، ولما يوطى تفضل بقع سخنة وباردة جنب بعض. دوس على الصفيحة تسخّن نقطة، وشوف الحرارة بتزحف.</p>
+</div>
+
+<footer><span>Mimo · MIMO HEAT DIFFUSION</span><span>mimo-heat-diffusion · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var N=48, grid=null, next=null, k=0.22, running=true, steps=0;
+  function reset(){
+    grid=[]; next=[];
+    for(var y=0;y<N;y++){ var r=[], r2=[]; for(var x=0;x<N;x++){ r.push(0.1); r2.push(0.1); } grid.push(r); next.push(r2); }
+    for(var dy=-3;dy<=3;dy++) for(var dx=-3;dx<=3;dx++){
+      if(dx*dx+dy*dy<=9) grid[24+dy][24+dx]=0.95;
+    }
+    steps=0; render();
+  }
+  function step(){
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      var s=grid[y][x];
+      var up=grid[(y-1+N)%N][x], dn=grid[(y+1)%N][x], lf=grid[y][(x-1+N)%N], rt=grid[y][(x+1)%N];
+      next[y][x]=s + k*(up+dn+lf+rt-4*s);
+    }
+    var t=grid; grid=next; next=t;
+    steps++;
+  }
+  function color(v){
+    var t=Math.max(0,Math.min(1,v));
+    var r=Math.round(24+231*t), g=Math.round(40+150*Math.pow(t,0.8)), b=Math.round(190*(1-t)+30);
+    return 'rgb('+r+','+g+','+b+')';
+  }
+  function render(){
+    if(!view||!grid) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    var cell=Math.min(w,h)/N, ox=(w-cell*N)/2, oy=(h-cell*N)/2;
+    cx.fillStyle='#07070b'; cx.fillRect(0,0,w,h);
+    var mx=0, sum=0;
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){ mx=Math.max(mx,grid[y][x]); sum+=grid[y][x]; }
+    var scale=mx>0.16?mx:0.16;
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      var v=grid[y][x];
+      cx.fillStyle=color(Math.pow(v/scale,1.6));
+      cx.fillRect(ox+x*cell, oy+y*cell, cell+0.5, cell+0.5);
+    }
+    document.getElementById('k_hot').textContent=mx.toFixed(2);
+    document.getElementById('k_avg').textContent=(sum/(N*N)).toFixed(2);
+    document.getElementById('k_steps').textContent=steps;
+    window.__probe={hot:+mx.toFixed(2), avg:+(sum/(N*N)).toFixed(2), steps:steps, k:+k.toFixed(2)};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    var cell=Math.min(r.width,r.height)/N, ox=(r.width-cell*N)/2, oy=(r.height-cell*N)/2;
+    var x=Math.floor(((e.clientX-r.left)-ox)/cell), y=Math.floor(((e.clientY-r.top)-oy)/cell);
+    if(x<0||x>=N||y<0||y>=N) return;
+    for(var dy=-3;dy<=3;dy++) for(var dx=-3;dx<=3;dx++){
+      var ny=(y+dy+N)%N, nx=(x+dx+N)%N;
+      if(dx*dx+dy*dy<=9) grid[ny][nx]=Math.min(1.2, grid[ny][nx]+0.9);
+    }
+    window.MIMO_SFX.beep(620,.06); render();
+  });
+  document.getElementById('b_run').onclick=function(){ running=!running; document.getElementById('b_run').textContent=running?'إيقاف':'كمّل'; };
+  document.getElementById('b_reset').onclick=function(){ window.MIMO_SFX.beep(440,.1); reset(); };
+  document.getElementById('b_cold').onclick=function(){
+    for(var x=0;x<N;x++){ grid[0][x]=0; grid[N-1][x]=0; }
+    window.MIMO_SFX.beep(260,.1); render();
+  };
+  var rk=document.getElementById('r_k');
+  rk.oninput=function(){ k=+rk.value/100; document.getElementById('l_k').textContent=rk.value; };
+  function fit(){ view=window.fitCanvas(cv,1.0); render(); }
+  window.addEventListener('resize',fit);
+  reset(); fit();
+  setInterval(function(){ if(!running) return; for(var i=0;i<2;i++) step(); render(); }, 60);
+  window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

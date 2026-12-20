@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>أوريجامي · Mimo</title>
+<meta name="description" content="خطوات طي الورق واحدة واحدة على مربع: كل خطوة بترسم طية جديدة وبتقولك تعمل إيه بالكلام.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>أوريجامي</h1><span class="en">MIMO ORIGAMI</span></header>
+<p class="lead">ابدأ بمربع، وكل خطوة طية واحدة. الزرارين بيحركوك في الخطوات، والشرح تحت بيقول الطية الجاية.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الخطوات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_prev">اللي فات</button><button id="b_next">اللي بعده</button><button id="b_new">شكل جديد</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_step">1</b><span>خطوة</span></div>
+    <div class="kpi"><b id="k_of">7</b><span>من</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>ليه بالخطوات</h2><div class="line"></div></div>
+  <p class="lead" id="out" style="margin:0"></p>
+</div>
+
+<footer><span>Mimo · MIMO ORIGAMI</span><span>mimo-origami · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, step=1, total=7, seed=Math.random()*100;
+  var TIPS=['ابدأ بمربع.','اطوي القطر.','افتح الجزء العلوي.','اطوي الجانبين للوسط.','اقلب الشكل.','اطوي الرأس لتحت.','افتح الأجنحة.'];
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#0e1016'; cx.fillRect(0,0,w,h);
+    var cx0=w/2, cy0=h/2, R=Math.min(w,h)*0.36;
+    var pts=[];
+    for(var i=0;i<4;i++){
+      var a=Math.PI/4+i*Math.PI/2;
+      pts.push([cx0+Math.cos(a)*R, cy0+Math.sin(a)*R]);
+    }
+    cx.strokeStyle='#3a3a46'; cx.lineWidth=1;
+    cx.beginPath(); cx.moveTo(pts[0][0],pts[0][1]); cx.lineTo(pts[2][0],pts[2][1]);
+    cx.moveTo(pts[1][0],pts[1][1]); cx.lineTo(pts[3][0],pts[3][1]); cx.stroke();
+    // fold lines revealed step by step
+    for(var s=1;s<=step;s++){
+      var t=s/total;
+      cx.strokeStyle='rgba(255,71,87,'+(0.35+0.5*t)+')'; cx.lineWidth=2;
+      var a1=Math.PI/4+s*0.5, a2=Math.PI/4+s*0.5+Math.PI/2;
+      var p1=[cx0+Math.cos(a1)*R*0.75, cy0+Math.sin(a1)*R*0.75];
+      var p2=[cx0+Math.cos(a2)*R*0.75, cy0+Math.sin(a2)*R*0.75];
+      cx.beginPath(); cx.moveTo(p1[0],p1[1]); cx.lineTo(p2[0],p2[1]); cx.stroke();
+      var mx=(p1[0]+p2[0])/2, my=(p1[1]+p2[1])/2;
+      cx.fillStyle='rgba(255,165,59,.8)';
+      cx.beginPath(); cx.arc(mx,my,3.5,0,6.2832); cx.fill();
+    }
+    cx.strokeStyle='#eceff2'; cx.lineWidth=2;
+    cx.beginPath();
+    pts.forEach(function(p,i){ if(i===0) cx.moveTo(p[0],p[1]); else cx.lineTo(p[0],p[1]); });
+    cx.closePath(); cx.stroke();
+    document.getElementById('k_step').textContent=step;
+    document.getElementById('k_of').textContent=total;
+    document.getElementById('out').textContent=TIPS[step-1]||'الشكل خلص.';
+    window.__probe={step:step, total:total, folds:step};
+  }
+  document.getElementById('b_next').onclick=function(){ if(step<total){ step++; window.MIMO_SFX.beep(560,.06); render(); } };
+  document.getElementById('b_prev').onclick=function(){ if(step>1){ step--; window.MIMO_SFX.beep(420,.06); render(); } };
+  document.getElementById('b_new').onclick=function(){ step=1; seed=Math.random()*100; window.MIMO_SFX.beep(500,.1); render(); };
+  function fit(){ view=window.fitCanvas(cv,0.85); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

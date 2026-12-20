@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بلاك جاك · Mimo</title>
+<meta name="description" content="واحد وعشرين على طاولة كروت: اسحب كارت أو اقف، والموزع مجبر يسحب لحد سبعتاشر، والرصيد بيتحرك مع كل جولة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>بلاك جاك</h1><span class="en">MIMO BLACKJACK</span></header>
+<p class="lead">الآس بواحد أو حداشر وأي صورة بعشرة. الموزع بيسحب لحد 17 ويقف. القرار الوحيد اللي في إيدك هو تسحب ولا تقف.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الطاولة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px">
+    <button id="b_hit">كارت</button><button id="b_stand">اقف</button><button id="b_new">جولة جديدة</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_you">0</b><span>مجموعك</span></div>
+    <div class="kpi"><b id="k_dealer">0</b><span>الموزع</span></div>
+    <div class="kpi"><b id="k_bank">500</b><span>رصيدك</span></div>
+    <div class="kpi"><b id="k_msg">-</b><span>النتيجة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>ليه 21</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الآس بواحد أو حداشر، وأي كارت من صورة بعشرة. الموزع مجبر يسحب لحد 17 ويقف. لو زوّدت عن 21 خسرت على طول، ولو وقفت والموزع زاد كسبت. الاحتمال مش في إيدك، القرار هو اللي في إيدك.</p>
+</div>
+
+<footer><span>Mimo · MIMO BLACKJACK</span><span>mimo-blackjack · batch-ag</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var deck=[], you=[], dealer=[], bank=500, msg='-', over=true, hidden=true;
+  function build(){
+    deck=[];
+    var suits=['♠','♥','♦','♣'];
+    for(var s=0;s<4;s++) for(var v=1;v<=13;v++) deck.push({v:v, s:suits[s]});
+    for(var i=deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=deck[i]; deck[i]=deck[j]; deck[j]=t; }
+  }
+  function val(c){ return c.v===1?11:Math.min(10,c.v); }
+  function total(hand){ var t=0, aces=0; hand.forEach(function(c){ t+=val(c); if(c.v===1) aces++; });
+    while(t>21 && aces>0){ t-=10; aces--; } return t; }
+  function deal(){ you=[deck.pop(),deck.pop()]; dealer=[deck.pop(),deck.pop()]; hidden=true; over=false; msg='دورك'; render(); }
+  function newRound(){ if(deck.length<12) build(); deal(); }
+  function finish(m){
+    over=true; msg=m;
+    if(m==='كسبت'){ bank+=50; window.MIMO_SFX.beep(760,.25); }
+    else if(m==='خسرت'){ bank-=50; window.MIMO_SFX.beep(180,.25,'sawtooth'); }
+    else window.MIMO_SFX.beep(420,.15);
+    hidden=false; render();
+  }
+  function hit(){
+    if(over) return;
+    you.push(deck.pop());
+    window.MIMO_SFX.beep(600,.05);
+    if(total(you)>21) finish('خسرت');
+    else if(total(you)===21) stand();
+    render();
+  }
+  function stand(){
+    if(over) return;
+    hidden=false;
+    while(total(dealer)<17){ dealer.push(deck.pop()); }
+    var a=total(you), b=total(dealer);
+    if(b>21 || a>b) finish('كسبت');
+    else if(a===b) finish('تعادل');
+    else finish('خسرت');
+  }
+  function card(cx,x,y,w,h,c,faceDown){
+    cx.fillStyle=faceDown?'#243049':'#f4f4f8';
+    cx.beginPath();
+    if(cx.roundRect) cx.roundRect(x,y,w,h,7); else cx.rect(x,y,w,h);
+    cx.fill();
+    cx.strokeStyle='#0d0d12'; cx.lineWidth=1.5; cx.stroke();
+    if(faceDown) return;
+    cx.fillStyle=(c.s==='♥'||c.s==='♦')?'#d63031':'#12121a';
+    cx.font='bold '+Math.round(h*0.3)+'px Cairo,sans-serif'; cx.textAlign='center';
+    var label=c.v===1?'A':(c.v===11?'J':(c.v===12?'Q':(c.v===13?'K':''+c.v)));
+    cx.fillText(label, x+w/2, y+h*0.44);
+    cx.font=Math.round(h*0.26)+'px Cairo,sans-serif';
+    cx.fillText(c.s, x+w/2, y+h*0.78);
+    cx.textAlign='start';
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#0d3320'; cx.fillRect(0,0,w,h);
+    var cw=Math.min(62, w/4.6), ch=cw*1.45;
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText('الموزع', 8, 16);
+    dealer.forEach(function(c,i){ card(cx, w-cw-8-i*(cw*0.72), 24, cw, ch, c, hidden && i===1); });
+    cx.fillText('إنت', 8, h*0.52);
+    you.forEach(function(c,i){ card(cx, w-cw-8-i*(cw*0.72), h*0.52+14, cw, ch, c, false); });
+    document.getElementById('k_you').textContent=total(you);
+    document.getElementById('k_dealer').textContent=hidden?val(dealer[0])+' + ?':total(dealer);
+    document.getElementById('k_bank').textContent=bank;
+    document.getElementById('k_msg').textContent=msg;
+    window.__probe={you:total(you), dealer:total(dealer), bank:bank, over:over?1:0, cards:you.length+dealer.length};
+  }
+  document.getElementById('b_hit').onclick=hit;
+  document.getElementById('b_stand').onclick=stand;
+  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(500,.08); newRound(); };
+  function fit(){ view=window.fitCanvas(cv,0.62); render(); }
+  window.addEventListener('resize',fit);
+  build(); deal(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

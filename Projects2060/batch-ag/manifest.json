@@ -1,0 +1,452 @@
+[
+ {
+  "slug": "mimo-blackjack",
+  "title_en": "Mimo Blackjack",
+  "title_ar": "بلاك جاك",
+  "desc_en": "Twenty one at a card table: hit or stand, the dealer must draw to seventeen, and the bankroll moves with every round.",
+  "desc_ar": "واحد وعشرين على طاولة كروت. اسحب كارت أو اقف، والموزع مجبر يسحب لحد سبعتاشر. الآس بواحد أو حداشر وأي صورة بعشرة.",
+  "tags": [
+   "كروت",
+   "حظ",
+   "قرار"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🃏",
+  "bytes": 9460,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-blackjack/"
+ },
+ {
+  "slug": "mimo-ludo",
+  "title_en": "Mimo Ludo",
+  "title_ar": "لودو",
+  "desc_en": "Four tokens each on a square track: a six brings a token out of the house, and the first to bring all four home wins.",
+  "desc_ar": "أربع قطع لكل لاعب على مسار مربع. الزهر لازم يطلع ستة عشان تنزل قطعة، وأول واحد يوصل قطعه كلها للآخر يكسب.",
+  "tags": [
+   "لوحة",
+   "زهر",
+   "سباق"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🎲",
+  "bytes": 9494,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-ludo/"
+ },
+ {
+  "slug": "mimo-basketball",
+  "title_en": "Mimo Basketball",
+  "title_ar": "سلة",
+  "desc_en": "A hoop sliding left and right: draw the arc with a drag, gravity brings the ball down, and a high arc gives the hoop time to arrive.",
+  "desc_ar": "سلة بتتحرك يمين وشمال. ارسم قوس الرمية بالسحب، والجاذبية بتنزّل الكرة. القوس العالي بيدي وقت أكتر للسلة توصل.",
+  "tags": [
+   "رياضة",
+   "فيزياء",
+   "دقة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🏀",
+  "bytes": 9526,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-basketball/"
+ },
+ {
+  "slug": "mimo-penalty",
+  "title_en": "Mimo Penalty",
+  "title_ar": "ركلات الترجيح",
+  "desc_en": "Five penalties each: shoot at the goal while the keeper moves on the same beat, then the opponent shoots at you the same way.",
+  "desc_ar": "خمس ركلات لكل فريق. اضرب والحارس بيتحرك في نفس اللحظة، وبعدها الخصم بيضرب عليك بنفس المنطق.",
+  "tags": [
+   "رياضة",
+   "تحدي",
+   "دقة"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🥅",
+  "bytes": 9220,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-penalty/"
+ },
+ {
+  "slug": "mimo-go",
+  "title_en": "Mimo Go",
+  "title_ar": "جو",
+  "desc_en": "Nine by nine with capture: a group lives while it has a liberty, and closing the last one takes the stones off the board.",
+  "desc_ar": "لوحة تسعة في تسعة مع قاعدة الأسر. المجموعة عايشة لو ليها نفس فاضي، ولو اتقفل بتتشال من اللوحة.",
+  "tags": [
+   "لوحة",
+   "استراتيجية",
+   "ذكاء"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "⚪",
+  "bytes": 10183,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-go/"
+ },
+ {
+  "slug": "mimo-invaders",
+  "title_en": "Mimo Invaders",
+  "title_ar": "غزاة",
+  "desc_en": "Rows of invaders coming down wave after wave: one bullet in the air at a time, and the speed climbs as their number drops.",
+  "desc_ar": "صفوف غزاة بينزلوا موجة بعد موجة. رصاصة واحدة في الهوا، والسرعة بتزيد كل ما عددهم يقل.",
+  "tags": [
+   "ألعاب",
+   "سرعة",
+   "موجات"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "👾",
+  "bytes": 9906,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-invaders/"
+ },
+ {
+  "slug": "mimo-bomber",
+  "title_en": "Mimo Bomber",
+  "title_ar": "قنابل",
+  "desc_en": "A field of crates and bombs that open in four directions: break the crates and score without getting trapped in your own fire.",
+  "desc_ar": "ملعب صناديق وقنابل بتفجر في أربع اتجاهات. اكسر الصناديق واجمع نقط من غير ما تتحبس في النار.",
+  "tags": [
+   "ألعاب",
+   "تفجير",
+   "تخطيط"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "💣",
+  "bytes": 9812,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-bomber/"
+ },
+ {
+  "slug": "mimo-word-chain",
+  "title_en": "Mimo Word Chain",
+  "title_ar": "سلسلة كلمات",
+  "desc_en": "A word that starts with the last letter of the one before: you and the game take turns, no repeats, and the chain should grow.",
+  "desc_ar": "كلمة تبدأ بآخر حرف في اللي قبلها. إنت واللعبة بالتبادل، وممنوع تكرار، والهدف أطول سلسلة.",
+  "tags": [
+   "كلمات",
+   "لغة",
+   "تحدي"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🔤",
+  "bytes": 8541,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-word-chain/"
+ },
+ {
+  "slug": "mimo-mastermind",
+  "title_en": "Mimo Mastermind",
+  "title_ar": "كاسر الكود",
+  "desc_en": "Four slots from six colours with repeats allowed: the dots tell you how many are right in place and how many are right but moved.",
+  "desc_ar": "أربع خانات من ست ألوان والتكرار مسموح. النقط بتقولك كام لون صح في المكان الصح وكام لون موجود في مكان غلط.",
+  "tags": [
+   "منطق",
+   "تخمين",
+   "ألغاز"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🔐",
+  "bytes": 9172,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-mastermind/"
+ },
+ {
+  "slug": "mimo-nim",
+  "title_en": "Mimo Nim",
+  "title_ar": "نيم",
+  "desc_en": "Three piles and one take at a time: whoever takes the last item wins, and the opponent plays the XOR to close you out.",
+  "desc_ar": "تلات أكوام وسحب من كومة واحدة. اللي ياخد آخر حاجة يكسب، والخصم بيلعب بالـ XOR ويقفل عليك.",
+  "tags": [
+   "رياضيات",
+   "استراتيجية",
+   "ألغاز"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🪵",
+  "bytes": 8525,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-nim/"
+ },
+ {
+  "slug": "mimo-jigsaw",
+  "title_en": "Mimo Jigsaw",
+  "title_ar": "صور مقطعة",
+  "desc_en": "A picture cut into sixteen squares and shuffled: swap two pieces at a time until every piece is home, with the numbers as a guide.",
+  "desc_ar": "صورة متقسمة ستاشر مربع ومخلوطة. بدّل قطعتين لحد ما كل واحدة ترجع مكانها، والأرقام بتوريك المكان الأصلي.",
+  "tags": [
+   "صور",
+   "ألغاز",
+   "تركيب"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🧩",
+  "bytes": 9227,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-jigsaw/"
+ },
+ {
+  "slug": "mimo-word-ladder",
+  "title_en": "Mimo Word Ladder",
+  "title_ar": "سلم الكلمات",
+  "desc_en": "From one word to another one letter at a time, and every step has to be a real word: the ladder grows and shortens as you choose.",
+  "desc_ar": "من كلمة لكلمة بتغيير حرف واحد في كل خطوة، والكلمة الجديدة لازم تكون كلمة حقيقية. السلم بيطول ويقصر حسب اختيارك.",
+  "tags": [
+   "كلمات",
+   "لغة",
+   "ألغاز"
+  ],
+  "accent": "#ff4757",
+  "category": "ألعاب",
+  "icon": "🪜",
+  "bytes": 8790,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-word-ladder/"
+ },
+ {
+  "slug": "mimo-aspect",
+  "title_en": "Mimo Aspect",
+  "title_ar": "نسبة الصورة",
+  "desc_en": "Width to height in its simplest form with the name of the format, and the height for any new width at the same ratio.",
+  "desc_ar": "نسبة العرض للارتفاع بأبسط صورة ومعاها اسم المقاس. اكتب المقاس الأصلي وشوف العرض الجديد بيطلع بكام.",
+  "tags": [
+   "صور",
+   "حساب",
+   "تصميم"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "📐",
+  "bytes": 7747,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-aspect/"
+ },
+ {
+  "slug": "mimo-cron",
+  "title_en": "Mimo Cron",
+  "title_ar": "شرح الكرون",
+  "desc_en": "A five field schedule expression explained in Arabic: minute, hour, day, month and weekday each read out on its own.",
+  "desc_ar": "اكتب تعبير جدولة بخمس خانات وشوفه بالعربي: الدقيقة والساعة واليوم والشهر ويوم الأسبوع كل واحد لوحده.",
+  "tags": [
+   "جدولة",
+   "نصوص",
+   "مبرمجين"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "⏱️",
+  "bytes": 7983,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-cron/"
+ },
+ {
+  "slug": "mimo-timestamp",
+  "title_en": "Mimo Timestamp",
+  "title_ar": "التوقيت الرقمي",
+  "desc_en": "Unix seconds to a readable date and back: your local time, UTC and how far it is from now, in one line.",
+  "desc_ar": "حوّل ثواني يونكس لتاريخ مقروء والعكس: وقتك المحلي وجرينتش والفرق عن دلوقتي في سطر واحد.",
+  "tags": [
+   "وقت",
+   "تحويل",
+   "مبرمجين"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🕒",
+  "bytes": 7838,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-timestamp/"
+ },
+ {
+  "slug": "mimo-tip",
+  "title_en": "Mimo Tip",
+  "title_ar": "البقشيش",
+  "desc_en": "The bill with the tip and the share for each person: pick the percentage and the headcount, and round up if you dislike fractions.",
+  "desc_ar": "حساب الفاتورة بالبقشيش والنصيب لكل واحد. اختار النسبة وعدد الناس، وقرّب لفوق لو مش عايز كسور.",
+  "tags": [
+   "فلوس",
+   "حساب",
+   "مشاركة"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🧮",
+  "bytes": 7416,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-tip/"
+ },
+ {
+  "slug": "mimo-bookmarks",
+  "title_en": "Mimo Bookmarks",
+  "title_ar": "روابطي",
+  "desc_en": "Links kept in the browser with a tag and a search: add any address and the search finds it by title or tag.",
+  "desc_ar": "روابط بتتحفظ في المتصفح بتصنيف وبحث. ضيف أي لينك وسمّيه، والبحث بيلاقيه بالعنوان أو التصنيف.",
+  "tags": [
+   "روابط",
+   "تنظيم",
+   "متصفح"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🔖",
+  "bytes": 8357,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-bookmarks/"
+ },
+ {
+  "slug": "mimo-workout-log",
+  "title_en": "Mimo Workout Log",
+  "title_ar": "سجل التمرين",
+  "desc_en": "Exercises with weight, reps and sets: total volume and the heaviest weight are computed as you add, and the log stays in the browser.",
+  "desc_ar": "تمارين بوزن وتكرار ومجموعات. الحجم الكلي وأثقل وزن بيتحسبوا مع كل تمرين، والسجل بيفضل في المتصفح.",
+  "tags": [
+   "رياضة",
+   "متابعة",
+   "أرقام"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🏋️",
+  "bytes": 7932,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-workout-log/"
+ },
+ {
+  "slug": "mimo-sleep-log",
+  "title_en": "Mimo Sleep Log",
+  "title_ar": "سجل النوم",
+  "desc_en": "Bedtime, wake time and quality: the hours, their average and the sleep debt against eight hours come out with every night.",
+  "desc_ar": "وقت النوم والصحو والجودة. الساعات ومتوسطها ودين النوم على 8 ساعات بيتحسبوا مع كل ليلة.",
+  "tags": [
+   "نوم",
+   "صحة",
+   "متابعة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🌙",
+  "bytes": 8155,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-sleep-log/"
+ },
+ {
+  "slug": "mimo-reading-list",
+  "title_en": "Mimo Reading List",
+  "title_ar": "قائمة القراءة",
+  "desc_en": "Books with pages and progress: add ten pages at a time and watch the bar grow, and a finished book turns green.",
+  "desc_ar": "كتب بصفحات وتقدم. زوّد 10 صفحات كل مرة وشوف الشريط بيطول، والكتاب اللي خلص بيتعلم أخضر.",
+  "tags": [
+   "كتب",
+   "قراءة",
+   "تقدم"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "📚",
+  "bytes": 8413,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-reading-list/"
+ },
+ {
+  "slug": "mimo-knit",
+  "title_en": "Mimo Knit",
+  "title_ar": "بترون تريكو",
+  "desc_en": "A knitting pattern generated from two stitches: knit and purl, with rib and cable coming from how you alternate them.",
+  "desc_ar": "بترون تريكو بيتولّد من غرزتين: مقلوب وخرير. التضليع والضفيرة طالعين من تبديلهم في سطور منتظمة.",
+  "tags": [
+   "تريكو",
+   "نمط",
+   "حرف"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🧶",
+  "bytes": 7769,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-knit/"
+ },
+ {
+  "slug": "mimo-origami",
+  "title_en": "Mimo Origami",
+  "title_ar": "أوريجامي",
+  "desc_en": "Folding steps on a square one at a time: every step draws the new crease and says in words what to do with it.",
+  "desc_ar": "خطوات طي الورق واحدة واحدة على مربع. كل خطوة بترسم طية جديدة وبتقولك تعمل إيه بالكلام.",
+  "tags": [
+   "ورق",
+   "طي",
+   "خطوات"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "📄",
+  "bytes": 7897,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-origami/"
+ },
+ {
+  "slug": "mimo-chalkboard",
+  "title_en": "Mimo Chalkboard",
+  "title_ar": "سبورة طبشورة",
+  "desc_en": "A green board and chalk that leaves grains: every touch has a little randomness, so the line has gaps like real chalk.",
+  "desc_ar": "سبورة خضرا وطبشورة بتسيب حبيبات. كل لمسة فيها عشوائية صغيرة، فالحرف بيبان فيه فراغات زي الطبشورة الحقيقية.",
+  "tags": [
+   "رسم",
+   "طبشورة",
+   "ملمس"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🖍️",
+  "bytes": 8688,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-chalkboard/"
+ },
+ {
+  "slug": "mimo-heat-diffusion",
+  "title_en": "Mimo Heat Diffusion",
+  "title_ar": "انتشار الحرارة",
+  "desc_en": "A metal plate with a hot spot: heat creeps to the neighbours by the conductivity, and you can chill the edge and watch the gradient.",
+  "desc_ar": "صفيحة معدنية بتتسخن نقطة فيها. الحرارة بتزحف للجيران حسب معامل التوصيل، وتقدر تبرّد الطرف وتشوف التدرج.",
+  "tags": [
+   "حرارة",
+   "فيزياء",
+   "محاكاة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "🌡️",
+  "bytes": 9239,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-heat-diffusion/"
+ },
+ {
+  "slug": "mimo-wave-packet",
+  "title_en": "Mimo Wave Packet",
+  "title_ar": "حزمة موجية",
+  "desc_en": "A packet built from nearby frequencies: it travels and spreads, and the narrower the packet the faster it spreads.",
+  "desc_ar": "حزمة من موجات بترددات قريبة. الحزمة بتتحرك وبتفرد مع الوقت، وكل ما العرض يقل الفرد يبقى أسرع.",
+  "tags": [
+   "موجات",
+   "فيزياء",
+   "محاكاة"
+  ],
+  "accent": "#ff4757",
+  "category": "تجارب",
+  "icon": "〰️",
+  "bytes": 8884,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ag/mimo-wave-packet/"
+ }
+]
