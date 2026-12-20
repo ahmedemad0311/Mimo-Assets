@@ -6,4 +6,4 @@ A word that starts with the last letter of the one before: you and the game take
 
 > كلمة تبدأ بآخر حرف في اللي قبلها. إنت واللعبة بالتبادل، وممنوع تكرار، والهدف أطول سلسلة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 425 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

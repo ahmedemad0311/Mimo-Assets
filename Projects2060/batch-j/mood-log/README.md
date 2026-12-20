@@ -6,4 +6,4 @@ A mood diary. Seven days, each with your mood, sleep hours and energy. Mark a da
 
 > مفكرة المزاج: سبع أيام، وكل يوم فيه مزاجك وساعات نومك وطاقتك. علّم على اليوم من الشمال، ظبّط الأرقام، والرسم بيرسملك الاتجاه، ويطلعلك أقوى يوم وعلاقة النوم بالمزاج بالأرقام.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

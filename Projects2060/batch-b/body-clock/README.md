@@ -6,4 +6,4 @@ A body clock. It computes Cairo prayer times and arranges your day around school
 
 > ساعة الجسم: يحسب مواقيت الصلاة للقاهرة ويرتّب يومك حوالين المدرسة والصلاة والأكل والنوم.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

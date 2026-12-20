@@ -6,4 +6,4 @@ An apartment electrical load calculator. Tick the appliances you have to see the
 
 > حاسبة أحمال كهرباء شقة: تعلّم الأجهزة اللي عندك في الشقة وتشوف الحمل الكلي وحمل الطلب، والقاطع والكابل المناسبين، وكل جهاز بياخد قد إيه من الحمل على شريط واحد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

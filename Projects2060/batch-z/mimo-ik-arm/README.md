@@ -6,4 +6,4 @@ A jointed arm reaches for a target you drag, solved by FABRIK with optional angl
 
 > عايز الذراع توصل لنقطة معينة، بس إنت مش بتحدد الزوايا، إنت بتحدد الهدف. FABRIK بيرجع من الهدف للقاعدة وبعدين للهدف تاني، لحد ما المفاصل تلاقي وضعها. جرّب تبعد الهدف عن المدى وشوف الذراع بتعمل إيه.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Backgammon on a 24-point board: roll the dice, move the checkers, and hit a blot
 
 > خمسة عشر قطعة والزهر بيحركها: القطعة الوحيدة بتتضرب وبترجع للبار، واللي يطلّع قطعه الأول يكسب.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 450 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

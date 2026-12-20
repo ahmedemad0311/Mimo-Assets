@@ -6,4 +6,4 @@ Twenty segments with double and triple rings and a bull: every throw is scored b
 
 > لوحة عشرين قطاع بحلقات الدبل والتريبل والبول. الضربة بتتحسب بالزاوية والمسافة من المركز، والدقة بتتحكم في تشتت السهم، والماتش من 501 لصفر.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 400 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

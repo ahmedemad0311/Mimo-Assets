@@ -6,4 +6,4 @@ A trip packing list built from the days and the kind of trip, with quantities pe
 
 > قايمة شنطة السفر على عدد الأيام ونوع الرحلة، بكميات محسوبة وعلم اللي اتحزم.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 475 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

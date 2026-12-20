@@ -6,4 +6,4 @@ An endless runner. Double jump, ground and flying obstacles, coins to collect, s
 
 > عدّاء لا نهائي: قفزة مزدوجة، عوائق على الأرض وطايرة، عملات بتجمعها، سرعة بتزيد مع المسافة، وخلفية بطبقات بارالاكس مع أفضل مسافة محفوظة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

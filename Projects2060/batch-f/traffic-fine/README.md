@@ -6,4 +6,4 @@ A traffic fine calculator. Pick the governorate, the violation and the speed to 
 
 > حاسبة مخالفات المرور: تختار المحافظة ونوع المخالفة والسرعة، وبيحسب الغرامة والنقاط ويوريك نص البند اللي المخالفة بتتنسب له في قانون المرور.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

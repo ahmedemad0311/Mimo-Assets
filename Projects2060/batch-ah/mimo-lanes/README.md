@@ -6,4 +6,4 @@ A highway lane game: switch lanes at speed and thread traffic that keeps closing
 
 > تلات حارات وعربيات جاية في وشك: حرّك بالأسهم أو بالسحب، والسرعة بتزيد كل ما تعدّي، والخبطة بتوقف الجولة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 450 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

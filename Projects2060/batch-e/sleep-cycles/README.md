@@ -6,4 +6,4 @@ A sleep cycle engineer. Enter bedtime and wake time and it computes and draws yo
 
 > مهندس دورات النوم: تدخل معاد نومك وصحيتك فيحسب لك دورات النوم ويرسمها، ويقولك أوقات الاستيقاظ اللي هتصحى فيها صاحي فعلاً بدل ما تبقى مكسّر.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

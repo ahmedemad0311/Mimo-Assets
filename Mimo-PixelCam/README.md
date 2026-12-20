@@ -6,4 +6,4 @@ A camera that turns the picture into pixels or ASCII in different styles (dots, 
 
 > كاميرا بتحوّل الصورة لبكسلات أو ASCII بستايلات مختلفة (نقط وأبيض وأسود)، تغيّر حجم البكسل والستايل وتحفظ الصورة — كله بيتعالج في المتصفح.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A hoop sliding left and right: draw the arc with a drag, gravity brings the ball
 
 > سلة بتتحرك يمين وشمال. ارسم قوس الرمية بالسحب، والجاذبية بتنزّل الكرة. القوس العالي بيدي وقت أكتر للسلة توصل.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 425 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

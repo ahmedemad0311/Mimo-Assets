@@ -6,4 +6,4 @@ Peg solitaire on the English cross: jump a peg to clear it and finish with one p
 
 > لوحة 33 حفرة: القفز فوق قطعة بيشيلها، والهدف تسيب قطعة واحدة في النص، وكل نقلة بتقلل العدد واحد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 450 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A tug of war: fast taps pull the rope your way while the other side pulls back a
 
 > حبل بين فريقين: اضغط بسرعة تسحب الحبل ناحيتك، والخصم بيسحب بقوة ثابتة، واللي يوصل النهاية يكسب.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 450 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

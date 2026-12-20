@@ -6,4 +6,4 @@ From one word to another one letter at a time, and every step has to be a real w
 
 > من كلمة لكلمة بتغيير حرف واحد في كل خطوة، والكلمة الجديدة لازم تكون كلمة حقيقية. السلم بيطول ويقصر حسب اختيارك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 425 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

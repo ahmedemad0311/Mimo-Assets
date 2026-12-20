@@ -6,4 +6,4 @@ A one-tap flier through narrowing gaps: every tap lifts the bird and the walls k
 
 > طير بضغطة والجاذبية بتسحبك: عدّي من فتحات بتتحرك كل مرة، ولمسة واحدة في الأرض أو الفتحة تخلص الجولة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 450 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

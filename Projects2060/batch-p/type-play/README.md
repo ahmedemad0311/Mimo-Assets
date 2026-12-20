@@ -6,4 +6,4 @@ A letter stage. Type a word and watch it dance, in a wave, a spin, a pulse or an
 
 > مسرح الحروف: اكتب كلمة وشوفها بترقص: موجة أو دوران أو نبض أو قوس، بسرعة وحجم تحت إيدك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

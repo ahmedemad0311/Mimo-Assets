@@ -6,4 +6,4 @@ A street-level air quality map. It models particle concentration across a neighb
 
 > مخطط جودة الهواء على مستوى الشارع: يحسب تركيز الجسيمات في كل بقعة من الحي من الحركة والورش ومواقع البناء، ويقارنه بحد منظمة الصحة العالمية قبل ما تقرر تسكن فين.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

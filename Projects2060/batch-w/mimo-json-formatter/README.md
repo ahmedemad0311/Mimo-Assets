@@ -6,4 +6,4 @@ Paste any JSON and see it pretty-printed or minified as you type, and if somethi
 
 > الصق أي JSON وشوفه منظّم أو مضغوط في نفس اللحظة، ولو فيه غلط بيقولك السطر والعمود بالظبط.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

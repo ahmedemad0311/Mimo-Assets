@@ -6,4 +6,4 @@ Classic two-paddle pong on canvas. You against the computer at three difficulty 
 
 > تنس كلاسيكي بمضربين على canvas: انت ضد الكمبيوتر بتلات مستويات صعوبة، الكورة بتسرع مع كل تبادل، أول واحد يوصل 7 نقط يكسب، وأطول تبادل ليك بيتحفظ.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

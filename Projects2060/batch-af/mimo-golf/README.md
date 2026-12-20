@@ -6,4 +6,4 @@ Six holes with obstacles: drag from the ball to aim and the drag length is the p
 
 > ست حفر بعوائق. اسحب من الكرة والفلت، وطول السحب هو القوة. الكرة بترتد عن العوائق وبتدخل الحفرة لو وصلت بطيئة، والنتيجة بتتقاس على البار.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 400 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A Markdown editor with a live preview. Headings, bold, italic, lists, links, cod
 
 > محرر Markdown بمعاينة حية: اكتب عناوين وخط عريض ومائل وقوايم وروابط وكود واقتباسات وشوف الشكل النهائي فورًا جنب النص، ونصك بيتحفظ في المتصفح تلقائيًا.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

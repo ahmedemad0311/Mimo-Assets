@@ -6,4 +6,4 @@ A maze lab. Generate a maze at any size and watch a search algorithm work throug
 
 > مختبر المتاهات: تولّد متاهة بأي حجم وتشوف خوارزمية البحث بتلف فيها خطوة بخطوة قبل ما ترسم أقصر طريق للمخرج.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

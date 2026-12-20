@@ -6,4 +6,4 @@ An instalment and loan calculator. Set the amount, the interest and the term to 
 
 > حاسبة القسط والقرض: تحدد مبلغ القرض والفايدة والمدة، وتشوف القسط الشهري وإجمالي الفوايد، وكمان لو دفعت زيادة كل شهر بتوفر كام وقسطك بيخلص إمتى.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Layered Perlin noise: change the scale, the octaves and the persistence and watc
 
 > ضوضاء بيرلين بطبقات: غيّر المقياس وعدد الطبقات والثبات وشوف الحقل بيتغيّر من سحابة ناعمة لتضاريس حادة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

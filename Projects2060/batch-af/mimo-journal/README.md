@@ -6,4 +6,4 @@ A daily entry with date, mood and word count: write what happened, search the ol
 
 > تدوينة بالتاريخ والمزاج وعدد الكلمات. اكتب اللي حصل، وارجع للقديم بالبحث، وكل حاجة بتقعد في المتصفح بتاعك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 400 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

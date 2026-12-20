@@ -6,4 +6,4 @@ A name made of particles. Type any name and watch a thousand particles gather to
 
 > اسم من جزيئات: اكتب أي اسم وشوف ألف جزيء بيتجمعوا ويكوّنوه، وبعدين انثرهم تاني بزرار واحد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
