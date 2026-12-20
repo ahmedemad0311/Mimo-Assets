@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>صيانة · Mimo</title>
+<meta name="description" content="صيانة العربية بالكيلومتر: آخر صيانة والفترة والعداد الحالي يحددوا موعد الصيانة الجاية بالأيام.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>صيانة</h1><span class="en">MIMO SERVICE</span></header>
+<p class="lead">حرّك العداد ومسافة اليوم، وتشوف الكيلومترات الباقية للصيانة الجاية والتاريخ المتوقع قبل ما تحجز.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>العداد</h2><div class="line"></div></div>
+  <div style="display:grid;gap:10px">
+    <label>العداد الحالي <b id="v_now" style="color:#ffa53b">0</b> كم<input id="r_now" type="range" min="0" max="200000" step="500" value="62000"></label>
+    <label>بتسوق <b id="v_day" style="color:#ffa53b">40</b> كم في اليوم<input id="r_day" type="range" min="5" max="200" step="5" value="40"></label>
+    <label>آخر صيانة عند <b id="v_last" style="color:#ffa53b">0</b> كم<input id="r_last" type="range" min="0" max="200000" step="500" value="55000"></label>
+    <label>كل <b id="v_int" style="color:#ffa53b">10000</b> كم<input id="r_int" type="range" min="2000" max="30000" step="1000" value="10000"></label>
+  </div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_left">0</b><span>كم باقي</span></div>
+    <div class="kpi"><b id="k_date">-</b><span>الصيانة القادمة</span></div>
+    <div class="kpi"><b id="k_over">-</b><span>الحالة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>المدة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الصيانة الجاية بتيجي عند آخر صيانة + الفترة اللي مختارها. الأيام اللي باقية = الكيلومترات الباقية ÷ اللي بتسوقه في اليوم، فتقدر تعرف قبلها بمدة تحجز.</p>
+</div>
+
+<footer><span>Mimo · MIMO SERVICE</span><span>mimo-service · batch-ai</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var now=62000, perDay=40, last=55000, interval=10000;
+  function calc(){
+    var next=last+interval;
+    var left=next-now;
+    var days=perDay>0? Math.round(left/perDay) : 0;
+    var d=new Date(); d.setDate(d.getDate()+Math.max(0,days));
+    return {next:next, left:left, days:days, date:d, over:left<=0};
+  }
+  function render(){
+    var r=calc();
+    document.getElementById('v_now').textContent=now;
+    document.getElementById('v_day').textContent=perDay;
+    document.getElementById('v_last').textContent=last;
+    document.getElementById('v_int').textContent=interval;
+    document.getElementById('k_left').textContent=Math.max(0,r.left);
+    document.getElementById('k_date').textContent=r.over? 'دلوقتي' : r.date.getDate()+'/'+(r.date.getMonth()+1)+'/'+r.date.getFullYear();
+    document.getElementById('k_over').textContent=r.over? 'متأخرة' : ('بعد '+r.days+' يوم');
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var frac=Math.max(0,Math.min(1,(now-last)/Math.max(1,interval)));
+    var y=h*0.36;
+    cx.fillStyle='#1b1b22'; cx.fillRect(0,y,w,h*0.2);
+    var g=cx.createLinearGradient(0,0,w,0); g.addColorStop(0,'#4cd97b'); g.addColorStop(1,'#ff4757');
+    cx.fillStyle=r.over?'#ff4757':g; cx.fillRect(0,y,w*frac,h*0.2);
+    cx.fillStyle='#3a3a46';
+    for(var i=1;i<5;i++) cx.fillRect(w*i/5-1,y-6,2,h*0.2+12);
+    cx.fillStyle='#9aa1a9'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='right';
+    cx.fillText(last+' كم', w, y-10);
+    cx.textAlign='left'; cx.fillText(r.next+' كم', 0, y-10);
+    cx.fillStyle='#eceff2'; cx.font='900 '+Math.round(h*0.17)+'px Cairo,sans-serif'; cx.textAlign='right';
+    cx.fillText(Math.max(0,r.left)+' كم باقي', w-6, y+h*0.42);
+    cx.textAlign='left';
+    window.__probe={now:now, perDay:perDay, last:last, interval:interval, left:Math.max(0,r.left), days:r.days, over:r.over?1:0};
+  }
+  function bind(id,fn){ document.getElementById(id).oninput=function(){ fn(+this.value); render(); }; }
+  bind('r_now',function(v){ now=v; });
+  bind('r_day',function(v){ perDay=v; });
+  bind('r_last',function(v){ last=v; });
+  bind('r_int',function(v){ interval=v; });
+  function fit(){ view=window.fitCanvas(cv,0.5); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

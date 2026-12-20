@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>شنطة · Mimo</title>
+<meta name="description" content="قايمة شنطة السفر على عدد الأيام ونوع الرحلة، بكميات محسوبة وعلم اللي اتحزم.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>شنطة</h1><span class="en">MIMO PACKING</span></header>
+<p class="lead">اختار الأيام ونوع الرحلة، وتطلع قايمة كاملة بكميات، ودوس على كل سطر لما تحزمه.</p>
+
+<style>
+.pklist{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.pk{display:flex;align-items:center;gap:9px;background:#101016;border:1px solid #1d1d25;border-radius:10px;padding:8px 10px;font-size:.84rem;cursor:pointer}
+.pk input{accent-color:#ff4757;width:16px;height:16px}
+.pk.on{opacity:.45;text-decoration:line-through}
+.pk b{color:#ffa53b;font-weight:700;margin-inline-start:auto}
+</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الرحلة</h2><div class="line"></div></div>
+  <div style="display:grid;gap:10px">
+    <label>عدد الأيام <b id="v_d" style="color:#ffa53b">5</b><input id="r_d" type="range" min="1" max="21" step="1" value="5"></label>
+  </div>
+  <div class="row" style="margin-top:10px"><button id="t_sea" class="on">بحر</button><button id="t_mount">جبل</button><button id="t_work">شغل</button></div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_items">0</b><span>حاجة</span></div>
+    <div class="kpi"><b id="k_done">0</b><span>اتحزم</span></div>
+    <div class="kpi"><b id="k_left">0</b><span>باقي</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القايمة</h2><div class="line"></div></div>
+  <div class="pklist" id="list"></div>
+  <p class="lead" style="margin:12px 0 0">الكميات على عدد الأيام ونوع الرحلة: تيشيرت لكل يوم تقريباً، وبنطلون لكل تلات أيام، والملابس الداخلية يوم زيادة. دوس على أي سطر عشان تعلمه إنه اتحزم.</p>
+</div>
+
+<footer><span>Mimo · MIMO PACKING</span><span>mimo-packing · batch-ai</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var days=5, trip='sea', done={};
+  function items(){
+    var L=[
+      ['تيشيرت', Math.max(1,Math.ceil(days*0.7)+1)],
+      ['بنطلون', Math.max(1,Math.ceil(days/3))],
+      ['ملابس داخلية', days+1],
+      ['شرابات', Math.max(2,Math.ceil(days/2)+1)],
+      ['جزم', 1]
+    ];
+    if(trip==='sea'){ L.push(['مايوه',1],['منشفة',2],['واقي شمس',1],['شبشب',1]); }
+    if(trip==='mount'){ L.push(['جاكيت',1],['جوانتي',1],['كاب',1]); }
+    if(trip==='work'){ L.push(['لابتوب',1],['شاحن لابتوب',1],['قميص رسمي',Math.max(1,Math.ceil(days/2))]); }
+    L.push(['شاحن الموبايل',1],['فرشاة سنان',1],['أدوية',1]);
+    return L;
+  }
+  function render(){
+    var L=items();
+    var list=document.getElementById('list'); list.innerHTML='';
+    L.forEach(function(it,i){
+      var row=document.createElement('label'); row.className='pk'+(done[i]?' on':'');
+      row.innerHTML='<input type="checkbox"><span></span><b></b>';
+      row.querySelector('input').checked=!!done[i];
+      row.querySelector('span').textContent=it[0];
+      row.querySelector('b').textContent='×'+it[1];
+      row.querySelector('input').onchange=function(){ done[i]=this.checked; window.MIMO_SFX.beep(560,.04); render(); };
+      list.appendChild(row);
+    });
+    var dcount=Object.keys(done).filter(function(k){return done[k]}).length;
+    document.getElementById('k_items').textContent=L.length;
+    document.getElementById('k_done').textContent=dcount;
+    document.getElementById('k_left').textContent=Math.max(0,L.length-dcount);
+    document.getElementById('v_d').textContent=days;
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var bw=Math.min(w*0.52,180), bh=h*0.6, x=(w-bw)/2, y=h*0.2;
+    cx.strokeStyle='#3a322c'; cx.lineWidth=3;
+    if(cx.roundRect){ cx.beginPath(); cx.roundRect(x,y,bw,bh,10); cx.stroke(); } else cx.strokeRect(x,y,bw,bh);
+    cx.strokeStyle='#3a322c'; cx.lineWidth=4;
+    cx.beginPath(); cx.arc(x+bw*0.4,y,bw*0.14,Math.PI,0); cx.stroke();
+    var frac=L.length? dcount/L.length : 0;
+    cx.fillStyle='rgba(255,165,59,0.35)'; cx.fillRect(x+4,y+bh-bh*frac,bw-8,bh*frac-4);
+    cx.fillStyle='#eceff2'; cx.font='900 '+Math.round(h*0.15)+'px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText(dcount+' / '+L.length, w/2, h*0.9);
+    cx.textAlign='left';
+    window.__probe={days:days, trip:trip, items:L.length, done:dcount, left:L.length-dcount};
+  }
+  function setTrip(t,btn){
+    trip=t; ['t_sea','t_mount','t_work'].forEach(function(id){ document.getElementById(id).classList.toggle('on', id===btn); });
+    window.MIMO_SFX.beep(560,.05); render();
+  }
+  document.getElementById('t_sea').onclick=function(){ setTrip('sea','t_sea'); };
+  document.getElementById('t_mount').onclick=function(){ setTrip('mount','t_mount'); };
+  document.getElementById('t_work').onclick=function(){ setTrip('work','t_work'); };
+  document.getElementById('r_d').oninput=function(){ days=+this.value; render(); };
+  function fit(){ view=window.fitCanvas(cv,0.42); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

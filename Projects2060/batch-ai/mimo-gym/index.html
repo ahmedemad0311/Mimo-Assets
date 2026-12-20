@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>جيم · Mimo</title>
+<meta name="description" content="حساب حجم التمرين: المجموعات والتكرار والوزن لكل تمرين، والحجم الأسبوعي والشهري.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>جيم</h1><span class="en">MIMO GYM</span></header>
+<p class="lead">عدّل التكرار والوزن لكل تمرين، وتشوف الحجم الكلي والفرق بين التمارين على طول.</p>
+
+<style>
+.gyrow{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #1d1d25}
+.gyrow:last-child{border-bottom:0}
+.gyrow b{font-size:.84rem}
+.gyrow small{color:#9aa1a9;font-size:.68rem;display:block}
+.gyrow input{font-family:inherit;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:9px;padding:6px;font-size:.78rem;width:100%;text-align:center}
+</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التمرين</h2><div class="line"></div></div>
+  <div id="rows"></div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_vol">0</b><span>الحجم (كجم)</span></div>
+    <div class="kpi"><b id="k_sets">0</b><span>مجموعات</span></div>
+    <div class="kpi"><b id="k_week">0</b><span>في الشهر</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الحجم</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الحجم = المجموعات × التكرار × الوزن. ده الرقم اللي بيقيس الشغل الحقيقي، وأول ما يثبت أسبوعين زوّد الوزن ٢.٥ كجم أو مجموعة زيادة.</p>
+</div>
+
+<footer><span>Mimo · MIMO GYM</span><span>mimo-gym · batch-ai</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var EX=[{name:'سكوات', sets:4, reps:8, w:60},{name:'بنش', sets:4, reps:8, w:40},{name:'سحب أرضي', sets:4, reps:10, w:50},{name:'ضغط كتف', sets:3, reps:10, w:20}];
+  function vol(e){ return e.sets*e.reps*e.w; }
+  function build(){
+    var box=document.getElementById('rows'); box.innerHTML='';
+    EX.forEach(function(e,i){
+      var row=document.createElement('div'); row.className='gyrow';
+      row.innerHTML='<div><b></b><small></small></div><input type="number" min="1" step="1"><input type="number" min="0" step="2.5">';
+      row.querySelector('b').textContent=e.name;
+      var ins=row.querySelectorAll('input');
+      ins[0].value=e.reps; ins[1].value=e.w;
+      ins[0].oninput=function(){ e.reps=Math.max(1,+this.value||1); render(); };
+      ins[1].oninput=function(){ e.w=Math.max(0,+this.value||0); render(); };
+      row.querySelector('small').id='gy_'+i;
+      box.appendChild(row);
+    });
+  }
+  function render(){
+    var tot=0, sets=0;
+    EX.forEach(function(e,i){ tot+=vol(e); sets+=e.sets; var sm=document.getElementById('gy_'+i); if(sm) sm.textContent=e.sets+' × '+e.reps+' × '+e.w+' كجم = '+vol(e); });
+    document.getElementById('k_vol').textContent=tot;
+    document.getElementById('k_sets').textContent=sets;
+    document.getElementById('k_week').textContent=tot*4;
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var max=0; EX.forEach(function(e){ max=Math.max(max,vol(e)); });
+    var bh=(h-14)/EX.length;
+    EX.forEach(function(e,i){
+      var y=7+i*bh;
+      cx.fillStyle='#1b1b22'; cx.fillRect(96,y,w-104,bh-6);
+      var frac=max? vol(e)/max:0;
+      var g=cx.createLinearGradient(96,0,w,0); g.addColorStop(0,'#ff4757'); g.addColorStop(1,'#ffa53b');
+      cx.fillStyle=g; cx.fillRect(96,y,(w-104)*frac,bh-6);
+      cx.fillStyle='#9aa1a9'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='right';
+      cx.fillText(e.name, 90, y+bh-10);
+      cx.textAlign='left';
+    });
+    window.__probe={vol:tot, sets:sets, ex:EX.length, week:tot*4};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.44); render(); }
+  window.addEventListener('resize',fit);
+  build(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

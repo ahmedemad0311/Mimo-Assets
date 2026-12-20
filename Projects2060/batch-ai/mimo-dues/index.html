@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>أقساط · Mimo</title>
+<meta name="description" content="تقسيم مبلغ على شهور: القسط الشهري وتاريخ آخر قسط وجدول أول ستة شهور.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>أقساط</h1><span class="en">MIMO DUES</span></header>
+<p class="lead">المبلغ والمقدم وعدد الشهور، وتشوف القسط وتاريخ آخر قسط وجدول الأقساط كامل.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التقسيط</h2><div class="line"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <label>المبلغ الكلي<input id="in_total" type="number" value="24000" step="500" min="0"></label>
+    <label>المقدم<input id="in_down" type="number" value="4000" step="500" min="0"></label>
+    <label>عدد الشهور<input id="in_n" type="number" value="12" step="1" min="1" max="60"></label>
+    <label>أول قسط (سنة-شهر-يوم)<input id="in_start" type="date" value="2027-01-01"></label>
+  </div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_month">0</b><span>القسط الشهري</span></div>
+    <div class="kpi"><b id="k_end">-</b><span>آخر قسط</span></div>
+    <div class="kpi"><b id="k_rem">0</b><span>الباقي</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الجدول</h2><div class="line"></div></div>
+  <div id="tbl" style="margin-top:6px"></div>
+  <p class="lead" style="margin:12px 0 0">الباقي = المبلغ − المقدم، والقسط = الباقي ÷ عدد الشهور. لو فيه فوايد أو مصاريف إدارية ضيفها على المبلغ الكلي قبل ما تقسم.</p>
+</div>
+
+<footer><span>Mimo · MIMO DUES</span><span>mimo-dues · batch-ai</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var total=24000, down=4000, n=12, start='2027-01-01';
+  function calc(){
+    var rem=Math.max(0,total-down);
+    var monthly=rem/Math.max(1,n);
+    var d=new Date((start||'2027-01-01')+'T00:00:00');
+    var end=new Date(d.getTime()); end.setMonth(end.getMonth()+Math.max(0,n-1));
+    return {rem:rem, monthly:monthly, end:end, first:d};
+  }
+  function render(){
+    var r=calc();
+    document.getElementById('k_month').textContent=Math.round(r.monthly)+' ج';
+    document.getElementById('k_end').textContent=r.end.getDate()+'/'+(r.end.getMonth()+1)+'/'+r.end.getFullYear();
+    document.getElementById('k_rem').textContent=Math.round(r.rem)+' ج';
+    var t=document.getElementById('tbl'); t.innerHTML='';
+    for(var i=0;i<Math.min(6,n);i++){
+      var d=new Date(r.first.getTime()); d.setMonth(d.getMonth()+i);
+      var row=document.createElement('div');
+      row.className='prm'; row.style.cssText='display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1d1d25;font-size:.8rem';
+      row.innerHTML='<span></span><b style="color:#ffa53b"></b>';
+      row.querySelector('span').textContent='قسط '+(i+1)+' · '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+      row.querySelector('b').textContent=Math.round(r.monthly)+' ج';
+      t.appendChild(row);
+    }
+    if(n>6){ var more=document.createElement('div'); more.style.cssText='color:#9aa1a9;font-size:.75rem;padding-top:8px'; more.textContent='و '+(n-6)+' قسط كمان لحد '+r.end.getDate()+'/'+(r.end.getMonth()+1)+'/'+r.end.getFullYear(); t.appendChild(more); }
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var frac=total? Math.min(1,down/total) : 0;
+    cx.fillStyle='#1b1b22'; cx.fillRect(0,h*0.28,w,h*0.2);
+    cx.fillStyle='#4cd97b'; cx.fillRect(0,h*0.28,w*frac,h*0.2);
+    var g=cx.createLinearGradient(0,0,w,0); g.addColorStop(0,'#ff4757'); g.addColorStop(1,'#ffa53b');
+    cx.fillStyle=g; cx.fillRect(w*frac,h*0.28,w*(1-frac),h*0.2);
+    cx.fillStyle='#9aa1a9'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='right';
+    cx.fillText('مقدم '+Math.round(down)+' ج', w-8, h*0.22);
+    cx.textAlign='left';
+    cx.fillText('باقي '+Math.round(r.rem)+' ج', 8, h*0.22);
+    cx.fillStyle='#eceff2'; cx.font='900 '+Math.round(h*0.16)+'px Cairo,sans-serif'; cx.textAlign='right';
+    cx.fillText(Math.round(r.monthly)+' ج × '+n, w-8, h*0.78);
+    cx.textAlign='left';
+    window.__probe={total:total, down:down, n:n, monthly:Math.round(r.monthly), rem:Math.round(r.rem), end:r.end.getFullYear()+'-'+(r.end.getMonth()+1)};
+  }
+  function bind(id,fn){ document.getElementById(id).oninput=function(){ fn(this.value); render(); }; }
+  bind('in_total',function(v){ total=Math.max(0,+v||0); });
+  bind('in_down',function(v){ down=Math.max(0,+v||0); });
+  bind('in_n',function(v){ n=Math.max(1,Math.min(60,+v||1)); });
+  bind('in_start',function(v){ start=v||start; });
+  function fit(){ view=window.fitCanvas(cv,0.42); render(); }
+  window.addEventListener('resize',fit);
+  fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

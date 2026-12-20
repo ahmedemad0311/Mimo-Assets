@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ضمان · Mimo</title>
+<meta name="description" content="متابعة ضمانات الأجهزة: تاريخ الشراء وشهور الضمان تحدد تاريخ الانتهاء والأيام الباقية.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ضمان</h1><span class="en">MIMO WARRANTY</span></header>
+<p class="lead">كل جهاز بتاريخ شرائه ومدة ضمانه، وتشوف اللي لسه ساري واللي قرّب يخلص قبل ما تفاجئك الفاتورة.</p>
+
+<style>
+.wrrow{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d1d25}
+.wrrow:last-child{border-bottom:0}
+.wrrow b{font-size:.84rem}
+.wrrow small{color:#9aa1a9;font-size:.68rem;display:block;margin-top:2px}
+.wrrow input{font-family:inherit;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:7px 8px;font-size:.78rem;width:100%}
+.badge{display:inline-block;font-size:.66rem;padding:1px 7px;border-radius:999px;margin-inline-start:6px}
+.ok{background:#16301f;color:#4cd97b}
+.warn{background:#332a12;color:#ffa53b}
+.dead{background:#331419;color:#ff4757}
+</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الأجهزة</h2><div class="line"></div></div>
+  <div id="rows"></div>
+  <canvas id="cv" style="margin-top:12px"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_active">0</b><span>ساري</span></div>
+    <div class="kpi"><b id="k_soon">0</b><span>بينتهي قريب</span></div>
+    <div class="kpi"><b id="k_days">0</b><span>أقرب انتهاء</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الضمان</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">اكتب تاريخ الشراء وعدد شهور الضمان، والصفحة تحسب تاريخ الانتهاء والأيام الباقية. اللي باقي له أقل من ٣٠ يوم بيطلع برتقالي، والمنتهي أحمر.</p>
+</div>
+
+<footer><span>Mimo · MIMO WARRANTY</span><span>mimo-warranty · batch-ai</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null;
+  var ITEMS=[
+    {name:'تلاجة', date:'2025-06-01', months:24},
+    {name:'غسالة', date:'2024-11-15', months:36},
+    {name:'تكييف', date:'2023-05-20', months:60},
+    {name:'موبايل', date:'2026-01-10', months:12}
+  ];
+  function addMonths(d, n){ var x=new Date(d.getTime()); x.setMonth(x.getMonth()+n); return x; }
+  function state(it){
+    var start=new Date(it.date+'T00:00:00');
+    var end=addMonths(start, it.months);
+    var now=new Date();
+    var days=Math.round((end-now)/86400000);
+    var totalDays=Math.max(1,Math.round((end-start)/86400000));
+    var left=Math.max(0,Math.min(1,(end-now)/86400000/totalDays));
+    return {start:start, end:end, days:days, left:left};
+  }
+  function fmt(d){ return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); }
+  function build(){
+    var box=document.getElementById('rows'); box.innerHTML='';
+    ITEMS.forEach(function(it,idx){
+      var row=document.createElement('div'); row.className='wrrow';
+      row.innerHTML='<div><b></b><small></small></div><input type="date">';
+      row.querySelector('b').textContent=it.name;
+      var inp=row.querySelector('input'); inp.value=it.date;
+      inp.oninput=function(){ it.date=this.value||it.date; render(); };
+      row.querySelector('small').id='sm_'+idx;
+      box.appendChild(row);
+    });
+  }
+  function render(){
+    var active=0, soon=0, minDays=99999;
+    ITEMS.forEach(function(it,idx){
+      var s=state(it);
+      var sm=document.getElementById('sm_'+idx);
+      if(sm){
+        var cls=s.days<0?'dead':(s.days<30?'warn':'ok');
+        var txt=s.days<0? 'انتهى قبل '+Math.abs(s.days)+' يوم' : s.days+' يوم باقي';
+        sm.innerHTML='ينتهي '+fmt(s.end)+' <span class="badge '+cls+'">'+txt+'</span>';
+      }
+      if(s.days>=0){ active++; minDays=Math.min(minDays,s.days); }
+      if(s.days>=0&&s.days<30) soon++;
+    });
+    document.getElementById('k_active').textContent=active;
+    document.getElementById('k_soon').textContent=soon;
+    document.getElementById('k_days').textContent=minDays===99999?'-':minDays;
+    if(!view) return;
+    var cx=view.cx, w=view.w, h=view.h;
+    cx.clearRect(0,0,w,h);
+    cx.fillStyle='#101016'; cx.fillRect(0,0,w,h);
+    var bh=(h-14)/ITEMS.length;
+    ITEMS.forEach(function(it,i){
+      var s=state(it), y=7+i*bh;
+      cx.fillStyle='#1b1b22'; cx.fillRect(96,y,w-104,bh-6);
+      var g=cx.createLinearGradient(96,0,w,0); g.addColorStop(0,'#4cd97b'); g.addColorStop(1,'#ffa53b');
+      cx.fillStyle=s.days<0?'#ff4757':g; cx.fillRect(96,y,(w-104)*s.left,bh-6);
+      cx.fillStyle='#9aa1a9'; cx.font='600 11px Cairo,sans-serif'; cx.textAlign='right';
+      cx.fillText(it.name, 90, y+bh-10);
+      cx.textAlign='left';
+    });
+    window.__probe={items:ITEMS.length, active:active, soon:soon, minDays:minDays};
+  }
+  function fit(){ view=window.fitCanvas(cv,0.44); render(); }
+  window.addEventListener('resize',fit);
+  build(); fit(); window.__ok=1;
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+[
+ {
+  "slug": "mimo-url-codec",
+  "title_en": "Mimo Url Codec",
+  "title_ar": "ترميز الرابط",
+  "desc_en": "URL encoding and decoding with a query-string parser: percent-encode Arabic text and see the scheme, host, path and every parameter.",
+  "desc_ar": "ترميز وفك روابط: حوّل نص عربي أو رموز لصيغة آمنة في الرابط، وافصل أجزاء الرابط والباراميتر.",
+  "tags": [
+   "ترميز",
+   "روابط",
+   "نص"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "🔗",
+  "bytes": 9783,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-url-codec/"
+ },
+ {
+  "slug": "mimo-csv-kit",
+  "title_en": "Mimo Csv Kit",
+  "title_ar": "جدول CSV",
+  "desc_en": "Paste CSV and read it as a table and as JSON, with a delimiter switch for commas, semicolons or tabs and row and column counts.",
+  "desc_ar": "لصق بيانات CSV وعرضها جدول وJSON مع اختيار الفاصل، وحساب الصفوف والأعمدة.",
+  "tags": [
+   "بيانات",
+   "جدول",
+   "JSON"
+  ],
+  "accent": "#ff4757",
+  "category": "أدوات",
+  "icon": "📊",
+  "bytes": 8788,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-csv-kit/"
+ },
+ {
+  "slug": "mimo-coffee",
+  "title_en": "Mimo Coffee",
+  "title_ar": "قهوة",
+  "desc_en": "Brew ratio maths: dose and ratio give the water weight, the cup count and the brew time for V60, espresso or French press.",
+  "desc_ar": "نسبة تحضير القهوة: وزن البن والنسبة تحدد وزن المية وعدد الكوبايات ووقت الاستخلاص.",
+  "tags": [
+   "قهوة",
+   "نسبة",
+   "تحضير"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "☕",
+  "bytes": 9420,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-coffee/"
+ },
+ {
+  "slug": "mimo-taxi-fare",
+  "title_en": "Mimo Taxi Fare",
+  "title_ar": "تاكسي",
+  "desc_en": "Taxi fare estimate from the meter start, price per kilometre, waiting minutes and a night surcharge, all editable to your own tariff.",
+  "desc_ar": "حساب أجرة المشوار: بداية العداد وسعر الكيلو والانتظار وزيادة الليل، مع تعديل الأسعار بنفسك.",
+  "tags": [
+   "أجرة",
+   "مشوار",
+   "تعريفة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🚕",
+  "bytes": 9334,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-taxi-fare/"
+ },
+ {
+  "slug": "mimo-bread",
+  "title_en": "Mimo Bread",
+  "title_ar": "عجين",
+  "desc_en": "Dough percentages on the flour: hydration, salt and yeast, with the water weight, total dough and the weight of each loaf.",
+  "desc_ar": "نسب العجين على الدقيق: الترطيب والملح والخميرة، ووزن المية والعجين وحصة كل رغيف.",
+  "tags": [
+   "عجين",
+   "نسب",
+   "خبز"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🍞",
+  "bytes": 8875,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-bread/"
+ },
+ {
+  "slug": "mimo-subs",
+  "title_en": "Mimo Subs",
+  "title_ar": "اشتراكات",
+  "desc_en": "A subscription tracker: monthly and yearly charges normalised to a month, with the monthly and yearly total as you edit each price.",
+  "desc_ar": "كل اشتراكاتك في مكان واحد: الشهري والسنوي محسوبين على الشهر، وإجمالي السنة قدامك.",
+  "tags": [
+   "اشتراكات",
+   "مصروف",
+   "شهري"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "📱",
+  "bytes": 8390,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-subs/"
+ },
+ {
+  "slug": "mimo-warranty",
+  "title_en": "Mimo Warranty",
+  "title_ar": "ضمان",
+  "desc_en": "Appliance warranties: purchase date and warranty months give the expiry date and the days left, with items under 30 days flagged.",
+  "desc_ar": "متابعة ضمانات الأجهزة: تاريخ الشراء وشهور الضمان تحدد تاريخ الانتهاء والأيام الباقية.",
+  "tags": [
+   "ضمان",
+   "أجهزة",
+   "تواريخ"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🧾",
+  "bytes": 9324,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-warranty/"
+ },
+ {
+  "slug": "mimo-service",
+  "title_en": "Mimo Service",
+  "title_ar": "صيانة",
+  "desc_en": "Car service by odometer: current reading, daily distance and the last service give the kilometres left and the expected date.",
+  "desc_ar": "صيانة العربية بالكيلومتر: آخر صيانة والفترة والعداد الحالي يحددوا موعد الصيانة الجاية بالأيام.",
+  "tags": [
+   "عربية",
+   "صيانة",
+   "عداد"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🔧",
+  "bytes": 8804,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-service/"
+ },
+ {
+  "slug": "mimo-gym",
+  "title_en": "Mimo Gym",
+  "title_ar": "جيم",
+  "desc_en": "Workout volume: sets, reps and weight per exercise, totalled into a session and a monthly figure with a bar per movement.",
+  "desc_ar": "حساب حجم التمرين: المجموعات والتكرار والوزن لكل تمرين، والحجم الأسبوعي والشهري.",
+  "tags": [
+   "تمرين",
+   "حجم",
+   "مجموعات"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🏋️",
+  "bytes": 8307,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-gym/"
+ },
+ {
+  "slug": "mimo-meds",
+  "title_en": "Mimo Meds",
+  "title_ar": "دوا",
+  "desc_en": "A dose schedule: the interval, the course length and the first dose lay the doses across a 24-hour timeline with the total count.",
+  "desc_ar": "جدول جرعات الدوا: الفاصل بالساعات ومدة العلاج يحددوا مواعيد اليوم وإجمالي الجرعات.",
+  "tags": [
+   "جرعات",
+   "دوا",
+   "جدول"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "💊",
+  "bytes": 8391,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-meds/"
+ },
+ {
+  "slug": "mimo-rent-split",
+  "title_en": "Mimo Rent Split",
+  "title_ar": "قسمة الشقة",
+  "desc_en": "Split rent and bills between flatmates, with an optional premium for the bigger room taken off the top before the rest is shared.",
+  "desc_ar": "تقسيم الإيجار والفواتير على السكان، مع زيادة اختيارية للغرفة الكبيرة.",
+  "tags": [
+   "إيجار",
+   "فواتير",
+   "تقسيم"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🏠",
+  "bytes": 9010,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-rent-split/"
+ },
+ {
+  "slug": "mimo-solar",
+  "title_en": "Mimo Solar",
+  "title_ar": "سولار",
+  "desc_en": "Size a solar array from a monthly consumption: sun hours and losses give the system size, the panel count and the roof area.",
+  "desc_ar": "تقدير منظومة شمسية: الاستهلاك الشهري وساعات الشمس تحدد القدرة وعدد الألواح والمساحة.",
+  "tags": [
+   "طاقة",
+   "ألواح",
+   "سطح"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🔆",
+  "bytes": 8585,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-solar/"
+ },
+ {
+  "slug": "mimo-packing",
+  "title_en": "Mimo Packing",
+  "title_ar": "شنطة",
+  "desc_en": "A trip packing list built from the days and the kind of trip, with quantities per item and a tick per thing packed.",
+  "desc_ar": "قايمة شنطة السفر على عدد الأيام ونوع الرحلة، بكميات محسوبة وعلم اللي اتحزم.",
+  "tags": [
+   "سفر",
+   "شنطة",
+   "قايمة"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🧳",
+  "bytes": 9683,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-packing/"
+ },
+ {
+  "slug": "mimo-sleep-cycle",
+  "title_en": "Mimo Sleep Cycle",
+  "title_ar": "نوم",
+  "desc_en": "Bedtimes from 90-minute sleep cycles: four, five and six cycles back from the wake time, plus the time to fall asleep.",
+  "desc_ar": "حساب وقت النوم من دورات النوم التسعين دقيقة، لاستيقاظ في آخر دورة مش في نصها.",
+  "tags": [
+   "نوم",
+   "دورات",
+   "وقت"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "🌙",
+  "bytes": 8100,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-sleep-cycle/"
+ },
+ {
+  "slug": "mimo-dues",
+  "title_en": "Mimo Dues",
+  "title_ar": "أقساط",
+  "desc_en": "Split an amount over months: the monthly instalment, the last payment date and a table of the first six instalments.",
+  "desc_ar": "تقسيم مبلغ على شهور: القسط الشهري وتاريخ آخر قسط وجدول أول ستة شهور.",
+  "tags": [
+   "أقساط",
+   "شهور",
+   "جدول"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "💳",
+  "bytes": 9245,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-dues/"
+ },
+ {
+  "slug": "mimo-bills",
+  "title_en": "Mimo Bills",
+  "title_ar": "فواتير",
+  "desc_en": "Monthly bills by due day: the total, the next bill due and how many days away it is, drawn on a 31-day strip.",
+  "desc_ar": "فواتير الشهر بمواعيدها ومبالغها: الإجمالي وأقرب فاتورة وباقي كام يوم عليها.",
+  "tags": [
+   "فواتير",
+   "مواعيد",
+   "شهر"
+  ],
+  "accent": "#ff4757",
+  "category": "تطبيقات",
+  "icon": "📅",
+  "bytes": 8718,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-bills/"
+ },
+ {
+  "slug": "mimo-aurora",
+  "title_en": "Mimo Aurora",
+  "title_ar": "شفق",
+  "desc_en": "An aurora curtain drawn from layered sine bands over a star field, with palettes that shift and a ground silhouette.",
+  "desc_ar": "ستارة شفق مرسومة بموجات متراكبة بتتحرك، مع نجوم وأرض سودة وألوان بتتبدل.",
+  "tags": [
+   "شفق",
+   "موجات",
+   "ضوء"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🌌",
+  "bytes": 8745,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-aurora/"
+ },
+ {
+  "slug": "mimo-harmonograph",
+  "title_en": "Mimo Harmonograph",
+  "title_ar": "هرمونوغراف",
+  "desc_en": "A harmonograph: compound pendulum motion drawn line by line, with the frequency ratios deciding the shape.",
+  "desc_ar": "بندولات مركبة بترسم خطوط متناظرة بتتقفل مع الوقت، وكل رسمة بنسب جديدة.",
+  "tags": [
+   "بندول",
+   "منحنيات",
+   "رسم"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🌀",
+  "bytes": 8194,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-harmonograph/"
+ },
+ {
+  "slug": "mimo-mondrian",
+  "title_en": "Mimo Mondrian",
+  "title_ar": "مندريان",
+  "desc_en": "Mondrian-style compositions: the frame splits into rectangles with black gutters and a few red, yellow and blue fills.",
+  "desc_ar": "تقسيم مستطيلات بخطوط سودة وأحمر وأصفر وأزرق، بتوليفة جديدة كل مرة.",
+  "tags": [
+   "تقسيم",
+   "مستطيلات",
+   "ألوان"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🎨",
+  "bytes": 7463,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-mondrian/"
+ },
+ {
+  "slug": "mimo-ribbon",
+  "title_en": "Mimo Ribbon",
+  "title_ar": "شرايط",
+  "desc_en": "Flowing ribbons of light, each a bezier curve moving at its own speed, with palettes and a ribbon count you can raise.",
+  "desc_ar": "شرايط ضوء منحنية بتتحرك بسرعات مختلفة ومجموعها بيرسم شكل ما بيتكررش.",
+  "tags": [
+   "شرايط",
+   "حركة",
+   "منحنيات"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🎀",
+  "bytes": 7309,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-ribbon/"
+ },
+ {
+  "slug": "mimo-stipple",
+  "title_en": "Mimo Stipple",
+  "title_ar": "تنقيط",
+  "desc_en": "Shapes drawn as stippled points along a path: circle, star, wave and spiral, with the density setting the softness.",
+  "desc_ar": "أشكال مرسومة بنقط متوزعة على المسار، والكثافة بتحدد نعومة الخط.",
+  "tags": [
+   "نقط",
+   "كثافة",
+   "شكل"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "✨",
+  "bytes": 7508,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-stipple/"
+ },
+ {
+  "slug": "mimo-glitch",
+  "title_en": "Mimo Glitch",
+  "title_ar": "جليتش",
+  "desc_en": "Digital glitch: colour channels drift apart and slices of the frame slide sideways, with each tap adding to the break-up.",
+  "desc_ar": "تشويش رقمي: قنوات الألوان بتتزحزح وشرايح الشاشة بتتنقل، وكل ضربة بتزود الخربطة.",
+  "tags": [
+   "تشويش",
+   "قنوات",
+   "إشارة"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "📺",
+  "bytes": 8204,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-glitch/"
+ },
+ {
+  "slug": "mimo-scanline",
+  "title_en": "Mimo Scanline",
+  "title_ar": "مسح",
+  "desc_en": "A CRT screen: fine scanlines, a beam sweeping down the frame and drifting colour, with the line density switchable.",
+  "desc_ar": "شاشة قديمة بخطوط مسح وشعاع بينزل وحركة ألوان، بكثافة خطوط بتتغير.",
+  "tags": [
+   "شاشة",
+   "خطوط",
+   "شعاع"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🖥️",
+  "bytes": 7438,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-scanline/"
+ },
+ {
+  "slug": "mimo-bokeh",
+  "title_en": "Mimo Bokeh",
+  "title_ar": "بوكيه",
+  "desc_en": "Out-of-focus light: soft circles drifting and stacking, additive so the overlaps glow brighter, with count and size controls.",
+  "desc_ar": "دواير ضوء ناعمة بتطفو وتتراكم، والتقاطعات بتولّع أكتر مع ألوان بتتبدل.",
+  "tags": [
+   "ضوء",
+   "دواير",
+   "تركيز"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🔵",
+  "bytes": 7893,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-bokeh/"
+ },
+ {
+  "slug": "mimo-fern",
+  "title_en": "Mimo Fern",
+  "title_ar": "سرخس",
+  "desc_en": "A fern grown from one repeated rule: every frond gives two, each turned by the same angle and shortened by the same ratio.",
+  "desc_ar": "سرخس بيتولّد بقاعدة متكررة: كل فرع بيدّي فرعين بزاوية ونسبة ثابتة.",
+  "tags": [
+   "سرخس",
+   "تكرار",
+   "قاعدة"
+  ],
+  "accent": "#ff4757",
+  "category": "إبداعي",
+  "icon": "🌿",
+  "bytes": 7531,
+  "has_card": true,
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ai/mimo-fern/"
+ }
+]
