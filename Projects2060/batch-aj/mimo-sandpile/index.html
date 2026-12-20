@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>كومة رمل · Mimo</title>
+<meta name="description" content="نموذج كومة الرمل: كل خانة بتوصل ٤ حبات بتنهار على جيرانها، والانهيار بيوصل بعيد.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>كومة رمل</h1><span class="en">MIMO SANDPILE</span></header>
+<p class="lead">حبة واحدة ممكنة تهد الكومة كلها: كل خانة بتوصل ٤ بتوزع على جيرانها.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الكومة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_100">+١٠٠ حبة</button><button id="b_1000">+١٠٠٠</button><button id="b_clear">مسح</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_g">0</b><span>حبة</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>انهداد</span></div>
+    <div class="kpi"><b id="k_h">0</b><span>أعلى عمود</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الانهيار</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">حبة رمل واحدة ممكن تهد كومة كاملة. كل خانة لما توصل ٤ حبات بتوزع واحدة على كل جار، والموجة دي بتكمل لوحدها. دوس على الكومة ترمي حبة في المكان ده.</p>
+</div>
+
+<footer><span>Mimo · MIMO SANDPILE</span><span>mimo-sandpile · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, N=41, grid=null, grains=0, topples=0;
+  function reset(){ grid=[]; for(var i=0;i<N*N;i++) grid.push(0); grains=0; topples=0; }
+  function add(x,y,amount){
+    var idx=y*N+x; if(idx<0||idx>=N*N) return;
+    grid[idx]+=amount; grains+=amount;
+  }
+  function topple(maxIter){
+    var iter=0, any=true;
+    while(any && iter<maxIter){
+      any=false;
+      for(var y=0;y<N;y++){
+        for(var x=0;x<N;x++){
+          var i=y*N+x;
+          if(grid[i]>=4){
+            var q=Math.floor(grid[i]/4);
+            grid[i]-=q*4; topples+=q; any=true;
+            if(x>0) grid[i-1]+=q;
+            if(x<N-1) grid[i+1]+=q;
+            if(y>0) grid[i-N]+=q;
+            if(y<N-1) grid[i+N]+=q;
+          }
+        }
+      }
+      iter++;
+    }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080c'; cx.fillRect(0,0,w,h);
+    var cell=Math.min(w,h)/N, ox=(w-cell*N)/2, oy=(h-cell*N)/2;
+    var COL=['#12141c','#2f6df6','#ffa53b','#ff4757'];
+    var maxh=0;
+    for(var y=0;y<N;y++){
+      for(var x=0;x<N;x++){
+        var v=grid[y*N+x];
+        if(v>maxh) maxh=v;
+        cx.fillStyle=COL[Math.min(3,v)];
+        cx.fillRect(ox+x*cell,oy+y*cell,cell-0.6,cell-0.6);
+      }
+    }
+    document.getElementById('k_g').textContent=grains;
+    document.getElementById('k_t').textContent=topples;
+    document.getElementById('k_h').textContent=maxh;
+    window.__ok=1; window.__probe={grains:grains,topples:topples,max:maxh};
+  }
+  function fit(){ view=fitCanvas(cv,1.0); }
+  function dropAt(nx,ny,count){
+    var cx=Math.floor(nx*N), cy=Math.floor(ny*N);
+    for(var i=0;i<count;i++) add(Math.max(0,Math.min(N-1,cx)),Math.max(0,Math.min(N-1,cy)),1);
+    topple(400);
+    render();
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    dropAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,60);
+    if(window.MIMO_SFX) MIMO_SFX.beep(720,.06,'square');
+  });
+  document.getElementById('b_100').onclick=function(){ dropAt(0.5,0.5,100); if(window.MIMO_SFX) MIMO_SFX.beep(640,.09); };
+  document.getElementById('b_1000').onclick=function(){ dropAt(0.5,0.5,1000); if(window.MIMO_SFX) MIMO_SFX.beep(560,.14); };
+  document.getElementById('b_clear').onclick=function(){ reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(420,.1); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); add(20,20,600); topple(400); fit(); render();
+})();
+
+</script>
+</body>
+</html>

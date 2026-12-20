@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مطر · Mimo</title>
+<meta name="description" content="مطر على شباك: قطر بتكبر وتسيل وتسيب خطوط، والخطوط بتندمج مع بعضها.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>مطر</h1><span class="en">MIMO RAIN</span></header>
+<p class="lead">القطرة بتكبر لحد ما تسيل، والخطوط اللي بتتقابل بتندمج في خط أتخن.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الشباك</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_wipe">مسح الشباك</button><button id="b_heavy">مطر تقيل</button></div>
+  <label style="margin-top:10px">شدة المطر <span id="v_i">40</span></label>
+  <input id="s_i" type="range" min="5" max="100" value="40">
+  <div class="kpis">
+    <div class="kpi"><b id="k_d">0</b><span>قطرة</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>خطوط</span></div>
+    <div class="kpi"><b id="k_i">40</b><span>شدة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القطر</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">القطرة لما تكبر تسيل وتسيب خط وراها، والخطوط اللي بتتقابل بتندمج في خط واحد أتخن. الشدة بتحدد كام قطرة بتنزل في الثانية.</p>
+</div>
+
+<footer><span>Mimo · MIMO RAIN</span><span>mimo-rain · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, drops=[], trails=[], inten=40, t=0;
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    var g=cx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#0b1220'); g.addColorStop(1,'#060a12');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    cx.fillStyle='rgba(120,160,220,0.10)';
+    for(var i=0;i<60;i++) cx.fillRect(0, (i*37)%h, w, 1);
+    for(var i=0;i<trails.length;i++){
+      var tr=trails[i];
+      cx.strokeStyle='rgba(170,205,255,0.22)'; cx.lineWidth=tr.w;
+      cx.beginPath(); cx.moveTo(tr.x*w,tr.y0*h); cx.lineTo(tr.x*w,tr.y1*h); cx.stroke();
+    }
+    for(var i=0;i<drops.length;i++){
+      var d=drops[i];
+      var rg=cx.createRadialGradient(d.x*w-1,d.y*h-1,0,d.x*w,d.y*h,d.r*w);
+      rg.addColorStop(0,'rgba(230,245,255,0.95)'); rg.addColorStop(1,'rgba(150,190,255,0.15)');
+      cx.fillStyle=rg; cx.beginPath(); cx.arc(d.x*w,d.y*h,d.r*w,0,6.2832); cx.fill();
+    }
+    document.getElementById('k_d').textContent=drops.length;
+    document.getElementById('k_t').textContent=trails.length;
+    document.getElementById('k_i').textContent=inten;
+    window.__ok=1; window.__probe={drops:drops.length,trails:trails.length,inten:inten};
+  }
+  function fit(){ view=fitCanvas(cv,0.7); }
+  function tick(){
+    t+=0.05;
+    if(Math.random()<inten/220) drops.push({x:Math.random(),y:Math.random()*0.3,r:0.004+Math.random()*0.006});
+    for(var i=drops.length-1;i>=0;i--){
+      var d=drops[i];
+      d.r+=0.00012*inten/40;
+      if(d.r>0.014){ trails.push({x:d.x,y0:d.y,y1:Math.min(1,d.y+0.12+Math.random()*0.2),w:d.r*260}); drops.splice(i,1); }
+    }
+    for(var i=drops.length-1;i>=0;i--){
+      for(var j=i-1;j>=0;j--){
+        var a=drops[i], b=drops[j];
+        if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r){
+          b.r=Math.sqrt(a.r*a.r+b.r*b.r); drops.splice(i,1); break;
+        }
+      }
+    }
+    if(trails.length>90) trails.shift();
+    render();
+  }
+  document.getElementById('b_wipe').onclick=function(){ trails=[]; drops=[]; render(); if(window.MIMO_SFX) MIMO_SFX.beep(520,.12); };
+  document.getElementById('b_heavy').onclick=function(){ inten=100; document.getElementById('s_i').value=100; document.getElementById('v_i').textContent=100; if(window.MIMO_SFX) MIMO_SFX.beep(400,.14); };
+  var s=document.getElementById('s_i');
+  s.oninput=function(){ inten=+s.value; document.getElementById('v_i').textContent=inten; };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render(); setInterval(tick,50);
+})();
+
+</script>
+</body>
+</html>

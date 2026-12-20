@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>لينتيكولار · Mimo</title>
+<meta name="description" content="طبعة لينتيكولار بشرايط بتعرض صورتين، والصورة بتتبدل مع موضع النظر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>لينتيكولار</h1><span class="en">MIMO LENTICULAR</span></header>
+<p class="lead">صورتين متداخلين في شرايط ورا عدسة مسننة، وموضع النظر بيقرر تشوف أنهي واحدة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>العدسة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_swap">بدّل الصورة</button><button id="b_pitch">عرض الضلع</button></div>
+  <label style="margin-top:10px">موضع النظر <span id="v_o">50</span></label>
+  <input id="s_o" type="range" min="0" max="100" value="50">
+  <div class="kpis">
+    <div class="kpi"><b id="k_p">8</b><span>ضلع</span></div>
+    <div class="kpi"><b id="k_v">0</b><span>صورة</span></div>
+    <div class="kpi"><b id="k_o">50</b><span>موضع</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>اللينتيكولار</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الطبعة اللينتيكولار بتقسّم صورتين لشرايط رفيعة ورا عدسة مسننة، فمن زاوية بتشوف صورة ومن زاوية تانية بتشوف التانية. حرّك الموضع تشوف الصورة بتتبدل.</p>
+</div>
+
+<footer><span>Mimo · MIMO LENTICULAR</span><span>mimo-lenticular · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, pitch=8, off=50, img=0, shown=0;
+  function pat(cx,w,h,which){
+    if(which===0){
+      cx.fillStyle='#ff4757'; cx.fillRect(0,0,w,h);
+      cx.fillStyle='#141419';
+      cx.beginPath(); cx.moveTo(w*0.2,h*0.75); cx.lineTo(w*0.5,h*0.22); cx.lineTo(w*0.8,h*0.75); cx.closePath(); cx.fill();
+      cx.fillStyle='#f7f3ea'; cx.beginPath(); cx.arc(w*0.5,h*0.5,h*0.09,0,6.2832); cx.fill();
+    } else {
+      cx.fillStyle='#101018'; cx.fillRect(0,0,w,h);
+      for(var i=0;i<5;i++){
+        cx.fillStyle=i%2?'#ffa53b':'#5ee0c0';
+        cx.fillRect(w*(0.1+i*0.16),h*0.2,w*0.11,h*0.6);
+      }
+      cx.fillStyle='rgba(255,255,255,0.9)'; cx.fillRect(0,h*0.48,w,h*0.03);
+    }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    var pos=off/100;
+    shown=pos>0.5?1:0;
+    cx.fillStyle='#05060a'; cx.fillRect(0,0,w,h);
+    for(var x=0;x<w;x+=pitch){
+      var idx=Math.floor(x/pitch);
+      var pick=(pos>0.5)?((idx%2===0)?1:0):((idx%2===0)?0:1);
+      var pw=Math.min(pitch,w-x);
+      cx.save(); cx.beginPath(); cx.rect(x,0,pw,h); cx.clip();
+      pat(cx,w,h,pick);
+      cx.restore();
+      cx.fillStyle='rgba(0,0,0,0.16)'; cx.fillRect(x,0,1,h);
+    }
+    var g=cx.createLinearGradient(0,0,w,0);
+    g.addColorStop(0,'rgba(255,255,255,0.12)'); g.addColorStop(0.5,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(0,0,0,0.18)');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    document.getElementById('k_p').textContent=pitch;
+    document.getElementById('k_v').textContent=shown===0?'مثلث':'شرايط';
+    document.getElementById('k_o').textContent=Math.round(off);
+    window.__ok=1; window.__probe={pitch:pitch,off:Math.round(off),shown:shown};
+  }
+  function fit(){ view=fitCanvas(cv,0.6); }
+  cv.addEventListener('pointermove',function(e){
+    if(e.buttons!==1) return;
+    var r=cv.getBoundingClientRect();
+    off=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));
+    document.getElementById('s_o').value=Math.round(off); document.getElementById('v_o').textContent=Math.round(off);
+    render();
+  });
+  cv.addEventListener('pointerdown',function(){ if(window.MIMO_SFX) MIMO_SFX.beep(760,.06); });
+  document.getElementById('b_swap').onclick=function(){ img=1-img; off=off>50?10:90; document.getElementById('s_o').value=Math.round(off); render(); if(window.MIMO_SFX) MIMO_SFX.beep(640,.1); };
+  document.getElementById('b_pitch').onclick=function(){ pitch=pitch>=14?4:pitch+3; render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  var s=document.getElementById('s_o');
+  s.oninput=function(){ off=+s.value; document.getElementById('v_o').textContent=Math.round(off); render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
+
+</script>
+</body>
+</html>

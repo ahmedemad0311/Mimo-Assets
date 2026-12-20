@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>فقاعات · Mimo</title>
+<meta name="description" content="مجموعة فقاعات بتترتب لحد ما تلامس، والأصغر بتضغط الأكبر، وتضيف فقاعة بضغطة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>فقاعات</h1><span class="en">MIMO BUBBLE</span></header>
+<p class="lead">كل غشاء بيقصر مساره، فالفقاعات بتترتب وتتضاغط لوحدها.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الفقاعات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_add">فقاعة</button><button id="b_many">مجموعة</button><button id="b_clear">مسح</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">0</b><span>فقاعة</span></div>
+    <div class="kpi"><b id="k_a">0</b><span>مساحة</span></div>
+    <div class="kpi"><b id="k_p">0</b><span>ضغط</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الغشاء</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الفقاعات بتترتب بحيث كل غشاء يكون أقصر مسار، فالفقاعة الصغيرة بتاخد ضغط أعلى وبتنضغط. دوس على الحوض تضيف فقاعة والترتيب بيتظبط لوحده.</p>
+</div>
+
+<footer><span>Mimo · MIMO BUBBLE</span><span>mimo-bubble · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, bub=[];
+  function reset(){ bub=[]; for(var i=0;i<6;i++) bub.push({x:0.25+Math.random()*0.5,y:0.25+Math.random()*0.5,r:0.05+Math.random()*0.06,vx:0,vy:0}); }
+  function relax(){
+    for(var it=0; it<24; it++){
+      for(var i=0;i<bub.length;i++){
+        for(var j=i+1;j<bub.length;j++){
+          var a=bub[i], b=bub[j], dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||1e-4, m=a.r+b.r;
+          if(d<m){ var push=(m-d)/2, nx=dx/d, ny=dy/d;
+            a.x-=nx*push; a.y-=ny*push; b.x+=nx*push; b.y+=ny*push; }
+        }
+      }
+      for(var i=0;i<bub.length;i++){
+        var b=bub[i];
+        b.x+=(0.5-b.x)*0.012; b.y+=(0.5-b.y)*0.012;
+        b.r+=(0.085-b.r)*0.004;
+        b.x=Math.max(b.r,Math.min(1-b.r,b.x)); b.y=Math.max(b.r,Math.min(1-b.r,b.y));
+      }
+    }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    var g=cx.createLinearGradient(0,0,w,h); g.addColorStop(0,'#0a1018'); g.addColorStop(1,'#131a26');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    var area=0;
+    for(var i=0;i<bub.length;i++){
+      var b=bub[i], R=b.r*Math.min(w,h);
+      var rg=cx.createRadialGradient(b.x*w-R*0.3,b.y*h-R*0.3,R*0.1,b.x*w,b.y*h,R);
+      rg.addColorStop(0,'rgba(255,255,255,0.20)'); rg.addColorStop(0.7,'rgba(140,200,255,0.10)'); rg.addColorStop(1,'rgba(255,255,255,0.35)');
+      cx.fillStyle=rg; cx.beginPath(); cx.arc(b.x*w,b.y*h,R,0,6.2832); cx.fill();
+      cx.strokeStyle='rgba(220,240,255,0.65)'; cx.lineWidth=1.6; cx.stroke();
+      area+=Math.PI*R*R;
+    }
+    document.getElementById('k_n').textContent=bub.length;
+    document.getElementById('k_a').textContent=Math.round(area/(w*h)*100)+'%';
+    document.getElementById('k_p').textContent=(2/0.085).toFixed(1);
+    window.__ok=1; window.__probe={bubbles:bub.length,area:Math.round(area/(w*h)*100)};
+  }
+  function fit(){ view=fitCanvas(cv,0.66); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    bub.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,r:0.04+Math.random()*0.05});
+    relax(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(780,.08);
+  });
+  document.getElementById('b_add').onclick=function(){ bub.push({x:0.5,y:0.5,r:0.06}); relax(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(720,.08); };
+  document.getElementById('b_many').onclick=function(){ for(var i=0;i<12;i++) bub.push({x:0.2+Math.random()*0.6,y:0.2+Math.random()*0.6,r:0.03+Math.random()*0.04}); relax(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.12); };
+  document.getElementById('b_clear').onclick=function(){ bub=[]; render(); if(window.MIMO_SFX) MIMO_SFX.beep(420,.1); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); fit(); relax(); render(); setInterval(function(){ relax(); render(); },120);
+})();
+
+</script>
+</body>
+</html>

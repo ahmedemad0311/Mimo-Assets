@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بندول مزدوج · Mimo</title>
+<meta name="description" content="بندولين متصلين بحركة فوضوية ومسار بيتسجل، وأي تغيير صغير بيغيّر المسار كله.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>بندول مزدوج</h1><span class="en">MIMO DOUBLE PENDULUM</span></header>
+<p class="lead">بندولين ورا بعض، ومعادلتهم بتطلع حركة فوضوية بتتغير مع أي فرق بسيط في البداية.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>البندولين</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_kick">دفعة</button><button id="b_trace">المسار</button><button id="b_reset">من الأول</button></div>
+  <label style="margin-top:10px">زاوية البندول التاني <span id="v_a">90</span>°</label>
+  <input id="s_a" type="range" min="1" max="179" value="90">
+  <div class="kpis">
+    <div class="kpi"><b id="k_e">0</b><span>طاقة</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>خطوة</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>مسار</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الفوضى</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">بندولين ورا بعض معادلتهم مش ليها حل بسيط: تغيير درجة واحدة في البداية بيدي مسار مختلف تمامًا بعد شوية ثواني. المسار اللي بيتسجل هو حركة الرأس التاني.</p>
+</div>
+
+<footer><span>Mimo · MIMO DOUBLE PENDULUM</span><span>mimo-double-pendulum · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, a1=1.9, a2=1.57, w1=0, w2=0, trace=[], showTrace=true, steps=0, t0=0;
+  var L1=0.42, L2=0.34, M1=1, M2=1, G=9.81, dt=0.004;
+  function acc(a1,a2,w1,w2){
+    var d=a1-a2, den=2*M1+M2-M2*Math.cos(2*d);
+    var n1=-G*(2*M1+M2)*Math.sin(a1)-M2*G*Math.sin(a1-2*a2)-2*Math.sin(d)*M2*(w2*w2*L2+w1*w1*L1*Math.cos(d));
+    var n2=2*Math.sin(d)*(w1*w1*L1*(M1+M2)+G*(M1+M2)*Math.cos(a1)+w2*w2*L2*M2*Math.cos(d));
+    return [n1/(L1*den), n2/(L2*den)];
+  }
+  function step(){
+    var a=acc(a1,a2,w1,w2);
+    w1+=a[0]*dt; w2+=a[1]*dt; a1+=w1*dt; a2+=w2*dt;
+    steps++;
+  }
+  function pts(w,h){
+    var ox=w/2, oy=h*0.28, s=Math.min(w,h)*1.15;
+    return [ox,oy, ox+Math.sin(a1)*L1*s, oy+Math.cos(a1)*L1*s, ox+Math.sin(a1)*L1*s+Math.sin(a2)*L2*s, oy+Math.cos(a1)*L1*s+Math.cos(a2)*L2*s];
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#08090d'; cx.fillRect(0,0,w,h);
+    cx.strokeStyle='rgba(255,255,255,0.05)'; cx.lineWidth=1;
+    for(var i=0;i<6;i++){ cx.beginPath(); cx.arc(w/2,h*0.28,Math.min(w,h)*(0.15+i*0.1),0,6.2832); cx.stroke(); }
+    var p=pts(w,h);
+    if(showTrace&&trace.length>1){
+      cx.strokeStyle='rgba(255,71,87,0.55)'; cx.lineWidth=1.4; cx.beginPath();
+      for(var i=0;i<trace.length;i++){ if(i===0) cx.moveTo(trace[i][0]*w,trace[i][1]*h); else cx.lineTo(trace[i][0]*w,trace[i][1]*h); }
+      cx.stroke();
+    }
+    cx.strokeStyle='#dfe7ef'; cx.lineWidth=3; cx.lineCap='round';
+    cx.beginPath(); cx.moveTo(p[0],p[1]); cx.lineTo(p[2],p[3]); cx.lineTo(p[4],p[5]); cx.stroke();
+    cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(p[2],p[3],6,0,6.2832); cx.fill();
+    cx.fillStyle='#ffa53b'; cx.beginPath(); cx.arc(p[4],p[5],9,0,6.2832); cx.fill();
+    var E=0.5*M1*Math.pow(w1*L1,2)+0.5*M2*(Math.pow(w1*L1,2)+Math.pow(w2*L2,2)+2*w1*w2*L1*L2*Math.cos(a1-a2));
+    document.getElementById('k_e').textContent=E.toFixed(1);
+    document.getElementById('k_s').textContent=steps;
+    document.getElementById('k_t').textContent=trace.length;
+    window.__ok=1; window.__probe={steps:steps,trace:trace.length,E:+E.toFixed(1)};
+  }
+  function fit(){ view=fitCanvas(cv,0.78); }
+  function tick(){
+    for(var i=0;i<8;i++) step();
+    var p=pts(view?view.w:1,view?view.h:1);
+    trace.push([p[4]/(view?view.w:1),p[5]/(view?view.h:1)]);
+    if(trace.length>420) trace.shift();
+    render();
+  }
+  document.getElementById('b_kick').onclick=function(){ w2+=2.4; if(window.MIMO_SFX) MIMO_SFX.beep(560,.12); };
+  document.getElementById('b_trace').onclick=function(){ showTrace=!showTrace; render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  document.getElementById('b_reset').onclick=function(){ a1=1.9; a2=+document.getElementById('s_a').value*Math.PI/180; w1=w2=0; trace=[]; steps=0; render(); if(window.MIMO_SFX) MIMO_SFX.beep(460,.12); };
+  var s=document.getElementById('s_a');
+  s.oninput=function(){ document.getElementById('v_a').textContent=s.value; a2=+s.value*Math.PI/180; trace=[]; };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render(); setInterval(tick,33);
+})();
+
+</script>
+</body>
+</html>

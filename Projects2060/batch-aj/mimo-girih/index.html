@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>جيريه · Mimo</title>
+<meta name="description" content="تبليط جيريه بنجوم متكررة على شبكة، بعدد أضلاع وألوان ودوران بيتغيروا.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>جيريه</h1><span class="en">MIMO GIRIH</span></header>
+<p class="lead">نجوم بتتكرر على شبكة والخطوط بينها بتقفل النمط، بعدد أضلاع بيتغير.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التبليط</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_pal">ألوان</button><button id="b_rot">تدوير</button></div>
+  <label style="margin-top:10px">عدد النجوم <span id="v_n">5</span></label>
+  <input id="s_n" type="range" min="3" max="9" value="5">
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">5</b><span>نجمة</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>بلاطة</span></div>
+    <div class="kpi"><b id="k_r">0°</b><span>دوران</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الجيريه</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">تبليط جيريه بيتعمل من نجمة بنص قطر ثابت، وكل نجمة بتتكرر على شبكة والخطوط بينها بتقفل الشكل. غيّر عدد الأضلاع تشوف النمط بيتغير كله.</p>
+</div>
+
+<footer><span>Mimo · MIMO GIRIH</span><span>mimo-girih · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, n=5, pal=0, rot=0, tiles=0;
+  var PALS=[['#0d0d0d','#f2e9d8','#ff4757'],['#101018','#dfe7ef','#ffa53b'],['#0b0f14','#e9f0f4','#7c5cff']];
+  function star(cx,x,y,r,k,ca,sa,fill,stroke){
+    cx.beginPath();
+    for(var i=0;i<k*2;i++){
+      var a=i*Math.PI/k, rr=(i%2?r*0.46:r);
+      var px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr;
+      var rx=x+(px-x)*ca-(py-y)*sa, ry=y+(px-x)*sa+(py-y)*ca;
+      if(i===0) cx.moveTo(rx,ry); else cx.lineTo(rx,ry);
+    }
+    cx.closePath();
+    if(fill){ cx.fillStyle=fill; cx.fill(); }
+    if(stroke){ cx.strokeStyle=stroke; cx.lineWidth=1.6; cx.stroke(); }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h, P=PALS[pal%PALS.length];
+    cx.fillStyle=P[0]; cx.fillRect(0,0,w,h);
+    var cell=Math.max(34,w/9), ca=Math.cos(rot), sa=Math.sin(rot);
+    tiles=0;
+    for(var gy=-1;gy<h/cell+1;gy++){
+      for(var gx=-1;gx<w/cell+1;gx++){
+        var x=gx*cell+(gy%2?cell/2:0), y=gy*cell;
+        star(cx,x,y,cell*0.5,n,ca,sa,null,P[1]);
+        star(cx,x,y,cell*0.31,n,ca,sa,P[2],null);
+        star(cx,x,y,cell*0.16,n,ca,sa,P[1],null);
+        cx.strokeStyle=P[1]; cx.lineWidth=0.8;
+        cx.beginPath(); cx.moveTo(x+cell*0.5,y); cx.lineTo(x+cell*0.5+cell,y+cell*0.5); cx.stroke();
+        tiles++;
+      }
+    }
+    document.getElementById('k_n').textContent=n;
+    document.getElementById('k_t').textContent=tiles;
+    document.getElementById('k_r').textContent=Math.round(rot*180/3.1416)+'°';
+    window.__ok=1; window.__probe={n:n,tiles:tiles,pal:pal%3};
+  }
+  function fit(){ view=fitCanvas(cv,0.72); }
+  document.getElementById('b_pal').onclick=function(){ pal++; render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
+  document.getElementById('b_rot').onclick=function(){ rot+=Math.PI/12; render(); if(window.MIMO_SFX) MIMO_SFX.beep(740,.08); };
+  var s=document.getElementById('s_n');
+  s.oninput=function(){ n=+s.value; document.getElementById('v_n').textContent=n; render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
+
+</script>
+</body>
+</html>

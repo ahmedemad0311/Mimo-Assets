@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ثلاث أجسام · Mimo</title>
+<meta name="description" content="تلات أجسام بتجذب بعض بجاذبية نيوتن، بمسارات وقياس انحراف الطاقة كل خطوة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ثلاث أجسام</h1><span class="en">MIMO THREE BODY</span></header>
+<p class="lead">جذب نيوتن بين تلات أجسام بيتحسب خطوة بخطوة، وانحراف الطاقة بيقيس دقة الحساب.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الأجسام</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_preset">تشكيلة</button><button id="b_trail">المسارات</button><button id="b_reset">من الأول</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_e">0</b><span>طاقة</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>انحراف الطاقة</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>خطوة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>ثلاث أجسام</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">جذب نيوتن بين تلات أجسام مش ليه حل مغلق، والحل بيتحسب خطوة بخطوة. انحراف الطاقة بيقيس دقة الحساب: كل ما يفضل قريب من الصفر، الحساب متماسك.</p>
+</div>
+
+<footer><span>Mimo · MIMO THREE BODY</span><span>mimo-three-body · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, B=[], trails=[], E0=null, steps=0, showTrail=true, preset=0;
+  var PRESETS=[
+    [[0.35,0.5,0,0.010],[0.65,0.5,0,-0.010],[0.5,0.24,-0.008,0.004]],
+    [[0.3,0.35,0.006,0.008],[0.7,0.4,-0.006,0.007],[0.5,0.72,0,-0.014]],
+    [[0.5,0.3,0.012,0],[0.32,0.68,-0.007,0.006],[0.68,0.68,-0.007,-0.006]]
+  ];
+  function reset(){
+    B=[]; trails=[]; E0=null; steps=0;
+    var P=PRESETS[preset%PRESETS.length];
+    for(var i=0;i<3;i++){ B.push({x:P[i][0],y:P[i][1],vx:P[i][2],vy:P[i][3],m:i===2?0.7:1}); trails.push([]); }
+  }
+  function energy(){
+    var K=0, U=0;
+    for(var i=0;i<B.length;i++){
+      K+=0.5*B[i].m*(B[i].vx*B[i].vx+B[i].vy*B[i].vy);
+      for(var j=i+1;j<B.length;j++){
+        var d=Math.hypot(B[i].x-B[j].x,B[i].y-B[j].y);
+        U-=B[i].m*B[j].m/Math.max(0.02,d);
+      }
+    }
+    return K+U;
+  }
+  function step(){
+    var dt=0.0016, ax=[0,0,0], ay=[0,0,0];
+    for(var i=0;i<3;i++) for(var j=0;j<3;j++){
+      if(i===j) continue;
+      var dx=B[j].x-B[i].x, dy=B[j].y-B[i].y, r2=dx*dx+dy*dy+0.0004, r=Math.sqrt(r2);
+      ax[i]+=B[j].m*dx/(r2*r); ay[i]+=B[j].m*dy/(r2*r);
+    }
+    for(var i=0;i<3;i++){ B[i].vx+=ax[i]*dt; B[i].vy+=ay[i]*dt; B[i].x+=B[i].vx*dt; B[i].y+=B[i].vy*dt; }
+    steps++;
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05060a'; cx.fillRect(0,0,w,h);
+    var COLS=['#ff4757','#ffa53b','#5ee0c0'];
+    if(showTrail) for(var i=0;i<3;i++){
+      cx.strokeStyle=COLS[i]; cx.globalAlpha=0.35; cx.lineWidth=1.2;
+      cx.beginPath();
+      var tr=trails[i];
+      for(var k=0;k<tr.length;k++){ if(k===0) cx.moveTo(tr[k][0]*w,tr[k][1]*h); else cx.lineTo(tr[k][0]*w,tr[k][1]*h); }
+      cx.stroke(); cx.globalAlpha=1;
+    }
+    for(var i=0;i<3;i++){
+      cx.fillStyle=COLS[i];
+      cx.beginPath(); cx.arc(B[i].x*w,B[i].y*h,4+B[i].m*3,0,6.2832); cx.fill();
+    }
+    var E=energy(); if(E0===null) E0=E;
+    document.getElementById('k_e').textContent=E.toFixed(2);
+    document.getElementById('k_d').textContent=(E-E0).toFixed(4);
+    document.getElementById('k_s').textContent=steps;
+    window.__ok=1; window.__probe={steps:steps,E:+E.toFixed(2),drift:+(E-E0).toFixed(4)};
+  }
+  function fit(){ view=fitCanvas(cv,0.72); }
+  function tick(){
+    for(var i=0;i<6;i++) step();
+    for(var i=0;i<3;i++){
+      trails[i].push([B[i].x,B[i].y]);
+      if(trails[i].length>260) trails[i].shift();
+      if(B[i].x<-0.2||B[i].x>1.2||B[i].y<-0.2||B[i].y>1.2){ reset(); return; }
+    }
+    render();
+  }
+  document.getElementById('b_preset').onclick=function(){ preset++; reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
+  document.getElementById('b_trail').onclick=function(){ showTrail=!showTrail; render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  document.getElementById('b_reset').onclick=function(){ reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(460,.12); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); fit(); render(); setInterval(tick,33);
+})();
+
+</script>
+</body>
+</html>

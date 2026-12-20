@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>زنبرك · Mimo</title>
+<meta name="description" content="زنبرك كتل ونوابض، اسحب طرفه أو ابعت نبضة وتشوف الموجة ماشية وبتنعكس.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>زنبرك</h1><span class="en">MIMO SLINKY</span></header>
+<p class="lead">سلسلة كتل ونوابض: نبضة واحدة بتمشي على طول الزنبرك وترجع من الطرف التاني.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الزنبرك</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_pluck">اسحب الطرف</button><button id="b_pulse">نبضة في النص</button><button id="b_stop">تهدية</button></div>
+  <label style="margin-top:10px">شد الزنبرك <span id="v_t">60</span></label>
+  <input id="s_t" type="range" min="10" max="100" value="60">
+  <div class="kpis">
+    <div class="kpi"><b id="k_e">0</b><span>طاقة</span></div>
+    <div class="kpi"><b id="k_m">0</b><span>أقصى إزاحة</span></div>
+    <div class="kpi"><b id="k_n">60</b><span>حلقات</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الموجة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الزنبرك كتل صغيرة موصولة بنوابض: تحرّك طرف وتشوف الموجة ماشية على طوله وبتنعكس من الطرف التاني. الشد بيغير سرعة الموجة.</p>
+</div>
+
+<footer><span>Mimo · MIMO SLINKY</span><span>mimo-slinky · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, N=60, y=[], v=[], tension=60, K=null;
+  function reset(){ y=[]; v=[]; for(var i=0;i<N;i++){ y.push(Math.sin(i/N*Math.PI)*0.55); v.push(0); } }
+  function tick(){
+    var k=tension/30, dt=0.35, damp=0.996;
+    for(var i=0;i<N;i++){
+      var l=(i>0?y[i-1]:y[i]), r=(i<N-1?y[i+1]:y[i]);
+      var a=k*(l+r-2*y[i]);
+      v[i]=(v[i]+a*dt)*damp; 
+    }
+    for(var i=0;i<N;i++) y[i]+=v[i]*dt;
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#08090d'; cx.fillRect(0,0,w,h);
+    var x0=w*0.08, x1=w*0.92, base=h*0.5, amp=h*0.3, maxd=0, E=0;
+    cx.beginPath();
+    for(var i=0;i<N;i++){
+      var x=x0+(x1-x0)*i/(N-1), yy=base+y[i]*amp;
+      if(i===0) cx.moveTo(x,yy); else cx.lineTo(x,yy);
+      if(Math.abs(y[i])>maxd) maxd=Math.abs(y[i]);
+      E+=0.5*v[i]*v[i];
+    }
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2.6; cx.stroke();
+    for(var i=0;i<N;i+=3){
+      var x=x0+(x1-x0)*i/(N-1), yy=base+y[i]*amp;
+      cx.fillStyle='rgba(220,228,240,0.55)'; cx.beginPath(); cx.arc(x,yy,2.6,0,6.2832); cx.fill();
+    }
+    document.getElementById('k_e').textContent=E.toFixed(1);
+    document.getElementById('k_m').textContent=maxd.toFixed(2);
+    document.getElementById('k_n').textContent=N;
+    window.__ok=1; window.__probe={N:N,E:+E.toFixed(1),max:+maxd.toFixed(2)};
+  }
+  function fit(){ view=fitCanvas(cv,0.56); }
+  document.getElementById('b_pluck').onclick=function(){ for(var i=0;i<N;i++) v[i]+=Math.sin(i/N*Math.PI)*0.55; if(window.MIMO_SFX) MIMO_SFX.beep(660,.1); };
+  document.getElementById('b_pulse').onclick=function(){ v[Math.floor(N/2)]+=3.4; if(window.MIMO_SFX) MIMO_SFX.beep(820,.07); };
+  document.getElementById('b_stop').onclick=function(){ for(var i=0;i<N;i++){ y[i]*=0.05; v[i]=0; } render(); if(window.MIMO_SFX) MIMO_SFX.beep(420,.1); };
+  var s=document.getElementById('s_t');
+  s.oninput=function(){ tension=+s.value; document.getElementById('v_t').textContent=tension; };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); fit(); render(); setInterval(function(){ tick(); render(); },40);
+})();
+
+</script>
+</body>
+</html>

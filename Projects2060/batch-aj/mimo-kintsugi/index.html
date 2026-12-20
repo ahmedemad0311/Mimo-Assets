@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>كنتسوجي · Mimo</title>
+<meta name="description" content="إناء خزفي بشقوق متفرعة متملية بمعدن ذهب أو فضة، وكل ضغطة بتضيف شق جديد.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>كنتسوجي</h1><span class="en">MIMO KINTSUGI</span></header>
+<p class="lead">الشقوق بتتولّد بتفرّع عشوائي وبتتملى بالذهب بدل ما تتخبى.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الإناء</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">كسر جديد</button><button id="b_pal">فضة</button><button id="b_more">شق إضافي</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">0</b><span>شق</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>أقصى تفرّع</span></div>
+    <div class="kpi"><b id="k_c">ذهب</b><span>معدن</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الطريقة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الكنتسوجي بيلم الشقوق بمعدن بدل ما يخبيها. هنا كل شق بيتولّد بحركة عشوائية بتتفرّع، والمعدن بيتملى على مسار الشق نفسه. دوس على الإناء يضيف شق من النقطة اللي تختارها.</p>
+</div>
+
+<footer><span>Mimo · MIMO KINTSUGI</span><span>mimo-kintsugi · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, cracks=[], pal=0, maxd=0;
+  var METALS=[['#f0c04a','#8a5a12'],['#cfd6dd','#5c666f']];
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function walk(x,y,ang,depth){
+    var pts=[[x,y]], seg=Math.round(rnd(34,72)), a=ang;
+    for(var i=0;i<seg;i++){
+      a+=rnd(-0.34,0.34);
+      x+=Math.cos(a)*rnd(4,11); y+=Math.sin(a)*rnd(4,11);
+      pts.push([x,y]);
+      if(depth<3 && i>6 && Math.random()<0.09){
+        walk(x,y,a+rnd(-1.1,1.1),depth+1);
+      }
+    }
+    cracks.push({pts:pts,depth:depth});
+    if(depth>maxd) maxd=depth;
+  }
+  function reset(){
+    cracks=[]; maxd=0;
+    for(var i=0;i<5;i++) walk(rnd(0.2,0.8),rnd(0.2,0.8),rnd(0,6.28),0);
+  }
+  function draw(cx,w,h){
+    var g=cx.createRadialGradient(w*0.42,h*0.35,h*0.05,w*0.5,h*0.5,h*0.85);
+    g.addColorStop(0,'#2b2b33'); g.addColorStop(0.6,'#191920'); g.addColorStop(1,'#0b0b0f');
+    cx.fillStyle=g; cx.fillRect(0,0,w,h);
+    cx.strokeStyle='rgba(255,255,255,0.05)'; cx.lineWidth=1;
+    cx.beginPath(); cx.ellipse(w/2,h/2,w*0.44,h*0.40,0,0,6.2832); cx.stroke();
+    var M=METALS[pal%2];
+    for(var i=0;i<cracks.length;i++){
+      var c=cracks[i], p=c.pts, lw=Math.max(0.8,2.8-c.depth*0.6);
+      cx.beginPath();
+      for(var j=0;j<p.length;j++){
+        var x=p[j][0]*w, y=p[j][1]*h;
+        if(j===0) cx.moveTo(x,y); else cx.lineTo(x,y);
+      }
+      cx.strokeStyle='rgba(0,0,0,0.55)'; cx.lineWidth=lw+2.2; cx.stroke();
+      cx.shadowColor=M[0]; cx.shadowBlur=10; cx.strokeStyle=M[0]; cx.lineWidth=lw; cx.stroke();
+      cx.shadowBlur=0; cx.strokeStyle=M[1]; cx.lineWidth=Math.max(0.6,lw*0.4); cx.stroke();
+    }
+    document.getElementById('k_n').textContent=cracks.length;
+    document.getElementById('k_d').textContent=maxd;
+    document.getElementById('k_c').textContent=pal%2?'فضة':'ذهب';
+    window.__ok=1; window.__probe={cracks:cracks.length,depth:maxd,metal:pal%2};
+  }
+  function fit(){ view=fitCanvas(cv,0.78); }
+  function render(){ if(!view) return; draw(view.cx,view.w,view.h); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    walk((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,rnd(0,6.28),0);
+    render(); if(window.MIMO_SFX) MIMO_SFX.beep(760,.09,'triangle');
+  });
+  document.getElementById('b_new').onclick=function(){ reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(520,.12); };
+  document.getElementById('b_pal').onclick=function(){ pal++; render(); if(window.MIMO_SFX) MIMO_SFX.beep(640,.1); };
+  document.getElementById('b_more').onclick=function(){ walk(rnd(0.25,0.75),rnd(0.25,0.75),rnd(0,6.28),0); render(); if(window.MIMO_SFX) MIMO_SFX.beep(880,.08,'triangle'); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); fit(); render();
+})();
+
+</script>
+</body>
+</html>

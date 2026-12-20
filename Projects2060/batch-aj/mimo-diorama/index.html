@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ديوراما · Mimo</title>
+<meta name="description" content="مشهد ديوراما بست طبقات جبال كل واحدة بتتحرك بسرعة مختلفة، مع ليل ونهار وطيور.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>ديوراما</h1><span class="en">MIMO DIORAMA</span></header>
+<p class="lead">ست طبقات ورا بعض، وكل طبقة بتتحرك بنسبة مختلفة فبيطلع عمق حقيقي.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المشهد</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_day">ليل / نهار</button><button id="b_drift">حركة</button></div>
+  <label style="margin-top:10px">عمق النظر <span id="v_p">0</span></label>
+  <input id="s_p" type="range" min="-100" max="100" value="0">
+  <div class="kpis">
+    <div class="kpi"><b id="k_l">6</b><span>طبقة</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>إزاحة</span></div>
+    <div class="kpi"><b id="k_t">نهار</b><span>وقت</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الطبقات</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الديوراما كذا طبقة كرتون ورا بعض، وكل طبقة بتتحرك بنسبة مختلفة فبيطلع عمق. حرّك بإصبعك على المشهد تشوف الطبقات بتفترق.</p>
+</div>
+
+<footer><span>Mimo · MIMO DIORAMA</span><span>mimo-diorama · batch-aj</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, off=0, day=true, drift=true, t=0;
+  function ridge(cx,w,h,base,amp,seed,col,fog){
+    cx.beginPath(); cx.moveTo(0,h);
+    for(var x=0;x<=w;x+=6){
+      var y=base-Math.sin(x/w*6.2832*(1.4+seed)+seed*2.1)*amp-Math.sin(x/w*6.2832*(3.1+seed*0.7)+seed)*amp*0.4;
+      cx.lineTo(x,y);
+    }
+    cx.lineTo(w,h); cx.closePath();
+    cx.fillStyle=col; cx.fill();
+    if(fog>0){ cx.fillStyle='rgba('+(day?'235,240,245':'20,24,34')+','+fog+')'; cx.fill(); }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    var sky=cx.createLinearGradient(0,0,0,h);
+    if(day){ sky.addColorStop(0,'#bcd9ef'); sky.addColorStop(0.55,'#f3dcc0'); sky.addColorStop(1,'#f7ead3'); }
+    else { sky.addColorStop(0,'#0b1226'); sky.addColorStop(0.6,'#1b2340'); sky.addColorStop(1,'#2a2440'); }
+    cx.fillStyle=sky; cx.fillRect(0,0,w,h);
+    var sx=w*(0.72+off*0.0009), sy=h*0.26;
+    var glow=cx.createRadialGradient(sx,sy,2,sx,sy,h*0.34);
+    glow.addColorStop(0,day?'rgba(255,235,180,0.95)':'rgba(220,228,255,0.55)');
+    glow.addColorStop(1,'rgba(255,240,200,0)');
+    cx.fillStyle=glow; cx.beginPath(); cx.arc(sx,sy,h*0.34,0,6.2832); cx.fill();
+    cx.fillStyle=day?'#fff3cf':'#e8eeff'; cx.beginPath(); cx.arc(sx,sy,h*0.055,0,6.2832); cx.fill();
+    if(!day){ cx.fillStyle='rgba(255,255,255,0.8)'; for(var s=0;s<60;s++){ cx.fillRect((s*137%1000)/1000*w,(s*79%1000)/1000*h*0.6,1.5,1.5); } }
+    var cols=day?['#c7d8e6','#a9c1d4','#8aa8bf','#6b8aa4','#4d6b84','#334d63']:['#2c3350','#252b45','#1e243a','#181d2f','#131726','#0e111c'];
+    for(var i=0;i<6;i++){
+      var p=(i+1)/6, base=h*(0.44+i*0.09), amp=h*(0.055-i*0.005);
+      var shift=off*p*0.6 + (drift?Math.sin(t*0.4+i)*1.6:0);
+      cx.save(); cx.translate(shift,0);
+      ridge(cx,w*1.2,h,base,amp,i+1,cols[i],i*0.03);
+      cx.restore();
+    }
+    if(drift){
+      cx.strokeStyle=day?'rgba(40,50,60,0.5)':'rgba(220,230,255,0.35)'; cx.lineWidth=1.4;
+      for(var b=0;b<5;b++){
+        var bx=((t*14+b*90+off*0.4)%(w+120))-60, by=h*0.2+Math.sin(t+b)*6+b*7;
+        cx.beginPath(); cx.moveTo(bx-6,by); cx.quadraticCurveTo(bx-3,by-4,bx,by); cx.quadraticCurveTo(bx+3,by-4,bx+6,by); cx.stroke();
+      }
+    }
+    document.getElementById('k_d').textContent=Math.round(off);
+    document.getElementById('k_t').textContent=day?'نهار':'ليل';
+    window.__ok=1; window.__probe={off:Math.round(off),day:day?1:0,drift:drift?1:0};
+  }
+  function fit(){ view=fitCanvas(cv,0.62); }
+  function tick(){ t+=0.03; if(drift) render(); }
+  cv.addEventListener('pointermove',function(e){
+    if(e.buttons!==1) return;
+    var r=cv.getBoundingClientRect();
+    off=(e.clientX-r.left)/r.width*200-100; render();
+  });
+  cv.addEventListener('pointerdown',function(){ if(window.MIMO_SFX) MIMO_SFX.beep(700,.06,'sine'); });
+  document.getElementById('b_day').onclick=function(){ day=!day; render(); if(window.MIMO_SFX) MIMO_SFX.beep(day?880:420,.14); };
+  document.getElementById('b_drift').onclick=function(){ drift=!drift; render(); if(window.MIMO_SFX) MIMO_SFX.beep(640,.09); };
+  var s=document.getElementById('s_p');
+  s.oninput=function(){ off=+s.value; document.getElementById('v_p').textContent=off; render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render(); setInterval(tick,70);
+})();
+
+</script>
+</body>
+</html>
