@@ -6,4 +6,4 @@ Flood risk for a Delta village. Move sea level, the storm and subsidence to watc
 
 > مخاطر الغرق في قرية دلتا: حرّك منسوب البحر والعاصفة والهبوط، وتشوف البيوت اللي بتغرق في القرية واحدة ورا التانية، وعدد الناس والأرض اللي بتضيع.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

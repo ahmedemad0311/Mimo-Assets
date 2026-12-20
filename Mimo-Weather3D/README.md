@@ -6,4 +6,4 @@ A 3D weather scene. A city with buildings in depth, sun and moon by time of day,
 
 > مشهد جو ثلاثي الأبعاد: مدينة ومباني بعمق، شمس وقمر حسب وقت اليوم، غيوم بتتحرك، مطر وتلج جزيئات، والجو الحقيقي من Open-Meteo مع توقعات 5 أيام ووضع تجريبي لو مفيش نت.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

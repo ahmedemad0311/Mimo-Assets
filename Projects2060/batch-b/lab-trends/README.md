@@ -6,4 +6,4 @@ Lab trend tracking. It records your test readings and charts each trend next to 
 
 > تتبّع التحاليل: يسجّل قراءات تحاليلك ويرسم اتجاهها جنب المدى الطبيعي المطبوع في التقرير.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

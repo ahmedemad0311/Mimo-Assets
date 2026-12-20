@@ -6,4 +6,4 @@ Sand and gravity. Pour sand and water into a box, move the wind and watch the gr
 
 > رمل وجاذبية: صبّ رمل وميّة على صندوق، حرّك الرياح، وشوف الحبات بتبني كومات لوحدها من غير أي معادلة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Egyptian salary tax. Enter your monthly salary to see income tax, insurance and 
 
 > ضريبة المرتب في مصر: تدخل مرتبك الشهري وتشوف ضريبة كسب العمل والتأمينات واللي بيوصلك في إيدك، بجدول الشرائح المصري وقاعدة الشريحة اللي بتنزل شريحة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A transit demand model. It spreads residents' trips across zones by how many job
 
 > نموذج الطلب على النقل: يوزّع رحلات السكان على المناطق بجاذبية الوظائف، ويطلع عدد الركاب على كل خط ومستوى الزحمة في الذروة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

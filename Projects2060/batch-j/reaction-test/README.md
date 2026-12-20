@@ -6,4 +6,4 @@ A reaction test. Five tries, waiting for a red signal to appear and tapping as f
 
 > اختبار سرعة الرد: خمس محاولات: تستنى إشارة حمرا تظهر وتدوس بأسرع ما تقدر. الأداة بتقيس بالملي ثانية، وبتطلع متوسطك وأسرع محاولة، وبتفضح أي دوسة بدري.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

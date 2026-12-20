@@ -6,4 +6,4 @@ How many edits separate two words: the matrix fills itself and the backtrace sho
 
 > كل خانة بتسأل: لو عندي أول حرفين من الكلمة الأولى وأول تلاتة من التانية، أقل عدد تعديلات إيه؟ الحل بيتبني من الإجابة اللي قبلها، والطريق بيرجعلك التعديلات نفسها خطوة خطوة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

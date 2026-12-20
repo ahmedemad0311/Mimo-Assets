@@ -6,4 +6,4 @@ Items with weights and values, one bag with a capacity: the table fills cell by 
 
 > مش بتختار الأغلى ولا الأخف، بتختار اللي يجيب أعلى قيمة في حدود الوزن. الحل بيتبني من غير ما تجرّب كل التوليفات: كل خانة في الجدول بتسأل سؤال واحد، آخد القطعة دي ولا لأ، وبتشيل أحسن إجابة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

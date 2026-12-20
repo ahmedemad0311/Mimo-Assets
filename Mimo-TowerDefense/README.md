@@ -6,4 +6,4 @@ A tower defence game. Five enemy waves on one road, three tower types with diffe
 
 > لعبة دفاع: 5 موجات أعداء على طريق، تلات أنواع أبراج بمدى وسرعة مختلفة، تطوير كل برج لـ 3 مستويات، وفلوس وأرواح.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

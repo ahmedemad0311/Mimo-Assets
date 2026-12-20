@@ -6,4 +6,4 @@ Arabic and English typing practice. Random sentences, letter-by-letter colouring
 
 > تدريب كتابة بالعربي والإنجليزي: جمل عشوائية، تلوين حرف حرف، سرعة بالكلمة في الدقيقة، دقة وأخطاء، ومود 30 أو 60 ثانية.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

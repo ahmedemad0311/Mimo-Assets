@@ -6,4 +6,4 @@ A drone flight planner. Click the map to place the route points, and the drone w
 
 > مخطط رحلة درون: دوس على الخريطة تحط نقاط المسار، والدرون بيحسب المسافة والطاقة، ويحذّرك لو الطريق عدّى منطقة ممنوعة أو البطارية مش هتكفي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 370 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
