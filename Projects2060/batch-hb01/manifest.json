@@ -1,0 +1,481 @@
+{
+ "batch_number": 1,
+ "destination_folder": "batch-hb01",
+ "sites": [
+  {
+   "slug": "mimo-heavy-601",
+   "title_en": "Mimo Orbital Workshop",
+   "title_ar": "Mimo ورشة المدارات",
+   "desc_ar": "حاكي مدار كوكب وشوف زمن دورانه وسرعته حول النجم.",
+   "tags": [
+    "فضاء",
+    "مدارات",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🪐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-601/",
+   "bytes": 26709,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-601/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-602",
+   "title_en": "Mimo Pixel Forge",
+   "title_ar": "Mimo مرسم البكسل",
+   "desc_ar": "صمّم بلاطة فن بكسل بنمط وألوان تقدر تعيد توليدها.",
+   "tags": [
+    "بكسل",
+    "رسم",
+    "ألوان"
+   ],
+   "category": "إبداعي",
+   "icon": "🎨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-602/",
+   "bytes": 26637,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-602/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-603",
+   "title_en": "Mimo Beat Kitchen",
+   "title_ar": "Mimo مطبخ الإيقاع",
+   "desc_ar": "كوّن إيقاعك واضبط السرعة وعدد النقرات والتأرجح.",
+   "tags": [
+    "إيقاع",
+    "موسيقى",
+    "صوت"
+   ],
+   "category": "إبداعي",
+   "icon": "🥁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-603/",
+   "bytes": 26648,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-603/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-604",
+   "title_en": "Mimo Circuit Garden",
+   "title_ar": "Mimo حديقة الدوائر",
+   "desc_ar": "جرّب دائرة مقاومات وشوف التيار والقدرة حسب قانون أوم.",
+   "tags": [
+    "كهرباء",
+    "دوائر",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "🔌",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-604/",
+   "bytes": 26668,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-604/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-605",
+   "title_en": "Mimo Type Foundry",
+   "title_ar": "Mimo مسبك الخطوط",
+   "desc_ar": "جرّب شكل النص وحجمه والمسافات بين الحروف.",
+   "tags": [
+    "خطوط",
+    "كتابة",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-605/",
+   "bytes": 26608,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-605/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-606",
+   "title_en": "Mimo Data Loom",
+   "title_ar": "Mimo نول البيانات",
+   "desc_ar": "حوّل مجموعة أرقام صغيرة لمخطط وشوف المتوسط والمدى.",
+   "tags": [
+    "بيانات",
+    "مخططات",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-606/",
+   "bytes": 26646,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-606/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-607",
+   "title_en": "Mimo Story Cartographer",
+   "title_ar": "Mimo خرائط الحكايات",
+   "desc_ar": "ابني بذرة حكاية بفكرة ومكان وشيء غامض يحرّك الأحداث.",
+   "tags": [
+    "حكايات",
+    "كتابة",
+    "أفكار"
+   ],
+   "category": "إبداعي",
+   "icon": "🗺️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-607/",
+   "bytes": 26661,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-607/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-608",
+   "title_en": "Mimo Time Atlas",
+   "title_ar": "Mimo أطلس الوقت",
+   "desc_ar": "قسّم وقتك لمراحل واضحة واعرف توقيت كل مرحلة.",
+   "tags": [
+    "وقت",
+    "تخطيط",
+    "مراحل"
+   ],
+   "category": "أدوات",
+   "icon": "⏱️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-608/",
+   "bytes": 26570,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-608/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-609",
+   "title_en": "Mimo Habit Garden",
+   "title_ar": "Mimo حديقة العادات",
+   "desc_ar": "سجّل تقدم عادة يومية وخلي بياناتك محفوظة على جهازك.",
+   "tags": [
+    "عادات",
+    "تقدم",
+    "يومي"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-609/",
+   "bytes": 26666,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-609/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-610",
+   "title_en": "Mimo Cipher Lab",
+   "title_ar": "Mimo مختبر الشفرات",
+   "desc_ar": "شفّر أو فك رسالة بإزاحة قيصر مع الحفاظ على الرموز.",
+   "tags": [
+    "تشفير",
+    "رسائل",
+    "حروف"
+   ],
+   "category": "تجارب",
+   "icon": "🔐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-610/",
+   "bytes": 26652,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-610/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-611",
+   "title_en": "Mimo Color Signal",
+   "title_ar": "Mimo إشارة الألوان",
+   "desc_ar": "كوّن تناغم ألوان واختبر وضوح النص على الخلفية.",
+   "tags": [
+    "ألوان",
+    "تباين",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🎛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-611/",
+   "bytes": 26603,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-611/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-612",
+   "title_en": "Mimo Recipe Engine",
+   "title_ar": "Mimo محرك الوصفات",
+   "desc_ar": "كبّر أو صغّر مقادير الوصفة حسب عدد الحصص.",
+   "tags": [
+    "وصفات",
+    "مقادير",
+    "طبخ"
+   ],
+   "category": "أدوات",
+   "icon": "🍲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-612/",
+   "bytes": 26632,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-612/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-613",
+   "title_en": "Mimo Focus Deck",
+   "title_ar": "Mimo لوحة التركيز",
+   "desc_ar": "رتّب فترات التركيز والراحة واحسب وقت خطتك بالكامل.",
+   "tags": [
+    "تركيز",
+    "وقت",
+    "إنجاز"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎯",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-613/",
+   "bytes": 26600,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-613/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-614",
+   "title_en": "Mimo Terrain Composer",
+   "title_ar": "Mimo مصمم التضاريس",
+   "desc_ar": "ولّد خريطة تضاريس من بذرة وتدرّج في خشونة الأرض.",
+   "tags": [
+    "تضاريس",
+    "خرائط",
+    "توليد"
+   ],
+   "category": "إبداعي",
+   "icon": "🏞️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-614/",
+   "bytes": 26641,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-614/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-615",
+   "title_en": "Mimo Logic Room",
+   "title_ar": "Mimo غرفة المنطق",
+   "desc_ar": "قارن بوابات منطقية وشوف جدول الحقيقة لكل المدخلات.",
+   "tags": [
+    "منطق",
+    "بوابات",
+    "تعليم"
+   ],
+   "category": "تجارب",
+   "icon": "🧠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-615/",
+   "bytes": 26557,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-615/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-616",
+   "title_en": "Mimo Star Journal",
+   "title_ar": "Mimo دفتر النجوم",
+   "desc_ar": "سجّل رصدك للنجوم واحفظ الملاحظات على جهازك.",
+   "tags": [
+    "نجوم",
+    "رصد",
+    "فضاء"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌟",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-616/",
+   "bytes": 26649,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-616/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-617",
+   "title_en": "Mimo Flight Desk",
+   "title_ar": "Mimo مكتب الرحلات",
+   "desc_ar": "قدّر وقت الرحلة واستهلاك الوقود والانبعاثات بشكل تقريبي.",
+   "tags": [
+    "رحلات",
+    "مسافة",
+    "تقدير"
+   ],
+   "category": "أدوات",
+   "icon": "✈️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-617/",
+   "bytes": 26698,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-617/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-618",
+   "title_en": "Mimo Memory Museum",
+   "title_ar": "Mimo متحف الذاكرة",
+   "desc_ar": "جهّز أسئلة مراجعة لموضوعك وقِس ثقتك في تذكّره.",
+   "tags": [
+    "ذاكرة",
+    "مراجعة",
+    "تعلم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🗂️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-618/",
+   "bytes": 26639,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-618/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-619",
+   "title_en": "Mimo Motion Studio",
+   "title_ar": "Mimo استوديو الحركة",
+   "desc_ar": "غيّر القوة والكتلة وشوف التسارع والطاقة الحركية.",
+   "tags": [
+    "حركة",
+    "قوة",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "⚙️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-619/",
+   "bytes": 26626,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-619/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-620",
+   "title_en": "Mimo Signal Scope",
+   "title_ar": "Mimo منظار الإشارة",
+   "desc_ar": "شوف شكل الموجة واحسب ترددها وفترتها وسعتها.",
+   "tags": [
+    "موجات",
+    "تردد",
+    "صوت"
+   ],
+   "category": "تجارب",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-620/",
+   "bytes": 26615,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-620/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-621",
+   "title_en": "Mimo Card Table",
+   "title_ar": "Mimo طاولة البطاقات",
+   "desc_ar": "اسحب بطاقات أسئلة ملهمة عشان تفتح زاوية تفكير جديدة.",
+   "tags": [
+    "بطاقات",
+    "أفكار",
+    "اختيار"
+   ],
+   "category": "ألعاب",
+   "icon": "🃏",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-621/",
+   "bytes": 26628,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-621/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-622",
+   "title_en": "Mimo Reading Track",
+   "title_ar": "Mimo مسار القراءة",
+   "desc_ar": "خطط لقراءة كتابك واحسب الأيام الباقية حسب سرعتك.",
+   "tags": [
+    "قراءة",
+    "كتب",
+    "تقدم"
+   ],
+   "category": "تطبيقات",
+   "icon": "📚",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-622/",
+   "bytes": 26660,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-622/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-623",
+   "title_en": "Mimo Garden Planner",
+   "title_ar": "Mimo مخطط الحديقة",
+   "desc_ar": "قدّر كمية المية الأسبوعية ووزعها على مواعيد الري.",
+   "tags": [
+    "حديقة",
+    "ري",
+    "مياه"
+   ],
+   "category": "أدوات",
+   "icon": "🪴",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-623/",
+   "bytes": 26653,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-623/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-624",
+   "title_en": "Mimo Water Budget",
+   "title_ar": "Mimo ميزانية المياه",
+   "desc_ar": "قدّر استهلاك البيت للمياه وقارنه بخطة الاستخدام.",
+   "tags": [
+    "مياه",
+    "منزل",
+    "استهلاك"
+   ],
+   "category": "أدوات",
+   "icon": "💧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-624/",
+   "bytes": 26663,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-624/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-625",
+   "title_en": "Mimo Geometry Desk",
+   "title_ar": "Mimo مكتب الهندسة",
+   "desc_ar": "احسب مساحة الشكل ومحيطه من أبعاده الأساسية.",
+   "tags": [
+    "هندسة",
+    "مساحة",
+    "أشكال"
+   ],
+   "category": "تجارب",
+   "icon": "📐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-625/",
+   "bytes": 26644,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-625/index.html"
+   ]
+  }
+ ]
+}
