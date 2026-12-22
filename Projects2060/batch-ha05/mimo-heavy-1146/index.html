@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>فرز بيكسل · Mimo</title>
+<meta name="description" content="فرز بيكسل حسب السطوع على صفوف أو أعمدة، بعتبة بتحدد الصفوف اللي بتتفزر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>فرز بيكسل</h1><span class="en">MIMO PIXEL SORT</span></header>
+<p class="lead">الصفوف اللي فوق العتبة بتتفزر حسب السطوع، والمناطق الهادية بتتحول لخطوط.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الفرز</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">صورة جديدة</button><button id="b_sort">افرز</button><button id="b_mode">اتجاه الفرز</button></div>
+  <label style="margin-top:10px">طول الشريحة <span id="v_t">0.55</span></label>
+  <input id="s_t" type="range" min="10" max="95" value="55">
+  <div class="kpis">
+    <div class="kpi"><b id="k_r">0</b><span>صفوف مفروزة</span></div>
+    <div class="kpi"><b id="k_p">0</b><span>بكسل</span></div>
+    <div class="kpi"><b id="k_m">سطوع</b><span>المعيار</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الفكرة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">فرز البكسل بياخد صف أو عمود ويرتب البكسلات حسب السطوع، فالمناطق الهادية بتتحول لخطوط مسحوبة. العتبة بتحدد الصفوف اللي بتتفزر، والباقي بيفضل زي ما هو.</p>
+</div>
+
+<footer><span>Mimo · MIMO PIXEL SORT</span><span>mimo-heavy-1146 · batch-ha05</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, img=null, W=0, H=0, thresh=0.55, rows=0, vert=false, pixels=0;
+  function makeImage(){
+    W=180; H=120;
+    img=document.createElement('canvas'); img.width=W; img.height=H;
+    var c=img.getContext('2d');
+    var g=c.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#12131a'); g.addColorStop(0.5,'#2b1a2e'); g.addColorStop(1,'#0d1a24');
+    c.fillStyle=g; c.fillRect(0,0,W,H);
+    for(var i=0;i<14;i++){
+      c.fillStyle='hsla('+Math.round(Math.random()*360)+',75%,'+(35+Math.random()*40)+'%,'+(0.35+Math.random()*0.5)+')';
+      c.beginPath(); c.arc(Math.random()*W,Math.random()*H,8+Math.random()*34,0,6.2832); c.fill();
+    }
+    c.fillStyle='rgba(255,71,87,0.85)';
+    c.beginPath(); c.moveTo(W*0.2,H*0.8); c.lineTo(W*0.5,H*0.2); c.lineTo(W*0.8,H*0.8); c.closePath(); c.fill();
+  }
+  function sortNow(){
+    if(!img) return;
+    var c=img.getContext('2d');
+    var d=c.getImageData(0,0,W,H);
+    rows=0; pixels=0;
+    var line=vert?W:H, span=vert?H:W;
+    for(var i=0;i<line;i++){
+      var vals=[];
+      for(var j=0;j<span;j++){
+        var x=vert?i:j, y=vert?j:i, k=(y*W+x)*4;
+        vals.push([d.data[k],d.data[k+1],d.data[k+2],(d.data[k]*0.299+d.data[k+1]*0.587+d.data[k+2]*0.114)/255]);
+      }
+      var avg=vals.reduce(function(a,v){ return a+v[3]; },0)/vals.length;
+      if(avg<thresh) continue;
+      rows++;
+      var sorted=vals.slice().sort(function(a,b){ return a[3]-b[3]; });
+      for(var j2=0;j2<span;j2++){
+        var x2=vert?i:j2, y2=vert?j2:i, k2=(y2*W+x2)*4;
+        d.data[k2]=sorted[j2][0]; d.data[k2+1]=sorted[j2][1]; d.data[k2+2]=sorted[j2][2];
+        pixels++;
+      }
+    }
+    c.putImageData(d,0,0);
+    render();
+    if(window.MIMO_SFX) MIMO_SFX.beep(700,.1,'sawtooth');
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
+    if(img){
+      var scale=Math.min(w*0.94/W, h*0.9/H);
+      cx.imageSmoothingEnabled=false;
+      cx.drawImage(img,(w-W*scale)/2,(h-H*scale)/2,W*scale,H*scale);
+    }
+    document.getElementById('k_r').textContent=rows;
+    document.getElementById('k_p').textContent=pixels;
+    document.getElementById('k_m').textContent=vert?'سطوع (عمودي)':'سطوع (أفقي)';
+    window.__ok=1; window.__probe={rows:rows,pixels:pixels,vert:vert?1:0};
+  }
+  function fit(){ view=fitCanvas(cv,0.66); }
+  document.getElementById('b_new').onclick=function(){ makeImage(); rows=0; pixels=0; render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
+  document.getElementById('b_sort').onclick=sortNow;
+  document.getElementById('b_mode').onclick=function(){ vert=!vert; render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); };
+  document.getElementById('s_t').oninput=function(){ thresh=+this.value/100; document.getElementById('v_t').textContent=thresh.toFixed(2); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  makeImage(); fit(); render();
+})();
+
+</script>
+</body>
+</html>

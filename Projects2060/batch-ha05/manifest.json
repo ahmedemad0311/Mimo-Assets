@@ -1,0 +1,118 @@
+{
+ "projects": [
+  {
+   "slug": "mimo-heavy-1144",
+   "title_en": "Mimo Raymarch",
+   "title_ar": "رسم بالشعاع",
+   "desc_ar": "رسم ثلاثي الأبعاد بحساب مسافة الشكل لكل شعاع، بثلاث أشكال وإضاءة محسوبة بالكامل في المتصفح.",
+   "tags": [
+    "ثلاثي",
+    "شعاع",
+    "إضاءة"
+   ],
+   "category": "إبداعي",
+   "icon": "🧊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha05/mimo-heavy-1144/",
+   "bytes": 9274,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha05/mimo-heavy-1144/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1145",
+   "title_en": "Mimo Wireframe Grid",
+   "title_ar": "شبكة موجية",
+   "desc_ar": "شبكة بمنظور ثلاثي الأبعاد بموجة ماشية عليها، بثلاث أنواع موجات وسعة متغيرة.",
+   "tags": [
+    "شبكة",
+    "موجة",
+    "منظور"
+   ],
+   "category": "إبداعي",
+   "icon": "🏔️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha05/mimo-heavy-1145/",
+   "bytes": 8291,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha05/mimo-heavy-1145/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1146",
+   "title_en": "Mimo Pixel Sort",
+   "title_ar": "فرز بيكسل",
+   "desc_ar": "فرز بيكسل حسب السطوع على صفوف أو أعمدة، بعتبة بتحدد الصفوف اللي بتتفزر.",
+   "tags": [
+    "فرز",
+    "بيكسل",
+    "سطوع"
+   ],
+   "category": "إبداعي",
+   "icon": "🖼️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha05/mimo-heavy-1146/",
+   "bytes": 8890,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha05/mimo-heavy-1146/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1147",
+   "title_en": "Mimo Type Rain",
+   "title_ar": "مطر حروف",
+   "desc_ar": "مطر حروف عربية بسرعات مختلفة وريح بتدفعهم، بحروف بتعيد نفسها من فوق.",
+   "tags": [
+    "حروف",
+    "مطر",
+    "ريح"
+   ],
+   "category": "إبداعي",
+   "icon": "🔡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha05/mimo-heavy-1147/",
+   "bytes": 7552,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha05/mimo-heavy-1147/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1148",
+   "title_en": "Mimo Barcode Lab",
+   "title_ar": "مختبر باركود",
+   "desc_ar": "توليد باركود Code 39 من جدول الترميز نفسه، بفحص للحروف المدعومة وعدد الأشرطة.",
+   "tags": [
+    "باركود",
+    "ترميز",
+    "أشرطة"
+   ],
+   "category": "أدوات",
+   "icon": "🏷️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha05/mimo-heavy-1148/",
+   "bytes": 8046,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha05/mimo-heavy-1148/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1149",
+   "title_en": "Mimo Color Blind Lab",
+   "title_ar": "رؤية الألوان",
+   "desc_ar": "محاكاة عمى الألوان على لوحة: نفس اللوحة عادي وفوقها المحاكاة، وعدّ للألوان المتشابهة.",
+   "tags": [
+    "ألوان",
+    "محاكاة",
+    "تمييز"
+   ],
+   "category": "أدوات",
+   "icon": "👁️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha05/mimo-heavy-1149/",
+   "bytes": 8208,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha05/mimo-heavy-1149/index.html"
+  }
+ ]
+}

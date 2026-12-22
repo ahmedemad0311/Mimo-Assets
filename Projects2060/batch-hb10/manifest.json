@@ -1,0 +1,386 @@
+{
+ "batch_number": 10,
+ "destination_folder": "batch-hb10",
+ "sites": [
+  {
+   "slug": "mimo-heavy-1021",
+   "title_en": "Mimo Voronoi Field Studio",
+   "title_ar": "Mimo استوديو حقل فورونوي",
+   "desc_ar": "قسّم الشبكة لمناطق حسب أقرب نقطة من نقاط البذور.",
+   "tags": [
+    "فورونوي",
+    "أنماط",
+    "نقاط"
+   ],
+   "category": "إبداعي",
+   "icon": "🔷",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1021/",
+   "bytes": 60599,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1021/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1022",
+   "title_en": "Mimo Turing Pattern Lab",
+   "title_ar": "Mimo مختبر أنماط تورنغ",
+   "desc_ar": "استكشف نمط تفاعل وانتشار بمعدلات تغذية وإيقاف تختارها.",
+   "tags": [
+    "أنماط",
+    "تفاعل",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🧪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1022/",
+   "bytes": 60693,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1022/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1023",
+   "title_en": "Mimo Boids Swarm Studio",
+   "title_ar": "Mimo استوديو سرب الطيور",
+   "desc_ar": "حاكي حركة سرب صغير وغيّر الانجذاب والتباعد.",
+   "tags": [
+    "سرب",
+    "حركة",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🐦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1023/",
+   "bytes": 60636,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1023/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1024",
+   "title_en": "Mimo NBody Orbit Toy",
+   "title_ar": "Mimo نموذج المدارات الثلاثية",
+   "desc_ar": "حاكي ثلاث كتل جاذبة وشوف مساراتها التقريبية.",
+   "tags": [
+    "جاذبية",
+    "مدارات",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🌌",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1024/",
+   "bytes": 60505,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1024/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1025",
+   "title_en": "Mimo Hohmann Transfer Desk",
+   "title_ar": "Mimo مكتب انتقال هوهمان",
+   "desc_ar": "قدّر زمن ودفعات انتقال هوهمان بين مدارين دائريين.",
+   "tags": [
+    "مدارات",
+    "انتقال",
+    "فضاء"
+   ],
+   "category": "تجارب",
+   "icon": "🚀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1025/",
+   "bytes": 60559,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1025/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1026",
+   "title_en": "Mimo Induction Coil Lab",
+   "title_ar": "Mimo مختبر الملف الحثي",
+   "desc_ar": "قدّر الجهد المستحث من عدد اللفات وتغير الفيض والزمن.",
+   "tags": [
+    "حث",
+    "ملف",
+    "كهرباء"
+   ],
+   "category": "تجارب",
+   "icon": "🧲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1026/",
+   "bytes": 60516,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1026/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1027",
+   "title_en": "Mimo Logic Network Studio",
+   "title_ar": "Mimo استوديو شبكة المنطق",
+   "desc_ar": "قيّم سلسلة بوابات منطقية من مدخلات ثنائية.",
+   "tags": [
+    "منطق",
+    "بوابات",
+    "برمجة"
+   ],
+   "category": "أدوات",
+   "icon": "🔌",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1027/",
+   "bytes": 60504,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1027/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1028",
+   "title_en": "Mimo Stream Graph Planner",
+   "title_ar": "Mimo مخطط تدفق البيانات",
+   "desc_ar": "قارن مجموع فئات متعددة عبر نقاط زمنية.",
+   "tags": [
+    "تدفق",
+    "بيانات",
+    "مخططات"
+   ],
+   "category": "أدوات",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1028/",
+   "bytes": 60402,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1028/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1029",
+   "title_en": "Mimo Supply Path Planner",
+   "title_ar": "Mimo مخطط مسار الإمداد",
+   "desc_ar": "اعثر على أقصر مسار بين عقد شبكة الإمداد.",
+   "tags": [
+    "مسارات",
+    "إمداد",
+    "شبكات"
+   ],
+   "category": "أدوات",
+   "icon": "🚚",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1029/",
+   "bytes": 60502,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1029/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1030",
+   "title_en": "Mimo Risk Matrix Builder",
+   "title_ar": "Mimo صانع مصفوفة المخاطر",
+   "desc_ar": "رتب المخاطر حسب احتمالية الحدوث وتأثيرها.",
+   "tags": [
+    "مخاطر",
+    "تأثير",
+    "ترتيب"
+   ],
+   "category": "أدوات",
+   "icon": "⚠️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1030/",
+   "bytes": 60441,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1030/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1031",
+   "title_en": "Mimo Survey Flow Editor",
+   "title_ar": "Mimo محرر مسارات الاستبيان",
+   "desc_ar": "اربط أسئلة الاستبيان بتفرعاتها واعرض تسلسلها.",
+   "tags": [
+    "استبيان",
+    "أسئلة",
+    "تفرع"
+   ],
+   "category": "تطبيقات",
+   "icon": "📝",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1031/",
+   "bytes": 60434,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1031/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1032",
+   "title_en": "Mimo Data Quality Lens",
+   "title_ar": "Mimo عدسة جودة البيانات",
+   "desc_ar": "افحص القيم الفارغة والتكرار واختلاف النوع في قائمة.",
+   "tags": [
+    "بيانات",
+    "جودة",
+    "فحص"
+   ],
+   "category": "أدوات",
+   "icon": "🔎",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1032/",
+   "bytes": 60427,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1032/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1033",
+   "title_en": "Mimo Pivot Table Workshop",
+   "title_ar": "Mimo ورشة الجداول المحورية",
+   "desc_ar": "لخص السجلات حسب الفئة بعملية جمع أو عد أو متوسط.",
+   "tags": [
+    "بيانات",
+    "جداول",
+    "تلخيص"
+   ],
+   "category": "أدوات",
+   "icon": "🧮",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1033/",
+   "bytes": 60417,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1033/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1034",
+   "title_en": "Mimo Formula Stack Lab",
+   "title_ar": "Mimo مختبر مكدس المعادلات",
+   "desc_ar": "احسب تعبيرًا بصيغة postfix وشوف خطوات المكدس.",
+   "tags": [
+    "معادلات",
+    "مكدس",
+    "حساب"
+   ],
+   "category": "تجارب",
+   "icon": "➗",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1034/",
+   "bytes": 60394,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1034/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1035",
+   "title_en": "Mimo Map Projection Bench",
+   "title_ar": "Mimo طاولة إسقاط الخرائط",
+   "desc_ar": "قارن إسقاط ميركاتور والمستطيل المتساوي للإحداثيات.",
+   "tags": [
+    "خرائط",
+    "إسقاط",
+    "إحداثيات"
+   ],
+   "category": "تجارب",
+   "icon": "🗺️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1035/",
+   "bytes": 60450,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1035/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1036",
+   "title_en": "Mimo Inventory Rhythm Planner",
+   "title_ar": "Mimo مخطط إيقاع المخزون",
+   "desc_ar": "قدّر نقطة إعادة الطلب من المخزون والطلب اليومي.",
+   "tags": [
+    "مخزون",
+    "طلب",
+    "إعادة طلب"
+   ],
+   "category": "أدوات",
+   "icon": "📦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1036/",
+   "bytes": 60707,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1036/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1037",
+   "title_en": "Mimo Cash Flow Horizon",
+   "title_ar": "Mimo أفق التدفق النقدي",
+   "desc_ar": "قدّر الرصيد الجاري من التدفقات الشهرية اللي تدخلها.",
+   "tags": [
+    "تدفق نقدي",
+    "رصيد",
+    "أشهر"
+   ],
+   "category": "أدوات",
+   "icon": "💸",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1037/",
+   "bytes": 60585,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1037/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1038",
+   "title_en": "Mimo Queue Network Studio",
+   "title_ar": "Mimo استوديو شبكة الطوابير",
+   "desc_ar": "قارن استغلال محطات خدمة متتابعة من معدلات تدخلها.",
+   "tags": [
+    "طوابير",
+    "محطات",
+    "انتظار"
+   ],
+   "category": "تجارب",
+   "icon": "⏳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1038/",
+   "bytes": 60469,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1038/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1039",
+   "title_en": "Mimo Contrast Matrix Studio",
+   "title_ar": "Mimo استوديو مصفوفة التباين",
+   "desc_ar": "اختبر عدة ألوان نص على خلفية مقابل هدف تباين.",
+   "tags": [
+    "ألوان",
+    "تباين",
+    "إتاحة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1039/",
+   "bytes": 60581,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1039/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1040",
+   "title_en": "Mimo Font Pairing Bench",
+   "title_ar": "Mimo طاولة تنسيق الخطوط",
+   "desc_ar": "قارن حجم العنوان والنص ونسبة المقياس والوزن.",
+   "tags": [
+    "خطوط",
+    "نسب",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb10/mimo-heavy-1040/",
+   "bytes": 60700,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1040/index.html"
+   ]
+  }
+ ]
+}
