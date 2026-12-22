@@ -1,0 +1,482 @@
+{
+ "batch": 5,
+ "destination_folder": "batch-hc05",
+ "range": "901-925",
+ "projects": [
+  {
+   "slug": "mimo-heavy-901",
+   "title_en": "Mimo Canopy Climber",
+   "title_ar": "Mimo متسلق قمم الشجر",
+   "desc_ar": "كوّن طريق فوق الشجر وانط بين منصات آمنة واختار القفزة الجاية.",
+   "tags": [
+    "قفز",
+    "منصات",
+    "لعبة"
+   ],
+   "category": "ألعاب",
+   "icon": "🌳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-901/",
+   "bytes": 52746,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-901/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-902",
+   "title_en": "Mimo Tidal Runner",
+   "title_ar": "Mimo عدّاء التيارات",
+   "desc_ar": "تفادى التيارات المتغيرة في سباق تحت الميه وخلي الغطاس على المسار.",
+   "tags": [
+    "سباق",
+    "تيارات",
+    "غوص"
+   ],
+   "category": "ألعاب",
+   "icon": "🌊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-902/",
+   "bytes": 52731,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-902/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-903",
+   "title_en": "Mimo Echo Vault",
+   "title_ar": "Mimo خزنة الصدى",
+   "desc_ar": "ابعت نبضات صوت في التوقيت الصح واكشف نمط الغرفة وافتح الخزنة.",
+   "tags": [
+    "صدى",
+    "لغز",
+    "صوت"
+   ],
+   "category": "ألعاب",
+   "icon": "🔐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-903/",
+   "bytes": 52704,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-903/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-904",
+   "title_en": "Mimo Orbital Salvage",
+   "title_ar": "Mimo إنقاذ المدار",
+   "desc_ar": "وجّه مركبة الإنقاذ بين الحطام واجمع الشحنات المضيئة.",
+   "tags": [
+    "فضاء",
+    "إنقاذ",
+    "قيادة"
+   ],
+   "category": "ألعاب",
+   "icon": "🧲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-904/",
+   "bytes": 52689,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-904/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-905",
+   "title_en": "Mimo Drift Circuit",
+   "title_ar": "Mimo حلبة الانجراف",
+   "desc_ar": "كوّن مضمار ووجّه العربية حوالين المنحنيات من غير ما تفقد سرعتها.",
+   "tags": [
+    "سباق",
+    "مضمار",
+    "انجراف"
+   ],
+   "category": "ألعاب",
+   "icon": "🏎️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-905/",
+   "bytes": 52710,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-905/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-906",
+   "title_en": "Mimo Beacon Keeper",
+   "title_ar": "Mimo حارس المنارة",
+   "desc_ar": "لفّ مرايا المنارة عشان تعدّي الشعاع من البوابات للنقطة البعيدة.",
+   "tags": [
+    "منارة",
+    "شعاع",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🔦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-906/",
+   "bytes": 52716,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-906/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-907",
+   "title_en": "Mimo Lantern Labyrinth",
+   "title_ar": "Mimo متاهة الفانوس",
+   "desc_ar": "استكشف متاهة بتتغير بعلامات الفانوس وحدد طريق الرجوع للمخرج.",
+   "tags": [
+    "متاهة",
+    "استكشاف",
+    "فانوس"
+   ],
+   "category": "ألعاب",
+   "icon": "🏮",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-907/",
+   "bytes": 52713,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-907/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-908",
+   "title_en": "Mimo Crate Relay",
+   "title_ar": "Mimo سباق الصناديق",
+   "desc_ar": "حرّك الصناديق جوه المخزن وحط كل صندوق على علامة الهدف.",
+   "tags": [
+    "صناديق",
+    "ألغاز",
+    "مخزن"
+   ],
+   "category": "ألعاب",
+   "icon": "📦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-908/",
+   "bytes": 52681,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-908/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-909",
+   "title_en": "Mimo Starship Duel",
+   "title_ar": "Mimo مبارزة المركبات",
+   "desc_ar": "حدد مكان المركبة في القطاع واطلق هجمة بتوقيت مناسب على الأسطول.",
+   "tags": [
+    "مركبات",
+    "فضاء",
+    "مبارزة"
+   ],
+   "category": "ألعاب",
+   "icon": "🚀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-909/",
+   "bytes": 52744,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-909/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-910",
+   "title_en": "Mimo Goalkeeper Grid",
+   "title_ar": "Mimo شبكة حارس المرمى",
+   "desc_ar": "اقرأ نمط ضربة الجزاء وحرّك الحارس للمنطقة اللي هيصد فيها الكرة.",
+   "tags": [
+    "كرة",
+    "حارس",
+    "رياضة"
+   ],
+   "category": "ألعاب",
+   "icon": "🥅",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-910/",
+   "bytes": 52737,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-910/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-911",
+   "title_en": "Mimo Glacier Rescue",
+   "title_ar": "Mimo إنقاذ الجليد",
+   "desc_ar": "خطط طريق إنقاذ فوق كتل جليد بتتحرك لحد الإشارة البعيدة.",
+   "tags": [
+    "إنقاذ",
+    "جليد",
+    "مسارات"
+   ],
+   "category": "ألعاب",
+   "icon": "🧊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-911/",
+   "bytes": 52710,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-911/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-912",
+   "title_en": "Mimo Word Forge",
+   "title_ar": "Mimo حدّاد الكلمات",
+   "desc_ar": "ركّب حروف في كلمات جديدة وكمّل سلاسل صحيحة على اللوحة.",
+   "tags": [
+    "كلمات",
+    "حروف",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🔠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-912/",
+   "bytes": 52679,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-912/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-913",
+   "title_en": "Mimo Rune Match",
+   "title_ar": "Mimo مطابقة الرموز",
+   "desc_ar": "بدّل أماكن الرموز عشان تعمل خطوط متشابهة وتبدأ سلسلة مطابقة.",
+   "tags": [
+    "مطابقة",
+    "رموز",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🔮",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-913/",
+   "bytes": 52700,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-913/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-914",
+   "title_en": "Mimo Tower Orchard",
+   "title_ar": "Mimo بستان الأبراج",
+   "desc_ar": "ازرع أبراج دفاعية على مسار البستان قبل ما تبدأ الموجة الجاية.",
+   "tags": [
+    "أبراج",
+    "دفاع",
+    "موجات"
+   ],
+   "category": "ألعاب",
+   "icon": "🏰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-914/",
+   "bytes": 52715,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-914/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-915",
+   "title_en": "Mimo Balloon Courier",
+   "title_ar": "Mimo ساعي البالون",
+   "desc_ar": "وجّه البالون بين مسارات الهوا المتحركة عشان تسلّم الطرد.",
+   "tags": [
+    "بالون",
+    "توصيل",
+    "طيران"
+   ],
+   "category": "ألعاب",
+   "icon": "🎈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-915/",
+   "bytes": 52708,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-915/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-916",
+   "title_en": "Mimo Rogue Cartographer",
+   "title_ar": "Mimo رسام الخرائط المغامر",
+   "desc_ar": "اكشف خريطة مخفية مربع بمربع واختار طريق آمن وسط الأطلال.",
+   "tags": [
+    "خريطة",
+    "مغامرة",
+    "استكشاف"
+   ],
+   "category": "ألعاب",
+   "icon": "🗺️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-916/",
+   "bytes": 52756,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-916/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-917",
+   "title_en": "Mimo Time Loop Detective",
+   "title_ar": "Mimo محقق الحلقة الزمنية",
+   "desc_ar": "قارن أدلة من خطوط زمن بتتكرر واكتشف الحدث اللي بيتغير.",
+   "tags": [
+    "زمن",
+    "تحقيق",
+    "أدلة"
+   ],
+   "category": "ألعاب",
+   "icon": "🕵️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-917/",
+   "bytes": 52726,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-917/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-918",
+   "title_en": "Mimo Bridge Builder Dash",
+   "title_ar": "Mimo تحدي بناء الجسر",
+   "desc_ar": "وصل جسر سريع فوق الفجوة واختبر إذا العداء هيقدر يعدّي.",
+   "tags": [
+    "جسر",
+    "بناء",
+    "لعبة"
+   ],
+   "category": "ألعاب",
+   "icon": "🌉",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-918/",
+   "bytes": 52750,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-918/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-919",
+   "title_en": "Mimo Mechanic Garage",
+   "title_ar": "Mimo جراج الميكانيكي",
+   "desc_ar": "افحص عربية بايظة ووصل قطعها وشغّل اختبار سريع للإصلاح.",
+   "tags": [
+    "ميكانيكا",
+    "عربية",
+    "إصلاح"
+   ],
+   "category": "ألعاب",
+   "icon": "🛠️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-919/",
+   "bytes": 52720,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-919/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-920",
+   "title_en": "Mimo Ancient Codebreaker",
+   "title_ar": "Mimo كاسر الشفرة القديمة",
+   "desc_ar": "رتّب رموز التشفير وجرّب مفتاحك على رسالة مشفّرة.",
+   "tags": [
+    "تشفير",
+    "رموز",
+    "لغز"
+   ],
+   "category": "ألعاب",
+   "icon": "🔑",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-920/",
+   "bytes": 52742,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-920/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-921",
+   "title_en": "Mimo Orbital Switch",
+   "title_ar": "Mimo بوابة المدار",
+   "desc_ar": "بدّل بوابات المدار بالترتيب ووجّه الإشارة بين الأقمار المتحركة.",
+   "tags": [
+    "مدار",
+    "إشارات",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🪐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-921/",
+   "bytes": 52717,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-921/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-922",
+   "title_en": "Mimo Puzzle Painter",
+   "title_ar": "Mimo رسام ألغاز المنطق",
+   "desc_ar": "علّم خلايا شبكة المنطق واكشف الصورة المخبأة خطوة بخطوة.",
+   "tags": [
+    "منطق",
+    "شبكة",
+    "صورة"
+   ],
+   "category": "ألعاب",
+   "icon": "🧩",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-922/",
+   "bytes": 52725,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-922/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-923",
+   "title_en": "Mimo Shadow Courier",
+   "title_ar": "Mimo ساعي الظلال",
+   "desc_ar": "تحرك بين مناطق الظل وسلّم الطرد قبل رجوع دورية الضوء.",
+   "tags": [
+    "تسلل",
+    "ظلال",
+    "توقيت"
+   ],
+   "category": "ألعاب",
+   "icon": "🌒",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-923/",
+   "bytes": 52718,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-923/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-924",
+   "title_en": "Mimo Tumble Tower",
+   "title_ar": "Mimo برج القطع المتساقطة",
+   "desc_ar": "رصّ الأشكال المتحركة في برج ثابت وخليه واقف بعد كل قطعة.",
+   "tags": [
+    "تركيب",
+    "توازن",
+    "أشكال"
+   ],
+   "category": "ألعاب",
+   "icon": "🗼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-924/",
+   "bytes": 52731,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-924/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-925",
+   "title_en": "Mimo Museum Heist Lab",
+   "title_ar": "Mimo معمل سرقة المتحف",
+   "desc_ar": "خطط طريق هادي حوالين الحساسات ووصل القطعة الأثرية للمخرج.",
+   "tags": [
+    "تسلل",
+    "متحف",
+    "مسار"
+   ],
+   "category": "ألعاب",
+   "icon": "🏛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-925/",
+   "bytes": 52712,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-925/index.html"
+   ]
+  }
+ ]
+}
