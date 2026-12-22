@@ -1,52 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo Reaction | اختبار رد الفعل</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>رد فعل · Mimo</title>
+<meta name="description" content="اختبار رد فعل بهدف بيظهر عشوائي وبيصغر مع المستوى، بقياس بالمللي ثانية ومتوسط وأحسن زمن.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#ef4444;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#2a0a0a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-canvas{max-width:100%;display:block}
-#pad{height:min(50vh,340px);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.3rem;font-weight:900;cursor:pointer;user-select:none;transition:background .2s;background:#3b1c1c;border:2px solid var(--line);padding:10px;touch-action:manipulation}#pad.w{background:#b91c1c}#pad.g{background:#16a34a}.s{display:flex;gap:10px;margin:12px 0 40px;flex-wrap:wrap}.s div{flex:1;min-width:120px;text-align:center}.s b{display:block;font-size:1.3rem;color:var(--ac)}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Reaction</div></div></div>
-<div class="wrap fade">
-<h1>اختبار رد الفعل ⚡</h1>
-<p class="sub">استنى لحد ما اللون يبقى أخضر ودوس بأسرع ما تقدر. لو دوست بدري هتتحسب غلطة. بنسجل أحسن وقت ومتوسط آخر 5 محاولات.</p>
-<div id="pad">دوس عشان تبدأ</div><div class="s card"><div>آخر نتيجة<b id="la">-</b></div><div>أحسن وقت<b id="be">-</b></div><div>متوسط آخر 5<b id="av">-</b></div></div>
+<header><h1>رد فعل</h1><span class="en">MIMO REACTION</span></header>
+<p class="lead">الهدف بيظهر في مكان عشوائي وبيصغر كل مستوى، والزمن بيتقاس بالمللي ثانية.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الهدف</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_go">ابدأ</button><button id="b_hard">صعّب</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_ms">—</b><span>آخر زمن</span></div>
+    <div class="kpi"><b id="k_avg">—</b><span>المتوسط</span></div>
+    <div class="kpi"><b id="k_best">—</b><span>أحسن</span></div>
+  </div>
 </div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القياس</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الهدف بيظهر في مكان عشوائي وبيصغر مع كل مستوى، والزمن بيتقاس من لحظة ظهوره لحد ما تدوس عليه. الدوس قبل ما يظهر بيتحسب خطأ وبيتصفر.</p>
+</div>
+
+<footer><span>Mimo · MIMO REACTION</span><span>Mimo-Reaction · batch-rep1</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const pad=document.getElementById('pad');let state=0,t0,to,hist=[],best=+localStorage.getItem('mimo_react_best')||0;
-function sfx(n){try{MimoSFX.play(n)}catch(e){}}
-function show(){document.getElementById('be').textContent=best?best+' ms':'-';const l=hist.slice(-5);document.getElementById('av').textContent=l.length?Math.round(l.reduce((a,b)=>a+b)/l.length)+' ms':'-'}show();
-function go(){if(state==0){state=1;pad.className='w';pad.textContent='استنى...';to=setTimeout(()=>{state=2;pad.className='g';pad.textContent='دوس دلوقتي!';t0=performance.now()},1200+Math.random()*3000)}
-else if(state==1){clearTimeout(to);state=0;pad.className='';pad.textContent='بدري! دوس عشان تحاول تاني';sfx('whoosh')}
-else if(state==2){const t=Math.round(performance.now()-t0);state=0;pad.className='';pad.textContent=t+' ms — دوس للمحاولة التالية';hist.push(t);document.getElementById('la').textContent=t+' ms';if(!best||t<best){best=t;localStorage.setItem('mimo_react_best',t);sfx('coin')}else sfx('tap');show()}}
-pad.addEventListener('pointerdown',e=>{e.preventDefault();go()});
-window.MimoReaction={go,state:()=>state};
+(function(){
+  var cv=document.getElementById('cv'), view=null, active=false, t0=0, times=[], miss=0, tx=0.5, ty=0.5, rr=0.09, hard=1, best=null;
+  function spawn(){
+    tx=0.12+Math.random()*0.76; ty=0.12+Math.random()*0.76;
+    rr=Math.max(0.035,0.10/hard);
+    t0=performance.now(); active=true;
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    if(active){
+      var R=Math.min(w,h)*rr;
+      var g=cx.createRadialGradient(tx*w,ty*h,0,tx*w,ty*h,R*1.6);
+      g.addColorStop(0,'rgba(255,71,87,0.95)'); g.addColorStop(1,'rgba(255,71,87,0)');
+      cx.fillStyle=g; cx.beginPath(); cx.arc(tx*w,ty*h,R*1.6,0,6.2832); cx.fill();
+      cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(tx*w,ty*h,R,0,6.2832); cx.fill();
+    } else {
+      cx.fillStyle='#9aa1a9'; cx.font='700 15px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(miss?'دوست قبل الهدف — دوس ابدأ':'دوس ابدأ والهدف هيظهر في أي لحظة', w/2, h/2);
+    }
+    var avg=times.length?Math.round(times.reduce(function(a,b){return a+b;},0)/times.length):null;
+    document.getElementById('k_ms').textContent=times.length?Math.round(times[times.length-1])+' ms':'—';
+    document.getElementById('k_avg').textContent=avg?avg+' ms':'—';
+    document.getElementById('k_best').textContent=best?Math.round(best)+' ms':'—';
+    window.__ok=1; window.__probe={active:active?1:0,times:times.length,hard:hard};
+  }
+  function fit(){ view=fitCanvas(cv,0.62); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    if(!active){ miss=1; render(); return; }
+    var d=Math.hypot(x-tx,y-ty);
+    if(d<=rr*1.5){
+      var dt=performance.now()-t0; times.push(dt);
+      if(!best||dt<best) best=dt;
+      active=false; hard=Math.min(4,hard+0.15);
+      if(window.MIMO_SFX) MIMO_SFX.beep(880,.08,'triangle');
+      render(); setTimeout(spawn,700+Math.random()*700);
+    } else { miss=1; active=false; render(); if(window.MIMO_SFX) MIMO_SFX.beep(300,.14,'sawtooth'); }
+  });
+  document.getElementById('b_go').onclick=function(){ miss=0; if(!active) spawn(); };
+  document.getElementById('b_hard').onclick=function(){ hard=Math.min(4,hard+0.35); if(window.MIMO_SFX) MIMO_SFX.beep(600,.08); render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
 
 </script>
 </body>

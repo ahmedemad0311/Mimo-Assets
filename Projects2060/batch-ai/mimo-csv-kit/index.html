@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>جدول CSV · Mimo</title>
-<meta name="description" content="لصق بيانات CSV وعرضها جدول وJSON مع اختيار الفاصل، وحساب الصفوف والأعمدة.">
+<title>أدوات CSV · Mimo</title>
+<meta name="description" content="قراءة CSV بفواصل مختلفة إلى جدول، مع عدد الصفوف والأعمدة ومجموع عمود رقمي مرسوم.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,41 +41,33 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>جدول CSV</h1><span class="en">MIMO CSV KIT</span></header>
-<p class="lead">الصق بيانات CSV، اختار الفاصل، وتشوف الجدول ونسخة JSON والعدد في نفس اللحظة.</p>
+<header><h1>أدوات CSV</h1><span class="en">MIMO CSV KIT</span></header>
+<p class="lead">الصق CSV واختار الفاصل، والجدول والمجاميع بتتحسب على طول.</p>
 
-<style>
-textarea{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;width:100%;min-height:92px;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:10px;resize:vertical;direction:ltr}
-table{width:100%;border-collapse:collapse;font-size:.78rem}
-th,td{padding:6px 8px;border-bottom:1px solid #1d1d25;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
-th{color:#ffa53b;font-weight:700;background:#101016;position:sticky;top:0}
-.tw{overflow-x:auto;margin-top:10px;border:1px solid #26262e;border-radius:10px}
-pre{background:#101016;border:1px solid #26262e;border-radius:10px;padding:10px;font-size:.72rem;overflow:auto;max-height:180px;margin:10px 0 0;direction:ltr;text-align:left}
-</style>
 <div class="panel">
   <div class="phead"><span class="idx">01</span><h2>الملف</h2><div class="line"></div></div>
-  <label>الصق بيانات CSV</label>
-  <textarea id="in">name,city,orders,total
-Ahmed,Obour,12,1840
-Sara,Alexandria,7,920
-Omar,Cairo,19,2650
-Nour,Mansoura,3,410</textarea>
-  <div class="row" style="margin-top:10px">
-    <button id="d_comma" class="on">فاصلة</button><button id="d_semi">فاصلة منقوطة</button><button id="d_tab">تاب</button>
-  </div>
+  <textarea id="ta" rows="5" style="width:100%;font-family:monospace;font-size:.78rem;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:9px;direction:ltr;text-align:left">name,qty,price
+قلم,4,12.5
+دفتر,2,35
+شنطة,1,240
+مسطرة,6,7.5</textarea>
+  <div class="row" style="margin-top:8px"><button data-d=",">فاصلة</button><button data-d=";">فاصلة منقوطة</button><button data-d="	">تاب</button></div>
   <div class="kpis">
-    <div class="kpi"><b id="k_rows">0</b><span>صف</span></div>
-    <div class="kpi"><b id="k_cols">0</b><span>عمود</span></div>
-    <div class="kpi"><b id="k_bytes">0</b><span>حرف</span></div>
+    <div class="kpi"><b id="k_r">0</b><span>صفوف</span></div>
+    <div class="kpi"><b id="k_c">0</b><span>أعمدة</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>مجموع عمود ٣</span></div>
   </div>
 </div>
 <div class="panel">
   <div class="phead"><span class="idx">02</span><h2>الجدول</h2><div class="line"></div></div>
-  <div class="tw"><table id="tbl"></table></div>
-  <pre id="json"></pre>
+  <div id="out" style="overflow:auto;max-height:200px"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>الأرقام</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
 </div>
 
-<footer><span>Mimo · MIMO CSV KIT</span><span>mimo-csv-kit · batch-ai</span></footer>
+<footer><span>Mimo · MIMO CSV KIT</span><span>mimo-csv-kit · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -108,55 +100,53 @@ Nour,Mansoura,3,410</textarea>
 <script>
 
 (function(){
-  var delim=',', rows=[], head=[];
-  function parse(text,d){
-    var out=[], row=[], cur='', q=false;
-    for(var i=0;i<text.length;i++){
-      var c=text[i];
-      if(q){
-        if(c==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else q=false; }
-        else cur+=c;
-      } else {
-        if(c==='"') q=true;
-        else if(c===d){ row.push(cur); cur=''; }
-        else if(c==='\n'){ row.push(cur); out.push(row); row=[]; cur=''; }
-        else if(c==='\r'){}
-        else cur+=c;
-      }
-    }
-    if(cur.length||row.length){ row.push(cur); out.push(row); }
-    return out.filter(function(r){ return r.length>1||r[0]!==''; });
+  var cv=document.getElementById('cv'), view=null, rows=[], delim=',', cols=0, sum=0, values=[];
+  function parse(){
+    var lines=document.getElementById('ta').value.split('\n').filter(function(l){ return l.trim(); });
+    rows=lines.map(function(l){ return l.split(delim).map(function(c){ return c.trim(); }); });
+    cols=rows.length?Math.max.apply(null,rows.map(function(r){ return r.length; })):0;
+    var out=document.getElementById('out');
+    var html='<table style="border-collapse:collapse;width:100%;font-size:.75rem">';
+    rows.forEach(function(r,i){
+      html+='<tr>';
+      r.forEach(function(c){
+        html+='<'+ (i===0?'th':'td') +' style="border:1px solid #26262e;padding:4px 7px;text-align:'+(i===0?'right':'left')+';color:'+(i===0?'#ffa53b':'#dfe7ef')+'">'+c.replace(/</g,'&lt;')+'</td>'.replace('td>',''+(i===0?'h':'d')+'>');
+      });
+      html+='</tr>';
+    });
+    out.innerHTML=html+'</table>';
+    values=[]; sum=0;
+    rows.slice(1).forEach(function(r){
+      var v=parseFloat(r[2]);
+      if(!isNaN(v)){ values.push(v); sum+=v; }
+    });
+    document.getElementById('k_r').textContent=Math.max(0,rows.length-1);
+    document.getElementById('k_c').textContent=cols;
+    document.getElementById('k_s').textContent=sum.toFixed(1);
+    render();
   }
   function render(){
-    var text=document.getElementById('in').value;
-    rows=parse(text,delim);
-    head=rows[0]||[];
-    var tbl=document.getElementById('tbl'); tbl.innerHTML='';
-    var tr=document.createElement('tr');
-    head.forEach(function(h){ var th=document.createElement('th'); th.textContent=h; tr.appendChild(th); });
-    tbl.appendChild(tr);
-    rows.slice(1,40).forEach(function(r){
-      var tr2=document.createElement('tr');
-      head.forEach(function(_,i){ var td=document.createElement('td'); td.textContent=r[i]===undefined?'':r[i]; tr2.appendChild(td); });
-      tbl.appendChild(tr2);
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var maxv=Math.max.apply(null,values.concat([1]));
+    var bw=(w*0.86)/Math.max(1,values.length);
+    values.forEach(function(v,i){
+      var bh=(v/maxv)*(h*0.66);
+      cx.fillStyle='rgba(255,71,87,0.8)';
+      cx.fillRect(w*0.07+i*bw+bw*0.18, h*0.8-bh, bw*0.64, Math.max(2,bh));
+      cx.fillStyle='#9aa1a9'; cx.font='9px monospace'; cx.textAlign='center';
+      cx.fillText(v, w*0.07+i*bw+bw*0.5, h*0.9);
     });
-    var objs=rows.slice(1).map(function(r){ var o={}; head.forEach(function(h,i){ o[h]=r[i]===undefined?'':r[i]; }); return o; });
-    document.getElementById('json').textContent=JSON.stringify(objs.slice(0,3),null,1)+(objs.length>3?'\n… '+(objs.length-3)+' صف كمان':'');
-    document.getElementById('k_rows').textContent=Math.max(0,rows.length-1);
-    document.getElementById('k_cols').textContent=head.length;
-    document.getElementById('k_bytes').textContent=text.length;
-    window.__probe={rows:rows.length, cols:head.length, chars:text.length, delim:delim==='\t'?'tab':delim};
+    window.__ok=1; window.__probe={rows:Math.max(0,rows.length-1),cols:cols,sum:+sum.toFixed(1)};
   }
-  function setD(d,btn){
-    delim=d;
-    ['d_comma','d_semi','d_tab'].forEach(function(id){ document.getElementById(id).classList.toggle('on', id===btn); });
-    window.MIMO_SFX.beep(560,.05); render();
-  }
-  document.getElementById('d_comma').onclick=function(){ setD(',','d_comma'); };
-  document.getElementById('d_semi').onclick=function(){ setD(';','d_semi'); };
-  document.getElementById('d_tab').onclick=function(){ setD('\t','d_tab'); };
-  document.getElementById('in').oninput=render;
-  render(); window.__ok=1;
+  function fit(){ view=fitCanvas(cv,0.34); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-d]'),function(b){
+    b.onclick=function(){ delim=b.dataset.d; parse(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.07); };
+  });
+  document.getElementById('ta').addEventListener('input',parse);
+  window.addEventListener('resize',function(){ fit(); parse(); });
+  fit(); parse();
 })();
 
 </script>

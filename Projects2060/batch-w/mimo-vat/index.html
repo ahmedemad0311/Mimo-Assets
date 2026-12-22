@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>حاسبة الضريبة · Mimo</title>
-<meta name="description" content="حاسبة ضريبة القيمة المضافة: إضافة الضريبة أو استخراجها من مبلغ شامل، مع الصافي والضريبة والإجمالي ونسبة تختارها. الحساب تقديري.">
+<title>ضريبة · Mimo</title>
+<meta name="description" content="فاتورة بثلاث بنود ونسبة ضريبة: الصافي والضريبة والإجمالي، وتوزيع البنود مرسوم.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,30 +41,28 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>حاسبة الضريبة</h1><span class="en">MIMO VAT</span></header>
-<p class="lead">احسب ضريبة القيمة المضافة على أي مبلغ: زوّد الضريبة على السعر أو استخرجها من سعر شامل، بالنسب الشائعة أو نسبة تختارها.</p>
-<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:200px;overflow:auto;white-space:pre-wrap}textarea{font-family:ui-monospace,monospace;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.85rem;width:100%;resize:vertical;direction:ltr;text-align:left}</style>
-<section class="panel"><div class="phead"><h2>المبلغ</h2><div class="line"></div><span class="idx">01</span></div>
-<div class="row">
-  <div style="flex:2;min-width:170px"><label>المبلغ</label><input id="amt" type="number" inputmode="decimal" value="1000"></div>
-  <div style="flex:1;min-width:130px"><label>النسبة <b id="pv">14</b>%</label><input id="pct" type="range" min="0" max="30" value="14"></div>
-</div>
-<div class="row" style="margin-top:10px">
-  <button id="add" class="on">زوّد الضريبة</button>
-  <button id="ext">استخرج الضريبة</button>
-</div>
-</section>
-<section class="panel"><div class="phead"><h2>الناتج</h2><div class="line"></div><span class="idx">02</span></div>
-<div id="out" style="background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:2.1"></div>
-<div class="kpis">
-  <div class="kpi"><b id="k_net">0</b><span>الصافي</span></div>
-  <div class="kpi"><b id="k_vat">0</b><span>الضريبة</span></div>
-  <div class="kpi"><b id="k_gross">0</b><span>الإجمالي</span></div>
-</div>
-<div style="margin-top:10px;font-size:.75rem;color:var(--dim);line-height:1.7">الحساب تقديري وبيفترض نسبة واحدة على المبلغ كله. النسب بتختلف حسب السلعة والبلد، والجهة الضريبية هي اللي بتحدد النسبة النهائية.</div>
-</section>
+<header><h1>ضريبة</h1><span class="en">MIMO VAT</span></header>
+<p class="lead">عدّل البنود والنسبة، والصافي والضريبة والإجمالي بيتحدثوا والتوزيع بيترسم.</p>
 
-<footer><span>Mimo · MIMO VAT</span><span>mimo-vat · batch-w</span></footer>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الفاتورة</h2><div class="line"></div></div>
+  <div class="row"><input id="n1" type="text" value="خدمة تصميم" style="flex:1"><input id="v1" type="number" value="4500" style="max-width:110px;direction:ltr"></div>
+  <div class="row" style="margin-top:6px"><input id="n2" type="text" value="استضافة سنة" style="flex:1"><input id="v2" type="number" value="1200" style="max-width:110px;direction:ltr"></div>
+  <div class="row" style="margin-top:6px"><input id="n3" type="text" value="دعم فني" style="flex:1"><input id="v3" type="number" value="800" style="max-width:110px;direction:ltr"></div>
+  <label style="margin-top:10px">نسبة الضريبة <span id="v_r">14</span>%</label>
+  <input id="s_r" type="range" min="0" max="30" value="14">
+  <div class="kpis">
+    <div class="kpi"><b id="k_s">0</b><span>قبل الضريبة</span></div>
+    <div class="kpi"><b id="k_v">0</b><span>الضريبة</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>الإجمالي</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التوزيع</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO VAT</span><span>mimo-vat · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -81,43 +79,60 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var mode='add';
-function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function run(){
-  var amt=parseFloat(document.getElementById('amt').value)||0,
-      pct=parseFloat(document.getElementById('pct').value)||0;
-  var net,vat,gross;
-  if(mode==='add'){net=amt;vat=amt*pct/100;gross=net+vat;}
-  else{gross=amt;net=amt/(1+pct/100);vat=gross-net;}
-  document.getElementById('k_net').textContent=fmt(net);
-  document.getElementById('k_vat').textContent=fmt(vat);
-  document.getElementById('k_gross').textContent=fmt(gross);
-  document.getElementById('pv').textContent=pct;
-  var rows=[
-    ['المبلغ المدخل',fmt(amt)],
-    ['النسبة',pct+'%'],
-    ['الصافي',fmt(net)],
-    ['الضريبة',fmt(vat)],
-    ['الإجمالي',fmt(gross)],
-    ['الطريقة',mode==='add'?'الصافي × (1 + النسبة)':'الصافي = الإجمالي ÷ (1 + النسبة)']
-  ];
-  var html='';
-  rows.forEach(function(r){
-    html+='<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1b1b22"><span style="color:#9aa1a9">'+r[0]+'</span><b style="font-variant-numeric:tabular-nums">'+r[1]+'</b></div>';
-  });
-  document.getElementById('out').innerHTML=html;
-}
-document.getElementById('amt').oninput=run;
-document.getElementById('pct').oninput=run;
-document.getElementById('add').onclick=function(){mode='add';document.getElementById('add').classList.add('on');document.getElementById('ext').classList.remove('on');run();};
-document.getElementById('ext').onclick=function(){mode='ext';document.getElementById('ext').classList.add('on');document.getElementById('add').classList.remove('on');run();};
-run();window.__ok=1;
+(function(){
+  var cv=document.getElementById('cv'), view=null, rate=14, rows=[];
+  function read(){
+    rows=[];
+    [1,2,3].forEach(function(i){
+      var n=document.getElementById('n'+i).value||('بند '+i);
+      var v=parseFloat(document.getElementById('v'+i).value)||0;
+      if(v>0) rows.push({n:n,v:v});
+    });
+    render();
+  }
+  function render(){
+    var sub=rows.reduce(function(a,r){ return a+r.v; },0), vat=sub*rate/100;
+    document.getElementById('k_s').textContent=sub.toFixed(0);
+    document.getElementById('k_v').textContent=vat.toFixed(0);
+    document.getElementById('k_t').textContent=(sub+vat).toFixed(0);
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var total=Math.max(1,sub+vat), x=w*0.06, bw=w*0.88;
+    rows.forEach(function(r,i){
+      var ww=bw*(r.v/total);
+      cx.fillStyle=['#ff4757','#ffa53b','#5ee0c0'][i%3];
+      cx.fillRect(x,h*0.35,ww,h*0.22);
+      cx.fillStyle='#dfe7ef'; cx.font='10px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(r.n, x+ww/2, h*0.31);
+      x+=ww;
+    });
+    cx.fillStyle='rgba(47,109,246,0.85)'; cx.fillRect(x,h*0.35,bw*(vat/total),h*0.22);
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('البنود + الضريبة '+rate+'%', w*0.06, h*0.72);
+    window.__ok=1; window.__probe={rows:rows.length,sub:+sub.toFixed(0),rate:rate};
+  }
+  function fit(){ view=fitCanvas(cv,0.42); }
+  ['n1','v1','n2','v2','n3','v3'].forEach(function(id){ document.getElementById(id).addEventListener('input',read); });
+  document.getElementById('s_r').oninput=function(){ rate=+this.value; document.getElementById('v_r').textContent=rate; render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); read();
+})();
 
 </script>
 </body>

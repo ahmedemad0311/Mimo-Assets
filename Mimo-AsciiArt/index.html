@@ -1,70 +1,171 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo ASCII Art | فن الحروف</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>ASCII فني · Mimo</title>
+<meta name="description" content="لافتة نص بحروف مبنية من شبكة ٥×٧، بخمس أشكال للحرف المملي ومعاينة مرسومة.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#4ade80;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#07220f,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-canvas{max-width:100%;display:block}
-textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font-size:.9rem;width:100%;min-height:80px;outline:none;resize:vertical}pre{background:#05050a;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto;direction:ltr;color:var(--ac);font-family:ui-monospace,Consolas,monospace;font-size:7px;line-height:1.05;max-height:64vh;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:40px}select{width:auto;padding:8px 10px}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo ASCII Art</div></div></div>
-<div class="wrap fade">
-<h1>فن الحروف 🖨️</h1>
-<p class="sub">اكتب أي كلام وشوفه مرسوم بحروف وعلامات (ASCII Art). غيّر العرض أو اعكس الألوان، وانسخ الرسمة أو نزّلها كملف نصي.</p>
-<textarea id="tx">MIMO</textarea><div class="row" style="margin:10px 0 4px"><select id="w"><option value="60">عرض 60</option><option value="80" selected>عرض 80</option><option value="110">عرض 110</option></select><button class="btn" id="go">ارسم</button><button class="btn g" id="cp">انسخ</button><button class="btn g" id="dl">نزّل txt</button></div><pre id="out"></pre>
+<header><h1>ASCII فني</h1><span class="en">MIMO ASCII ART</span></header>
+<p class="lead">اكتب كلمة وطلّعها لافتة بحروف مبنية من مربعات، وبدّل الحرف المملي.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللافتة</h2><div class="line"></div></div>
+  <input id="in" type="text" value="MIMO" style="direction:ltr;text-align:left;text-transform:uppercase">
+  <div class="row" style="margin-top:8px"><button id="b_build">اعمل لافتة</button><button id="b_char">الحرف المملي</button><button id="b_copy">انسخ</button></div>
+  <pre id="out" style="font-family:monospace;font-size:11px;line-height:1.05;color:#5ee0c0;background:#0c1014;border:1px solid #1c2027;border-radius:10px;padding:10px;overflow:auto;max-height:220px;direction:ltr;text-align:left"></pre>
+  <div class="kpis">
+    <div class="kpi"><b id="k_h">4</b><span>حرف</span></div>
+    <div class="kpi"><b id="k_w">0</b><span>عرض</span></div>
+    <div class="kpi"><b id="k_c">#</b><span>الحرف المملي</span></div>
+  </div>
 </div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الخريطة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO ASCII ART</span><span>Mimo-AsciiArt · batch-rep1</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const RAMP=' .:-=+*#%@';
-function build(){
-const txt=(document.getElementById('tx').value||'Mimo');
-const cols=+document.getElementById('w').value;
-const cell=8,cellH=16;
-const maxW=cols*cell;
-const off=document.createElement('canvas');const o=off.getContext('2d');
-const base=60;o.font='900 '+base+'px system-ui,Tahoma,Arial';
-const lines=txt.split('\n');const wrapped=[];
-for(const ln of lines){let cur='';for(const word of ln.split(' ')){const t=cur?cur+' '+word:word;if(o.measureText(t).width>maxW&&cur){wrapped.push(cur);cur=word}else cur=t}wrapped.push(cur)}
-let wid=1;wrapped.forEach(l=>{wid=Math.max(wid,o.measureText(l).width)});
-const scale=Math.min(9,maxW/wid),fs=base*scale;
-off.width=Math.max(1,Math.ceil(maxW));off.height=Math.max(1,Math.ceil(wrapped.length*fs*1.18));
-const c2=off.getContext('2d');c2.fillStyle='#000';c2.fillRect(0,0,off.width,off.height);c2.fillStyle='#fff';c2.font='900 '+fs+'px system-ui,Tahoma,Arial';c2.textBaseline='top';
-wrapped.forEach((l,i)=>c2.fillText(l,0,i*fs*1.18));
-const data=c2.getImageData(0,0,off.width,off.height).data;
-const rows=Math.ceil(off.height/cellH),res=[];
-for(let r=0;r<rows;r++){let s='';for(let c=0;c<cols;c++){let sum=0,n=0;
- for(let y=r*cellH;y<Math.min((r+1)*cellH,off.height);y+=2)for(let x=c*cell;x<Math.min((c+1)*cell,off.width);x+=2){const i=(y*off.width+x)*4;sum+=data[i];n++}
- const v=n?sum/n/255:0;s+=RAMP[Math.min(9,Math.max(0,Math.round(v*9)))]}res.push(s.replace(/\s+$/,''))}
-const art=res.join('\n');document.getElementById('out').textContent=art;return art}
-document.getElementById('go').onclick=()=>{build();try{MimoSFX.play('tap')}catch(e){}};
-document.getElementById('w').onchange=build;
-document.getElementById('cp').onclick=function(){try{navigator.clipboard.writeText(document.getElementById('out').textContent)}catch(e){}const o=this.textContent;this.textContent='اتنسخ ✓';setTimeout(()=>this.textContent=o,900)};
-document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(document.getElementById('out').textContent);a.download='mimo-ascii.txt';a.click()};
-build();window.MimoAscii={build};
+(function(){
+  var cv=document.getElementById('cv'), view=null, glyphRows=0, glyphCols=0, fill=0;
+  var F={
+    'A':['01110','10001','11111','10001','10001'],
+    'B':['11110','10001','11110','10001','11110'],
+    'C':['01111','10000','10000','10000','01111'],
+    'D':['11110','10001','10001','10001','11110'],
+    'E':['11111','10000','11110','10000','11111'],
+    'F':['11111','10000','11110','10000','10000'],
+    'G':['01111','10000','10011','10001','01111'],
+    'H':['10001','10001','11111','10001','10001'],
+    'I':['11111','00100','00100','00100','11111'],
+    'J':['00111','00010','00010','10010','01100'],
+    'K':['10001','10010','11100','10010','10001'],
+    'L':['10000','10000','10000','10000','11111'],
+    'M':['10001','11011','10101','10001','10001'],
+    'N':['10001','11001','10101','10011','10001'],
+    'O':['01110','10001','10001','10001','01110'],
+    'P':['11110','10001','11110','10000','10000'],
+    'Q':['01110','10001','10101','10011','01111'],
+    'R':['11110','10001','11110','10010','10001'],
+    'S':['01111','10000','01110','00001','11110'],
+    'T':['11111','00100','00100','00100','00100'],
+    'U':['10001','10001','10001','10001','01110'],
+    'V':['10001','10001','10001','01010','00100'],
+    'W':['10001','10001','10101','11011','10001'],
+    'X':['10001','01010','00100','01010','10001'],
+    'Y':['10001','01010','00100','00100','00100'],
+    'Z':['11111','00010','00100','01000','11111'],
+    ' ':['00000','00000','00000','00000','00000']
+  };
+  var CHARS=['#','█','*','@','.'];
+  function build(){
+    var txt=(document.getElementById('in').value||'MIMO').toUpperCase();
+    var lines=['','','','',''];
+    txt.split('').forEach(function(ch){
+      var g=F[ch]||F[' '];
+      for(var r=0;r<5;r++){
+        lines[r]+=g[r].split('').map(function(b){ return b==='1'?CHARS[fill%CHARS.length]+CHARS[fill%CHARS.length]:'  '; }).join('')+'  ';
+      }
+    });
+    document.getElementById('out').textContent=lines.join('\n');
+    glyphRows=5; glyphCols=txt.length*7;
+    document.getElementById('k_h').textContent=txt.length;
+    document.getElementById('k_w').textContent=lines[0].length;
+    document.getElementById('k_c').textContent=CHARS[fill%CHARS.length];
+    render(txt);
+  }
+  function render(txt){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#08090d'; cx.fillRect(0,0,w,h);
+    var t=txt||document.getElementById('in').value.toUpperCase();
+    var cols=t.length*7, cell=Math.min((w*0.9)/Math.max(1,cols),(h*0.8)/5);
+    var ox=(w-cell*cols)/2, oy=(h-cell*5)/2;
+    t.split('').forEach(function(ch,ci){
+      var g=F[ch]||F[' '];
+      for(var r=0;r<5;r++) for(var c=0;c<5;c++){
+        if(g[r][c]==='1'){
+          cx.fillStyle=CHARS[fill%CHARS.length]==='.'?'#5ee0c0':'#ff4757';
+          cx.fillRect(ox+(ci*7+c)*cell, oy+r*cell, cell*0.86, cell*0.86);
+        }
+      }
+    });
+    window.__ok=1; window.__probe={letters:t.length,cols:cols};
+  }
+  function fit(){ view=fitCanvas(cv,0.4); }
+  document.getElementById('b_build').onclick=function(){ build(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  document.getElementById('b_char').onclick=function(){ fill++; build(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.07); };
+  document.getElementById('b_copy').onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById('out').textContent); if(window.MIMO_SFX) MIMO_SFX.beep(880,.1,'triangle'); };
+  document.getElementById('in').addEventListener('input',build);
+  window.addEventListener('resize',function(){ fit(); build(); });
+  fit(); build();
+})();
 
 </script>
 </body>

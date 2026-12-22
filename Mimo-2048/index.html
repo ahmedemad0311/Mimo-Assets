@@ -1,195 +1,190 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo 2048 | دمج الأرقام</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>٢٠٤٨ · Mimo</title>
+<meta name="description" content="٢٠٤٨ بحركة بالأسهم أو بالسحب، دمج بالنقاط وتراجع خطوة، وهدف ٢٠٤٨.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#f59e0b;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#241505,#0a0a0e 60%);color:var(--txt);font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-input,select,textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-.err{color:#ff6b6b;font-size:.75rem;min-height:18px}
-.ok{color:#4ade80}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-</style>
-<style>
-.g2{display:grid;grid-template-columns:1fr 250px;gap:12px;margin-bottom:40px;align-items:start}
-@media(max-width:800px){.g2{grid-template-columns:1fr}}
-.card2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat{display:flex;gap:10px;justify-content:space-between;font-size:.76rem;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
-.stat b{color:#fff;font-size:1rem;display:block}
-.wrap2048{position:relative;background:#1b1b24;border-radius:14px;padding:8px;max-width:420px;margin:0 auto;aspect-ratio:1;touch-action:none;border:1px solid var(--line)}
-.bg{position:absolute;inset:8px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
-.bg div{background:#232330;border-radius:8px}
-.tiles{position:absolute;inset:8px}
-.t{position:absolute;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:clamp(1rem,5vw,1.7rem);transition:transform .11s ease,background .11s;color:#fff;background:#2b2b3a}
-.t.n2{background:#3a3a4d;color:#e8e8ee}.t.n4{background:#4a4a63}
-.t.n8{background:#f59e0b}.t.n16{background:#f97316}
-.t.n32{background:#ef4444}.t.n64{background:#dc2626}
-.t.n128{background:#a855f7}.t.n256{background:#8b5cf6}
-.t.n512{background:#3b82f6}.t.n1024{background:#06b6d4}
-.t.n2048{background:#22c55e;box-shadow:0 0 24px #22c55e88}
-.t.pop{animation:pp .16s ease}
-@keyframes pp{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
-.over{position:absolute;inset:0;background:#0a0a0ee6;border-radius:14px;display:grid;place-items:center;text-align:center;padding:20px;z-index:5}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo 2048</div></div></div>
-<div class="wrap">
-<h1>Mimo 2048</h1>
-<p class="sub">لعبة 2048 الكلاسيكية بأنيميشن دمج، سحب باللمس وأسهم الكيبورد، نقاط وأفضل نتيجة محفوظة، وزرار رجوع حركة.</p>
+<header><h1>٢٠٤٨</h1><span class="en">MIMO 2048</span></header>
+<p class="lead">حرّك البلاطات وادمج المتشابه، والنقاط بتزيد والهدف ٢٠٤٨.</p>
 
-<div class="g2">
-<div class="card2">
-<div class="stat"><span>النقاط<b id="sc">0</b></span><span>أفضل<b id="bs">0</b></span><span>الحركات<b id="mv">0</b></span></div>
-<div class="wrap2048" id="board">
-<div class="bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-<div class="tiles" id="tiles"></div>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">لعبة جديدة</button><button id="b_undo">تراجع</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_s">0</b><span>النقاط</span></div>
+    <div class="kpi"><b id="k_b">0</b><span>أعلى بلاطة</span></div>
+    <div class="kpi"><b id="k_m">0</b><span>حركات</span></div>
+  </div>
 </div>
-</div>
-<div class="card2">
-<button class="btn" id="new" style="width:100%;margin-bottom:8px">لعبة جديدة</button>
-<button class="btn g" id="undo" style="width:100%;margin-bottom:12px">رجوع حركة</button>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-<button class="btn g" data-d="up" style="padding:14px 0">▲</button>
-<div></div>
-<button class="btn g" data-d="down" style="padding:14px 0">▼</button>
-<button class="btn g" data-d="left" style="padding:14px 0">◀</button>
-<button class="btn g" data-d="right" style="padding:14px 0">▶</button>
-</div>
-<p style="font-size:.7rem;color:var(--mut);margin-top:12px;line-height:1.8">اسحب بإصبعك أو استخدم الأسهم. اوصل لـ 2048.</p>
-</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الطريقة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">حرّك بالأسهم أو بالسحب: البلاطات بتزحف في الاتجاه وتتدمج لو الاتنين نفس الرقم. كل دمج بيجمع قيمتهم في النقاط، وهدفك توصل لـ ٢٠٤٨.</p>
 </div>
 
-</div>
+<footer><span>Mimo · MIMO 2048</span><span>Mimo-2048 · batch-rep3</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const $=function(s){return document.querySelector(s)};
-let g=[], score=0, best=0, moves=0, over=false, hist=[];
-try{best=+localStorage.getItem('mimo_2048_best')||0}catch(e){}
-function empty(){const o=[];for(let i=0;i<16;i++)if(!g[i])o.push(i);return o}
-function add(){
-  const e=empty();
-  if(!e.length)return -1;
-  const i=e[Math.floor(Math.random()*e.length)];
-  g[i]=Math.random()<0.9?2:4;
-  return i;
-}
-function newGame(){
-  g=new Array(16).fill(0);score=0;moves=0;over=false;hist=[];
-  add();add();
-  render();
-  $('#bs').textContent=best;
-}
-function render(newIdx){
-  const box=$('#tiles');box.innerHTML='';
-  const w=box.clientWidth, h=box.clientHeight;
-  const cw=(w-8*3)/4, ch=(h-8*3)/4;
-  for(let i=0;i<16;i++){
-    const v=g[i];
-    if(!v)continue;
-    const r=Math.floor(i/4), c=i%4;
-    const d=document.createElement('div');
-    d.className='t n'+Math.min(v,2048)+(i===newIdx?' pop':'');
-    d.textContent=v;
-    d.style.width=cw+'px';d.style.height=ch+'px';
-    d.style.transform='translate('+(c*(cw+8))+'px,'+(r*(ch+8))+'px)';
-    box.appendChild(d);
+(function(){
+  var cv=document.getElementById('cv'), view=null, g=[], score=0, moves=0, over=false, hist=[];
+  function reset(){
+    g=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    score=0; moves=0; over=false; hist=[];
+    add(); add(); render();
   }
-  $('#sc').textContent=score;$('#mv').textContent=moves;
-  if(score>best){best=score;localStorage.setItem('mimo_2048_best',best)}
-  $('#bs').textContent=best;
-  if(over)showOver();
-}
-function showOver(){
-  if(document.querySelector('.over'))return;
-  const d=document.createElement('div');
-  d.className='over';
-  d.innerHTML='<div><div style="font-size:1.4rem;font-weight:900;margin-bottom:8px">خلصت الحركات</div><div style="color:#9aa0a6;font-size:.85rem;margin-bottom:14px">نقاطك '+score+'</div></div>';
-  const b=document.createElement('button');b.className='btn';b.textContent='من جديد';b.onclick=newGame;
-  d.querySelector('div').appendChild(b);
-  $('#board').appendChild(d);
-}
-function slide(dir){
-  if(over)return;
-  const before=g.join(',');
-  hist.push({g:g.slice(),s:score});if(hist.length>10)hist.shift();
-  let moved=false;
-  const vec={up:[0,1],down:[0,-1],left:[1,0],right:[-1,0]}[dir];
-  for(let i=0;i<16;i++){
-    const r=Math.floor(i/4),c=i%4;
+  function add(){
+    var free=[];
+    for(var y=0;y<4;y++) for(var x=0;x<4;x++) if(!g[y][x]) free.push([x,y]);
+    if(!free.length) return;
+    var p=free[Math.floor(Math.random()*free.length)];
+    g[p[1]][p[0]]=Math.random()<0.9?2:4;
   }
-  const lines=dir==='left'||dir==='right'
-    ? Array.from({length:4},function(_,r){return [r*4,r*4+1,r*4+2,r*4+3]})
-    : Array.from({length:4},function(_,c){return [c,c+4,c+8,c+12]});
-  lines.forEach(function(line){
-    let vals=line.map(function(i){return g[i]}).filter(function(v){return v});
-    if(dir==='right'||dir==='down')vals.reverse();
-    const out=[];
-    for(let i=0;i<vals.length;i++){
-      if(vals[i]===vals[i+1]){out.push(vals[i]*2);score+=vals[i]*2;i++}
-      else out.push(vals[i]);
+  function slide(dir){
+    if(over) return;
+    var before=JSON.stringify(g);
+    hist.push({g:JSON.stringify(g),s:score,m:moves});
+    if(hist.length>12) hist.shift();
+    for(var k=0;k<dir;k++) g=g.map(function(row,i){ return row.map(function(_,j){ return g[3-j][i]; }); });
+    var gained=0;
+    for(var y=0;y<4;y++){
+      var row=g[y].filter(function(v){ return v; });
+      for(var i=0;i<row.length-1;i++){
+        if(row[i]===row[i+1]){ row[i]*=2; gained+=row[i]; row.splice(i+1,1); }
+      }
+      while(row.length<4) row.push(0);
+      g[y]=row;
     }
-    while(out.length<4)out.push(0);
-    if(dir==='right'||dir==='down')out.reverse();
-    line.forEach(function(idx,k){g[idx]=out[k]});
-  });
-  if(g.join(',')!==before){moves++;const ni=add();render(ni);check()}
-  else{hist.pop();render()}
-}
-function check(){
-  if(empty().length)return;
-  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-    const v=g[r*4+c];
-    if(c<3&&g[r*4+c+1]===v)return;
-    if(r<3&&g[(r+1)*4+c]===v)return;
+    for(var k2=0;k2<(4-dir)%4;k2++) g=g.map(function(row,i){ return row.map(function(_,j){ return g[3-j][i]; }); });
+    if(JSON.stringify(g)!==before){
+      score+=gained; moves++; add();
+      if(window.MIMO_SFX) MIMO_SFX.beep(480+Math.min(400,gained),.06,'square');
+    }
+    check();
+    render();
   }
-  over=true;
-}
-document.addEventListener('keydown',function(e){
-  const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
-  if(m){e.preventDefault();slide(m)}
-});
-document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){slide(b.dataset.d)}});
-let sx=0,sy=0,touching=false;
-const bd=$('#board');
-bd.addEventListener('touchstart',function(e){const t=e.touches[0];sx=t.clientX;sy=t.clientY;touching=true},{passive:true});
-bd.addEventListener('touchend',function(e){
-  if(!touching)return;touching=false;
-  const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
-  slide(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
-},{passive:true});
-$('#new').onclick=newGame;
-$('#undo').onclick=function(){
-  const h=hist.pop();
-  if(!h)return;
-  g=h.g.slice();score=h.s;over=false;
-  const o=document.querySelector('.over');if(o)o.remove();
-  render();
-};
-newGame();
-window.Mimo2048={slide:slide,newGame:newGame,grid:function(){return g.slice()},score:function(){return score},isOver:function(){return over}};
+  function check(){
+    for(var y=0;y<4;y++) for(var x=0;x<4;x++){
+      if(!g[y][x]) return;
+      if(x<3&&g[y][x]===g[y][x+1]) return;
+      if(y<3&&g[y][x]===g[y+1][x]) return;
+    }
+    over=true;
+    if(window.MIMO_SFX) MIMO_SFX.beep(260,.3,'sawtooth');
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var s=Math.min(w,h)*0.92/4, ox=(w-s*4)/2, oy=(h-s*4)/2;
+    var COL={2:'#2b313b',4:'#3a4150',8:'#ffa53b',16:'#ff7a45',32:'#ff4757',64:'#c0392b',128:'#5ee0c0',256:'#3ddc84',512:'#2f6df6',1024:'#7c5cff',2048:'#ffd166'};
+    var top=0;
+    for(var y=0;y<4;y++) for(var x=0;x<4;x++){
+      var v=g[y][x], px=ox+x*s, py=oy+y*s;
+      cx.fillStyle='#101016'; cx.fillRect(px+3,py+3,s-6,s-6);
+      if(v){
+        if(v>top) top=v;
+        cx.fillStyle=COL[v]||'#ffd166';
+        cx.beginPath(); cx.roundRect?cx.roundRect(px+3,py+3,s-6,s-6,8):cx.rect(px+3,py+3,s-6,s-6); cx.fill();
+        cx.fillStyle=v>4?'#0d0d0d':'#dfe7ef';
+        cx.font='800 '+Math.round(s*0.28)+'px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+        cx.fillText(v, px+s/2, py+s/2+2);
+      }
+    }
+    cx.textBaseline='alphabetic';
+    document.getElementById('k_s').textContent=score;
+    document.getElementById('k_b').textContent=top;
+    document.getElementById('k_m').textContent=moves;
+    window.__ok=1; window.__probe={score:score,top:top,moves:moves,over:over?1:0};
+  }
+  function fit(){ view=fitCanvas(cv,0.9); }
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ slide(0); e.preventDefault(); }
+    if(e.key==='ArrowUp'){ slide(1); e.preventDefault(); }
+    if(e.key==='ArrowRight'){ slide(2); e.preventDefault(); }
+    if(e.key==='ArrowDown'){ slide(3); e.preventDefault(); }
+  });
+  var sx=0, sy=0;
+  cv.addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; });
+  cv.addEventListener('pointerup',function(e){
+    var dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<20) return;
+    if(Math.abs(dx)>Math.abs(dy)) slide(dx>0?2:0); else slide(dy>0?3:1);
+  });
+  document.getElementById('b_new').onclick=reset;
+  document.getElementById('b_undo').onclick=function(){
+    var s=hist.pop(); if(!s) return;
+    g=JSON.parse(s.g); score=s.s; moves=s.m; over=false; render();
+    if(window.MIMO_SFX) MIMO_SFX.beep(420,.08);
+  };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); reset();
+})();
 
 </script>
 </body>

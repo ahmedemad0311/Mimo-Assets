@@ -1,58 +1,166 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo Minesweeper | كاسحة الألغام</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>كانسة الألغام · Mimo</title>
+<meta name="description" content="كانسة ألغام بملعب بيتكبر، فتح تلقائي للخانات الفاضية، وضع علم، ومؤقت وعدّ للألغام.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#f59e0b;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#2a1a05,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-canvas{max-width:100%;display:block}
-.bd{display:grid;gap:3px;direction:ltr;max-width:420px;margin:0 auto 12px;touch-action:manipulation}.c{aspect-ratio:1;border:0;border-radius:6px;background:#2a2a36;color:#fff;font-weight:900;font-size:clamp(.7rem,3.5vw,1.05rem);cursor:pointer;padding:0;transition:.15s}.c:hover{background:#3a3a48}.c.o{background:#14141b;cursor:default;animation:up .25s}.c.m{background:#dc2626}.c.n1{color:#60a5fa}.c.n2{color:#4ade80}.c.n3{color:#f87171}.c.n4{color:#c084fc}.c.n5{color:#fb923c}.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin-bottom:12px}#st{text-align:center;font-weight:700;min-height:26px;margin-bottom:40px}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Minesweeper</div></div></div>
-<div class="wrap fade">
-<h1>كاسحة الألغام 💣</h1>
-<p class="sub">افتح الخانات من غير ما تدوس على لغم. الأرقام بتقولك كام لغم حوالين الخانة. دوسة طويلة أو زر "علم" لوضع علم.</p>
-<div class="bar"><select id="lv" style="width:auto"><option value="9,9,10">سهل 9×9</option><option value="9,12,16">متوسط 9×12</option></select><button class="btn" id="nw">لعبة جديدة</button><button class="btn g" id="fl">علم: واقف</button><b id="mc"></b></div><div class="bd" id="bd"></div><div id="st"></div>
+<header><h1>كانسة الألغام</h1><span class="en">MIMO MINESWEEPER</span></header>
+<p class="lead">افتح الخانات واعتمد على الأرقام، والعلم بيحفظ شكوكك، والملعب بيكبر لما تزهق.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الملعب</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">لعبة جديدة</button><button id="b_flag">وضع العلم</button><button id="b_size">كبّر الملعب</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_m">0</b><span>ألغام متبقية</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>ثانية</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>مفتوح</span></div>
+  </div>
 </div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الطريقة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">دوس على خانة تفتحها، والرقم بيقول كام لغم حوالين الخانة. الخانات الفاضية بتفتح اللي حواليها لوحدها. وضع العلم بيحط علامة على اللغم اللي شاكك فيه.</p>
+</div>
+
+<footer><span>Mimo · MIMO MINESWEEPER</span><span>Mimo-Minesweeper · batch-rep1</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const bd=document.getElementById('bd'),st=document.getElementById('st');let C,R,N,cells,over,flag,first,left;
-function sfx(n){try{MimoSFX.play(n)}catch(e){}}
-function nw(){[C,R,N]=document.getElementById('lv').value.split(',').map(Number);cells=[];over=false;first=true;left=C*R-N;st.textContent='';bd.style.gridTemplateColumns='repeat(%d,1fr)'.replace('%d',C);bd.innerHTML='';
-for(let i=0;i<C*R;i++){const b=document.createElement('button');b.className='c';let t;b.onclick=()=>{if(flag)tg(i);else op(i)};b.oncontextmenu=e=>{e.preventDefault();tg(i)};b.addEventListener('touchstart',()=>{t=setTimeout(()=>{tg(i);t=-1},450)},{passive:true});b.addEventListener('touchend',e=>{if(t===-1){e.preventDefault()}clearTimeout(t)});bd.appendChild(b);cells.push({b,m:false,o:false,f:false,n:0})}upd()}
-function nb(i){const x=i%C,y=i/C|0,r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const a=x+dx,b=y+dy;if(a>=0&&a<C&&b>=0&&b<R)r.push(b*C+a)}return r}
-function place(s){let k=0;while(k<N){const i=Math.random()*C*R|0;if(i==s||cells[i].m||nb(s).includes(i))continue;cells[i].m=true;k++}cells.forEach((c,i)=>c.n=nb(i).filter(j=>cells[j].m).length)}
-function upd(){document.getElementById('mc').textContent='💣 '+(N-cells.filter(c=>c.f).length)}
-function tg(i){const c=cells[i];if(over||c.o)return;c.f=!c.f;c.b.textContent=c.f?'🚩':'';sfx('tap');upd()}
-function op(i){const c=cells[i];if(over||c.o||c.f)return;if(first){place(i);first=false}
-if(c.m){over=true;cells.forEach(x=>{if(x.m){x.b.textContent='💣';x.b.classList.add('o','m')}});st.textContent='💥 اتفجرت! جرب تاني';sfx('whoosh');return}
-const q=[i];while(q.length){const j=q.pop(),d=cells[j];if(d.o||d.f)continue;d.o=true;left--;d.b.classList.add('o');if(d.n){d.b.textContent=d.n;d.b.classList.add('n'+d.n)}else nb(j).forEach(k=>q.push(k))}
-sfx('tap');if(left==0){over=true;st.textContent='🎉 كسحت كل الألغام!';sfx('coin')}}
-document.getElementById('nw').onclick=nw;document.getElementById('lv').onchange=nw;document.getElementById('fl').onclick=function(){flag=!flag;this.textContent='علم: '+(flag?'شغال':'واقف')};
-nw();window.MimoMines={open:op,flag:tg,cells:()=>cells};
+(function(){
+  var cv=document.getElementById('cv'), view=null, N=10, mines=14, cells=[], open=0, dead=false, won=false, flagMode=false, t0=0, secs=0, started=false;
+  function idx(x,y){ return y*N+x; }
+  function neighbors(x,y){ var out=[]; for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; var nx=x+dx, ny=y+dy; if(nx>=0&&ny>=0&&nx<N&&ny<N) out.push([nx,ny]); } return out; }
+  function reset(){
+    cells=[]; open=0; dead=false; won=false; secs=0; started=false;
+    for(var i=0;i<N*N;i++) cells.push({m:false,o:false,f:false,n:0});
+    var placed=0;
+    while(placed<mines){ var k=Math.floor(Math.random()*N*N); if(!cells[k].m){ cells[k].m=true; placed++; } }
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      var c=cells[idx(x,y)]; c.n=neighbors(x,y).filter(function(p){ return cells[idx(p[0],p[1])].m; }).length;
+    }
+  }
+  function flood(x,y){
+    var st=[[x,y]];
+    while(st.length){
+      var p=st.pop(), c=cells[idx(p[0],p[1])];
+      if(c.o||c.f||c.m) continue;
+      c.o=true; open++;
+      if(c.n===0) neighbors(p[0],p[1]).forEach(function(q){ if(!cells[idx(q[0],q[1])].o) st.push(q); });
+    }
+  }
+  function checkWin(){ if(open===N*N-mines){ won=true; if(window.MIMO_SFX) MIMO_SFX.beep(880,.3,'triangle'); } }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var pad=Math.min(w,h)*0.02, size=(Math.min(w,h)-pad*2)/N, ox=(w-size*N)/2, oy=(h-size*N)/2;
+    for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+      var c=cells[idx(x,y)], px=ox+x*size, py=oy+y*size;
+      if(c.o){
+        cx.fillStyle='#161a22'; cx.fillRect(px+1,py+1,size-2,size-2);
+        if(c.n){ cx.fillStyle=['','#6ea8ff','#3ddc84','#ffa53b','#ff7ab6','#ff4757','#5ee0c0','#c9d6df','#9aa1a9'][c.n];
+          cx.font='700 '+Math.round(size*0.55)+'px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+          cx.fillText(String(c.n),px+size/2,py+size/2+1); }
+      } else {
+        cx.fillStyle=c.f?'#3a2a12':'#22262f'; cx.fillRect(px+1,py+1,size-2,size-2);
+        cx.strokeStyle='#2e333d'; cx.lineWidth=1; cx.strokeRect(px+1,py+1,size-2,size-2);
+        if(c.f){ cx.fillStyle='#ffa53b'; cx.beginPath(); cx.arc(px+size/2,py+size/2,size*0.16,0,6.2832); cx.fill(); }
+        if(dead&&c.m){ cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(px+size/2,py+size/2,size*0.22,0,6.2832); cx.fill(); }
+      }
+    }
+    cx.textBaseline='alphabetic';
+    var flags=cells.filter(function(c){ return c.f; }).length;
+    document.getElementById('k_m').textContent=Math.max(0,mines-flags);
+    document.getElementById('k_t').textContent=secs;
+    document.getElementById('k_s').textContent=open;
+    window.__ok=1; window.__probe={n:N,mines:mines,open:open,dead:dead?1:0,won:won?1:0};
+  }
+  function fit(){ view=fitCanvas(cv,1.0); }
+  cv.addEventListener('pointerdown',function(e){
+    if(dead||won) return;
+    var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    var pad=Math.min(view.w,view.h)*0.02, size=(Math.min(view.w,view.h)-pad*2)/N;
+    var gx=Math.floor((x*view.w-(view.w-size*N)/2)/size), gy=Math.floor((y*view.h-(view.h-size*N)/2)/size);
+    if(gx<0||gy<0||gx>=N||gy>=N) return;
+    var c=cells[idx(gx,gy)];
+    if(!started){ started=true; t0=Date.now(); }
+    if(flagMode){ if(!c.o) c.f=!c.f; if(window.MIMO_SFX) MIMO_SFX.beep(520,.06); render(); return; }
+    if(c.f||c.o) return;
+    if(c.m){ dead=true; if(window.MIMO_SFX) MIMO_SFX.beep(160,.35,'sawtooth'); render(); return; }
+    flood(gx,gy); checkWin(); if(window.MIMO_SFX) MIMO_SFX.beep(680,.05,'square'); render();
+  });
+  document.getElementById('b_new').onclick=function(){ reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
+  document.getElementById('b_flag').onclick=function(){ flagMode=!flagMode; document.getElementById('b_flag').textContent=flagMode?'وضع الفتح':'وضع العلم'; if(window.MIMO_SFX) MIMO_SFX.beep(flagMode?760:500,.08); };
+  document.getElementById('b_size').onclick=function(){ N=N>=14?8:N+2; mines=Math.round(N*N*0.14); reset(); fit(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.09); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  setInterval(function(){ if(started&&!dead&&!won){ secs=Math.floor((Date.now()-t0)/1000); render(); } },500);
+  reset(); fit(); render();
+})();
 
 </script>
 </body>

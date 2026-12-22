@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>مدرب برايل · Mimo</title>
-<meta name="description" content="اتعلم خلايا برايل السداسية: الحرف بيظهر، وانت بتضغط النقط الصح، والنتيجة بتتحسب على طول.">
+<title>بريل · Mimo</title>
+<meta name="description" content="تحويل نص لبريل بخانات مرسومة نقط بنقط، مع النص البرايل الناتج.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,22 +41,25 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>مدرب برايل</h1><span class="en">Mimo Braille</span></header>
-<p class="lead">كل حرف في برايل بيتكوّن من نقطة أو أكتر في خانة سداسية. اضغط النقط اللي بتكوّن الحرف، ولو غلطت التطبيق بيوريك الشكل الصح.</p>
-<style>.dots{display:grid;grid-template-columns:repeat(2,58px);gap:10px;justify-content:center;direction:ltr}.dot{width:58px;height:58px;border-radius:50%;padding:0;font-size:1rem}.dot.on{background:#ff4757;border-color:#ff4757;color:#fff}.big{font-size:3rem;font-weight:900;min-width:110px;text-align:center;color:var(--ac)}.fb{margin-top:12px;font-size:.9rem;color:var(--dim);min-height:22px}.fb.good{color:#3ecf8e}.fb.bad{color:#ff8a94}</style><section class="panel"><div class="phead"><h2>الحرف</h2><div class="line"></div><span class="idx">01</span></div>
-<div class="row" style="align-items:center;gap:18px">
-<div id="q" class="big">A</div>
-<div style="flex:1;min-width:180px">
-<div class="dots" id="dots">
-<button class="dot" data-i="1">1</button><button class="dot" data-i="4">4</button>
-<button class="dot" data-i="2">2</button><button class="dot" data-i="5">5</button>
-<button class="dot" data-i="3">3</button><button class="dot" data-i="6">6</button>
-</div></div></div>
-<div class="row" style="margin-top:12px"><button id="check" class="on">تحقق</button><button id="skip">حرف تاني</button><button id="mode">وضع: حروف</button></div>
-<div id="fb" class="fb"></div></section>
-<section class="panel"><div class="phead"><h2>النتيجة</h2><div class="line"></div><span class="idx">02</span></div>
-<div class="kpis"><div class="kpi"><b id="k_ok">0</b><span>صح</span></div><div class="kpi"><b id="k_no">0</b><span>غلط</span></div><div class="kpi"><b id="k_st">0</b><span>متتالية</span></div><div class="kpi"><b id="k_acc">0%</b><span>الدقة</span></div></div></section>
-<footer><span>Mimo · Mimo Braille</span><span>mimo-braille · batch-s</span></footer>
+<header><h1>بريل</h1><span class="en">MIMO BRAILLE</span></header>
+<p class="lead">اكتب نص وشوف خانات بريل بنقطها والنص الجاهز للنسخ.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النص</h2><div class="line"></div></div>
+  <input id="in" type="text" value="MIMO 2026" style="direction:ltr;text-align:left">
+  <div class="kpis">
+    <div class="kpi"><b id="k_c">0</b><span>حرف</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>خانة بريل</span></div>
+    <div class="kpi"><b id="k_r">—</b><span>الناتج</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الخانات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div id="out" style="margin-top:10px;font-size:1.4rem;color:#5ee0c0;direction:ltr;text-align:left;word-break:break-all"></div>
+</div>
+
+<footer><span>Mimo · MIMO BRAILLE</span><span>mimo-braille · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -73,50 +76,63 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var LAT=[['A',[1]],['B',[1,2]],['C',[1,4]],['D',[1,4,5]],['E',[1,5]],['F',[1,2,4]],['G',[1,2,4,5]],
- ['H',[1,2,5]],['I',[2,4]],['J',[2,4,5]],['K',[1,3]],['L',[1,2,3]],['M',[1,3,4]],['N',[1,3,4,5]],
- ['O',[1,3,5]],['P',[1,2,3,4]],['Q',[1,2,3,4,5]],['R',[1,2,3,5]],['S',[2,3,4]],['T',[2,3,4,5]],
- ['U',[1,3,6]],['V',[1,2,3,6]],['W',[2,4,5,6]],['X',[1,3,4,6]],['Y',[1,3,4,5,6]],['Z',[1,3,5,6]]];
-var NUM=[['1',[1]],['2',[1,2]],['3',[1,4]],['4',[1,4,5]],['5',[1,5]],['6',[1,2,4]],['7',[1,2,4,5]],['8',[1,2,5]],['9',[2,4]],['0',[2,4,5]]];
-var set=LAT,numMode=false,cur=null,picked={},ok=0,no=0,streak=0,tries=0;
-var qEl=document.getElementById('q'),fb=document.getElementById('fb');
-function next(){
-  var pool=numMode?NUM:LAT;
-  cur=pool[Math.floor(Math.random()*pool.length)];
-  qEl.textContent=cur[0];
-  picked={};tries=0;
-  [].forEach.call(document.querySelectorAll('.dot'),function(b){b.classList.remove('on');});
-  fb.textContent='';fb.className='fb';
-}
-function readDots(){var out=[];[].forEach.call(document.querySelectorAll('.dot'),function(b){if(b.classList.contains('on'))out.push(parseInt(b.dataset.i));});return out.sort();}
-[].forEach.call(document.querySelectorAll('.dot'),function(b){
-  b.onclick=function(){
-    b.classList.toggle('on');window.MIMO_SFX.beep(b.classList.contains('on')?640:400,.05);
-  };
-});
-document.getElementById('check').onclick=function(){
-  var got=readDots(),want=cur[1].slice().sort();
-  var same=got.length===want.length&&got.every(function(v,i){return v===want[i];});
-  if(same){ok++;streak++;fb.textContent='صح: '+cur[0]+' = '+want.join(' ');fb.className='fb good';
-    window.MIMO_SFX.beep(760,.12,'triangle');setTimeout(next,700);}
-  else{no++;streak=0;tries++;fb.textContent='مش صح. الشكل الصح: '+want.join(' ');fb.className='fb bad';
-    window.MIMO_SFX.beep(220,.18,'sawtooth');}
-  document.getElementById('k_ok').textContent=ok;
-  document.getElementById('k_no').textContent=no;
-  document.getElementById('k_st').textContent=streak;
-  document.getElementById('k_acc').textContent=Math.round(ok/(ok+no)*100)+'%';
-};
-document.getElementById('skip').onclick=next;
-document.getElementById('mode').onclick=function(e){
-  numMode=!numMode;e.target.textContent='وضع: '+(numMode?'أرقام':'حروف');next();
-};
-next();
+(function(){
+  var cv=document.getElementById('cv'), view=null, cells=[];
+  var MAP={'A':1,'B':3,'C':9,'D':25,'E':17,'F':11,'G':27,'H':19,'I':10,'J':26,'K':5,'L':7,'M':13,'N':29,'O':21,'P':15,'Q':31,'R':23,'S':14,'T':30,'U':37,'V':39,'W':58,'X':45,'Y':61,'Z':53,
+  '1':2,'2':6,'3':18,'4':50,'5':34,'6':22,'7':54,'8':38,'9':46,'0':42,' ':0};
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var txt=(document.getElementById('in').value||'').toUpperCase();
+    cells=[]; var out='';
+    for(var i=0;i<txt.length;i++){
+      var c=txt[i];
+      if(c===' '){ out+=' '; continue; }
+      var code=MAP[c];
+      if(code===undefined){ out+='?'; continue; }
+      cells.push(code);
+      out+=String.fromCharCode(0x2800+code);
+    }
+    document.getElementById('out').textContent=out;
+    document.getElementById('k_c').textContent=txt.length;
+    document.getElementById('k_d').textContent=cells.length;
+    document.getElementById('k_r').textContent=out.slice(0,12);
+    var n=Math.max(1,cells.length), cw=Math.min((w*0.92)/n,(h*0.8)/2.2), gap=cw*0.2;
+    cells.forEach(function(code,i){
+      var x=w*0.04+i*(cw+gap), y=h*0.2;
+      cx.strokeStyle='#2b313b'; cx.lineWidth=1;
+      cx.strokeRect(x,y,cw,cw*2);
+      for(var d=0;d<6;d++){
+        if(code & (1<<d)){
+          var col=d<3?0:1, row=d<3?d:d-3;
+          cx.fillStyle='#ff4757';
+          cx.beginPath(); cx.arc(x+cw*(col?0.68:0.32), y+cw*0.36+row*cw*0.64, cw*0.17,0,6.2832); cx.fill();
+        }
+      }
+    });
+    window.__ok=1; window.__probe={chars:txt.length,cells:cells.length};
+  }
+  function fit(){ view=fitCanvas(cv,0.42); }
+  document.getElementById('in').addEventListener('input',render);
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
 
 </script>
 </body>

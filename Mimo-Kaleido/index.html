@@ -1,66 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo Kaleido | رسام الكالايدو</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>مشكال · Mimo</title>
+<meta name="description" content="مشكال بقطاع واحد بيتكرر بعدد تماثلات، مع انعكاس ودوران وشكل متغير.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#f472b6;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#240a1e,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-canvas{max-width:100%;display:block}
-#c{width:100%;aspect-ratio:1;max-height:70vh;background:#05050a;border-radius:20px;border:1px solid var(--line);touch-action:none;cursor:crosshair;display:block;margin:0 auto}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 40px}select{width:auto;padding:8px 10px}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Kaleido</div></div></div>
-<div class="wrap fade">
-<h1>رسام الكالايدو 🖌️</h1>
-<p class="sub">ارسم بإيدك والرسمة بتتكرر على شكل نجمة متماثلة. غيّر عدد الأضلاع واللون وامسح وابدأ من جديد، وتقدر تنزّل الرسمة صورة.</p>
-<canvas id="c"></canvas><div class="row"><select id="n"><option value="4">4 أضلاع</option><option value="6" selected>6 أضلاع</option><option value="8">8 أضلاع</option><option value="12">12 ضلع</option></select><button class="btn g" id="rain">لون متغير: شغال</button><button class="btn g" id="clr">امسح</button><button class="btn g" id="save">نزّل صورة</button></div>
+<header><h1>مشكال</h1><span class="en">MIMO KALEIDO</span></header>
+<p class="lead">شكل واحد بيتكرر بالتدوير والانعكاس، فبيطلع نمط كامل متحرك.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المشكال</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_shape">شكل تاني</button><button id="b_pause">إيقاف</button></div>
+  <label style="margin-top:10px">عدد التماثلات <span id="v_s">8</span></label>
+  <input id="s_s" type="range" min="3" max="16" value="8">
+  <div class="kpis">
+    <div class="kpi"><b id="k_s">8</b><span>تماثل</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>دوران</span></div>
+    <div class="kpi"><b id="k_f">0</b><span>إطار</span></div>
+  </div>
 </div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التكرار</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">المشكال بيرسم قطاع واحد ويتكرره بالتدوير والانعكاس. أي شكل جوه القطاع بيتضاعف بعدد التماثلات، فالشكل البسيط بيتحول لنمط كامل.</p>
+</div>
+
+<footer><span>Mimo · MIMO KALEIDO</span><span>Mimo-Kaleido · batch-rep3</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const cv=document.getElementById('c'),g=cv.getContext('2d');
-let S=600,hue=300,rainbow=true,prev=null,down=false;
-function sz(){const r=cv.getBoundingClientRect();S=Math.round(r.width*Math.min(devicePixelRatio||1,2));cv.width=S;cv.height=S;clr()}
-function clr(){g.setTransform(1,0,0,1,0,0);g.fillStyle='#05050a';g.fillRect(0,0,S,S);prev=null}
-function toLocal(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*S,(e.clientY-r.top)/r.height*S]}
-function seg(a,b){const n=+document.getElementById('n').value,step=Math.PI*2/n;
- if(rainbow)hue=(hue+0.7)%360;
- for(let i=0;i<n;i++){
-  for(const flip of [1,-1]){
-   g.save();g.translate(S/2,S/2);g.rotate(i*step);g.scale(flip,1);g.translate(-S/2,-S/2);
-   g.strokeStyle='hsl('+hue+',85%,62%)';g.lineWidth=Math.max(1.5,S/240);g.lineCap='round';
-   g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore()}}}
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);down=true;prev=toLocal(e);seg(prev,prev)});
-cv.addEventListener('pointermove',e=>{if(!down)return;const p=toLocal(e);if(prev)seg(prev,p);prev=p});
-cv.addEventListener('pointerup',()=>{down=false;prev=null});
-cv.addEventListener('pointercancel',()=>{down=false;prev=null});
-document.getElementById('clr').onclick=clr;
-document.getElementById('rain').onclick=function(){rainbow=!rainbow;this.textContent='لون متغير: '+(rainbow?'شغال':'واقف')};
-document.getElementById('save').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='mimo-kaleido.png';a.click()};
-document.getElementById('n').onchange=clr;
-addEventListener('resize',sz);sz();
-window.MimoKaleido={clear:clr};
+(function(){
+  var cv=document.getElementById('cv'), view=null, sym=8, shape=0, t=0, paused=false, frames=0;
+  function piece(cx,R,phase){
+    cx.beginPath();
+    for(var i=0;i<=40;i++){
+      var a=i/40*Math.PI*2+phase;
+      var r=R*(0.35+0.5*Math.abs(Math.sin(a*(shape+1)*1.5)));
+      var x=Math.cos(a)*r, y=Math.sin(a)*r;
+      if(i===0) cx.moveTo(x,y); else cx.lineTo(x,y);
+    }
+    cx.closePath();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
+    var cxp=w/2, cyp=h/2, R=Math.min(w,h)*0.42;
+    for(var k=0;k<sym;k++){
+      cx.save();
+      cx.translate(cxp,cyp);
+      cx.rotate(k/sym*6.2832);
+      piece(cx,R,t*0.4+k*0.2);
+      cx.fillStyle='hsla('+Math.round(k/sym*360)+',80%,55%,0.35)';
+      cx.fill();
+      cx.strokeStyle='hsla('+Math.round(k/sym*360)+',85%,65%,0.75)'; cx.lineWidth=1.2; cx.stroke();
+      cx.scale(1,-1);
+      piece(cx,R,t*0.4+k*0.2+0.6);
+      cx.fillStyle='hsla('+Math.round(k/sym*360+40)+',75%,50%,0.18)';
+      cx.fill();
+      cx.restore();
+    }
+    frames++;
+    document.getElementById('k_s').textContent=sym;
+    document.getElementById('k_t').textContent=(t*0.4).toFixed(2);
+    document.getElementById('k_f').textContent=frames;
+    window.__ok=1; window.__probe={symmetry:sym,shape:shape,frames:frames};
+  }
+  function fit(){ view=fitCanvas(cv,0.86); }
+  document.getElementById('b_shape').onclick=function(){ shape++; render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); };
+  document.getElementById('b_pause').onclick=function(){ paused=!paused; if(window.MIMO_SFX) MIMO_SFX.beep(paused?420:820,.09); };
+  document.getElementById('s_s').oninput=function(){ sym=+this.value; document.getElementById('v_s').textContent=sym; render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+  setInterval(function(){ if(!paused){ t+=0.05; render(); } },60);
+})();
 
 </script>
 </body>

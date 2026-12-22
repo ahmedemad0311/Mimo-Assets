@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>سلم الخطوط · Mimo</title>
-<meta name="description" content="اكتب كلمة وشوفها على سلم نسب متدرّج، وحرّك النسبة وشوف الفرق في التوازن.">
+<title>سلم خطوط · Mimo</title>
+<meta name="description" content="سلم أحجام خطوط بنسب مختلفة، مع عرض السطر بعدد الحروف وتباعد أسطر متغير.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,14 +41,26 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>سلم الخطوط</h1><span class="en">Mimo Type Scale</span></header>
-<p class="lead">السلم بيبني أحجام من نسبة واحدة: كل درجة بتتضرب في النسبة. اكتب كلمة، جرّب النسبة، وشوف إزاي التوازن بيتغير على الشاشة.</p>
-<section class="panel"><div class="phead"><h2>الإعدادات</h2><div class="line"></div><span class="idx">01</span></div>
-<div class="row"><div style="flex:2;min-width:180px"><label>الكلمة</label><input id="word" type="text" value="Mimo تصميم" maxlength="24"></div>
-<div style="flex:1;min-width:140px"><label>النسبة</label><input id="ratio" type="range" min="105" max="160" value="125"><div style="font-size:.8rem;color:var(--dim)" id="rn">1.250</div></div></div></section>
-<section class="panel"><div class="phead"><h2>السلم</h2><div class="line"></div><span class="idx">02</span></div>
-<div id="out" style="display:flex;flex-direction:column;gap:6px"></div></section>
-<footer><span>Mimo · Mimo Type Scale</span><span>mimo-type-scale · batch-r</span></footer>
+<header><h1>سلم خطوط</h1><span class="en">MIMO TYPE SCALE</span></header>
+<p class="lead">اختار النسبة والتباعد، وشوف عرض السطر المناسب لكل حجم.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>السلم</h2><div class="line"></div></div>
+  <div id="steps" style="display:flex;flex-direction:column;gap:2px"></div>
+  <div class="row" style="margin-top:10px"><button id="b_ratio">نسبة تانية</button><button id="b_lh">تباعد الأسطر</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_r">1.250</b><span>النسبة</span></div>
+    <div class="kpi"><b id="k_n">7</b><span>درجة</span></div>
+    <div class="kpi"><b id="k_l">1.5</b><span>تباعد</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>القياس</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <p class="lead" style="margin:10px 0 0">العرض المريح للسطر بين ٤٥ و٧٥ حرف. التباعد بين الأسطر بيرتبط بحجم الخط: الأسطر الصغيرة محتاجة تباعد أكبر نسبيًا. الرسم بيقارن عرض السطر بعدد الحروف عند كل حجم.</p>
+</div>
+
+<footer><span>Mimo · MIMO TYPE SCALE</span><span>mimo-type-scale · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -65,28 +77,56 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var w=document.getElementById('word'),r=document.getElementById('ratio'),out=document.getElementById('out');
-function render(){
-  var base=12,ratio=parseInt(r.value)/100,rows='';
-  document.getElementById('rn').textContent=ratio.toFixed(3);
-  var txt=(w.value||'Mimo'),cw=(out.clientWidth||320)-66;
-  for(var i=0;i<7;i++){
-    var size=base*Math.pow(ratio,i);
-    var fit=cw*0.94/(0.6*Math.max(txt.length,3));
-    var s2=Math.max(11,Math.min(size,fit));
-    rows+='<div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #1c1c22;padding:7px 0">'
-      +'<span style="color:#6b7280;font-size:.68rem;min-width:54px;flex:none">'+s2.toFixed(1)+'px</span>'
-      +'<span style="font-size:'+s2+'px;font-weight:900;line-height:1.25;overflow-wrap:anywhere">'+txt+'</span></div>';
+(function(){
+  var cv=document.getElementById('cv'), view=null, ratios=[1.2,1.25,1.333,1.5,1.618], ri=1, n=7, lh=1.5;
+  function sizes(){ var out=[]; for(var i=-1;i<n;i++) out.push(16*Math.pow(ratios[ri],i)); return out; }
+  function render(){
+    var list=sizes();
+    var box=document.getElementById('steps'); box.innerHTML='';
+    list.forEach(function(s,i){
+      var d=document.createElement('div');
+      d.style.cssText='display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #1c2027;padding:1px 0';
+      d.innerHTML='<span style="font-size:'+Math.min(30,s).toFixed(1)+'px;line-height:'+(lh*0.7).toFixed(2)+';font-weight:700">أبجد هوّز</span><span style="margin-right:auto;color:#ffa53b;font-size:.68rem;direction:ltr">'+s.toFixed(1)+'px</span>';
+      box.appendChild(d);
+    });
+    document.getElementById('k_r').textContent=ratios[ri].toFixed(3);
+    document.getElementById('k_n').textContent=list.length;
+    document.getElementById('k_l').textContent=lh.toFixed(1);
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var maxv=list[list.length-1], bw=(w*0.86)/list.length;
+    list.forEach(function(s,i){
+      var chars=Math.round(680/s);
+      var bh=Math.min(1,chars/90)*(h*0.68);
+      cx.fillStyle=chars>=45&&chars<=75?'rgba(61,220,132,0.8)':'rgba(255,71,87,0.7)';
+      cx.fillRect(w*0.07+i*bw+bw*0.18, h*0.8-bh, bw*0.64, bh);
+      cx.fillStyle='#9aa1a9'; cx.font='9px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(chars, w*0.07+i*bw+bw*0.5, h*0.9);
+    });
+    window.__ok=1; window.__probe={ratio:ratios[ri],steps:list.length,lh:lh};
   }
-  out.innerHTML=rows;
-}
-w.oninput=render;r.oninput=render;render();
+  function fit(){ view=fitCanvas(cv,0.4); }
+  document.getElementById('b_ratio').onclick=function(){ ri=(ri+1)%ratios.length; render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); };
+  document.getElementById('b_lh').onclick=function(){ lh=lh>=1.8?1.2:lh+0.15; render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.07); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
 
 </script>
 </body>

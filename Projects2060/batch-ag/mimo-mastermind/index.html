@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>كاسر الكود · Mimo</title>
-<meta name="description" content="أربع خانات من ست ألوان والتكرار مسموح: النقط بتقولك كام لون صح في المكان الصح وكام في المكان الغلط.">
+<title>ماستر مايند · Mimo</title>
+<meta name="description" content="لعبة تخمين كود من ٤ ألوان بـ٨ محاولات، بعلامات صح في المكان وصح في مكان تاني.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,26 +41,25 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>كاسر الكود</h1><span class="en">MIMO MASTERMIND</span></header>
-<p class="lead">السودا لون صح ومكان صح، والبيضا لون موجود في مكان غلط. عشر محاولات تكفي لو قريت التلميح صح.</p>
+<header><h1>ماستر مايند</h1><span class="en">MIMO MASTERMIND</span></header>
+<p class="lead">خمّن الكود، والعلامات بتقولك كام صح في مكانه وكام موجود في مكان تاني.</p>
 
 <div class="panel">
   <div class="phead"><span class="idx">01</span><h2>اللوحة</h2><div class="line"></div></div>
-  <div id="rows" style="display:flex;flex-direction:column;gap:8px"></div>
-  <div class="row" style="margin-top:12px" id="pal"></div>
-  <div class="row" style="margin-top:8px"><button id="b_check">جرّب</button><button id="b_clear">امسح الصف</button><button id="b_new">لعبة جديدة</button></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_submit">جرّب التخمين</button><button id="b_new">كود جديد</button></div>
   <div class="kpis">
-    <div class="kpi"><b id="k_tries">0</b><span>محاولة</span></div>
-    <div class="kpi"><b id="k_left">10</b><span>باقي</span></div>
-    <div class="kpi"><b id="k_msg">-</b><span>النتيجة</span></div>
+    <div class="kpi"><b id="k_t">8</b><span>محاولات متبقية</span></div>
+    <div class="kpi"><b id="k_p">0</b><span>صح في المكان</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>صح في مكان تاني</span></div>
   </div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>التلميح</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">الكود أربع خانات من ست ألوان، والتكرار مسموح. النقطة السودا معناها لون صح في المكان الصح، والبيضا معناها لون موجود في مكان غلط. الأرقام بتتقري من غير ترتيب: نقطة سودا أهم من أي بيضا.</p>
+  <div class="phead"><span class="idx">02</span><h2>اللعبة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الكود ٤ ألوان من ٦. دوس على الدواير تحت تختار ألوانك، والدواير الصغيرة بتقولك كام لون صح في مكانه (أحمر) وكام لون موجود بس في مكان تاني (أبيض).</p>
 </div>
 
-<footer><span>Mimo · MIMO MASTERMIND</span><span>mimo-mastermind · batch-ag</span></footer>
+<footer><span>Mimo · MIMO MASTERMIND</span><span>mimo-mastermind · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -93,74 +92,69 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <script>
 
 (function(){
-  var COLORS=['#ff4757','#4cd97b','#3ec1d3','#f6d55c','#b06ab3','#eceff2'];
-  var secret=[], guess=[], tries=0, msg='-', over=false, rows=[];
-  function newGame(){
-    secret=[0,0,0,0].map(function(){ return Math.floor(Math.random()*COLORS.length); });
-    guess=[]; tries=0; msg='-'; over=false; rows=[]; render();
-  }
-  function score(g){
-    var s=secret.slice(), used=[false,false,false,false], black=0, white=0;
-    g.forEach(function(c,i){ if(c===s[i]){ black++; used[i]=true; } });
-    g.forEach(function(c,i){
-      if(c===s[i]) return;
-      for(var j=0;j<4;j++){ if(!used[j] && s[j]===c){ used[j]=true; white++; break; } }
-    });
-    return {black:black, white:white};
-  }
-  function render(){
-    var box=document.getElementById('rows');
-    box.innerHTML='';
-    rows.forEach(function(r){
-      var d=document.createElement('div');
-      d.style.cssText='display:flex;gap:6px;align-items:center';
-      r.g.forEach(function(c){
-        var s=document.createElement('span');
-        s.style.cssText='width:26px;height:26px;border-radius:50%;background:'+COLORS[c]+';border:1px solid #26262e';
-        d.appendChild(s);
-      });
-      var t=document.createElement('span');
-      t.textContent=r.black+' سودا · '+r.white+' بيضا';
-      t.style.cssText='font-size:.72rem;color:#9aa1a9;margin-inline-start:8px';
-      d.appendChild(t); box.appendChild(d);
-    });
-    var cur=document.createElement('div');
-    cur.style.cssText='display:flex;gap:6px;align-items:center;padding-top:6px;border-top:1px dashed #26262e';
-    for(var i=0;i<4;i++){
-      var s=document.createElement('span');
-      s.style.cssText='width:26px;height:26px;border-radius:50%;background:'+(guess[i]!==undefined?COLORS[guess[i]]:'#101016')+';border:1px solid #26262e';
-      cur.appendChild(s);
-    }
-    box.appendChild(cur);
-    document.getElementById('k_tries').textContent=tries;
-    document.getElementById('k_left').textContent=Math.max(0,10-tries);
-    document.getElementById('k_msg').textContent=msg;
-    window.__probe={tries:tries, left:Math.max(0,10-tries), over:over?1:0, msg:msg};
-  }
-  function check(){
-    if(over||guess.length!==4) return;
-    var r=score(guess);
-    rows.push({g:guess.slice(), black:r.black, white:r.white});
-    tries++; guess=[];
-    if(r.black===4){ over=true; msg='كسبت'; window.MIMO_SFX.beep(780,.25); }
-    else if(tries>=10){ over=true; msg='خسرت'; window.MIMO_SFX.beep(180,.25,'sawtooth'); }
-    else window.MIMO_SFX.beep(560,.06);
+  var cv=document.getElementById('cv'), view=null, COLORS=['#ff4757','#ffa53b','#5ee0c0','#2f6df2','#c86bff','#e9f0f4'];
+  var secret=[], guess=[0,0,0,0], tries=[], left=8, exact=0, near=0, won=false, sel=0;
+  function reset(){
+    secret=[]; for(var i=0;i<4;i++) secret.push(Math.floor(Math.random()*6));
+    guess=[0,0,0,0]; tries=[]; left=8; exact=0; near=0; won=false; sel=0;
     render();
   }
-  var pal=document.getElementById('pal');
-  COLORS.forEach(function(c,i){
-    var b=document.createElement('button');
-    b.style.cssText='width:34px;height:34px;border-radius:50%;background:'+c+';border:2px solid #26262e;padding:0';
-    b.onclick=function(){
-      if(over||guess.length>=4) return;
-      guess.push(i); window.MIMO_SFX.beep(480+i*40,.04); render();
-    };
-    pal.appendChild(b);
+  function submit(){
+    if(won||left<=0) return;
+    var sec=secret.slice(), g=guess.slice(), ex=0, nr=0;
+    for(var i=0;i<4;i++){ if(g[i]===sec[i]){ ex++; sec[i]=-1; g[i]=-2; } }
+    for(var k=0;k<4;k++){ if(g[k]>=0){ var j=sec.indexOf(g[k]); if(j>=0){ nr++; sec[j]=-1; } } }
+    tries.push({g:guess.slice(),ex:ex,nr:nr});
+    left--; exact=ex; near=nr;
+    if(ex===4){ won=true; if(window.MIMO_SFX) MIMO_SFX.beep(920,.25,'triangle'); }
+    else if(window.MIMO_SFX) MIMO_SFX.beep(ex?760:420,.1);
+    guess=[0,0,0,0]; sel=0;
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var rw=w*0.7, rh=h*0.8/Math.max(1,tries.length+1);
+    tries.forEach(function(t,i){
+      var y=h*0.05+i*rh;
+      t.g.forEach(function(c,k){
+        cx.fillStyle=COLORS[c];
+        cx.beginPath(); cx.arc(w*0.08+k*(rw/6), y+rh*0.4, Math.min(rh*0.28,14),0,6.2832); cx.fill();
+      });
+      for(var e=0;e<t.ex;e++){ cx.fillStyle='#ff4757'; cx.fillRect(w*0.62+e*9, y+rh*0.28, 6,6); }
+      for(var n=0;n<t.nr;n++){ cx.fillStyle='#e9f0f4'; cx.fillRect(w*0.62+n*9, y+rh*0.52, 6,6); }
+    });
+    var y2=h*0.05+tries.length*rh;
+    guess.forEach(function(c,k){
+      cx.fillStyle=COLORS[c];
+      cx.beginPath(); cx.arc(w*0.08+k*(rw/6), y2+rh*0.45, Math.min(rh*0.3,16),0,6.2832); cx.fill();
+      if(k===sel){ cx.strokeStyle='#ffa53b'; cx.lineWidth=2; cx.stroke(); }
+    });
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText(won?'حليتها!':(left>0?'باقي '+left+' محاولات':'خلصت المحاولات'), w*0.04, h*0.97);
+    document.getElementById('k_t').textContent=left;
+    document.getElementById('k_p').textContent=exact;
+    document.getElementById('k_s').textContent=near;
+    window.__ok=1; window.__probe={tries:tries.length,left:left,won:won?1:0};
+  }
+  function fit(){ view=fitCanvas(cv,0.72); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*view.w, y=(e.clientY-r.top)/r.height*view.h;
+    var rh=view.h*0.8/Math.max(1,tries.length+1), y2=view.h*0.05+tries.length*rh;
+    if(Math.abs(y-y2-rh*0.45)<rh*0.5){
+      var k=Math.floor((x-view.w*0.08)/(view.w*0.7/6));
+      if(k>=0&&k<4){ sel=k; render(); return; }
+    }
+    if(y>view.h*0.86){
+      var ci=Math.floor((x-view.w*0.04)/(view.w*0.15));
+      if(ci>=0&&ci<6){ guess[sel]=ci; sel=(sel+1)%4; render(); if(window.MIMO_SFX) MIMO_SFX.beep(600+ci*40,.05); }
+    }
   });
-  document.getElementById('b_check').onclick=check;
-  document.getElementById('b_clear').onclick=function(){ guess=[]; render(); };
-  document.getElementById('b_new').onclick=function(){ window.MIMO_SFX.beep(500,.1); newGame(); };
-  newGame(); window.__ok=1;
+  document.getElementById('b_submit').onclick=submit;
+  document.getElementById('b_new').onclick=reset;
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); reset();
 })();
 
 </script>

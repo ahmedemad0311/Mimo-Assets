@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>نسبة الصورة · Mimo</title>
-<meta name="description" content="نسبة العرض للارتفاع بأبسط صورة ومعاها اسم المقاس: اكتب المقاس الأصلي وشوف العرض الجديد بيطلع بكام.">
+<title>نسبة الأبعاد · Mimo</title>
+<meta name="description" content="حساب نسبة الأبعاد بأي مقاس، بأقرب نسبة معروفة ومعاينة للمستطيل جوه إطار مرجعي.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,37 +41,26 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>نسبة الصورة</h1><span class="en">MIMO ASPECT</span></header>
-<p class="lead">القسمة على القاسم المشترك بتدي النسبة في أبسط صورة، والاسم بيتحدد من النسبة. التحويل بيحافظ على الشكل من غير مط.</p>
+<header><h1>نسبة الأبعاد</h1><span class="en">MIMO ASPECT</span></header>
+<p class="lead">حط العرض والارتفاع، وشوف النسبة المختصرة وأقرب نسبة معروفة والمعاينة.</p>
 
 <div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>المقاسات</h2><div class="line"></div></div>
-  <div class="row">
-    <input type="number" id="i_w" value="1920" style="max-width:110px">
-    <span style="color:#9aa1a9">×</span>
-    <input type="number" id="i_h" value="1080" style="max-width:110px">
-    <button id="b_calc">احسب</button>
-  </div>
-  <div class="kpis" style="margin-top:12px">
-    <div class="kpi"><b id="k_ratio">-</b><span>النسبة</span></div>
-    <div class="kpi"><b id="k_dec">-</b><span>عشري</span></div>
-    <div class="kpi"><b id="k_name">-</b><span>المقاس</span></div>
+  <div class="phead"><span class="idx">01</span><h2>الأبعاد</h2><div class="line"></div></div>
+  <div class="row"><input id="w" type="number" value="1280" style="direction:ltr"><input id="h" type="number" value="720" style="direction:ltr"></div>
+  <div class="row" style="margin-top:8px"><button data-r="16:9">16:9</button><button data-r="4:3">4:3</button><button data-r="1:1">1:1</button><button data-r="9:16">9:16</button><button data-r="21:9">21:9</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_r">16:9</b><span>النسبة</span></div>
+    <div class="kpi"><b id="k_d">0.00</b><span>عشري</span></div>
+    <div class="kpi"><b id="k_o">—</b><span>أقرب نسبة</span></div>
   </div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>التحويل</h2><div class="line"></div></div>
-  <div class="row">
-    <input type="number" id="i_new" value="1280" placeholder="العرض الجديد" style="max-width:130px">
-    <button id="b_fit">طبّق النسبة</button>
-  </div>
-  <p class="lead" style="margin:10px 0 0" id="out">العرض الجديد بيطلع معاه ارتفاع بنفس النسبة.</p>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">03</span><h2>ليه مهم</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">لما تحافظ على النسبة، الصورة مش بتتمط. اختيار النسبة الصح من الأول بيوفر قص وتكبير بعدين، وده الفرق بين صورة حادة وصورة باينة ممدودة.</p>
+  <div class="phead"><span class="idx">02</span><h2>المعاينة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <p class="lead" style="margin:10px 0 0">النسبة هي العلاقة بين العرض والارتفاع بعد القسمة على القاسم المشترك. الرسم بيوري المستطيل الفعلي جوه إطار المرجع، والفرق بينه وبين أقرب نسبة معروفة بيظهر في العداد.</p>
 </div>
 
-<footer><span>Mimo · MIMO ASPECT</span><span>mimo-aspect · batch-ag</span></footer>
+<footer><span>Mimo · MIMO ASPECT</span><span>mimo-aspect · batch-rep2</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -104,31 +93,48 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <script>
 
 (function(){
-  function gcd(a,b){ return b?gcd(b,a%b):a; }
-  var COMMON={'16:9':'شاشة عريضة','9:16':'موبايل','4:3':'كلاسيك','3:4':'صورة','1:1':'مربع','21:9':'سينما','3:2':'كاميرا','2:3':'بوستر'};
-  function calc(){
-    var w=Math.max(1,Math.round(+document.getElementById('i_w').value||0));
-    var h=Math.max(1,Math.round(+document.getElementById('i_h').value||0));
-    var g=gcd(w,h);
-    var rw=w/g, rh=h/g;
-    var ratio=rw+':'+rh;
-    document.getElementById('k_ratio').textContent=ratio;
-    document.getElementById('k_dec').textContent=(w/h).toFixed(3);
-    var name=COMMON[ratio]||'نسبة مخصصة';
-    document.getElementById('k_name').textContent=name;
-    window.__probe={w:w, h:h, ratio:ratio, decimal:+(w/h).toFixed(3)};
-    return {w:w,h:h,dec:w/h};
+  var cv=document.getElementById('cv'), view=null, W=1280, H=720;
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=b; b=a%b; a=t; } return a||1; }
+  function ratio(){ var g=gcd(W,H); return [W/g,H/g]; }
+  var KNOWN=[[16,9],[4,3],[3,2],[1,1],[21,9],[9,16],[5,4],[2,1]];
+  function nearest(){
+    var best=null, bd=1e9, r=W/H;
+    KNOWN.forEach(function(k){ var d=Math.abs(k[0]/k[1]-r); if(d<bd){ bd=d; best=k; } });
+    return best;
   }
-  function fit(){
-    var c=calc();
-    var nw=Math.max(1,Math.round(+document.getElementById('i_new').value||0));
-    var nh=Math.round(nw/c.dec);
-    document.getElementById('out').textContent=nw+' × '+nh+' بنفس نسبة '+c.w+'×'+c.h;
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var boxW=w*0.8, boxH=h*0.7, r=W/H;
+    var rw=boxW, rh=rw/r;
+    if(rh>boxH){ rh=boxH; rw=rh*r; }
+    var x=(w-rw)/2, y=(h-rh)/2;
+    cx.fillStyle='rgba(255,71,87,0.22)'; cx.fillRect(x,y,rw,rh);
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2.5; cx.strokeRect(x,y,rw,rh);
+    cx.strokeStyle='rgba(255,255,255,0.10)'; cx.setLineDash([4,4]); cx.strokeRect((w-boxW)/2,(h-boxH)/2,boxW,boxH); cx.setLineDash([]);
+    cx.fillStyle='#dfe7ef'; cx.font='12px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText(W+' × '+H, w/2, y+rh/2);
+    var rr=ratio(), n=nearest();
+    document.getElementById('k_r').textContent=rr[0]+':'+rr[1];
+    document.getElementById('k_d').textContent=(W/H).toFixed(3);
+    document.getElementById('k_o').textContent=n[0]+':'+n[1];
+    window.__ok=1; window.__probe={w:W,h:H,ratio:rr.join(':')};
   }
-  document.getElementById('b_calc').onclick=function(){ window.MIMO_SFX.beep(520,.06); calc(); };
-  document.getElementById('b_fit').onclick=function(){ window.MIMO_SFX.beep(600,.06); fit(); };
-  ['i_w','i_h'].forEach(function(id){ document.getElementById(id).oninput=calc; });
-  calc(); fit(); window.__ok=1;
+  function fit(){ view=fitCanvas(cv,0.56); }
+  function read(){ W=Math.max(1,+document.getElementById('w').value||1); H=Math.max(1,+document.getElementById('h').value||1); render(); }
+  document.getElementById('w').addEventListener('input',read);
+  document.getElementById('h').addEventListener('input',read);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-r]'),function(b){
+    b.onclick=function(){
+      var p=b.dataset.r.split(':').map(Number);
+      W=p[0]*80; H=p[1]*80;
+      document.getElementById('w').value=W; document.getElementById('h').value=H;
+      render(); if(window.MIMO_SFX) MIMO_SFX.beep(680,.07);
+    };
+  });
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
 })();
 
 </script>

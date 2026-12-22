@@ -1,65 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo Flash | بطاقات مذاكرة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>كروت مراجعة · Mimo</title>
+<meta name="description" content="مراجعة بكروت سؤال وجواب بتقييم «عرفتها» و«مش متأكد»، مع رسم لقوة كل كارت واختصارات كيبورد.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#34d399;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#04231a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-canvas{max-width:100%;display:block}
-.decks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.deck{background:var(--card2);border:1px solid var(--line);color:#dfe3e6;border-radius:12px;padding:9px 13px;font-family:inherit;font-size:.8rem;cursor:pointer;transition:.2s}.deck.on{background:var(--ac);color:#04231a;font-weight:800;border-color:var(--ac)}.stage{perspective:1200px;margin:16px auto;max-width:520px;height:260px}.fc{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer}.fc.flip{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:24px;text-align:center;border:1px solid var(--line)}.front{background:linear-gradient(150deg,#17594a,#0d3b2e)}.back{background:linear-gradient(150deg,#10493a,#0a2a22);transform:rotateY(180deg)}.face .q{font-size:clamp(1.35rem,6vw,2.1rem);font-weight:900;line-height:1.5;color:#fff}.face .hint{color:#b9d9cd;font-size:.75rem}.face .a{font-size:clamp(1rem,4vw,1.4rem);font-weight:800;color:var(--ac);line-height:1.7}.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;max-width:520px;margin:0 auto 8px}.prog i{display:block;height:100%;background:var(--ac);width:0;transition:width .35s}.sc{display:flex;gap:14px;justify-content:center;font-size:.8rem;color:var(--mut);margin-bottom:40px}.sc b{color:#fff}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Flash</div></div></div>
-<div class="wrap fade">
-<h1>بطاقات مذاكرة ⚡</h1>
-<p class="sub">اختار مجموعة، اقلب الكارت بالدوس عليه، وعلّم نفسك: عرفتها ولا لأ. البطاقة بتلف في الهوا بثلاثة أبعاد.</p>
-<div class="decks" id="decks"></div>
-<div class="prog"><i id="pi"></i></div>
-<div class="stage"><div class="fc" id="fc"><div class="face front"><div class="hint" id="hint">دوس على الكارت للقلب</div><div class="q" id="q">…</div></div><div class="face back"><div class="hint">الإجابة</div><div class="a" id="a">…</div></div></div></div>
-<div class="bar"><button class="btn g" id="prev">↩ السابق</button><button class="btn" id="know">عرفتها ✓</button><button class="btn g" id="dunno">مش عارف ✗</button><button class="btn g" id="next">التالي ↪</button></div>
-<div class="sc"><span>البطاقة <b id="idx">1</b> من <b id="tot">0</b></span><span>عرفتها <b id="ok">0</b></span><span>لسه <b id="no">0</b></span></div>
+<header><h1>كروت مراجعة</h1><span class="en">MIMO FLASH</span></header>
+<p class="lead">اقلب الكارت وقيّم نفسك، والقوة بتزيد مع كل مرة تعرفها.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الكارت</h2><div class="line"></div></div>
+  <div id="card" style="background:#101016;border:1px solid #26262e;border-radius:16px;padding:26px 18px;text-align:center;min-height:110px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+    <span id="front" style="font-size:1.1rem;font-weight:700">دوس على الكارت تشوف الإجابة</span>
+  </div>
+  <div class="row" style="margin-top:10px"><button id="b_show">اقلب</button><button id="b_good">عرفتها</button><button id="b_bad">مش متأكد</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_i">1</b><span>كارت</span></div>
+    <div class="kpi"><b id="k_g">0</b><span>عرفتها</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>مستحقة</span></div>
+  </div>
 </div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>التقدّم</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO FLASH</span><span>Mimo-Flash · batch-rep1</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const DECKS={
- 'إنجليزي يومي':[['يتمنى','wish'],['مزدحم','crowded'],['بسرعة','quickly'],['يقرر','decide'],['متأخر','late'],['رخيص','cheap'],['يجرب','try'],['مفيد','useful'],['صعب','difficult'],['سهل','easy'],['يشرح','explain'],['يخزن','store']],
- 'رياضيات':[['٧ × ٨','56'],['جذر ١٤٤','12'],['١٥٪ من ٢٠٠','30'],['٣² + ٤²','25'],['٢٠ ÷ ٤ + ٣','8'],['١٠٠ − ٤٥','55'],['٩ × ٩','81'],['محيط مربع ضلعه ٧','28'],['١٢ × ١٢','144'],['نص ٨٤','42']],
- 'معلومات عامة':[['أطول نهر في العالم','النيل'],['عاصمة اليابان','طوكيو'],['عدد الكواكب','8'],['أكبر محيط','الهادي'],['عدد أضلاع المسدس','6'],['عاصمة مصر','القاهرة'],['أسرع حيوان بري','الفهد'],['غاز التنفس','الأكسجين'],['عدد أيام السنة الكبيسة','366'],['أكبر قارة','آسيا']]
-};
-let deck=Object.keys(DECKS)[0],i=0,ok=0,no=0,flipped=false;
-const fc=document.getElementById('fc'),q=document.getElementById('q'),a=document.getElementById('a'),hint=document.getElementById('hint'),idx=document.getElementById('idx'),tot=document.getElementById('tot'),okEl=document.getElementById('ok'),noEl=document.getElementById('no'),pi=document.getElementById('pi');
-function sfx(n){try{MimoSFX.play(n)}catch(e){}}
-function renderDecks(){const d=document.getElementById('decks');d.innerHTML='';Object.keys(DECKS).forEach(k=>{const b=document.createElement('button');b.className='deck'+(k===deck?' on':'');b.textContent=k+' ('+DECKS[k].length+')';b.onclick=()=>{deck=k;i=0;ok=no=0;sfx('tap');renderDecks();show()};d.appendChild(b)})}
-function show(){const c=DECKS[deck][i];q.textContent=c[0];a.textContent=c[1];idx.textContent=i+1;tot.textContent=DECKS[deck].length;okEl.textContent=ok;noEl.textContent=no;pi.style.width=(i/DECKS[deck].length*100)+'%';fc.classList.remove('flip');flipped=false;hint.textContent='دوس على الكارت للقلب'}
-function flip(){flipped=!flipped;fc.classList.toggle('flip',flipped);sfx('tap')}
-fc.onclick=flip;
-document.getElementById('next').onclick=()=>{i=(i+1)%DECKS[deck].length;sfx('whoosh');show()};
-document.getElementById('prev').onclick=()=>{i=(i-1+DECKS[deck].length)%DECKS[deck].length;sfx('whoosh');show()};
-document.getElementById('know').onclick=()=>{ok++;sfx('coin');if(i<DECKS[deck].length-1){i++}show()};
-document.getElementById('dunno').onclick=()=>{no++;sfx('whoosh');if(i<DECKS[deck].length-1){i++}show()};
-renderDecks();show();
+(function(){
+  var cv=document.getElementById('cv'), view=null, deck=[], i=0, shown=false, good=0, log=[];
+  var CARDS=[['عاصمة اليابان','طوكيو'],['سرعة الضوء','٣٠٠ ألف كم/ث'],['عدد أضلاع المسدس','٦'],['ناتج ٧×٨','٥٦'],['أطول نهر في العالم','النيل'],['مكتشف الجاذبية','نيوتن'],['عدد أيام السنة الكبيسة','٣٦٦'],['وحدة قياس القوة','نيوتن'],['لغة البرمجة اللي بتشتغل في المتصفح','جافاسكريبت'],['عدد لترات في المتر المكعب','١٠٠٠']];
+  function reset(){
+    deck=CARDS.map(function(c){ return {q:c[0],a:c[1],due:0,ok:0}; });
+    for(var k=deck.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=deck[k]; deck[k]=deck[j]; deck[j]=t; }
+    i=0; shown=false; good=0; log=[];
+  }
+  function cur(){ return deck[i%deck.length]; }
+  function paintCard(){
+    var c=cur();
+    document.getElementById('front').textContent=shown?c.a:c.q;
+    document.getElementById('front').style.color=shown?'#5ee0c0':'#eceff2';
+    document.getElementById('k_i').textContent=(i%deck.length)+1;
+    document.getElementById('k_g').textContent=good;
+    document.getElementById('k_d').textContent=deck.filter(function(d){ return d.ok<1; }).length;
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#08090d'; cx.fillRect(0,0,w,h);
+    var n=deck.length, bw=(w*0.84)/n;
+    deck.forEach(function(d,k){
+      var hh=(0.25+d.ok*0.25)*(h*0.6);
+      cx.fillStyle=d.ok>=1?'#3ddc84':(d.ok>0?'#ffa53b':'#2b313b');
+      cx.fillRect(w*0.08+k*bw+bw*0.18, h*0.82-hh, bw*0.64, hh);
+    });
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText('قوة كل كارت في المجموعة', w/2, h*0.94);
+    window.__ok=1; window.__probe={cards:n,index:i%n,shown:shown?1:0,good:good};
+  }
+  function fit(){ view=fitCanvas(cv,0.4); }
+  function next(){ i++; shown=false; paintCard(); render(); }
+  document.getElementById('card').onclick=function(){ shown=!shown; paintCard(); if(window.MIMO_SFX) MIMO_SFX.beep(shown?720:520,.07); };
+  document.getElementById('b_show').onclick=function(){ shown=!shown; paintCard(); };
+  document.getElementById('b_good').onclick=function(){ cur().ok=Math.min(2,cur().ok+1); good++; log.push(1); next(); if(window.MIMO_SFX) MIMO_SFX.beep(880,.1,'triangle'); };
+  document.getElementById('b_bad').onclick=function(){ cur().ok=Math.max(0,cur().ok-1); log.push(0); next(); if(window.MIMO_SFX) MIMO_SFX.beep(360,.12,'sawtooth'); };
+  window.addEventListener('keydown',function(e){
+    if(e.key===' '){ e.preventDefault(); document.getElementById('card').click(); }
+    if(e.key==='ArrowRight') document.getElementById('b_good').click();
+    if(e.key==='ArrowLeft') document.getElementById('b_bad').click();
+  });
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); fit(); paintCard(); render();
+})();
 
 </script>
 </body>

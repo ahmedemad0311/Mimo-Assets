@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>البقشيش · Mimo</title>
-<meta name="description" content="حساب الفاتورة بالبقشيش والنصيب لكل واحد: اختار النسبة وعدد الناس، وقرّب لفوق لو مش عايز كسور.">
+<title>بقشيش · Mimo</title>
+<meta name="description" content="حساب البقشيش وتقسيمه على عدد الأشخاص، مع رسم بيوضح نصيب كل واحد وجزء البقشيش جواه.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,29 +41,29 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>البقشيش</h1><span class="en">MIMO TIP</span></header>
-<p class="lead">البقشيش نسبة من الحساب، والنصيب هو الإجمالي على عدد الناس. التقريب لفوق بيمنع إن حد يدفع أكتر من نصيبه.</p>
+<header><h1>بقشيش</h1><span class="en">MIMO TIP</span></header>
+<p class="lead">اكتب الحساب وحرّك نسبة البقشيش وعدد الأشخاص، والرسم بيقسّم المبلغ.</p>
 
 <div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>الفاتورة</h2><div class="line"></div></div>
-  <div class="row">
-    <input type="number" id="i_bill" value="240" placeholder="الحساب" style="max-width:120px">
-    <input type="number" id="i_people" value="4" placeholder="عدد" style="max-width:90px">
-    <select id="i_pct" style="max-width:120px"><option value="0">بدون</option><option value="5">5%</option><option value="10" selected>10%</option><option value="12">12%</option><option value="15">15%</option></select>
-  </div>
-  <div class="kpis" style="margin-top:12px">
+  <div class="phead"><span class="idx">01</span><h2>الحساب</h2><div class="line"></div></div>
+  <input id="bill" type="number" value="340" placeholder="الحساب" style="direction:ltr;text-align:left">
+  <label style="margin-top:8px">البقشيش <span id="v_t">12</span>%</label>
+  <input id="s_t" type="range" min="0" max="30" value="12">
+  <label style="margin-top:6px">عدد الأشخاص <span id="v_n">3</span></label>
+  <input id="s_n" type="range" min="1" max="12" value="3">
+  <div class="kpis">
     <div class="kpi"><b id="k_tip">0</b><span>البقشيش</span></div>
-    <div class="kpi"><b id="k_total">0</b><span>الإجمالي</span></div>
-    <div class="kpi"><b id="k_each">0</b><span>على كل واحد</span></div>
+    <div class="kpi"><b id="k_tot">0</b><span>الإجمالي</span></div>
+    <div class="kpi"><b id="k_each">0</b><span>نصيب الفرد</span></div>
   </div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>التقريب</h2><div class="line"></div></div>
-  <div class="row"><button id="b_round">قرّب لفوق</button><button id="b_exact">بالظبط</button></div>
-  <p class="lead" id="out" style="margin:10px 0 0">التقريب لفوق بيسيب فرق بسيط، بس بيمنع إن حد يدفع أكتر من نصيبه.</p>
+  <div class="phead"><span class="idx">02</span><h2>التقسيم</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <p class="lead" style="margin:10px 0 0">الرسم بيقسّم الإجمالي على الأشخاص: كل شريط هو نصيب واحد، والجزء الأحمر هو البقشيش جواه. لو الأرقام مش مدورة، الفرق بيتوزع على أول شخص عشان المجموع يطابق الإجمالي بالظبط.</p>
 </div>
 
-<footer><span>Mimo · MIMO TIP</span><span>mimo-tip · batch-ag</span></footer>
+<footer><span>Mimo · MIMO TIP</span><span>mimo-tip · batch-rep2</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -96,27 +96,38 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <script>
 
 (function(){
-  var round=false;
+  var cv=document.getElementById('cv'), view=null, bill=340, tip=12, n=3;
   function calc(){
-    var bill=Math.max(0,+document.getElementById('i_bill').value||0);
-    var people=Math.max(1,Math.round(+document.getElementById('i_people').value||1));
-    var pct=+document.getElementById('i_pct').value;
-    var tip=bill*pct/100;
-    var total=bill+tip;
-    var each=total/people;
-    var shown=round?Math.ceil(each):each;
-    document.getElementById('k_tip').textContent=tip.toFixed(2);
-    document.getElementById('k_total').textContent=total.toFixed(2);
-    document.getElementById('k_each').textContent=shown.toFixed(2);
-    document.getElementById('out').textContent=round?
-      ('كل واحد يدفع '+shown.toFixed(0)+' جنيه، والمجموع هيبقى '+(shown*people).toFixed(0)+' جنيه.'):
-      ('كل واحد يدفع '+each.toFixed(2)+' جنيه بالظبط.');
-    window.__probe={bill:bill, tip:+tip.toFixed(2), each:+shown.toFixed(2), people:people, pct:pct};
+    var t=bill*tip/100, total=bill+t, each=total/n;
+    return {t:t,total:total,each:each};
   }
-  ['i_bill','i_people','i_pct'].forEach(function(id){ document.getElementById(id).oninput=calc; document.getElementById(id).onchange=calc; });
-  document.getElementById('b_round').onclick=function(){ round=true; window.MIMO_SFX.beep(520,.06); calc(); };
-  document.getElementById('b_exact').onclick=function(){ round=false; window.MIMO_SFX.beep(600,.06); calc(); };
-  calc(); window.__ok=1;
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h, r=calc();
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var bw=(w*0.9)/n, maxv=r.total/n;
+    for(var i=0;i<n;i++){
+      var hh=(h*0.62)*(r.each/maxv);
+      var x=w*0.05+i*bw+bw*0.12;
+      cx.fillStyle='#2f6df6'; cx.fillRect(x,h*0.82-hh,bw*0.76,hh);
+      var tipPart=hh*(r.t/r.total);
+      cx.fillStyle='#ff4757'; cx.fillRect(x,h*0.82-hh,bw*0.76,tipPart);
+      cx.fillStyle='#dfe7ef'; cx.font='10px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(Math.round(r.each), x+bw*0.38, h*0.90);
+    }
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('نصيب كل واحد · الأحمر بقشيش', w*0.05, h*0.97);
+    document.getElementById('k_tip').textContent=r.t.toFixed(0);
+    document.getElementById('k_tot').textContent=r.total.toFixed(0);
+    document.getElementById('k_each').textContent=r.each.toFixed(2);
+    window.__ok=1; window.__probe={bill:bill,tip:tip,people:n,total:+r.total.toFixed(2)};
+  }
+  function fit(){ view=fitCanvas(cv,0.46); }
+  document.getElementById('bill').addEventListener('input',function(){ bill=+this.value||0; render(); });
+  document.getElementById('s_t').addEventListener('input',function(){ tip=+this.value; document.getElementById('v_t').textContent=tip; render(); });
+  document.getElementById('s_n').addEventListener('input',function(){ n=+this.value; document.getElementById('v_n').textContent=n; render(); });
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
 })();
 
 </script>

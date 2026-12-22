@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>مثلث باسكال · Mimo</title>
-<meta name="description" content="مثلث باسكال تفاعلي: اختار عدد الأسطر، شوف الأرقام الزوجية تتلوّن، واقرا معاملات أي سطر وناتج مجموعه.">
+<meta name="description" content="مثلث باسكال بأي عدد صفوف، وتلوين القابل للقسمة بيرسم مثلث سيربينسكي.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,24 +42,24 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>مثلث باسكال</h1><span class="en">MIMO PASCAL</span></header>
-<p class="lead">شوف مثلث باسكال بيتكوّن سطر ورا سطر: كل رقم مجموع اللي فوقه، والأسطر دي هي معاملات مفكوك (a+b)ⁿ.</p>
-<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:200px;overflow:auto;white-space:pre-wrap}textarea{font-family:ui-monospace,monospace;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.85rem;width:100%;resize:vertical;direction:ltr;text-align:left}</style>
-<section class="panel"><div class="phead"><h2>المثلث</h2><div class="line"></div><span class="idx">01</span></div>
-<div id="tri" style="background:#101016;border:1px solid var(--ln);border-radius:12px;padding:12px;overflow-x:auto"></div>
-</section>
-<section class="panel"><div class="phead"><h2>التحكم</h2><div class="line"></div><span class="idx">02</span></div>
-<div class="row">
-  <div style="flex:2;min-width:170px"><label>عدد الأسطر <b id="rv">12</b></label><input id="rows" type="range" min="3" max="18" value="12"></div>
-  <div style="flex:1;min-width:130px"><label>تلوين</label><select id="mode"><option value="even">الزوجي</option><option value="three">مضاعفات 3</option><option value="none">بدون</option></select></div>
-</div>
-<div class="kpis">
-  <div class="kpi"><b id="k_sum">0</b><span>مجموع السطر الأخير</span></div>
-  <div class="kpi"><b id="k_mid">0</b><span>الرقم الأوسط</span></div>
-  <div class="kpi"><b id="k_all">0</b><span>مجموع كل الأرقام</span></div>
-</div>
-</section>
+<p class="lead">لوّن الخلايا اللي بتقبل القسمة على رقم، هيطلع لك فركتال من غير ما ترسمه.</p>
 
-<footer><span>Mimo · MIMO PASCAL</span><span>mimo-pascal · batch-w</span></footer>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المثلث</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_mod">غيّر المقسوم</button><button id="b_rows">صفوف أكتر</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_r">16</b><span>صفوف</span></div>
+    <div class="kpi"><b id="k_m">2</b><span>المقسوم</span></div>
+    <div class="kpi"><b id="k_c">0</b><span>خلايا ملونة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>سيربينسكي</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">مثلث باسكال بيتكوّن بجمع العددين اللي فوقه. لو لونت الخلايا اللي بتقبل القسمة على رقم، بيطلع شكل مثلث سيربينسكي — والفركتال ده مش مرسوم، هو نتيجة القسمة.</p>
+</div>
+
+<footer><span>Mimo · MIMO PASCAL</span><span>mimo-pascal · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -76,43 +76,54 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var ROWS=12,mode='even';
-function build(){
-  var t=document.getElementById('tri'),rows=[],i,j;
-  for(i=0;i<ROWS;i++){
-    rows[i]=[1];
-    for(j=1;j<i;j++)rows[i][j]=rows[i-1][j-1]+rows[i-1][j];
-    if(i>0)rows[i][i]=1;
-  }
-  var html='';
-  for(i=0;i<ROWS;i++){
-    html+='<div style="display:flex;justify-content:center;gap:4px;margin:2px 0;direction:ltr">';
-    for(j=0;j<rows[i].length;j++){
-      var v=rows[i][j],bg='transparent',col='#eceff2';
-      if(mode==='even'&&v%2===0){bg='rgba(255,71,87,.22)';col='#ffb3ba';}
-      if(mode==='three'&&v%3===0){bg='rgba(255,165,59,.22)';col='#ffd7a8';}
-      html+='<span style="min-width:26px;text-align:center;font-size:.72rem;padding:2px 4px;border-radius:6px;background:'+bg+';color:'+col+'">'+v+'</span>';
+(function(){
+  var cv=document.getElementById('cv'), view=null, rows=16, mod=2, colored=0;
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
+    var tri=[];
+    for(var r=0;r<rows;r++){
+      tri.push([]);
+      for(var k=0;k<=r;k++) tri[r].push(k===0||k===r?1:(tri[r-1][k-1]+tri[r-1][k])%mod);
     }
-    html+='</div>';
+    var cell=Math.min((w*0.92)/rows,(h*0.9)/rows), oy=h*0.05;
+    colored=0;
+    for(var r2=0;r2<rows;r2++){
+      for(var k2=0;k2<=r2;k2++){
+        var v=tri[r2][k2];
+        var x=w/2+(k2-r2/2)*cell, y=oy+r2*cell*0.86;
+        if(v===0){ cx.fillStyle='#ff4757'; colored++; }
+        else cx.fillStyle='rgba(94,224,192,0.35)';
+        cx.beginPath(); cx.arc(x,y,cell*0.34,0,6.2832); cx.fill();
+      }
+    }
+    document.getElementById('k_r').textContent=rows;
+    document.getElementById('k_m').textContent=mod;
+    document.getElementById('k_c').textContent=colored;
+    window.__ok=1; window.__probe={rows:rows,mod:mod,colored:colored};
   }
-  t.innerHTML=html;
-  var last=rows[ROWS-1],sum=0,total=0;
-  last.forEach(function(x){sum+=x;});
-  rows.forEach(function(r){r.forEach(function(x){total+=x;});});
-  document.getElementById('k_sum').textContent=sum;
-  document.getElementById('k_mid').textContent=last[Math.floor(last.length/2)];
-  document.getElementById('k_all').textContent=total;
-  document.getElementById('rv').textContent=ROWS;
-}
-document.getElementById('rows').oninput=function(e){ROWS=+e.target.value;build();};
-document.getElementById('mode').onchange=function(e){mode=e.target.value;build();};
-build();window.__ok=1;
+  function fit(){ view=fitCanvas(cv,0.86); }
+  document.getElementById('b_mod').onclick=function(){ mod=mod>=7?2:mod+1; render(); if(window.MIMO_SFX) MIMO_SFX.beep(560+mod*40,.08); };
+  document.getElementById('b_rows').onclick=function(){ rows=rows>=40?8:rows+8; render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
 
 </script>
 </body>

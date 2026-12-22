@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>التوقيت الرقمي · Mimo</title>
-<meta name="description" content="حوّل ثواني يونكس لتاريخ مقروء والعكس: وقتك المحلي وجرينتش والفرق عن دلوقتي في سطر واحد.">
+<title>طابع زمني · Mimo</title>
+<meta name="description" content="تحويل الطابع الزمني لتاريخ بكل الصيغ (UTC ومحلي وISO ومللي)، مع موضع اللحظة على شريط السنة.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,34 +41,22 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>التوقيت الرقمي</h1><span class="en">MIMO TIMESTAMP</span></header>
-<p class="lead">التوقيت رقم واحد من 1970 بتوقيت جرينتش، والعرض بس هو اللي بيتغير بتوقيتك. حوّل في الاتجاهين وشوف الفرق.</p>
+<header><h1>طابع زمني</h1><span class="en">MIMO TIMESTAMP</span></header>
+<p class="lead">حط رقم أو تاريخ، وشوف كل الصيغ وموضع اللحظة في السنة.</p>
 
 <div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>وقت</h2><div class="line"></div></div>
-  <div class="row">
-    <input type="number" id="i_ts" style="flex:2;min-width:150px;direction:ltr;text-align:left;font-family:monospace">
-    <button id="b_now">دلوقتي</button><button id="b_conv">حوّل</button>
-  </div>
-  <div class="kpis" style="margin-top:12px">
-    <div class="kpi"><b id="k_local">-</b><span>وقتك</span></div>
-    <div class="kpi"><b id="k_utc">-</b><span>UTC</span></div>
-    <div class="kpi"><b id="k_rel">-</b><span>بالنسبة دلوقتي</span></div>
-  </div>
+  <div class="phead"><span class="idx">01</span><h2>الوقت</h2><div class="line"></div></div>
+  <input id="in" type="text" value="1734883200" style="direction:ltr;text-align:left">
+  <div class="row" style="margin-top:8px"><button id="b_now">دلوقتي</button><button id="b_ms">مللي</button><button id="b_iso">ISO</button></div>
+  <div id="table" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px;font-size:.8rem"></div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>العكس</h2><div class="line"></div></div>
-  <input type="datetime-local" id="i_dt">
-  <div class="kpis" style="margin-top:10px">
-    <div class="kpi"><b id="k_out">-</b><span>التوقيت</span></div>
-  </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">03</span><h2>ليه بالثواني</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">التوقيت في الكود رقم واحد: عدد الثواني من أول 1970 بتوقيت جرينتش. عشان كده بيبقى واحد في كل مكان، وإنما العرض اللي بيتغير بتوقيت بلدك. التحويل في الاتجاهين بيوريك الفرق ده.</p>
+  <div class="phead"><span class="idx">02</span><h2>السنة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <p class="lead" style="margin:10px 0 0">الطابع الزمني هو عدد الثواني من أول يناير ١٩٧٠ بتوقيت UTC. الرسم بيحط اللحظة على شريط السنة: الشهور اللي عدت، والشهر الحالي، واللي فاضل.</p>
 </div>
 
-<footer><span>Mimo · MIMO TIMESTAMP</span><span>mimo-timestamp · batch-ag</span></footer>
+<footer><span>Mimo · MIMO TIMESTAMP</span><span>mimo-timestamp · batch-rep2</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -101,37 +89,49 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <script>
 
 (function(){
-  function fmtLocal(d){
-    return d.toLocaleString('ar-EG',{dateStyle:'medium', timeStyle:'short'});
+  var cv=document.getElementById('cv'), view=null, ts=1734883200, d=null;
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    d=new Date(ts*1000);
+    var y=d.getFullYear(), start=new Date(y,0,1).getTime()/1000, end=new Date(y+1,0,1).getTime()/1000;
+    var frac=(ts-start)/(end-start);
+    cx.fillStyle='#1a1f27'; cx.fillRect(w*0.06,h*0.44,w*0.88,h*0.12);
+    cx.fillStyle='rgba(255,71,87,0.75)'; cx.fillRect(w*0.06,h*0.44,w*0.88*Math.max(0,Math.min(1,frac)),h*0.12);
+    for(var m=0;m<12;m++){
+      var x=w*0.06+w*0.88*(m/12);
+      cx.strokeStyle='rgba(255,255,255,0.12)'; cx.lineWidth=1;
+      cx.beginPath(); cx.moveTo(x,h*0.40); cx.lineTo(x,h*0.60); cx.stroke();
+    }
+    cx.fillStyle='#dfe7ef'; cx.font='700 13px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText(y, w/2, h*0.28);
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif';
+    cx.fillText(Math.round(frac*100)+'% من السنة', w/2, h*0.74);
+    var box=document.getElementById('table');
+    var rows=[['UTC', d.toISOString()],['محلي', d.toLocaleString('ar-EG')],['ISO', d.toISOString().slice(0,10)],['Unix', Math.floor(d.getTime()/1000)],['مللي', d.getTime()],['اليوم', d.toLocaleDateString('ar-EG',{weekday:'long'})]];
+    box.innerHTML='';
+    rows.forEach(function(r){
+      var el=document.createElement('div');
+      el.style.cssText='background:#101016;border:1px solid #26262e;border-radius:9px;padding:6px 8px;direction:ltr;text-align:left;font-size:.72rem';
+      el.innerHTML='<span style="color:#9aa1a9">'+r[0]+'</span><br><b style="color:#dfe7ef">'+r[1]+'</b>';
+      box.appendChild(el);
+    });
+    window.__ok=1; window.__probe={ts:Math.floor(d.getTime()/1000),year:y};
   }
-  function rel(sec){
-    var diff=Math.round((Date.now()/1000)-sec);
-    var a=Math.abs(diff), s='';
-    if(a<60) s=a+' ثانية'; else if(a<3600) s=Math.round(a/60)+' دقيقة';
-    else if(a<86400) s=Math.round(a/3600)+' ساعة'; else s=Math.round(a/86400)+' يوم';
-    return diff>=0? ('من '+s):('بعد '+s);
+  function fit(){ view=fitCanvas(cv,0.4); }
+  function read(){
+    var v=document.getElementById('in').value.trim();
+    if(/^\d+$/.test(v)) ts=+v>1e11?Math.floor(+v/1000):+v;
+    else { var p=Date.parse(v); if(!isNaN(p)) ts=Math.floor(p/1000); }
+    render();
   }
-  function conv(){
-    var v=+document.getElementById('i_ts').value;
-    if(!v){ document.getElementById('i_ts').value=Math.floor(Date.now()/1000); v=+document.getElementById('i_ts').value; }
-    var d=new Date(v*1000);
-    document.getElementById('k_local').textContent=fmtLocal(d);
-    document.getElementById('k_utc').textContent=d.toISOString().replace('T',' ').slice(0,19);
-    document.getElementById('k_rel').textContent=rel(v);
-    window.__probe={ts:v, iso:d.toISOString().slice(0,10), rel:rel(v)};
-  }
-  function back(){
-    var v=document.getElementById('i_dt').value;
-    if(!v) return;
-    var d=new Date(v);
-    document.getElementById('k_out').textContent=Math.floor(d.getTime()/1000);
-    window.__probe.ts2=Math.floor(d.getTime()/1000);
-  }
-  document.getElementById('b_conv').onclick=function(){ window.MIMO_SFX.beep(520,.06); conv(); };
-  document.getElementById('b_now').onclick=function(){ document.getElementById('i_ts').value=Math.floor(Date.now()/1000); window.MIMO_SFX.beep(600,.06); conv(); };
-  document.getElementById('i_dt').oninput=back;
-  document.getElementById('i_ts').value=Math.floor(Date.now()/1000);
-  conv(); window.__ok=1;
+  document.getElementById('in').addEventListener('input',read);
+  document.getElementById('b_now').onclick=function(){ ts=Math.floor(Date.now()/1000); document.getElementById('in').value=ts; render(); if(window.MIMO_SFX) MIMO_SFX.beep(720,.07); };
+  document.getElementById('b_ms').onclick=function(){ document.getElementById('in').value=Math.floor(ts*1000); };
+  document.getElementById('b_iso').onclick=function(){ document.getElementById('in').value=new Date(ts*1000).toISOString(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
 })();
 
 </script>

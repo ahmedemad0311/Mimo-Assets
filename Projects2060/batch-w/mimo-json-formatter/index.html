@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>منسّق JSON · Mimo</title>
-<meta name="description" content="منسّق JSON: تنسيق وضغط وتحقق من الصحة في نفس اللحظة، مع مكان الخطأ بالسطر والعمود وحجم الناتج.">
+<meta name="description" content="تنسيق وتصغير وفحص JSON بموضع الخطأ، مع عدد المفاتيح وأقصى عمق مرسوم.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,29 +42,25 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>منسّق JSON</h1><span class="en">MIMO JSON FORMATTER</span></header>
-<p class="lead">الصق أي JSON وشوفه منظّم أو مضغوط في نفس اللحظة، ولو فيه غلط بيقولك السطر والعمود بالظبط.</p>
-<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:200px;overflow:auto;white-space:pre-wrap}textarea{font-family:ui-monospace,monospace;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.85rem;width:100%;resize:vertical;direction:ltr;text-align:left}</style>
-<section class="panel"><div class="phead"><h2>الدخل</h2><div class="line"></div><span class="idx">01</span></div>
-<textarea id="src" rows="7">{"name":"Mimo","projects":320,"tags":["web","canvas"],"ok":true}</textarea>
-<div class="row" style="margin-top:10px">
-  <button id="fmt" class="on">تنسيق</button>
-  <button id="min">ضغط</button>
-  <button id="copy">انسخ</button>
-  <span id="toast" style="font-size:.78rem;color:#3ecf8e"></span>
-</div>
-<div id="err" style="margin-top:8px;font-size:.8rem;color:#ff8a94;min-height:18px"></div>
-</section>
-<section class="panel"><div class="phead"><h2>الناتج</h2><div class="line"></div><span class="idx">02</span></div>
-<code class="out" id="out" style="min-height:90px"></code>
-<div class="kpis">
-  <div class="kpi"><b id="k_keys">0</b><span>مفاتيح</span></div>
-  <div class="kpi"><b id="k_in">0</b><span>حرف الدخل</span></div>
-  <div class="kpi"><b id="k_out">0</b><span>حرف الناتج</span></div>
-  <div class="kpi"><b id="k_st">جاهز</b><span>الحالة</span></div>
-</div>
-</section>
+<p class="lead">نسّق أو صغّر أو افحص، والعمق والمفاتيح بيتحسبوا ويتارسموا.</p>
 
-<footer><span>Mimo · MIMO JSON FORMATTER</span><span>mimo-json-formatter · batch-w</span></footer>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الإدخال</h2><div class="line"></div></div>
+  <textarea id="ta" rows="6" style="width:100%;font-family:monospace;font-size:.8rem;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:9px;direction:ltr;text-align:left">{"name":"Mimo","count":42,"tags":["a","b"],"nested":{"ok":true,"level":2}}</textarea>
+  <div class="row" style="margin-top:8px"><button id="b_fmt">نسّق</button><button id="b_min">صغّر</button><button id="b_check">افحص</button></div>
+  <div id="msg" style="margin-top:8px;font-size:.82rem;color:#5ee0c0"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_k">0</b><span>مفاتيح</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>أقصى عمق</span></div>
+    <div class="kpi"><b id="k_b">0</b><span>بايت</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الشكل</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO JSON FORMATTER</span><span>mimo-json-formatter · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -81,58 +77,70 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var mode='fmt';
-function countKeys(v,n){
-  if(v&&typeof v==='object'){
-    if(Array.isArray(v))v.forEach(function(x){n=countKeys(x,n);});
-    else Object.keys(v).forEach(function(k){n++;n=countKeys(v[k],n);});
+(function(){
+  var cv=document.getElementById('cv'), view=null, keys=0, depth=0, levels=[];
+  function walk(v,d){
+    if(d>depth) depth=d;
+    if(!levels[d]) levels[d]=0;
+    levels[d]++;
+    if(Array.isArray(v)) v.forEach(function(x){ walk(x,d+1); });
+    else if(v&&typeof v==='object') Object.keys(v).forEach(function(k){ keys++; walk(v[k],d+1); });
   }
-  return n;
-}
-function run(){
-  var src=document.getElementById('src').value,out=document.getElementById('out'),err=document.getElementById('err');
-  var st=document.getElementById('k_st');
-  document.getElementById('k_in').textContent=src.length;
-  if(!src.trim()){out.textContent='—';err.textContent='';st.textContent='فاضي';document.getElementById('k_out').textContent='0';document.getElementById('k_keys').textContent='0';return;}
-  try{
-    var v=JSON.parse(src);
-    var s=mode==='fmt'?JSON.stringify(v,null,2):JSON.stringify(v);
-    out.textContent=s;
-    err.textContent='';
-    st.textContent='صالح';
-    document.getElementById('k_out').textContent=s.length;
-    document.getElementById('k_keys').textContent=countKeys(v,0);
-  }catch(e){
-    out.textContent='—';
-    st.textContent='فيه غلط';
-    document.getElementById('k_out').textContent='0';
-    var m=/position (\d+)/.exec(e.message);
-    if(m){
-      var pos=+m[1],before=src.slice(0,pos),line=before.split('\n').length,col=pos-before.lastIndexOf('\n');
-      err.textContent='خطأ في السطر '+line+' والعمود '+col+': '+e.message.replace(/ in JSON at position \d+/,'');
-    }else err.textContent=e.message;
+  function stats(v){ keys=0; depth=0; levels=[]; walk(v,0); render(); }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var maxv=Math.max.apply(null,levels.concat([1]));
+    var n=levels.length, bw=(w*0.86)/Math.max(1,n);
+    levels.forEach(function(v,i){
+      var bh=(v/maxv)*(h*0.68);
+      cx.fillStyle=['#ff4757','#ffa53b','#5ee0c0','#2f6df6','#c86bff'][i%5];
+      cx.fillRect(w*0.07+i*bw+bw*0.2, h*0.82-bh, bw*0.6, Math.max(2,bh));
+      cx.fillStyle='#9aa1a9'; cx.font='10px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText('مستوى '+i, w*0.07+i*bw+bw*0.5, h*0.93);
+    });
+    document.getElementById('k_k').textContent=keys;
+    document.getElementById('k_d').textContent=depth;
+    document.getElementById('k_b').textContent=document.getElementById('ta').value.length;
+    window.__ok=1; window.__probe={keys:keys,depth:depth};
   }
-}
-document.getElementById('src').oninput=run;
-document.getElementById('fmt').onclick=function(e){
-  mode='fmt';document.getElementById('fmt').classList.add('on');document.getElementById('min').classList.remove('on');run();
-};
-document.getElementById('min').onclick=function(e){
-  mode='min';document.getElementById('min').classList.add('on');document.getElementById('fmt').classList.remove('on');run();
-};
-document.getElementById('copy').onclick=function(){
-  var t=document.getElementById('out').textContent;
-  var done=function(){document.getElementById('toast').textContent='اتنسخ';setTimeout(function(){document.getElementById('toast').textContent='';},1500);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}else{done();}
-  window.MIMO_SFX.beep(820,.07,'triangle');
-};
-run();window.__ok=1;
+  function fit(){ view=fitCanvas(cv,0.34); }
+  function msg(t,ok){ var m=document.getElementById('msg'); m.textContent=t; m.style.color=ok?'#5ee0c0':'#ff8b96'; }
+  document.getElementById('b_fmt').onclick=function(){
+    try{ var v=JSON.parse(document.getElementById('ta').value); document.getElementById('ta').value=JSON.stringify(v,null,2); msg('اتنسّق ✓',true); stats(v); }
+    catch(e){ msg('خطأ: '+e.message,false); }
+  };
+  document.getElementById('b_min').onclick=function(){
+    try{ var v=JSON.parse(document.getElementById('ta').value); document.getElementById('ta').value=JSON.stringify(v); msg('اتصغّر ✓',true); stats(v); }
+    catch(e){ msg('خطأ: '+e.message,false); }
+  };
+  document.getElementById('b_check').onclick=function(){
+    try{ var v=JSON.parse(document.getElementById('ta').value); msg('JSON صحيح · '+Object.keys(v).length+' مفتاح في الجذر',true); stats(v); }
+    catch(e){ msg('خطأ: '+e.message,false); }
+  };
+  document.getElementById('ta').addEventListener('input',function(){
+    try{ stats(JSON.parse(this.value)); msg('',true); }catch(e){ msg('لسه مش JSON صحيح',false); }
+  });
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit();
+  try{ stats(JSON.parse(document.getElementById('ta').value)); }catch(e){ render(); }
+})();
 
 </script>
 </body>

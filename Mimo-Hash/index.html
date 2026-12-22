@@ -1,57 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mimo Hash | بصمة النص</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>بصمة · Mimo</title>
+<meta name="description" content="ثلاث دوال بصمة (FNV-1a وDJB2 وCRC32) بترميز ست عشري، ورسم للبتات مع اختبار تغيير حرف.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ac:#a78bfa;--bg:#0a0a0e;--card:#14141b;--card2:#1b1b24;--line:#262630;--mut:#9aa0a6;--txt:#fff}
-body{background:radial-gradient(circle at 20% 0%,#160b2a,#0a0a0e 60%);color:var(--txt);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:50;background:#0a0a0ecc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{font-weight:900;color:var(--ac);white-space:nowrap;font-size:.95rem}
-.back{color:#cfd3d7;text-decoration:none;font-size:.78rem;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
-.back:hover{border-color:var(--ac);color:#fff}
-h1{font-size:clamp(1.1rem,4.4vw,1.6rem);margin:16px 0 4px}
-.sub{color:var(--mut);font-size:.8rem;margin-bottom:14px;line-height:1.8}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.g{background:var(--card2);color:#e2e6ea;border:1px solid var(--line)}
-input,select{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.85rem;width:100%;outline:none}
-input:focus{border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hide{display:none!important}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.fade{animation:up .4s ease both}
-canvas{max-width:100%;display:block}
-textarea{font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font-size:.9rem;width:100%;min-height:130px;outline:none;resize:vertical}.o{margin-bottom:10px}.o .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.o .h b{color:var(--ac);font-size:.82rem}.o code{display:block;background:#05050a;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;word-break:break-all;direction:ltr;min-height:20px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 40px}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a><div class="logo">Mimo Hash</div></div></div>
-<div class="wrap fade">
-<h1>بصمة النص 🔐</h1>
-<p class="sub">اكتب أي نص وشوف بصمته (Hash) بخوارزميات SHA-1 وSHA-256 وSHA-384 وSHA-512. أي تغيير بحرف واحد بيغيّر البصمة بالكامل.</p>
-<textarea id="tx" placeholder="اكتب النص هنا...">Mimo</textarea><div class="row"><button class="btn g" id="cp1">انسخ SHA-256</button><span class="sub" style="margin:0" id="info"></span></div><div id="out"></div>
+<header><h1>بصمة</h1><span class="en">MIMO HASH</span></header>
+<p class="lead">بصمة النص بثلاث دوال، والبتات مرسومة، واختبار التغيير بيوريك الفرق.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>البصمة</h2><div class="line"></div></div>
+  <input id="in" type="text" value="Mimo" style="direction:ltr;text-align:left">
+  <div class="row" style="margin-top:8px"><button id="b_rand">نص عشوائي</button><button id="b_aval">اختبار التغيير</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_f" style="font-size:.9rem">—</b><span>FNV-1a</span></div>
+    <div class="kpi"><b id="k_d" style="font-size:.9rem">—</b><span>DJB2</span></div>
+    <div class="kpi"><b id="k_c" style="font-size:.9rem">—</b><span>CRC32</span></div>
+  </div>
 </div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>البتات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <p class="lead" style="margin:10px 0 0">اختبار التغيير بيغيّر حرف واحد ويقارن البتات: دالة التوزيع الكويسة بتغيّر حوالي نص البتات مع أي تغيير بسيط.</p>
+</div>
+
+<footer><span>Mimo · MIMO HASH</span><span>Mimo-Hash · batch-rep1</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
 <script>
 
-const ALG=['SHA-1','SHA-256','SHA-384','SHA-512'];
-const out=document.getElementById('out'),tx=document.getElementById('tx'),info=document.getElementById('info');
-const codes={};
-ALG.forEach(a=>{const d=document.createElement('div');d.className='o';d.innerHTML='<div class="h"><b>'+a+'</b><button class="btn g" data-a="'+a+'" style="padding:4px 10px;font-size:.7rem">نسخ</button></div><code id="c_'+a.replace('-','_')+'"></code>';out.appendChild(d);codes[a]=d.querySelector('code')});
-let to;
-async function run(){const v=tx.value;info.textContent=v.length+' حرف · '+new TextEncoder().encode(v).length+' بايت';
- if(!(window.crypto&&crypto.subtle)){ALG.forEach(a=>codes[a].textContent='المتصفح مش بيدعم crypto.subtle');return}
- const buf=new TextEncoder().encode(v);
- for(const a of ALG){try{const h=await crypto.subtle.digest(a,buf);codes[a].textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){codes[a].textContent='خطأ: '+e.message}}}
-tx.addEventListener('input',()=>{clearTimeout(to);to=setTimeout(run,250)});
-document.getElementById('cp1').onclick=function(){try{navigator.clipboard.writeText(codes['SHA-256'].textContent)}catch(e){}this.textContent='اتنسخ ✓';setTimeout(()=>this.textContent='انسخ SHA-256',900)};
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(codes[b.dataset.a].textContent)}catch(e){}const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,800)});
-run();window.MimoHash={run};
+(function(){
+  var cv=document.getElementById('cv'), view=null, base='', alt='', bits=[];
+  function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h*0x01000193)>>>0; } return h>>>0; }
+  function djb2(s){ var h=5381; for(var i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return h>>>0; }
+  function crc32(s){
+    var c, crc=0xFFFFFFFF;
+    for(var i=0;i<s.length;i++){
+      c=(crc^s.charCodeAt(i))&0xFF;
+      for(var k=0;k<8;k++) c=c&1?(c>>>1)^0xEDB88320:c>>>1;
+      crc=(crc>>>8)^c;
+    }
+    return (crc^0xFFFFFFFF)>>>0;
+  }
+  function hex8(v){ return ('00000000'+v.toString(16)).slice(-8); }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#08090d'; cx.fillRect(0,0,w,h);
+    var hb=fnv(base), ha=alt?fnv(alt):0;
+    var cell=Math.min((w*0.92)/32, (h*0.7)/2), ox=(w-cell*32)/2, oy=h*0.12;
+    for(var r=0;r<2;r++){
+      var v=r?ha:hb;
+      for(var b=0;b<32;b++){
+        var bit=(v>>>(31-b))&1, diff=r&&(((hb>>>(31-b))&1)!==bit);
+        cx.fillStyle=diff?'#ff4757':(bit?'#5ee0c0':'#1a1f27');
+        cx.fillRect(ox+b*cell, oy+r*cell*1.4, cell*0.9, cell*1.2);
+      }
+    }
+    cx.fillStyle='#9aa1a9'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText(alt?'فوق: النص الأصلي · تحت: بعد تغيير حرف':'الصف التاني بيظهر بعد اختبار التغيير', ox, h*0.94);
+    var f=fnv(base), d=djb2(base), c=crc32(base);
+    document.getElementById('k_f').textContent=hex8(f);
+    document.getElementById('k_d').textContent=hex8(d);
+    document.getElementById('k_c').textContent=hex8(c);
+    window.__ok=1; window.__probe={fnv:hex8(f),djb2:hex8(d),crc:hex8(c)};
+  }
+  function fit(){ view=fitCanvas(cv,0.34); }
+  function read(){ base=document.getElementById('in').value; render(); }
+  document.getElementById('in').addEventListener('input',function(){ base=this.value; alt=''; render(); });
+  document.getElementById('b_rand').onclick=function(){
+    var s=''; for(var i=0;i<8;i++) s+=String.fromCharCode(97+Math.floor(Math.random()*26));
+    document.getElementById('in').value=s; base=s; alt=''; render(); if(window.MIMO_SFX) MIMO_SFX.beep(720,.07);
+  };
+  document.getElementById('b_aval').onclick=function(){
+    base=document.getElementById('in').value;
+    var pos=Math.floor(Math.random()*Math.max(1,base.length));
+    alt=base.slice(0,pos)+String.fromCharCode(97+Math.floor(Math.random()*26))+base.slice(pos+1);
+    render(); if(window.MIMO_SFX) MIMO_SFX.beep(560,.1);
+  };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  base=document.getElementById('in').value; fit(); render();
+})();
 
 </script>
 </body>

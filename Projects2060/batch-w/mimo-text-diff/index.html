@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>مقارنة نصوص · Mimo</title>
-<meta name="description" content="مقارنة نصين سطر بسطر: المحذوف والمضاف بيتلوّنوا، مع عدّاد للأسطر المتغيرة ونسبة التشابه.">
+<title>فرق النصوص · Mimo</title>
+<meta name="description" content="مقارنة نصين سطر بسطر بخوارزمية أطول تسلسل مشترك، بتمييز الإضافة والحذف ونسبة التشابه.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,33 +41,37 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>مقارنة نصوص</h1><span class="en">MIMO TEXT DIFF</span></header>
-<p class="lead">حط نسختين من نفس النص وشوف اللي اتغيّر سطر بسطر: المحذوف بالأحمر والمضاف بالأخضر، مع عدد التغييرات.</p>
-<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:200px;overflow:auto;white-space:pre-wrap}textarea{font-family:ui-monospace,monospace;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.85rem;width:100%;resize:vertical;direction:ltr;text-align:left}</style>
-<section class="panel"><div class="phead"><h2>النسختين</h2><div class="line"></div><span class="idx">01</span></div>
-<div class="row">
-  <div style="flex:1;min-width:200px"><label>النسخة القديمة</label><textarea id="a" rows="5">المشروع الأول
-فيه كانفس
-مكتوب بـ JavaScript
-320 مشروع</textarea></div>
-  <div style="flex:1;min-width:200px"><label>النسخة الجديدة</label><textarea id="b" rows="5">المشروع الأول
-فيه كانفس وصوت
-مكتوب بـ JavaScript
-330 مشروع</textarea></div>
-</div>
-<div class="row" style="margin-top:10px"><button id="run">قارن</button></div>
-</section>
-<section class="panel"><div class="phead"><h2>الفرق</h2><div class="line"></div><span class="idx">02</span></div>
-<div id="out" dir="auto" style="font-size:.85rem;line-height:1.9;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:110px"></div>
-<div class="kpis">
-  <div class="kpi"><b id="k_same">0</b><span>أسطر زي ما هي</span></div>
-  <div class="kpi"><b id="k_del">0</b><span>محذوف</span></div>
-  <div class="kpi"><b id="k_add">0</b><span>مضاف</span></div>
-  <div class="kpi"><b id="k_pct">0%</b><span>تشابه</span></div>
-</div>
-</section>
+<header><h1>فرق النصوص</h1><span class="en">MIMO TEXT DIFF</span></header>
+<p class="lead">حط نصين وشوف السطور اللي اتغيرت بالظبط، ونسبة التشابه.</p>
 
-<footer><span>Mimo · MIMO TEXT DIFF</span><span>mimo-text-diff · batch-w</span></footer>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>النصين</h2><div class="line"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <textarea id="a" rows="4" style="background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:8px;font-size:.82rem">المشروع الأول
+سطر تاني
+سطر تالت</textarea>
+    <textarea id="b" rows="4" style="background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:8px;font-size:.82rem">المشروع الأول
+سطر تاني معدل
+سطر تالت
+سطر جديد</textarea>
+  </div>
+  <div class="row" style="margin-top:8px"><button id="b_run">قارن</button><button id="b_sample">مثال تاني</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_s">0</b><span>متشابه</span></div>
+    <div class="kpi"><b id="k_a">0</b><span>متغير</span></div>
+    <div class="kpi"><b id="k_p">0%</b><span>التشابه</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الفرق</h2><div class="line"></div></div>
+  <div id="out" style="font-family:monospace;font-size:.78rem;line-height:1.7;direction:ltr;text-align:left;max-height:220px;overflow:auto"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>الميزان</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO TEXT DIFF</span><span>mimo-text-diff · batch-rep2</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -84,46 +88,79 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-function lcs(a,b){
-  var n=a.length,m=b.length,dp=[],i,j;
-  for(i=0;i<=n;i++){dp.push(new Array(m+1).fill(0));}
-  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)
-    dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
-  var out=[],x=0,y=0;
-  while(x<n&&y<m){
-    if(a[x]===b[y]){out.push(['=',a[x]]);x++;y++;}
-    else if(dp[x+1][y]>=dp[x][y+1]){out.push(['-',a[x]]);x++;}
-    else{out.push(['+',b[y]]);y++;}
+(function(){
+  var cv=document.getElementById('cv'), view=null, ops=[], same=0, changed=0;
+  function diff(A,B){
+    var n=A.length, m=B.length, dp=[];
+    for(var i=0;i<=n;i++){ dp.push(new Array(m+1).fill(0)); }
+    for(var i=n-1;i>=0;i--) for(var j=m-1;j>=0;j--){
+      dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    }
+    var out=[], i=0, j=0;
+    while(i<n&&j<m){
+      if(A[i]===B[j]){ out.push(['same',A[i]]); i++; j++; }
+      else if(dp[i+1][j]>=dp[i][j+1]){ out.push(['del',A[i]]); i++; }
+      else { out.push(['add',B[j]]); j++; }
+    }
+    while(i<n){ out.push(['del',A[i]]); i++; }
+    while(j<m){ out.push(['add',B[j]]); j++; }
+    return out;
   }
-  while(x<n){out.push(['-',a[x]]);x++;}
-  while(y<m){out.push(['+',b[y]]);y++;}
-  return out;
-}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-function run(){
-  var a=document.getElementById('a').value.split('\n'),b=document.getElementById('b').value.split('\n');
-  var d=lcs(a,b),html='',same=0,del=0,add=0;
-  d.forEach(function(row){
-    if(row[0]==='='){same++;html+='<div style="color:#9aa1a9">'+esc(row[1]||' ')+'</div>';}
-    else if(row[0]==='-'){del++;html+='<div style="color:#ff8a94;background:rgba(255,71,87,.08);border-radius:6px;padding:0 6px">− '+esc(row[1]||' ')+'</div>';}
-    else{add++;html+='<div style="color:#7fe0b0;background:rgba(62,207,142,.08);border-radius:6px;padding:0 6px">+ '+esc(row[1]||' ')+'</div>';}
-  });
-  document.getElementById('out').innerHTML=html||'<span style="color:#9aa1a9">مفيش فرق</span>';
-  document.getElementById('k_same').textContent=same;
-  document.getElementById('k_del').textContent=del;
-  document.getElementById('k_add').textContent=add;
-  var tot=Math.max(1,a.length+b.length);
-  document.getElementById('k_pct').textContent=Math.round(same*2/tot*100)+'%';
-}
-document.getElementById('run').onclick=function(){run();window.MIMO_SFX.beep(640,.06,'triangle');};
-document.getElementById('a').oninput=run;document.getElementById('b').oninput=run;
-run();window.__ok=1;
+  function run(){
+    var A=document.getElementById('a').value.split('\n');
+    var B=document.getElementById('b').value.split('\n');
+    ops=diff(A,B);
+    same=ops.filter(function(o){ return o[0]==='same'; }).length;
+    changed=ops.length-same;
+    var box=document.getElementById('out'); box.innerHTML='';
+    ops.forEach(function(o){
+      var d=document.createElement('div');
+      d.style.cssText='padding:1px 6px;border-radius:4px;'+(o[0]==='same'?'color:#9aa1a9':(o[0]==='add'?'background:rgba(61,220,132,0.16);color:#3ddc84':'background:rgba(255,71,87,0.16);color:#ff8b96'));
+      d.textContent=(o[0]==='same'?'  ':o[0]==='add'?'+ ':'- ')+o[1];
+      box.appendChild(d);
+    });
+    document.getElementById('k_s').textContent=same;
+    document.getElementById('k_a').textContent=changed;
+    document.getElementById('k_p').textContent=Math.round(same/Math.max(1,ops.length)*100)+'%';
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var total=Math.max(1,ops.length), sw=w*0.9*(same/total), cw=w*0.9-sw;
+    cx.fillStyle='#3ddc84'; cx.fillRect(w*0.05,h*0.35,sw,h*0.18);
+    cx.fillStyle='#ff4757'; cx.fillRect(w*0.05+sw,h*0.35,cw,h*0.18);
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText('متشابه '+same+' · متغير '+changed, w/2, h*0.66);
+    window.__ok=1; window.__probe={same:same,changed:changed};
+  }
+  function fit(){ view=fitCanvas(cv,0.28); }
+  document.getElementById('b_run').onclick=function(){ run(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  document.getElementById('b_sample').onclick=function(){
+    document.getElementById('a').value='function add(a,b){\n  return a+b;\n}\nconsole.log(add(2,3));';
+    document.getElementById('b').value='function add(a,b){\n  return a-b;\n}\nconsole.log(add(2,3));\nconsole.log(add(5,1));';
+    run(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.08);
+  };
+  ['a','b'].forEach(function(id){ document.getElementById(id).addEventListener('input',run); });
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); run();
+})();
 
 </script>
 </body>

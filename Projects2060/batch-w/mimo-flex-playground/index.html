@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>ملعب فليكس · Mimo</title>
-<meta name="description" content="ملعب فليكس بوكس: جرّب الاتجاه والمحاذاة والمسافات والالتفاف على خمسة عناصر، وانسخ كود CSS الناتج.">
+<meta name="description" content="ملعب فليكس حقيقي: توزيع واتجاه والتفاف وعدد العناصر، بمعاينة حية ورسم للأحجام.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,31 +42,29 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>ملعب فليكس</h1><span class="en">MIMO FLEX PLAYGROUND</span></header>
-<p class="lead">غيّر اتجاه ومحاذاة العناصر وشوف الصندوق بيتصرّف في نفس اللحظة، وخد كود CSS النهائي جاهز للنسخ.</p>
-<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.8rem;line-height:1.7;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all;max-height:150px;overflow:auto}textarea{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.9rem;width:100%;resize:vertical}</style>
-<section class="panel"><div class="phead"><h2>المعاينة</h2><div class="line"></div><span class="idx">01</span></div>
-<div id="box" style="display:flex;direction:ltr;min-height:220px;background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px">
-  <div class="it">1</div><div class="it">2</div><div class="it">3</div><div class="it">4</div><div class="it">5</div>
-</div>
-<style>.it{background:#ff4757;color:#fff;font-weight:900;border-radius:10px;padding:14px 18px;font-size:.95rem}</style>
-<div class="row" style="margin-top:12px"><button id="copy">انسخ CSS</button><span id="toast" style="font-size:.78rem;color:#3ecf8e"></span></div>
-</section>
-<section class="panel"><div class="phead"><h2>التحكم</h2><div class="line"></div><span class="idx">02</span></div>
-<div class="row">
-  <div style="flex:1;min-width:140px"><label>الاتجاه</label><select id="dir"><option value="row">row</option><option value="row-reverse">row-reverse</option><option value="column">column</option><option value="column-reverse">column-reverse</option></select></div>
-  <div style="flex:1;min-width:140px"><label>justify-content</label><select id="jc"><option value="flex-start">flex-start</option><option value="center">center</option><option value="flex-end">flex-end</option><option value="space-between">space-between</option><option value="space-around">space-around</option><option value="space-evenly">space-evenly</option></select></div>
-</div>
-<div class="row" style="margin-top:10px">
-  <div style="flex:1;min-width:140px"><label>align-items</label><select id="ai"><option value="stretch">stretch</option><option value="flex-start">flex-start</option><option value="center">center</option><option value="flex-end">flex-end</option></select></div>
-  <div style="flex:1;min-width:140px"><label>flex-wrap</label><select id="fw"><option value="nowrap">nowrap</option><option value="wrap">wrap</option></select></div>
-</div>
-<div class="row" style="margin-top:10px">
-  <div style="flex:1;min-width:140px"><label>gap <b id="gv">8</b>px</label><input id="gap" type="range" min="0" max="40" value="8"></div>
-</div>
-<code class="out" id="css" style="margin-top:12px"></code>
-</section>
+<p class="lead">غيّر التوزيع والاتجاه وشوف العناصر بتتحرك فعليًا في المعاينة.</p>
 
-<footer><span>Mimo · MIMO FLEX PLAYGROUND</span><span>mimo-flex-playground · batch-w</span></footer>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المعاينة</h2><div class="line"></div></div>
+  <div id="box" style="display:flex;gap:8px;background:#101016;border:1px solid #26262e;border-radius:12px;padding:10px;min-height:120px">
+    <div class="it" style="background:#ff4757;border-radius:8px;padding:10px;color:#fff;font-size:.8rem">١</div>
+    <div class="it" style="background:#ffa53b;border-radius:8px;padding:10px;color:#111;font-size:.8rem">٢</div>
+    <div class="it" style="background:#5ee0c0;border-radius:8px;padding:10px;color:#111;font-size:.8rem">٣</div>
+  </div>
+  <div class="row" style="margin-top:10px"><button data-j="flex-start">بداية</button><button data-j="center">وسط</button><button data-j="space-between">توزيع</button><button data-j="flex-end">نهاية</button></div>
+  <div class="row" style="margin-top:6px"><button data-d="row">صف</button><button data-d="column">عمود</button><button id="b_wrap">التفاف</button><button id="b_add">عنصر</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_j">flex-start</b><span>justify</span></div>
+    <div class="kpi"><b id="k_d">row</b><span>direction</span></div>
+    <div class="kpi"><b id="k_n">3</b><span>عناصر</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الأحجام</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO FLEX PLAYGROUND</span><span>mimo-flex-playground · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -83,32 +81,67 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-function build(){
-  var dir=document.getElementById('dir').value,jc=document.getElementById('jc').value,
-      ai=document.getElementById('ai').value,fw=document.getElementById('fw').value,
-      gap=+document.getElementById('gap').value;
-  var box=document.getElementById('box');
-  box.style.flexDirection=dir;box.style.justifyContent=jc;box.style.alignItems=ai;
-  box.style.flexWrap=fw;box.style.gap=gap+'px';
-  var css='display: flex;\nflex-direction: '+dir+';\njustify-content: '+jc+';\nalign-items: '+ai+';\nflex-wrap: '+fw+';\ngap: '+gap+'px;';
-  document.getElementById('css').textContent=css;
-  document.getElementById('gv').textContent=gap;
-}
-['dir','jc','ai','fw'].forEach(function(id){document.getElementById(id).onchange=build;});
-document.getElementById('gap').oninput=build;
-document.getElementById('copy').onclick=function(){
-  var t=document.getElementById('css').textContent;
-  var done=function(){document.getElementById('toast').textContent='اتنسخ';setTimeout(function(){document.getElementById('toast').textContent='';},1500);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}else{done();}
-  window.MIMO_SFX.beep(820,.07,'triangle');
-};
-build();window.__ok=1;
+(function(){
+  var cv=document.getElementById('cv'), view=null, justify='flex-start', dir='row', wrap=false, n=3;
+  var COLORS=['#ff4757','#ffa53b','#5ee0c0','#2f6df6','#c86bff'];
+  function apply(){
+    var box=document.getElementById('box');
+    box.style.justifyContent=justify;
+    box.style.flexDirection=dir;
+    box.style.flexWrap=wrap?'wrap':'nowrap';
+    box.innerHTML='';
+    for(var i=0;i<n;i++){
+      var d=document.createElement('div');
+      d.style.cssText='background:'+COLORS[i%5]+';border-radius:8px;padding:10px 16px;font-size:.85rem;font-weight:700;color:'+(i%5===0?'#fff':'#14141a');
+      d.textContent=(i+1);
+      box.appendChild(d);
+    }
+    document.getElementById('k_j').textContent=justify;
+    document.getElementById('k_d').textContent=dir;
+    document.getElementById('k_n').textContent=n;
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var boxW=w*0.88, gap=8, itemW=(boxW-(n-1)*gap)/n;
+    for(var i=0;i<n;i++){
+      var bh=h*0.5*(0.6+0.4*((i%3)+1)/3);
+      cx.fillStyle=COLORS[i%5];
+      cx.fillRect(w*0.06+i*(itemW+gap), h*0.8-bh, Math.max(4,itemW), bh);
+    }
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText(n+' عنصر · '+justify+' · '+dir, w*0.06, h*0.92);
+    window.__ok=1; window.__probe={items:n,justify:justify,dir:dir};
+  }
+  function fit(){ view=fitCanvas(cv,0.36); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-j]'),function(b){
+    b.onclick=function(){ justify=b.dataset.j; apply(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.06); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-d]'),function(b){
+    b.onclick=function(){ dir=b.dataset.d; apply(); if(window.MIMO_SFX) MIMO_SFX.beep(600,.06); };
+  });
+  document.getElementById('b_wrap').onclick=function(){ wrap=!wrap; apply(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.07); };
+  document.getElementById('b_add').onclick=function(){ n=n>=6?2:n+1; apply(); if(window.MIMO_SFX) MIMO_SFX.beep(760,.07); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); apply();
+})();
 
 </script>
 </body>

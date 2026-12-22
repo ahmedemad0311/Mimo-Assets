@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>مختبر التعبيرات · Mimo</title>
-<meta name="description" content="اكتب تعبير نمطي ونص، وشوف المطابقات بتتلوّن في نفس اللحظة مع عددها ووقت التنفيذ.">
+<title>مختبر Regex · Mimo</title>
+<meta name="description" content="مختبر تعبيرات نمطية بعلامات g وi وm وu، بيعرض كل مطابقة وموقعها وعدد المجموعات.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,17 +41,31 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>مختبر التعبيرات</h1><span class="en">Mimo Regex Lab</span></header>
-<p class="lead">التعبير النمطي بيدور على نمط جوه النص. اكتب النمط والعلامات، والنص بيتلوّن: كل مطابقة بلون، والمجموعات بتظهر في الجدول.</p>
-<style>.ta{font-family:inherit;width:100%;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.9rem;line-height:1.7;resize:vertical}.preview{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:.9rem;line-height:2;direction:rtl;white-space:pre-wrap;word-break:break-word}.preview mark{background:#ff4757;color:#fff;border-radius:4px;padding:0 3px}.mlist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:240px;overflow:auto}.mrow{display:flex;align-items:center;gap:10px;direction:ltr;background:#101016;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:.8rem}.mrow b{color:var(--ac);min-width:22px}.mrow code{color:var(--ink);font-family:ui-monospace,monospace}.mrow span{color:var(--dim);margin-inline-start:auto}.mrow i{color:#ffa53b;font-style:normal}</style><section class="panel"><div class="phead"><h2>النمط</h2><div class="line"></div><span class="idx">01</span></div>
-<div><label>التعبير</label><input id="pat" type="text" dir="ltr" value="\b\w+@\w+\.\w+"></div>
-<div class="row" style="margin-top:10px"><span style="font-size:.78rem;color:var(--dim)">العلامات:</span><label style="display:inline;margin:0"><input id="fg" type="checkbox" checked> g</label><label style="display:inline;margin:0"><input id="fi" type="checkbox"> i</label><label style="display:inline;margin:0"><input id="fm" type="checkbox"> m</label></div>
-<div style="margin-top:10px"><label>النص</label><textarea id="txt" rows="5" class="ta">اكتب لـ ahmed@example.com أو support@mimo.dev، والأرقام زي 2026 و 12/12.</textarea></div></section>
-<section class="panel"><div class="phead"><h2>المطابقات</h2><div class="line"></div><span class="idx">02</span></div>
-<div id="out" class="preview"></div>
-<div class="kpis"><div class="kpi"><b id="k_n">0</b><span>مطابقة</span></div><div class="kpi"><b id="k_g">0</b><span>مجموعات</span></div><div class="kpi"><b id="k_ms">0</b><span>مللي ثانية</span></div></div>
-<div id="list" class="mlist"></div></section>
-<footer><span>Mimo · Mimo Regex Lab</span><span>mimo-regex · batch-s</span></footer>
+<header><h1>مختبر Regex</h1><span class="en">MIMO REGEX LAB</span></header>
+<p class="lead">اكتب التعبير والنص وشوف كل مطابقة بموقعها، والعلامات بتتظبط بضغطة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التعبير</h2><div class="line"></div></div>
+  <input id="re" type="text" value="\b\d{3}\b" style="direction:ltr;text-align:left">
+  <div class="row" style="margin-top:6px"><button data-f="g">g</button><button data-f="i">i</button><button data-f="m">m</button><button data-f="u">u</button></div>
+  <textarea id="tx" rows="4" style="width:100%;margin-top:8px;background:#101016;color:#eceff2;border:1px solid #26262e;border-radius:10px;padding:8px;font-size:.82rem;direction:ltr;text-align:left">طلب 120 جنيه و 45 كيلو و 3000 متر
+رقم 7 ورقم 890</textarea>
+  <div class="kpis">
+    <div class="kpi"><b id="k_m">0</b><span>نتيجة</span></div>
+    <div class="kpi"><b id="k_g">0</b><span>مجموعات</span></div>
+    <div class="kpi"><b id="k_ok">✓</b><span>الصيغة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>المطابقات</h2><div class="line"></div></div>
+  <div id="out" style="display:flex;flex-direction:column;gap:4px;font-family:monospace;font-size:.78rem;direction:ltr;text-align:left;max-height:180px;overflow:auto"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>المواضع</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO REGEX LAB</span><span>mimo-regex · batch-rep2</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -68,45 +82,76 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var patEl=document.getElementById('pat'),txtEl=document.getElementById('txt'),
-    fg=document.getElementById('fg'),fi=document.getElementById('fi'),fm=document.getElementById('fm'),
-    out=document.getElementById('out'),list=document.getElementById('list');
-function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-function run(){
-  var src=txtEl.value,pat=patEl.value,flags=(fg.checked?'g':'')+(fi.checked?'i':'')+(fm.checked?'m':'');
-  out.innerHTML='';list.innerHTML='';
-  document.getElementById('k_n').textContent=0;document.getElementById('k_g').textContent=0;document.getElementById('k_ms').textContent=0;
-  if(!pat){out.textContent=src;return;}
-  var re;
-  try{ re=new RegExp(pat,flags.indexOf('g')<0?flags+'g':flags); }
-  catch(e){ out.innerHTML='<span style="color:#ff4757">التعبير فيه خطأ: '+esc(e.message)+'</span>'; return; }
-  var t0=performance.now(),m,last=0,count=0,groups=0,rows='',html='';
-  while((m=re.exec(src))!==null){
-    if(m.index===re.lastIndex)re.lastIndex++;
-    html+=esc(src.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';
-    last=m.index+m[0].length;count++;
-    var gs=m.slice(1).filter(function(g){return g!==undefined;});
-    groups+=gs.length;
-    rows+='<div class="mrow"><b>'+count+'</b><code dir="ltr">'+esc(m[0]||'(فاضي)')+'</code><span>@'+m.index+'</span>'+(gs.length?'<i dir="ltr">'+esc(gs.join(' | '))+'</i>':'')+'</div>';
-    if(count>400)break;
-    if(!re.global)break;
+(function(){
+  var cv=document.getElementById('cv'), view=null, flags='g', matches=[], groups=0, ok=true;
+  function run(){
+    matches=[]; groups=0; ok=true;
+    var pat=document.getElementById('re').value, txt=document.getElementById('tx').value;
+    try{
+      var rx=new RegExp(pat, flags.indexOf('g')<0?flags+'g':flags), m;
+      while((m=rx.exec(txt))!==null){
+        matches.push({v:m[0],i:m.index,g:m.length-1});
+        if(m.length>1) groups+=m.length-1;
+        if(m[0]==='') rx.lastIndex++;
+        if(matches.length>200) break;
+      }
+    }catch(e){ ok=false; }
+    var box=document.getElementById('out'); box.innerHTML='';
+    if(!ok){ box.innerHTML='<span style="color:#ff8b96">الصيغة فيها خطأ</span>'; }
+    matches.forEach(function(m){
+      var d=document.createElement('div');
+      d.style.cssText='padding:2px 6px;border-radius:4px;background:rgba(94,224,192,0.12);color:#5ee0c0';
+      d.textContent='@'+m.i+'  '+m.v+(m.g?'   ('+m.g+' مجموعة)':'');
+      box.appendChild(d);
+    });
+    document.getElementById('k_m').textContent=matches.length;
+    document.getElementById('k_g').textContent=groups;
+    document.getElementById('k_ok').textContent=ok?'✓':'✗';
+    render();
   }
-  var ms=performance.now()-t0;
-  html+=esc(src.slice(last));
-  out.innerHTML=html;list.innerHTML=rows;
-  document.getElementById('k_n').textContent=count;
-  document.getElementById('k_g').textContent=groups;
-  document.getElementById('k_ms').textContent=ms.toFixed(2);
-  if(count)window.MIMO_SFX.beep(520+Math.min(count,20)*12,.06);
-}
-[patEl,txtEl,fg,fi,fm].forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run);});
-run();
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var txt=document.getElementById('tx').value, len=Math.max(1,txt.length);
+    cx.fillStyle='#1a1f27'; cx.fillRect(w*0.05,h*0.45,w*0.9,h*0.1);
+    matches.forEach(function(m){
+      var x=w*0.05+w*0.9*(m.i/len), wd=Math.max(2,w*0.9*(m.v.length/len));
+      cx.fillStyle='#ff4757'; cx.fillRect(x,h*0.45,wd,h*0.1);
+    });
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='center';
+    cx.fillText(matches.length+' مطابقة في '+len+' حرف', w/2, h*0.72);
+    window.__ok=1; window.__probe={matches:matches.length,groups:groups,ok:ok?1:0};
+  }
+  function fit(){ view=fitCanvas(cv,0.3); }
+  document.getElementById('re').addEventListener('input',run);
+  document.getElementById('tx').addEventListener('input',run);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){
+    b.onclick=function(){
+      var f=b.dataset.f;
+      flags=flags.indexOf(f)>=0?flags.replace(f,''):flags+f;
+      b.classList.toggle('on'); run(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.06);
+    };
+    if(flags.indexOf(b.dataset.f)>=0) b.classList.add('on');
+  });
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); run();
+})();
 
 </script>
 </body>

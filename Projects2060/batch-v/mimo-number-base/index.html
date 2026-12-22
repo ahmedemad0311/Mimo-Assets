@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>قواعد الأرقام · Mimo</title>
-<meta name="description" content="تحويل بين القواعد الثنائية والثمانية والعشرية والست عشرية في نفس اللحظة، مع عدد البتات والبايتات.">
+<title>أنظمة العد · Mimo</title>
+<meta name="description" content="تحويل بين الأنظمة مع خطوات القسمة مكتوبة ووزن كل خانة مرسوم.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,29 +41,29 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </style>
 </head>
 <body>
-<header><h1>قواعد الأرقام</h1><span class="en">MIMO NUMBER BASE</span></header>
-<p class="lead">اكتب رقم في أي قاعدة وشوفه في الباقي في نفس اللحظة: ثنائي، ثماني، عشري، ست عشري، وعدد البتات اللي محتاجها.</p>
-<style>select{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%}code.out{display:block;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.85rem;line-height:1.8;background:#101016;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--ac2);word-break:break-all}</style>
-<section class="panel"><div class="phead"><h2>الدخل</h2><div class="line"></div><span class="idx">01</span></div>
-<div class="row">
-  <div style="flex:2;min-width:170px"><label>الرقم</label><input id="val" type="text" dir="ltr" value="255"></div>
-  <div style="flex:1;min-width:120px"><label>قاعدته</label><select id="base">
-    <option value="10" selected>عشري 10</option><option value="2">ثنائي 2</option>
-    <option value="8">ثماني 8</option><option value="16">ست عشري 16</option>
-  </select></div>
-</div>
-<div id="err" style="margin-top:8px;font-size:.8rem;color:#ff8a94;min-height:18px"></div>
-</section>
-<section class="panel"><div class="phead"><h2>الناتج</h2><div class="line"></div><span class="idx">02</span></div>
-<code class="out" id="out"></code>
-<div class="kpis">
-  <div class="kpi"><b id="k_bits">8</b><span>بت</span></div>
-  <div class="kpi"><b id="k_bytes">1</b><span>بايت</span></div>
-  <div class="kpi"><b id="k_digits">3</b><span>أرقام عشرية</span></div>
-</div>
-</section>
+<header><h1>أنظمة العد</h1><span class="en">MIMO NUMBER BASE</span></header>
+<p class="lead">شوف خطوات القسمة اللي بتطلع الرقم في الأساس الجديد، ووزن كل خانة.</p>
 
-<footer><span>Mimo · MIMO NUMBER BASE</span><span>mimo-number-base · batch-v</span></footer>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التحويل</h2><div class="line"></div></div>
+  <div class="row"><input id="num" type="number" value="2026" style="direction:ltr;text-align:left"><input id="base" type="number" value="2" min="2" max="36" style="max-width:80px;direction:ltr"></div>
+  <div class="row" style="margin-top:8px"><button data-b="2">٢</button><button data-b="8">٨</button><button data-b="10">١٠</button><button data-b="16">١٦</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_r">0</b><span>الناتج</span></div>
+    <div class="kpi"><b id="k_d">0</b><span>عدد الخانات</span></div>
+    <div class="kpi"><b id="k_s">0</b><span>خطوات القسمة</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>خطوات القسمة</h2><div class="line"></div></div>
+  <div id="steps" style="font-family:monospace;font-size:.78rem;color:#9aa1a9;direction:ltr;text-align:left;max-height:130px;overflow:auto"></div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>الأوزان</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<footer><span>Mimo · MIMO NUMBER BASE</span><span>mimo-number-base · batch-rep3</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -80,33 +80,63 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
   window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
   b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
   window.addEventListener('pointerdown',function(){ac()},{once:true});
 })();
 </script>
 <script>
 
-var val=document.getElementById('val'),base=document.getElementById('base');
-function clean(s,b){
-  s=s.trim().toLowerCase().replace(/^0[bxo]/,'');
-  var ok='0123456789abcdef'.slice(0,b);
-  for(var i=0;i<s.length;i++)if(ok.indexOf(s[i])<0)return null;
-  return s.length?s:null;
-}
-function run(){
-  var b=+base.value,s=clean(val.value,b),err=document.getElementById('err'),out=document.getElementById('out');
-  if(s===null){err.textContent='الرقم فيه حرف مش من القاعدة '+b;out.textContent='—';return;}
-  var n=parseInt(s,b);
-  if(!isFinite(n)||n<0){err.textContent='الرقم كبير أوي';out.textContent='—';return;}
-  err.textContent='';
-  var lines=['ثنائي   : '+n.toString(2),'ثماني   : '+n.toString(8),'عشري    : '+n.toString(10),'ست عشري : '+n.toString(16).toUpperCase()];
-  out.textContent=lines.join('\n');
-  document.getElementById('k_bits').textContent=n.toString(2).length;
-  document.getElementById('k_bytes').textContent=Math.ceil(n.toString(2).length/8);
-  document.getElementById('k_digits').textContent=n.toString(10).length;
-}
-val.oninput=run;base.onchange=run;
-run();window.__ok=1;
+(function(){
+  var cv=document.getElementById('cv'), view=null, val=2026, base=2, digits=[], steps=[];
+  function convert(){
+    val=Math.max(0,Math.floor(+document.getElementById('num').value||0));
+    base=Math.max(2,Math.min(36,Math.floor(+document.getElementById('base').value||2)));
+    var D='0123456789abcdefghijklmnopqrstuvwxyz', v=val, out='';
+    steps=[];
+    if(v===0) out='0';
+    while(v>0){ var rem=v%base; steps.push([v,base,Math.floor(v/base),D[rem]]); out=D[rem]+out; v=Math.floor(v/base); }
+    digits=out.split('');
+    document.getElementById('k_r').textContent=out;
+    document.getElementById('k_d').textContent=digits.length;
+    document.getElementById('k_s').textContent=steps.length;
+    document.getElementById('steps').innerHTML=steps.map(function(s){
+      return s[0]+' ÷ '+s[1]+' = '+s[2]+' والباقي '+s[3];
+    }).join('<br>')||'الرقم صفر';
+    render();
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var n=digits.length, bw=(w*0.86)/Math.max(1,n), maxv=Math.pow(base,n-1)||1;
+    digits.forEach(function(ch,i){
+      var power=n-1-i, weight=Math.pow(base,power);
+      var bh=(weight/maxv)*(h*0.66);
+      cx.fillStyle='rgba(47,109,246,'+(0.35+0.5*(i+1)/n)+')';
+      cx.fillRect(w*0.07+i*bw+bw*0.18, h*0.8-Math.max(6,bh), bw*0.64, Math.max(6,bh));
+      cx.fillStyle='#dfe7ef'; cx.font='11px monospace'; cx.textAlign='center';
+      cx.fillText(ch, w*0.07+i*bw+bw*0.5, h*0.9);
+    });
+    window.__ok=1; window.__probe={value:val,base:base,digits:n,steps:steps.length};
+  }
+  function fit(){ view=fitCanvas(cv,0.4); }
+  document.getElementById('num').addEventListener('input',convert);
+  document.getElementById('base').addEventListener('input',convert);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-b]'),function(b){
+    b.onclick=function(){ document.getElementById('base').value=b.dataset.b; convert(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.07); };
+  });
+  window.addEventListener('resize',function(){ fit(); convert(); });
+  fit(); convert();
+})();
 
 </script>
 </body>
