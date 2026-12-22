@@ -1,0 +1,481 @@
+{
+ "batch_number": 5,
+ "destination_folder": "batch-hb05",
+ "sites": [
+  {
+   "slug": "mimo-heavy-701",
+   "title_en": "Mimo Ease Curve Lab",
+   "title_ar": "Mimo مختبر منحنى الحركة",
+   "desc_ar": "اضبط منحنى بيزييه للتنعيم وشوف ناتج الحركة عند زمن معين.",
+   "tags": [
+    "حركة",
+    "منحنيات",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-701/",
+   "bytes": 56186,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-701/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-702",
+   "title_en": "Mimo Scatterfit",
+   "title_ar": "Mimo محلل النقاط",
+   "desc_ar": "حلل نقاطًا بخط انحدار واحسب الارتباط بينها.",
+   "tags": [
+    "بيانات",
+    "انحدار",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "📍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-702/",
+   "bytes": 55739,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-702/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-703",
+   "title_en": "Mimo Quadratic Forge",
+   "title_ar": "Mimo مسبك المعادلات التربيعية",
+   "desc_ar": "حل المعادلة التربيعية وحدد إذا كانت الجذور حقيقية أو مركبة.",
+   "tags": [
+    "معادلات",
+    "جذور",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "🧮",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-703/",
+   "bytes": 55839,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-703/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-704",
+   "title_en": "Mimo Triangle Studio",
+   "title_ar": "Mimo استوديو المثلثات",
+   "desc_ar": "اختبر أطوال الأضلاع واحسب زوايا المثلث ومساحته.",
+   "tags": [
+    "مثلثات",
+    "زوايا",
+    "مساحة"
+   ],
+   "category": "تجارب",
+   "icon": "📐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-704/",
+   "bytes": 55844,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-704/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-705",
+   "title_en": "Mimo pH Bench",
+   "title_ar": "Mimo طاولة الأس الهيدروجيني",
+   "desc_ar": "قدّر قيمة pH من تركيز أيونات الهيدروجين.",
+   "tags": [
+    "كيمياء",
+    "تركيز",
+    "قياس"
+   ],
+   "category": "تجارب",
+   "icon": "🧪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-705/",
+   "bytes": 55540,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-705/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-706",
+   "title_en": "Mimo Molecule Mass",
+   "title_ar": "Mimo حاسبة كتلة الجزيء",
+   "desc_ar": "قدّر الكتلة المولية من صيغة كيميائية بسيطة.",
+   "tags": [
+    "جزيئات",
+    "كتلة",
+    "كيمياء"
+   ],
+   "category": "تجارب",
+   "icon": "⚛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-706/",
+   "bytes": 55699,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-706/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-707",
+   "title_en": "Mimo ASCII Banner",
+   "title_ar": "Mimo لافتة ASCII",
+   "desc_ar": "اعرض رموز الحروف بالأرقام الست عشرية في صفوف منظمة.",
+   "tags": [
+    "ASCII",
+    "حروف",
+    "برمجة"
+   ],
+   "category": "إبداعي",
+   "icon": "🔠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-707/",
+   "bytes": 55723,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-707/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-708",
+   "title_en": "Mimo Maze Blueprint",
+   "title_ar": "Mimo مخطط المتاهة",
+   "desc_ar": "ولّد متاهة ببذرة قابلة للإعادة وحجم تختاره.",
+   "tags": [
+    "متاهة",
+    "توليد",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🧩",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-708/",
+   "bytes": 55810,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-708/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-709",
+   "title_en": "Mimo Sudoku Desk",
+   "title_ar": "Mimo مكتب السودوكو",
+   "desc_ar": "افحص شبكة سودوكو لاكتشاف التكرارات والخانات الفارغة.",
+   "tags": [
+    "سودوكو",
+    "ألغاز",
+    "منطق"
+   ],
+   "category": "ألعاب",
+   "icon": "🔢",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-709/",
+   "bytes": 55663,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-709/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-710",
+   "title_en": "Mimo Word Search Forge",
+   "title_ar": "Mimo مسبك البحث عن الكلمات",
+   "desc_ar": "كوّن شبكة حروف وحاول تلاقي الكلمات اللي اخترتها.",
+   "tags": [
+    "كلمات",
+    "شبكة",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🔤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-710/",
+   "bytes": 55866,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-710/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-711",
+   "title_en": "Mimo Seating Planner",
+   "title_ar": "Mimo مخطط المقاعد",
+   "desc_ar": "قدّر سعة المقاعد حسب أبعاد الغرفة والممرات.",
+   "tags": [
+    "مقاعد",
+    "غرفة",
+    "تخطيط"
+   ],
+   "category": "أدوات",
+   "icon": "🪑",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-711/",
+   "bytes": 55988,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-711/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-712",
+   "title_en": "Mimo Resolution Scaler",
+   "title_ar": "Mimo مكبّر الدقة",
+   "desc_ar": "غيّر أبعاد الصورة مع الحفاظ على نسبة العرض والارتفاع.",
+   "tags": [
+    "صور",
+    "دقة",
+    "مقاس"
+   ],
+   "category": "أدوات",
+   "icon": "🖼️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-712/",
+   "bytes": 55913,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-712/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-713",
+   "title_en": "Mimo Motion Timeline",
+   "title_ar": "Mimo خط الحركة الزمني",
+   "desc_ar": "افحص نقاط الحركة والمدة وعدد مرات تكرار الأنيميشن.",
+   "tags": [
+    "حركة",
+    "أنيميشن",
+    "وقت"
+   ],
+   "category": "إبداعي",
+   "icon": "🎞️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-713/",
+   "bytes": 55919,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-713/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-714",
+   "title_en": "Mimo Tone Studio",
+   "title_ar": "Mimo استوديو النغمات",
+   "desc_ar": "اختار تردد وشكل موجة واسمع معاينة قصيرة محليًا.",
+   "tags": [
+    "صوت",
+    "تردد",
+    "موجات"
+   ],
+   "category": "إبداعي",
+   "icon": "🎛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-714/",
+   "bytes": 55879,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-714/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-715",
+   "title_en": "Mimo Fuzzy Finder",
+   "title_ar": "Mimo الباحث التقريبي",
+   "desc_ar": "رتب الكلمات المحلية حسب قربها من كلمة البحث.",
+   "tags": [
+    "بحث",
+    "كلمات",
+    "برمجة"
+   ],
+   "category": "أدوات",
+   "icon": "🔎",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-715/",
+   "bytes": 55843,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-715/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-716",
+   "title_en": "Mimo SVG Motion Kit",
+   "title_ar": "Mimo أدوات حركة SVG",
+   "desc_ar": "ولّد مسودة CSS لحركة دورية قابلة للتعديل.",
+   "tags": [
+    "SVG",
+    "حركة",
+    "CSS"
+   ],
+   "category": "أدوات",
+   "icon": "🧰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-716/",
+   "bytes": 55850,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-716/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-717",
+   "title_en": "Mimo Base64 Studio",
+   "title_ar": "Mimo استوديو Base64",
+   "desc_ar": "شفّر أو فك نص UTF-8 باستخدام Base64 داخل المتصفح.",
+   "tags": [
+    "Base64",
+    "نصوص",
+    "ترميز"
+   ],
+   "category": "أدوات",
+   "icon": "🔐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-717/",
+   "bytes": 55696,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-717/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-718",
+   "title_en": "Mimo Unit Circle Explorer",
+   "title_ar": "Mimo مستكشف دائرة الوحدة",
+   "desc_ar": "استكشف الجيب وجيب التمام والظل عند زاوية تختارها.",
+   "tags": [
+    "زوايا",
+    "مثلثات",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "⭕",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-718/",
+   "bytes": 55746,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-718/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-719",
+   "title_en": "Mimo Token Architect",
+   "title_ar": "Mimo مهندس متغيرات التصميم",
+   "desc_ar": "جهّز مجموعة متغيرات CSS من ألوانك ونصف قطر الحواف.",
+   "tags": [
+    "CSS",
+    "ألوان",
+    "متغيرات"
+   ],
+   "category": "إبداعي",
+   "icon": "🧱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-719/",
+   "bytes": 55980,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-719/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-720",
+   "title_en": "Mimo Event Queue",
+   "title_ar": "Mimo محاكاة طابور الأحداث",
+   "desc_ar": "حاكي وصول العملاء والخدمة بنظام الأول فالأول.",
+   "tags": [
+    "طابور",
+    "محاكاة",
+    "خدمة"
+   ],
+   "category": "تجارب",
+   "icon": "⏳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-720/",
+   "bytes": 55896,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-720/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-721",
+   "title_en": "Mimo Gantt Builder",
+   "title_ar": "Mimo صانع جانت",
+   "desc_ar": "رتّب مدد المهام والهوامش في خطة مشروع متسلسلة.",
+   "tags": [
+    "مهام",
+    "مشاريع",
+    "جدول"
+   ],
+   "category": "أدوات",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-721/",
+   "bytes": 55854,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-721/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-722",
+   "title_en": "Mimo Spectrum Lab",
+   "title_ar": "Mimo مختبر الطيف",
+   "desc_ar": "استكشف لون الضوء المرئي وطاقة الفوتون حسب طول الموجة.",
+   "tags": [
+    "ضوء",
+    "طيف",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "🌈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-722/",
+   "bytes": 55764,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-722/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-723",
+   "title_en": "Mimo Tic Tac Toe Coach",
+   "title_ar": "Mimo مدرب إكس-أو",
+   "desc_ar": "افحص لوحة إكس-أو واعرف لو فيه حركة فوز فورية.",
+   "tags": [
+    "إكس-أو",
+    "ألغاز",
+    "لعب"
+   ],
+   "category": "ألعاب",
+   "icon": "❎",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-723/",
+   "bytes": 55708,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-723/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-724",
+   "title_en": "Mimo Chessboard Atelier",
+   "title_ar": "Mimo مرسم رقعة الشطرنج",
+   "desc_ar": "حلل توزيع قطع الشطرنج في صيغة FEN وافحص خانة.",
+   "tags": [
+    "شطرنج",
+    "رقعة",
+    "تحليل"
+   ],
+   "category": "ألعاب",
+   "icon": "♟️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-724/",
+   "bytes": 55739,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-724/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-725",
+   "title_en": "Mimo Word Lens",
+   "title_ar": "Mimo عدسة الكلمات",
+   "desc_ar": "افحص تكرار الكلمات وطول الجمل في النص اللي تدخله.",
+   "tags": [
+    "كلمات",
+    "نصوص",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "🔍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb05/mimo-heavy-725/",
+   "bytes": 55777,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-725/index.html"
+   ]
+  }
+ ]
+}

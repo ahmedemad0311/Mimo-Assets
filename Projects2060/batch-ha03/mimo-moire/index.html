@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>نمط موريه · Mimo</title>
+<meta name="description" content="أنماط موريه من شبكتين متداخلتين بزاوية: خطوط أو دايرات أو نقط، والأشرطة بتكبر مع الزاوية.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>نمط موريه</h1><span class="en">MIMO MOIRE</span></header>
+<p class="lead">شبكتين فوق بعض بيعملوا نمط أكبر منهم، وكل ما الزاوية تقل الأشرطة تكبر.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التداخل</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_mode">نوع الشبكة</button><button id="b_pause">إيقاف</button></div>
+  <label style="margin-top:10px">زاوية الشبكة التانية <span id="v_a">4</span>°</label>
+  <input id="s_a" type="range" min="0" max="40" value="4">
+  <label style="margin-top:6px">كثافة الخطوط <span id="v_d">14</span></label>
+  <input id="s_d" type="range" min="6" max="40" value="14">
+  <div class="kpis">
+    <div class="kpi"><b id="k_a">4°</b><span>الزاوية</span></div>
+    <div class="kpi"><b id="k_b">0</b><span>عدد الأشرطة</span></div>
+    <div class="kpi"><b id="k_m">خطوط</b><span>النوع</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>السبب</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">نمطين متشابهين فوق بعض بيعملوا نمط تالت أكبر منهم، وده مش موجود في أي واحد فيهم. كل ما الزاوية تقل، الأشرطة تكبر وتوسع. حرّك الزاوية ببطء وشوف الأشرطة بتتحرك أسرع من الخطوط نفسها.</p>
+</div>
+
+<footer><span>Mimo · MIMO MOIRE</span><span>mimo-moire · batch-ha03</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, ang=4, dens=14, mode=0, paused=false, bands=0, t=0;
+  var MODES=['خطوط','دايرات','نقط'];
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#f7f3ea'; cx.fillRect(0,0,w,h);
+    var gap=Math.max(3,w/dens/6);
+    cx.strokeStyle='rgba(20,20,26,0.85)'; cx.lineWidth=Math.max(1,gap*0.22);
+    var a=ang*Math.PI/180, cxp=w/2, cyp=h/2;
+    if(mode===0){
+      for(var x=-w;x<w*2;x+=gap){
+        cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,h); cx.stroke();
+      }
+      var ca=Math.cos(a), sa=Math.sin(a);
+      for(var u=-w;u<w*2;u+=gap){
+        cx.beginPath();
+        cx.moveTo(cxp+(u-w)*ca, cyp+(u-w)*sa);
+        cx.lineTo(cxp+(u+w)*ca, cyp+(u+w)*sa);
+        cx.stroke();
+      }
+    } else if(mode===1){
+      for(var r=gap;r<Math.max(w,h);r+=gap){
+        cx.beginPath(); cx.arc(cxp,cyp,r,0,6.2832); cx.stroke();
+      }
+      for(var r2=gap;r2<Math.max(w,h);r2+=gap){
+        cx.beginPath(); cx.arc(cxp+w*0.08,cyp+h*0.05,r2,0,6.2832); cx.stroke();
+      }
+    } else {
+      cx.fillStyle='rgba(20,20,26,0.85)';
+      for(var y=gap;y<h;y+=gap) for(var x2=gap;x2<w;x2+=gap){
+        cx.beginPath(); cx.arc(x2,y,gap*0.26,0,6.2832); cx.fill();
+      }
+      for(var y2=gap;y2<h;y2+=gap) for(var x3=gap;x3<w;x3+=gap){
+        var dx=x3-cxp, dy=y2-cyp;
+        var px=cxp+dx*Math.cos(a)-dy*Math.sin(a), py=cyp+dx*Math.sin(a)+dy*Math.cos(a);
+        cx.beginPath(); cx.arc(px,py,gap*0.26,0,6.2832); cx.fill();
+      }
+    }
+    bands=Math.max(1,Math.round(180/Math.max(0.5,ang)));
+    document.getElementById('k_a').textContent=ang.toFixed(0)+'°';
+    document.getElementById('k_b').textContent=bands;
+    document.getElementById('k_m').textContent=MODES[mode%3];
+    window.__ok=1; window.__probe={ang:ang,mode:MODES[mode%3],bands:bands};
+  }
+  function fit(){ view=fitCanvas(cv,0.72); }
+  document.getElementById('b_mode').onclick=function(){ mode++; render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); };
+  document.getElementById('b_pause').onclick=function(){ paused=!paused; if(window.MIMO_SFX) MIMO_SFX.beep(paused?420:820,.09); };
+  document.getElementById('s_a').oninput=function(){ ang=+this.value; document.getElementById('v_a').textContent=ang; render(); };
+  document.getElementById('s_d').oninput=function(){ dens=+this.value; document.getElementById('v_d').textContent=dens; render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+  setInterval(function(){ if(!paused&&ang<40){ ang=+(ang+0.25).toFixed(2); document.getElementById('s_a').value=Math.round(ang); document.getElementById('v_a').textContent=ang.toFixed(1); render(); } },120);
+})();
+
+</script>
+</body>
+</html>

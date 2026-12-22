@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>توقيت إشارة · Mimo</title>
+<meta name="description" content="محاكاة تقاطع بإشارة: طوابير الاتجاهين، متوسط الانتظار، وزرار بيحسب أفضل زمن أخضر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>توقيت إشارة</h1><span class="en">MIMO SIGNAL TIMING</span></header>
+<p class="lead">اضبط زمن الأخضر وشوف الطابور، والتحسين بيجرب المدد ويختار الأحسن.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الإشارة</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_run">تشغيل</button><button id="b_opt">حسّن التوقيت</button><button id="b_flow">زوّد العربيات</button></div>
+  <label style="margin-top:10px">زمن الأخضر <span id="v_g">30</span> ثانية</label>
+  <input id="s_g" type="range" min="10" max="70" value="30">
+  <div class="kpis">
+    <div class="kpi"><b id="k_q">0</b><span>طابور</span></div>
+    <div class="kpi"><b id="k_w">0</b><span>متوسط الانتظار</span></div>
+    <div class="kpi"><b id="k_p">0</b><span>عدّى</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الطابور</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">تقاطع باتجاهين: كل اتجاه بياخد أخضر بالمدة اللي تختارها. العربيات بتوصل بمعدل عشوائي، ولو الأخضر قصير الطابور بيكبر، ولو طويل الاتجاه التاني بيستنى. زرار التحسين بيجرب المدد وبيختار أقل انتظار.</p>
+</div>
+
+<footer><span>Mimo · MIMO SIGNAL TIMING</span><span>mimo-signal-timing · batch-ha03</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, green=30, phase=0, timer=0, q=[0,0], waiting=0, passed=0, rate=0.9, running=true;
+  function step(){
+    if(!running) return;
+    timer++;
+    var arriveA=Math.random()<rate/2?1:0, arriveB=Math.random()<rate/2?1:0;
+    q[0]+=arriveA; q[1]+=arriveB;
+    waiting+=q[0]+q[1];
+    if(timer>=green){
+      var idx=phase%2, n=q[idx];
+      q[idx]=0; passed+=n;
+      phase=(phase+1)%2; timer=0;
+    }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var cxp=w/2, cyp=h/2, rw=w*0.36, rh=h*0.12;
+    cx.fillStyle='#1a1f27';
+    cx.fillRect(w*0.06,cyp-rh/2,w*0.88,rh);
+    cx.fillRect(cxp-rh/2,h*0.12,rh,h*0.76);
+    var aOn=phase===0;
+    cx.fillStyle=aOn?'#3ddc84':'#ff4757'; cx.fillRect(w*0.06,cyp-rh/2,w*0.4,rh*0.45);
+    cx.fillStyle=!aOn?'#3ddc84':'#ff4757'; cx.fillRect(cxp+rh/2,h*0.12,rh*0.45,h*0.34);
+    cx.fillStyle='#ffa53b';
+    for(var i=0;i<Math.min(12,q[0]);i++) cx.fillRect(w*0.1+i*(w*0.03), cyp-rh/2-14, w*0.018, 10);
+    for(var j=0;j<Math.min(12,q[1]);j++) cx.fillRect(cxp-rh/2-16, h*0.16+j*(h*0.03), 10, h*0.018);
+    cx.fillStyle='#dfe7ef'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('أخضر '+(aOn?Math.max(0,green-timer):0)+' ث · الاتجاه التاني '+(aOn?0:Math.max(0,green-timer))+' ث', w*0.06, h*0.96);
+    document.getElementById('k_q').textContent=q[0]+q[1];
+    document.getElementById('k_w').textContent=passed?Math.round(waiting/Math.max(1,passed+waiting)*10):0;
+    document.getElementById('k_p').textContent=passed;
+    window.__ok=1; window.__probe={q:q[0]+q[1],passed:passed,green:green};
+  }
+  function fit(){ view=fitCanvas(cv,0.66); }
+  document.getElementById('b_run').onclick=function(){ running=!running; if(window.MIMO_SFX) MIMO_SFX.beep(running?820:420,.09); };
+  document.getElementById('b_flow').onclick=function(){ rate=rate>=1.8?0.6:rate+0.4; if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  document.getElementById('b_opt').onclick=function(){
+    var best=green, bestScore=1e9;
+    [15,20,25,30,35,40,50,60].forEach(function(g){
+      var qa=0, qb=0, passed2=0, wait2=0, ph=0, tm=0;
+      for(var s=0;s<1200;s++){
+        tm++;
+        qa+=Math.random()<rate/2?1:0; qb+=Math.random()<rate/2?1:0;
+        wait2+=qa+qb;
+        if(tm>=g){ if(ph%2===0){ passed2+=qa; qa=0; } else { passed2+=qb; qb=0; } ph=(ph+1)%2; tm=0; }
+      }
+      var score=wait2/Math.max(1,passed2);
+      if(score<bestScore){ bestScore=score; best=g; }
+    });
+    green=best; document.getElementById('s_g').value=best; document.getElementById('v_g').textContent=best;
+    render(); if(window.MIMO_SFX) MIMO_SFX.beep(880,.14,'triangle');
+  };
+  var s=document.getElementById('s_g');
+  s.oninput=function(){ green=+s.value; document.getElementById('v_g').textContent=green; render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render(); setInterval(function(){ step(); render(); },200);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+ "projects": [
+  {
+   "slug": "mimo-eq-lab",
+   "title_en": "Mimo EQ Lab",
+   "title_ar": "معادل صوت",
+   "desc_ar": "معادل عشر باندات بترددات من ٣١ هرتز لـ ١٦ كيلو، بتعديل بالرسم والصوت بيتغير فعليًا.",
+   "tags": [
+    "صوت",
+    "باندات",
+    "تردد"
+   ],
+   "category": "أدوات",
+   "icon": "🎚️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha03/mimo-eq-lab/",
+   "bytes": 9086,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha03/mimo-eq-lab/index.html"
+  },
+  {
+   "slug": "mimo-gear-train",
+   "title_en": "Mimo Gear Train",
+   "title_ar": "سلسلة تروس",
+   "desc_ar": "سلسلة تروس بتدور عكس بعضها بنسبة من عدد السنانات، بسلسلة بتطول وبتقصر.",
+   "tags": [
+    "تروس",
+    "نسبة",
+    "دوران"
+   ],
+   "category": "تجارب",
+   "icon": "⚙️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha03/mimo-gear-train/",
+   "bytes": 7993,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha03/mimo-gear-train/index.html"
+  },
+  {
+   "slug": "mimo-moire",
+   "title_en": "Mimo Moire",
+   "title_ar": "نمط موريه",
+   "desc_ar": "أنماط موريه من شبكتين متداخلتين بزاوية: خطوط أو دايرات أو نقط، والأشرطة بتكبر مع الزاوية.",
+   "tags": [
+    "تداخل",
+    "شبكة",
+    "زاوية"
+   ],
+   "category": "إبداعي",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha03/mimo-moire/",
+   "bytes": 8821,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha03/mimo-moire/index.html"
+  },
+  {
+   "slug": "mimo-signal-timing",
+   "title_en": "Mimo Signal Timing",
+   "title_ar": "توقيت إشارة",
+   "desc_ar": "محاكاة تقاطع بإشارة: طوابير الاتجاهين، متوسط الانتظار، وزرار بيحسب أفضل زمن أخضر.",
+   "tags": [
+    "إشارة",
+    "طابور",
+    "توقيت"
+   ],
+   "category": "تجارب",
+   "icon": "🚦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha03/mimo-signal-timing/",
+   "bytes": 9067,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha03/mimo-signal-timing/index.html"
+  },
+  {
+   "slug": "mimo-tide-chart",
+   "title_en": "Mimo Tide Chart",
+   "title_ar": "منحنى المد",
+   "desc_ar": "منحنى مد وجزر من مكوّنات توافقية، بأعلى مد وأقل جزر ومدى اليوم وفرق بين المد القوي والضعيف.",
+   "tags": [
+    "مد",
+    "منحنى",
+    "مكوّنات"
+   ],
+   "category": "تجارب",
+   "icon": "🌊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha03/mimo-tide-chart/",
+   "bytes": 8332,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha03/mimo-tide-chart/index.html"
+  }
+ ]
+}
