@@ -1,4 +1,4 @@
-# Crystal
+# Mimo Crystal
 
 Crystal growth where the exposed tips freeze fastest, so the shape branches, and the cooling sets how fine.
 

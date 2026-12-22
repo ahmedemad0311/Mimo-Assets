@@ -1,4 +1,4 @@
-# Magnet
+# Mimo Magnet
 
 Magnetic field lines traced from the poles and drawn like iron filings, with poles you add by tapping.
 

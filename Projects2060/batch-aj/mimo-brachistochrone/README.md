@@ -1,4 +1,4 @@
-# Brachistochrone
+# Mimo Brachistochrone
 
 A race down a straight line, a parabola and a cycloid, timed, with the fastest one not being the shortest.
 

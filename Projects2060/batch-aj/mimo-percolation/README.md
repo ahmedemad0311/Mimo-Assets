@@ -1,4 +1,4 @@
-# Percolation
+# Mimo Percolation
 
 Site percolation on a grid: at a certain fill fraction a cluster suddenly spans the whole board.
 

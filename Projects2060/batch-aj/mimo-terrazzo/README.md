@@ -1,4 +1,4 @@
-# Terrazzo
+# Mimo Terrazzo
 
 A terrazzo slab of angular marble chips in a limited mix of colours, with the density and the mix regenerating on every tap.
 

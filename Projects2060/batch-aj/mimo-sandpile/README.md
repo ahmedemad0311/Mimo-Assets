@@ -1,4 +1,4 @@
-# Sandpile
+# Mimo Sandpile
 
 The sandpile model: any cell reaching four grains topples onto its neighbours, and the avalanche travels.
 

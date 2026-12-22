@@ -1,4 +1,4 @@
-# Risograph
+# Mimo Risograph
 
 Two-ink risograph overprint: halftone dots on rotated grids with a registration offset that shows where the inks overlap.
 

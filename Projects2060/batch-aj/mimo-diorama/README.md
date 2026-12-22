@@ -1,4 +1,4 @@
-# Diorama
+# Mimo Diorama
 
 A six-layer paper diorama where every ridge moves at its own rate, with day and night and drifting birds.
 

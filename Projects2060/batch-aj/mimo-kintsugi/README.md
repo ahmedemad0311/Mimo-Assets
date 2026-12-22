@@ -1,4 +1,4 @@
-# Kintsugi
+# Mimo Kintsugi
 
 A ceramic vessel repaired in gold: branching cracks walk and split across the surface, each seam filled with gold or silver.
 

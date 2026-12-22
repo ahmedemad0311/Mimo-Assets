@@ -1,4 +1,4 @@
-# Three Body
+# Mimo Three Body
 
 Three bodies pulling on each other by Newtonian gravity, with trails and the energy drift watched every step.
 

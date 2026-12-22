@@ -1,4 +1,4 @@
-# Scrimshaw
+# Mimo Scrimshaw
 
 Engraved shading on ivory: hatch lines packed tighter where the surface rises, with bumps you add by tapping.
 

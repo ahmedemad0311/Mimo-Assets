@@ -1,4 +1,4 @@
-# Kuramoto
+# Mimo Kuramoto
 
 Fireflies that start at their own times and pull into step, with the synchrony measured live as a single number.
 

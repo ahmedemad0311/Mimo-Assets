@@ -1,4 +1,4 @@
-# Galton
+# Mimo Galton
 
 A Galton board: balls falling between pegs build the bell curve in the bins with no formula involved.
 

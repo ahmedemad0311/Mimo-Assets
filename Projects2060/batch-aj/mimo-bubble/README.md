@@ -1,4 +1,4 @@
-# Bubble
+# Mimo Bubble
 
 A cluster of soap bubbles that settles until the films touch, the smaller ones squeezed by the pressure.
 

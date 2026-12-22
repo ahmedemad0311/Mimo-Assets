@@ -1,4 +1,4 @@
-# Girih
+# Mimo Girih
 
 Girih tiling built from repeated stars on a grid, with the point count, colours and rotation all changeable.
 

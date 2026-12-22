@@ -1,7 +1,7 @@
 [
  {
   "slug": "mimo-kintsugi",
-  "title_en": "Kintsugi",
+  "title_en": "Mimo Kintsugi",
   "title_ar": "كنتسوجي",
   "desc_en": "A ceramic vessel repaired in gold: branching cracks walk and split across the surface, each seam filled with gold or silver.",
   "desc_ar": "إناء خزفي بشقوق متفرعة متملية بمعدن ذهب أو فضة، وكل ضغطة بتضيف شق جديد.",
@@ -19,7 +19,7 @@
  },
  {
   "slug": "mimo-terrazzo",
-  "title_en": "Terrazzo",
+  "title_en": "Mimo Terrazzo",
   "title_ar": "تيرازو",
   "desc_en": "A terrazzo slab of angular marble chips in a limited mix of colours, with the density and the mix regenerating on every tap.",
   "desc_ar": "بلاطة تيرازو بشظايا رخام مضلعة بألوان محدودة، وكثافة الشظايا بتتغير من السلايدر.",
@@ -37,7 +37,7 @@
  },
  {
   "slug": "mimo-risograph",
-  "title_en": "Risograph",
+  "title_en": "Mimo Risograph",
   "title_ar": "ريزو",
   "desc_en": "Two-ink risograph overprint: halftone dots on rotated grids with a registration offset that shows where the inks overlap.",
   "desc_ar": "طبعتين حبر بشبكات نقط بزاويتين مختلفتين، مع إزاحة تسجيل بتوضح الأوفربرنت.",
@@ -55,7 +55,7 @@
  },
  {
   "slug": "mimo-scrimshaw",
-  "title_en": "Scrimshaw",
+  "title_en": "Mimo Scrimshaw",
   "title_ar": "حفر عاجي",
   "desc_en": "Engraved shading on ivory: hatch lines packed tighter where the surface rises, with bumps you add by tapping.",
   "desc_ar": "نقش على عاج بخطوط محفورة كثافتها بتعمل الظل، مع نتوءات تضيفها بضغطة.",
@@ -73,7 +73,7 @@
  },
  {
   "slug": "mimo-diorama",
-  "title_en": "Diorama",
+  "title_en": "Mimo Diorama",
   "title_ar": "ديوراما",
   "desc_en": "A six-layer paper diorama where every ridge moves at its own rate, with day and night and drifting birds.",
   "desc_ar": "مشهد ديوراما بست طبقات جبال كل واحدة بتتحرك بسرعة مختلفة، مع ليل ونهار وطيور.",
@@ -91,7 +91,7 @@
  },
  {
   "slug": "mimo-sumi",
-  "title_en": "Sumi",
+  "title_en": "Mimo Sumi",
   "title_ar": "سومي",
   "desc_en": "Sumi ink strokes that swell and thin with the speed of your hand, with the brush load setting the weight.",
   "desc_ar": "ضربات حبر على ورق بتتدرج عرضها بحمل الفرشاة وسرعة الإيد، باسحب بإصبعك.",
@@ -109,7 +109,7 @@
  },
  {
   "slug": "mimo-girih",
-  "title_en": "Girih",
+  "title_en": "Mimo Girih",
   "title_ar": "جيريه",
   "desc_en": "Girih tiling built from repeated stars on a grid, with the point count, colours and rotation all changeable.",
   "desc_ar": "تبليط جيريه بنجوم متكررة على شبكة، بعدد أضلاع وألوان ودوران بيتغيروا.",
@@ -127,7 +127,7 @@
  },
  {
   "slug": "mimo-guilloche",
-  "title_en": "Guilloche",
+  "title_en": "Mimo Guilloche",
   "title_ar": "غيوش",
   "desc_en": "A banknote guilloche rosette: curves wound round each other at a simple frequency ratio, turning slowly.",
   "desc_ar": "وردة غيوش من أقواس بتلف حوالين نفسها بنسبة تردد بسيطة، بتتحرك ببطء.",
@@ -145,7 +145,7 @@
  },
  {
   "slug": "mimo-anamorphic",
-  "title_en": "Anamorphic",
+  "title_en": "Mimo Anamorphic",
   "title_ar": "أنامورفيك",
   "desc_en": "An anamorphic word on a dot grid that only reads correctly from one viewing angle, with the angle on a slider.",
   "desc_ar": "كلمة مرسومة على شبكة نقط بتتقري صح من زاوية واحدة، والزاوية بتتغير من السلايدر.",
@@ -163,7 +163,7 @@
  },
  {
   "slug": "mimo-lenticular",
-  "title_en": "Lenticular",
+  "title_en": "Mimo Lenticular",
   "title_ar": "لينتيكولار",
   "desc_en": "A lenticular print: two images interlaced behind ridges, swapping as the viewing position moves.",
   "desc_ar": "طبعة لينتيكولار بشرايط بتعرض صورتين، والصورة بتتبدل مع موضع النظر.",
@@ -181,7 +181,7 @@
  },
  {
   "slug": "mimo-double-pendulum",
-  "title_en": "Double Pendulum",
+  "title_en": "Mimo Double Pendulum",
   "title_ar": "بندول مزدوج",
   "desc_en": "A double pendulum with chaotic motion and a recorded trace, where a tiny change at the start rewrites the path.",
   "desc_ar": "بندولين متصلين بحركة فوضوية ومسار بيتسجل، وأي تغيير صغير بيغيّر المسار كله.",
@@ -199,7 +199,7 @@
  },
  {
   "slug": "mimo-kuramoto",
-  "title_en": "Kuramoto",
+  "title_en": "Mimo Kuramoto",
   "title_ar": "اليراعات",
   "desc_en": "Fireflies that start at their own times and pull into step, with the synchrony measured live as a single number.",
   "desc_ar": "يراعات بتبدأ بأوقات مختلفة وبتتزامن بالتدريج، ونسبة التزامن بتتقاس لحظيًا.",
@@ -217,7 +217,7 @@
  },
  {
   "slug": "mimo-galton",
-  "title_en": "Galton",
+  "title_en": "Mimo Galton",
   "title_ar": "لوحة جالتون",
   "desc_en": "A Galton board: balls falling between pegs build the bell curve in the bins with no formula involved.",
   "desc_ar": "لوحة جالتون: كرات بتنزل بين المسامير وبتكوّن منحنى التوزيع الطبيعي في الأعمدة.",
@@ -235,7 +235,7 @@
  },
  {
   "slug": "mimo-sandpile",
-  "title_en": "Sandpile",
+  "title_en": "Mimo Sandpile",
   "title_ar": "كومة رمل",
   "desc_en": "The sandpile model: any cell reaching four grains topples onto its neighbours, and the avalanche travels.",
   "desc_ar": "نموذج كومة الرمل: كل خانة بتوصل ٤ حبات بتنهار على جيرانها، والانهيار بيوصل بعيد.",
@@ -253,7 +253,7 @@
  },
  {
   "slug": "mimo-magnet",
-  "title_en": "Magnet",
+  "title_en": "Mimo Magnet",
   "title_ar": "مغناطيس",
   "desc_en": "Magnetic field lines traced from the poles and drawn like iron filings, with poles you add by tapping.",
   "desc_ar": "خطوط مجال مغناطيسي محسوبة من الأقطاب، بتترص زي بُرادة الحديد، وتضيف أقطاب بضغطة.",
@@ -271,7 +271,7 @@
  },
  {
   "slug": "mimo-buoyancy",
-  "title_en": "Buoyancy",
+  "title_en": "Mimo Buoyancy",
   "title_ar": "طفو",
   "desc_en": "Bodies of different densities in a tank, each sinking until the displaced water matches its weight.",
   "desc_ar": "أجسام بكثافات مختلفة في سائل، ونسبة الغرق بتتحسب من كثافة الجسم وكثافة السائل.",
@@ -289,7 +289,7 @@
  },
  {
   "slug": "mimo-brachistochrone",
-  "title_en": "Brachistochrone",
+  "title_en": "Mimo Brachistochrone",
   "title_ar": "أسرع مسار",
   "desc_en": "A race down a straight line, a parabola and a cycloid, timed, with the fastest one not being the shortest.",
   "desc_ar": "مقارنة زمن الوصول بين المستقيم والقطع المكافئ والسيكلويد، وأسرعهم مش أقصرهم.",
@@ -307,7 +307,7 @@
  },
  {
   "slug": "mimo-slinky",
-  "title_en": "Slinky",
+  "title_en": "Mimo Slinky",
   "title_ar": "زنبرك",
   "desc_en": "A slinky modelled as masses and springs: pluck one end and the wave travels down and reflects back.",
   "desc_ar": "زنبرك كتل ونوابض، اسحب طرفه أو ابعت نبضة وتشوف الموجة ماشية وبتنعكس.",
@@ -325,7 +325,7 @@
  },
  {
   "slug": "mimo-bubble",
-  "title_en": "Bubble",
+  "title_en": "Mimo Bubble",
   "title_ar": "فقاعات",
   "desc_en": "A cluster of soap bubbles that settles until the films touch, the smaller ones squeezed by the pressure.",
   "desc_ar": "مجموعة فقاعات بتترتب لحد ما تلامس، والأصغر بتضغط الأكبر، وتضيف فقاعة بضغطة.",
@@ -343,7 +343,7 @@
  },
  {
   "slug": "mimo-rain",
-  "title_en": "Rain",
+  "title_en": "Mimo Rain",
   "title_ar": "مطر",
   "desc_en": "Rain on a window: drops grow until they run, leave trails and merge where the trails cross.",
   "desc_ar": "مطر على شباك: قطر بتكبر وتسيل وتسيب خطوط، والخطوط بتندمج مع بعضها.",
@@ -361,7 +361,7 @@
  },
  {
   "slug": "mimo-three-body",
-  "title_en": "Three Body",
+  "title_en": "Mimo Three Body",
   "title_ar": "ثلاث أجسام",
   "desc_en": "Three bodies pulling on each other by Newtonian gravity, with trails and the energy drift watched every step.",
   "desc_ar": "تلات أجسام بتجذب بعض بجاذبية نيوتن، بمسارات وقياس انحراف الطاقة كل خطوة.",
@@ -379,7 +379,7 @@
  },
  {
   "slug": "mimo-dla",
-  "title_en": "Dla",
+  "title_en": "Mimo Dla",
   "title_ar": "تجمّع انتشاري",
   "desc_en": "Diffusion-limited aggregation: random walkers stick on contact and grow a fractal whose gaps grow with it.",
   "desc_ar": "تجمّع انتشاري محدود: جزيئات بتمشي عشوائي وبتلزق في الكتلة وتعمل شكل فركتالي.",
@@ -397,7 +397,7 @@
  },
  {
   "slug": "mimo-crystal",
-  "title_en": "Crystal",
+  "title_en": "Mimo Crystal",
   "title_ar": "بلورة",
   "desc_en": "Crystal growth where the exposed tips freeze fastest, so the shape branches, and the cooling sets how fine.",
   "desc_ar": "نمو بلورة بتفرعات: الأطراف البارزة بتلزق أسرع، والتبريد بيحدد شكل التفرع.",
@@ -415,7 +415,7 @@
  },
  {
   "slug": "mimo-resonance",
-  "title_en": "Resonance",
+  "title_en": "Mimo Resonance",
   "title_ar": "رنين",
   "desc_en": "The resonance curve of a driven oscillator, with the peak sharpening as the damping drops and Q rising with it.",
   "desc_ar": "منحنى رنين لمذبذب مدفوع: السعة بتقرب من قمة حادة عند التردد الطبيعي، وQ بيقيس حدتها.",
@@ -433,7 +433,7 @@
  },
  {
   "slug": "mimo-percolation",
-  "title_en": "Percolation",
+  "title_en": "Mimo Percolation",
   "title_ar": "ترشّح",
   "desc_en": "Site percolation on a grid: at a certain fill fraction a cluster suddenly spans the whole board.",
   "desc_ar": "ترشّح على شبكة: بنسبة امتلاء معينة بيظهر تجمع بيوصل من طرف للتاني فجأة.",

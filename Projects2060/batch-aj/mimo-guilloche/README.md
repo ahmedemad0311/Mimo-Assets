@@ -1,4 +1,4 @@
-# Guilloche
+# Mimo Guilloche
 
 A banknote guilloche rosette: curves wound round each other at a simple frequency ratio, turning slowly.
 

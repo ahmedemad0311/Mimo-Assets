@@ -1,4 +1,4 @@
-# Sumi
+# Mimo Sumi
 
 Sumi ink strokes that swell and thin with the speed of your hand, with the brush load setting the weight.
 

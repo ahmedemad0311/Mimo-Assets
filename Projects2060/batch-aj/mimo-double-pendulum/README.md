@@ -1,4 +1,4 @@
-# Double Pendulum
+# Mimo Double Pendulum
 
 A double pendulum with chaotic motion and a recorded trace, where a tiny change at the start rewrites the path.
 

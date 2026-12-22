@@ -1,4 +1,4 @@
-# Dla
+# Mimo Dla
 
 Diffusion-limited aggregation: random walkers stick on contact and grow a fractal whose gaps grow with it.
 

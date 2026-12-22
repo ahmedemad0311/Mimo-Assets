@@ -1,4 +1,4 @@
-# Slinky
+# Mimo Slinky
 
 A slinky modelled as masses and springs: pluck one end and the wave travels down and reflects back.
 

@@ -1,4 +1,4 @@
-# Anamorphic
+# Mimo Anamorphic
 
 An anamorphic word on a dot grid that only reads correctly from one viewing angle, with the angle on a slider.
 

@@ -1,4 +1,4 @@
-# Rain
+# Mimo Rain
 
 Rain on a window: drops grow until they run, leave trails and merge where the trails cross.
 

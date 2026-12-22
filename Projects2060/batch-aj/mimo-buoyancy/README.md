@@ -1,4 +1,4 @@
-# Buoyancy
+# Mimo Buoyancy
 
 Bodies of different densities in a tank, each sinking until the displaced water matches its weight.
 

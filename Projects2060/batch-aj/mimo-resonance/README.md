@@ -1,4 +1,4 @@
-# Resonance
+# Mimo Resonance
 
 The resonance curve of a driven oscillator, with the peak sharpening as the damping drops and Q rising with it.
 

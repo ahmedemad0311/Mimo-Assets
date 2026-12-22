@@ -1,4 +1,4 @@
-# Lenticular
+# Mimo Lenticular
 
 A lenticular print: two images interlaced behind ridges, swapping as the viewing position moves.
 
