@@ -1,0 +1,481 @@
+{
+ "batch_number": 6,
+ "destination_folder": "batch-hb06",
+ "sites": [
+  {
+   "slug": "mimo-heavy-726",
+   "title_en": "Mimo Recall Spacing",
+   "title_ar": "Mimo جدول المراجعة المتباعدة",
+   "desc_ar": "خطط مواعيد مراجعة للموضوعات حسب درجة تذكرك.",
+   "tags": [
+    "مراجعة",
+    "تعلم",
+    "توقيت"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-726/",
+   "bytes": 53345,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-726/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-727",
+   "title_en": "Mimo Gradebook Forge",
+   "title_ar": "Mimo مسبك الدرجات",
+   "desc_ar": "احسب الدرجة الموزونة من نتائجك وأوزان كل مادة.",
+   "tags": [
+    "درجات",
+    "أوزان",
+    "حساب"
+   ],
+   "category": "أدوات",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-727/",
+   "bytes": 53316,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-727/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-728",
+   "title_en": "Mimo Attendance Route",
+   "title_ar": "Mimo مسار الحضور",
+   "desc_ar": "قدّر عدد الحصص اللازمة للوصول لهدف الحضور.",
+   "tags": [
+    "حضور",
+    "حصص",
+    "تخطيط"
+   ],
+   "category": "أدوات",
+   "icon": "🗓️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-728/",
+   "bytes": 53469,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-728/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-729",
+   "title_en": "Mimo Class Planner",
+   "title_ar": "Mimo مخطط الحصص",
+   "desc_ar": "افحص جدولك الأسبوعي واكتشف أوقات التعارض.",
+   "tags": [
+    "دراسة",
+    "مواعيد",
+    "تنظيم"
+   ],
+   "category": "تطبيقات",
+   "icon": "📚",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-729/",
+   "bytes": 53208,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-729/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-730",
+   "title_en": "Mimo Study Allocation",
+   "title_ar": "Mimo موزع وقت المذاكرة",
+   "desc_ar": "وزّع وقت المذاكرة على الموضوعات حسب أهميتها.",
+   "tags": [
+    "مذاكرة",
+    "وقت",
+    "أولويات"
+   ],
+   "category": "تطبيقات",
+   "icon": "⏱️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-730/",
+   "bytes": 53231,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-730/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-731",
+   "title_en": "Mimo Quiz Deck",
+   "title_ar": "Mimo مجموعة الاختبارات",
+   "desc_ar": "كوّن جولة أسئلة عشوائية من أسئلة وإجاباتك.",
+   "tags": [
+    "أسئلة",
+    "اختبار",
+    "تعلم"
+   ],
+   "category": "ألعاب",
+   "icon": "🃏",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-731/",
+   "bytes": 53251,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-731/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-732",
+   "title_en": "Mimo Punctuation Bench",
+   "title_ar": "Mimo طاولة علامات الترقيم",
+   "desc_ar": "افحص طول الجمل وتوزيع علامات الترقيم في المسودة.",
+   "tags": [
+    "كتابة",
+    "جمل",
+    "ترقيم"
+   ],
+   "category": "أدوات",
+   "icon": "✍️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-732/",
+   "bytes": 53219,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-732/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-733",
+   "title_en": "Mimo Syllable Scout",
+   "title_ar": "Mimo مستكشف المقاطع الصوتية",
+   "desc_ar": "قدّر عدد المقاطع الصوتية وإيقاع عبارة إنجليزية.",
+   "tags": [
+    "لغة",
+    "نطق",
+    "إيقاع"
+   ],
+   "category": "أدوات",
+   "icon": "🔤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-733/",
+   "bytes": 53199,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-733/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-734",
+   "title_en": "Mimo Phrasebook Binder",
+   "title_ar": "Mimo دفتر العبارات",
+   "desc_ar": "نظم ترجماتك اللي تدخلها وابحث بينها محليًا.",
+   "tags": [
+    "عبارات",
+    "ترجمة",
+    "دفتر"
+   ],
+   "category": "تطبيقات",
+   "icon": "📒",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-734/",
+   "bytes": 53291,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-734/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-735",
+   "title_en": "Mimo Journal Compass",
+   "title_ar": "Mimo بوصلة اليوميات",
+   "desc_ar": "احفظ ملاحظة خاصة على جهازك وشوف مؤشرات كلمات بسيطة.",
+   "tags": [
+    "يوميات",
+    "ملاحظات",
+    "خصوصية"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-735/",
+   "bytes": 53190,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-735/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-736",
+   "title_en": "Mimo Mood Spectrum",
+   "title_ar": "Mimo طيف المزاج",
+   "desc_ar": "سجّل درجتي المزاج والطاقة كتمرين تأمل شخصي.",
+   "tags": [
+    "مزاج",
+    "طاقة",
+    "تأمل"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-736/",
+   "bytes": 53297,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-736/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-737",
+   "title_en": "Mimo Sleep Diary",
+   "title_ar": "Mimo دفتر النوم",
+   "desc_ar": "لخّص ساعات نوم أسبوع واحسب متوسطها وتغيّرها.",
+   "tags": [
+    "نوم",
+    "سجل",
+    "متوسط"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌙",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-737/",
+   "bytes": 53139,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-737/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-738",
+   "title_en": "Mimo Hydration Track",
+   "title_ar": "Mimo مسار شرب المياه",
+   "desc_ar": "سجّل كميات المية وقارنها بهدف يومي على جهازك.",
+   "tags": [
+    "مياه",
+    "عادة",
+    "يومي"
+   ],
+   "category": "تطبيقات",
+   "icon": "💧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-738/",
+   "bytes": 53335,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-738/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-739",
+   "title_en": "Mimo Step Counter Studio",
+   "title_ar": "Mimo استوديو الخطوات",
+   "desc_ar": "حوّل عدد الخطوات لمسافة ووقت مشي تقريبيين.",
+   "tags": [
+    "خطوات",
+    "مشي",
+    "نشاط"
+   ],
+   "category": "تطبيقات",
+   "icon": "👟",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-739/",
+   "bytes": 53470,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-739/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-740",
+   "title_en": "Mimo Training Split",
+   "title_ar": "Mimo تقسيمة التدريب الأسبوعية",
+   "desc_ar": "وزع أيام تمرينك على مناطق التركيز اللي تختارها.",
+   "tags": [
+    "تمرين",
+    "أسبوع",
+    "تخطيط"
+   ],
+   "category": "تطبيقات",
+   "icon": "🏋️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-740/",
+   "bytes": 53403,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-740/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-741",
+   "title_en": "Mimo Book Journey",
+   "title_ar": "Mimo رحلة الكتاب",
+   "desc_ar": "قدّر الأيام المتبقية لإنهاء الكتاب حسب سرعتك.",
+   "tags": [
+    "كتب",
+    "قراءة",
+    "متابعة"
+   ],
+   "category": "تطبيقات",
+   "icon": "📖",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-741/",
+   "bytes": 53328,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-741/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-742",
+   "title_en": "Mimo Unit Price Duel",
+   "title_ar": "Mimo مقارنة سعر الوحدة",
+   "desc_ar": "قارن سعر العبوة حسب كمية المنتج بدل السعر الكلي.",
+   "tags": [
+    "سعر",
+    "عبوات",
+    "مقارنة"
+   ],
+   "category": "أدوات",
+   "icon": "🛒",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-742/",
+   "bytes": 53474,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-742/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-743",
+   "title_en": "Mimo Attendance Register",
+   "title_ar": "Mimo سجل الحضور",
+   "desc_ar": "احسب الحضور والغياب من سجل علامات بسيط.",
+   "tags": [
+    "حضور",
+    "غياب",
+    "سجل"
+   ],
+   "category": "تطبيقات",
+   "icon": "📋",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-743/",
+   "bytes": 53184,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-743/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-744",
+   "title_en": "Mimo Team Rotation",
+   "title_ar": "Mimo تدوير الفرق",
+   "desc_ar": "كوّن جولات أزواج تخلي المشاركين يقابلوا بعض.",
+   "tags": [
+    "فرق",
+    "أزواج",
+    "جولات"
+   ],
+   "category": "ألعاب",
+   "icon": "🔄",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-744/",
+   "bytes": 53203,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-744/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-745",
+   "title_en": "Mimo Bracket Forge",
+   "title_ar": "Mimo مسبك البطولة",
+   "desc_ar": "جهّز دور خروج مغلوب واحسب الجولات والإعفاءات.",
+   "tags": [
+    "بطولة",
+    "فرق",
+    "منافسة"
+   ],
+   "category": "ألعاب",
+   "icon": "🏆",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-745/",
+   "bytes": 53219,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-745/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-746",
+   "title_en": "Mimo Volunteer Shift",
+   "title_ar": "Mimo مناوبات المتطوعين",
+   "desc_ar": "وزّع المتطوعين على المناوبات وشوف إجمالي ساعات التغطية.",
+   "tags": [
+    "تطوع",
+    "مناوبات",
+    "توزيع"
+   ],
+   "category": "تطبيقات",
+   "icon": "🤝",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-746/",
+   "bytes": 53403,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-746/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-747",
+   "title_en": "Mimo Classroom Groups",
+   "title_ar": "Mimo مجموعات الفصل",
+   "desc_ar": "قسّم قائمة الفصل لمجموعات متوازنة ببذرة قابلة للإعادة.",
+   "tags": [
+    "فصل",
+    "مجموعات",
+    "تعلم"
+   ],
+   "category": "تطبيقات",
+   "icon": "👥",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-747/",
+   "bytes": 53358,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-747/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-748",
+   "title_en": "Mimo Peer Review Roulette",
+   "title_ar": "Mimo قرعة مراجعة الأقران",
+   "desc_ar": "وزع مراجعات بين المتعلمين من غير ما حد يراجع نفسه.",
+   "tags": [
+    "مراجعة",
+    "تعلم",
+    "تعاون"
+   ],
+   "category": "تطبيقات",
+   "icon": "🔁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-748/",
+   "bytes": 53209,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-748/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-749",
+   "title_en": "Mimo Career Skill Map",
+   "title_ar": "Mimo خريطة المهارات المهنية",
+   "desc_ar": "لخّص ثقتك بالمهارات وحدد مهارة للتطوير.",
+   "tags": [
+    "مهارات",
+    "مهنة",
+    "تطوير"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-749/",
+   "bytes": 53237,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-749/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-750",
+   "title_en": "Mimo Milestone Ring",
+   "title_ar": "Mimo حلقة الإنجاز",
+   "desc_ar": "قِس تقدم مشروعك من المراحل المكتملة واللي لسه جاية.",
+   "tags": [
+    "مشروع",
+    "مراحل",
+    "تقدم"
+   ],
+   "category": "تطبيقات",
+   "icon": "⭕",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb06/mimo-heavy-750/",
+   "bytes": 53385,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-750/index.html"
+   ]
+  }
+ ]
+}

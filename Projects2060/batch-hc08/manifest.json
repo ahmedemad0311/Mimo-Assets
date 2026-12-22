@@ -1,0 +1,482 @@
+{
+ "batch": 8,
+ "destination_folder": "batch-hc08",
+ "range": "976-1000",
+ "projects": [
+  {
+   "slug": "mimo-heavy-976",
+   "title_en": "Mimo Viewport Theater",
+   "title_ar": "Mimo مسرح أحجام الشاشات",
+   "desc_ar": "جرّب شكل واجهة داخل 3 مقاسات شاشة وشوف نقطة التحول بين الأحجام.",
+   "tags": [
+    "شاشات",
+    "متجاوب",
+    "واجهات"
+   ],
+   "category": "تجارب",
+   "icon": "📱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-976/",
+   "bytes": 75557,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-976/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-977",
+   "title_en": "Mimo Contrast Ledger",
+   "title_ar": "Mimo سجل تباين الألوان",
+   "desc_ar": "ظبط لون النص والخلفية وقارن درجة التباين بينهم بشكل مبسط.",
+   "tags": [
+    "تباين",
+    "ألوان",
+    "إتاحة"
+   ],
+   "category": "أدوات",
+   "icon": "◐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-977/",
+   "bytes": 75502,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-977/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-978",
+   "title_en": "Mimo Flexbox Dojo",
+   "title_ar": "Mimo ساحة تدريب فليكس",
+   "desc_ar": "رتّب كتل الواجهة في صف مرن وشوف التفافها لما المساحة تتغير.",
+   "tags": [
+    "CSS",
+    "فليكس",
+    "واجهات"
+   ],
+   "category": "تجارب",
+   "icon": "🧘",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-978/",
+   "bytes": 75486,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-978/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-979",
+   "title_en": "Mimo Grid Blueprint",
+   "title_ar": "Mimo مخطط شبكة الواجهة",
+   "desc_ar": "صمّم شبكة متجاوبة وشوف البطاقات وهي بتتوزع على المسارات.",
+   "tags": [
+    "CSS",
+    "شبكة",
+    "تصميم"
+   ],
+   "category": "أدوات",
+   "icon": "▦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-979/",
+   "bytes": 75491,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-979/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-980",
+   "title_en": "Mimo Motion Curve Composer",
+   "title_ar": "Mimo مؤلف منحنى الحركة",
+   "desc_ar": "حط نقاط حركة على خط زمني وشغّل معاينة للمنحنى.",
+   "tags": [
+    "حركة",
+    "إطارات",
+    "أنيميشن"
+   ],
+   "category": "إبداعي",
+   "icon": "🎞️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-980/",
+   "bytes": 75477,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-980/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-981",
+   "title_en": "Mimo Bezier Easing Studio",
+   "title_ar": "Mimo استوديو منحنى بيزييه",
+   "desc_ar": "عدّل منحنى توقيت الحركة وشوف النقطة وهي بتسرّع خلال الانتقال.",
+   "tags": [
+    "منحنيات",
+    "حركة",
+    "تصميم"
+   ],
+   "category": "تجارب",
+   "icon": "〽️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-981/",
+   "bytes": 75538,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-981/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-982",
+   "title_en": "Mimo SVG Path Atelier",
+   "title_ar": "Mimo مرسم مسارات SVG",
+   "desc_ar": "حط نقاط متجهة واقفل المسار عشان تكوّن رسمة قابلة للتكبير.",
+   "tags": [
+    "SVG",
+    "متجهات",
+    "رسم"
+   ],
+   "category": "أدوات",
+   "icon": "✒️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-982/",
+   "bytes": 75487,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-982/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-983",
+   "title_en": "Mimo Icon Sprite Forge",
+   "title_ar": "Mimo مسبك شبكة الأيقونات",
+   "desc_ar": "رتّب علامات صغيرة في صفحة أيقونات وشوف معاينة كل مربع.",
+   "tags": [
+    "أيقونات",
+    "شبكة",
+    "أصول"
+   ],
+   "category": "أدوات",
+   "icon": "🔣",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-983/",
+   "bytes": 75498,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-983/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-984",
+   "title_en": "Mimo Token Registry",
+   "title_ar": "Mimo سجل رموز التصميم",
+   "desc_ar": "نظّم ألوان ومسافات النظام في لوحة رموز قابلة للمعاينة.",
+   "tags": [
+    "نظام تصميم",
+    "ألوان",
+    "مسافات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-984/",
+   "bytes": 75501,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-984/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-985",
+   "title_en": "Mimo Component State Atlas",
+   "title_ar": "Mimo أطلس حالات المكوّن",
+   "desc_ar": "ارسم حالات الواجهة ووصل انتقالاتها في آلة حالات صغيرة.",
+   "tags": [
+    "مكوّنات",
+    "حالات",
+    "برمجة"
+   ],
+   "category": "تجارب",
+   "icon": "🗺️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-985/",
+   "bytes": 75527,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-985/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-986",
+   "title_en": "Mimo Form State Lab",
+   "title_ar": "Mimo معمل حالات النموذج",
+   "desc_ar": "عاين حالة الحقل الفاضي والصحيح والخطأ في نموذج تفاعلي صغير.",
+   "tags": [
+    "نماذج",
+    "تحقق",
+    "واجهات"
+   ],
+   "category": "تجارب",
+   "icon": "🧾",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-986/",
+   "bytes": 75505,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-986/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-987",
+   "title_en": "Mimo A11y Review Board",
+   "title_ar": "Mimo لوحة مراجعة الإتاحة",
+   "desc_ar": "تابع اختبارات لوحة المفاتيح والتسميات والتركيز والتباين للواجهة.",
+   "tags": [
+    "إتاحة",
+    "لوحة مفاتيح",
+    "مراجعة"
+   ],
+   "category": "أدوات",
+   "icon": "♿",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-987/",
+   "bytes": 75531,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-987/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-988",
+   "title_en": "Mimo Table Sort Navigator",
+   "title_ar": "Mimo مستكشف ترتيب الجدول",
+   "desc_ar": "عاين صفوف جدول وبدّل بين ترتيب تصاعدي وتنازلي.",
+   "tags": [
+    "جداول",
+    "بيانات",
+    "ترتيب"
+   ],
+   "category": "أدوات",
+   "icon": "↕️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-988/",
+   "bytes": 75485,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-988/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-989",
+   "title_en": "Mimo Chart Foundry",
+   "title_ar": "Mimo مسبك المخططات",
+   "desc_ar": "كوّن مخطط من قيم تجريبية وقارن طرق عرض البيانات.",
+   "tags": [
+    "مخططات",
+    "بيانات",
+    "تصميم"
+   ],
+   "category": "أدوات",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-989/",
+   "bytes": 75449,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-989/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-990",
+   "title_en": "Mimo Data Story Rail",
+   "title_ar": "Mimo سكة حكاية البيانات",
+   "desc_ar": "حوّل الملاحظات لقطات مرئية مرتبة على مسار سردي.",
+   "tags": [
+    "بيانات",
+    "قصة",
+    "عرض"
+   ],
+   "category": "إبداعي",
+   "icon": "📚",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-990/",
+   "bytes": 75473,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-990/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-991",
+   "title_en": "Mimo Query String Inspector",
+   "title_ar": "Mimo فاحص سلسلة البحث",
+   "desc_ar": "رتّب مفاتيح وقيم الاستعلام وشوف تركيب رابط البحث.",
+   "tags": [
+    "روابط",
+    "استعلام",
+    "برمجة"
+   ],
+   "category": "أدوات",
+   "icon": "🔗",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-991/",
+   "bytes": 75495,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-991/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-992",
+   "title_en": "Mimo Request Sequencer",
+   "title_ar": "Mimo منظم تسلسل الطلبات",
+   "desc_ar": "ارسم طلبات محاكاة وشوف ترتيبها والتوقيت بينها.",
+   "tags": [
+    "طلبات",
+    "تسلسل",
+    "برمجة"
+   ],
+   "category": "تجارب",
+   "icon": "📨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-992/",
+   "bytes": 75494,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-992/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-993",
+   "title_en": "Mimo JSON Shape Mapper",
+   "title_ar": "Mimo رسام هيكل JSON",
+   "desc_ar": "كوّن بيانات متداخلة واتبع الفروع في خريطة JSON مرئية.",
+   "tags": [
+    "JSON",
+    "بيانات",
+    "برمجة"
+   ],
+   "category": "أدوات",
+   "icon": "🧬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-993/",
+   "bytes": 75468,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-993/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-994",
+   "title_en": "Mimo Regex Lens",
+   "title_ar": "Mimo عدسة الأنماط النصية",
+   "desc_ar": "علّم رموز النمط وشوف المقاطع المطابقة في سطر تجريبي.",
+   "tags": [
+    "نصوص",
+    "أنماط",
+    "برمجة"
+   ],
+   "category": "أدوات",
+   "icon": "🔍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-994/",
+   "bytes": 75468,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-994/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-995",
+   "title_en": "Mimo Text Encoding Bench",
+   "title_ar": "Mimo منضدة ترميز النص",
+   "desc_ar": "قارن الحروف ونقاط الترميز ومجموعات البايتات في عارض بسيط.",
+   "tags": [
+    "ترميز",
+    "نصوص",
+    "بايت"
+   ],
+   "category": "تجارب",
+   "icon": "🔡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-995/",
+   "bytes": 75513,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-995/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-996",
+   "title_en": "Mimo Image Crop Stage",
+   "title_ar": "Mimo منصة قص الصور",
+   "desc_ar": "حدد نقاط القص وقارن تأطير الصورة الطولي والعرضي.",
+   "tags": [
+    "صور",
+    "قص",
+    "تأطير"
+   ],
+   "category": "إبداعي",
+   "icon": "🖼️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-996/",
+   "bytes": 75447,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-996/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-997",
+   "title_en": "Mimo Asset Weight Observatory",
+   "title_ar": "Mimo مرصد أوزان الملفات",
+   "desc_ar": "قارن أحجام الأصول واكتشف أي مجموعة واخدة أكبر جزء من الميزانية.",
+   "tags": [
+    "أصول",
+    "حجم",
+    "تحسين"
+   ],
+   "category": "أدوات",
+   "icon": "⚖️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-997/",
+   "bytes": 75557,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-997/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-998",
+   "title_en": "Mimo Storage Cartographer",
+   "title_ar": "Mimo رسام خريطة التخزين",
+   "desc_ar": "رتّب المفاتيح في مجموعات تخزين المتصفح وراجع توزيع القيم.",
+   "tags": [
+    "تخزين",
+    "متصفح",
+    "بيانات"
+   ],
+   "category": "أدوات",
+   "icon": "🗄️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-998/",
+   "bytes": 75536,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-998/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-999",
+   "title_en": "Mimo PWA Manifest Garden",
+   "title_ar": "Mimo حديقة بيان التطبيق",
+   "desc_ar": "رتّب اسم التطبيق وطريقة عرضه وألوانه في معاينة بيان PWA.",
+   "tags": [
+    "PWA",
+    "تطبيق",
+    "بيان"
+   ],
+   "category": "تجارب",
+   "icon": "📲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-999/",
+   "bytes": 75541,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-999/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1000",
+   "title_en": "Mimo Clip Path Designer",
+   "title_ar": "Mimo مصمم مسار القص",
+   "desc_ar": "حط نقاط مضلع وشوف شكل قص مخصص على بطاقة متجاوبة.",
+   "tags": [
+    "CSS",
+    "قص",
+    "مضلعات"
+   ],
+   "category": "إبداعي",
+   "icon": "✂️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc08/mimo-heavy-1000/",
+   "bytes": 75449,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1000/index.html"
+   ]
+  }
+ ]
+}
