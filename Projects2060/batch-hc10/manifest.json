@@ -1,0 +1,387 @@
+{
+ "batch": 10,
+ "destination_folder": "batch-hc10",
+ "range": "1121-1140",
+ "projects": [
+  {
+   "slug": "mimo-heavy-1121",
+   "title_en": "Mimo Supply Chain Atlas",
+   "title_ar": "Mimo أطلس سلسلة الإمداد",
+   "desc_ar": "ارسم الموردين ومخازن البضاعة وروابط التوصيل في شبكة صغيرة.",
+   "tags": [
+    "إمداد",
+    "مخزون",
+    "توصيل"
+   ],
+   "category": "تطبيقات",
+   "icon": "🚚",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1121/",
+   "bytes": 88325,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1121/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1122",
+   "title_en": "Mimo Volunteer Shift Mosaic",
+   "title_ar": "Mimo فسيفساء ورديات المتطوعين",
+   "desc_ar": "وزّع ورديات المتطوعين على الأسبوع واكتشف الأوقات اللي ملهاش تغطية.",
+   "tags": [
+    "متطوعون",
+    "ورديات",
+    "جدول"
+   ],
+   "category": "تطبيقات",
+   "icon": "🤝",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1122/",
+   "bytes": 88387,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1122/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1123",
+   "title_en": "Mimo Run-of-Show Director",
+   "title_ar": "Mimo مخرج جدول الفعالية",
+   "desc_ar": "رتّب فقرات الحدث بالدقيقة ونسّق الإشارات بين الفقرات.",
+   "tags": [
+    "فعالية",
+    "فقرات",
+    "توقيت"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1123/",
+   "bytes": 88302,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1123/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1124",
+   "title_en": "Mimo Museum Visitor Path",
+   "title_ar": "Mimo مسار زائر المتحف",
+   "desc_ar": "رتّب قاعات العرض وارسم خط سير للزائر بين المعروضات.",
+   "tags": [
+    "متحف",
+    "زوار",
+    "قاعات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🏛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1124/",
+   "bytes": 88294,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1124/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1125",
+   "title_en": "Mimo Field Survey Compass",
+   "title_ar": "Mimo بوصلة المسح الميداني",
+   "desc_ar": "حدد مواقع المسح ونظّم الملاحظات على امتداد خط ميداني.",
+   "tags": [
+    "مسح",
+    "ميدان",
+    "ملاحظات"
+   ],
+   "category": "أدوات",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1125/",
+   "bytes": 88332,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1125/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1126",
+   "title_en": "Mimo Neighborhood Compost Cycle",
+   "title_ar": "Mimo دورة السماد المجتمعي",
+   "desc_ar": "تابع مخلفات التسميد بين المراحل وخطط دورة جمع للحي.",
+   "tags": [
+    "سماد",
+    "جمع",
+    "مجتمع"
+   ],
+   "category": "تطبيقات",
+   "icon": "♻️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1126/",
+   "bytes": 88359,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1126/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1127",
+   "title_en": "Mimo Stage Blocking Director",
+   "title_ar": "Mimo مخرج حركة المسرح",
+   "desc_ar": "وزّع الممثلين على الخشبة وخطط حركتهم بين علامات المشهد.",
+   "tags": [
+    "مسرح",
+    "حركة",
+    "خشبة"
+   ],
+   "category": "إبداعي",
+   "icon": "🎭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1127/",
+   "bytes": 88329,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1127/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1128",
+   "title_en": "Mimo Classroom Lab Layout",
+   "title_ar": "Mimo مخطط معمل الفصل",
+   "desc_ar": "رتّب محطات المعمل وخطط حركة آمنة بين أماكن العمل.",
+   "tags": [
+    "فصل",
+    "معمل",
+    "ترتيب"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧑‍🏫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1128/",
+   "bytes": 88285,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1128/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1129",
+   "title_en": "Mimo Client Review Circle",
+   "title_ar": "Mimo دائرة مراجعة العميل",
+   "desc_ar": "اجمع جولات المراجعة وصنّف الملاحظات وتابع الموافقة.",
+   "tags": [
+    "عميل",
+    "مراجعة",
+    "ملاحظات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🔄",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1129/",
+   "bytes": 88338,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1129/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1130",
+   "title_en": "Mimo Support Ticket Dispatcher",
+   "title_ar": "Mimo موزع تذاكر الدعم",
+   "desc_ar": "وجّه طلبات الدعم حسب الموضوع والاستعجال للطابور المناسب.",
+   "tags": [
+    "دعم",
+    "تذاكر",
+    "فرز"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1130/",
+   "bytes": 88319,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1130/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1131",
+   "title_en": "Mimo Research Link Graph",
+   "title_ar": "Mimo شبكة روابط البحث",
+   "desc_ar": "وصل الأوراق والأسئلة والنتائج في شبكة بحث قابلة للاستكشاف.",
+   "tags": [
+    "بحث",
+    "روابط",
+    "نتائج"
+   ],
+   "category": "أدوات",
+   "icon": "🔗",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1131/",
+   "bytes": 88334,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1131/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1132",
+   "title_en": "Mimo Small Shop Stock Flow",
+   "title_ar": "Mimo تدفق مخزون المتجر",
+   "desc_ar": "تابع دخول وخروج البضاعة من مخزون متجر صغير.",
+   "tags": [
+    "متجر",
+    "مخزون",
+    "حركة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🛍️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1132/",
+   "bytes": 88314,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1132/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1133",
+   "title_en": "Mimo Bike Elevation Planner",
+   "title_ar": "Mimo مخطط ارتفاع مسار الدراجة",
+   "desc_ar": "قارن ارتفاعات طريق الدراجة وصعوده ونقاط الاستراحة.",
+   "tags": [
+    "دراجة",
+    "مسار",
+    "ارتفاع"
+   ],
+   "category": "تطبيقات",
+   "icon": "🚲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1133/",
+   "bytes": 88358,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1133/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1134",
+   "title_en": "Mimo Community Resource Mesh",
+   "title_ar": "Mimo شبكة موارد المجتمع",
+   "desc_ar": "اربط الموارد المحلية بالخدمات وسهّل مسار الإحالة بينها.",
+   "tags": [
+    "مجتمع",
+    "موارد",
+    "خدمات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🏘️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1134/",
+   "bytes": 88364,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1134/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1135",
+   "title_en": "Mimo Workshop Slot Planner",
+   "title_ar": "Mimo مخطط مواعيد الورش",
+   "desc_ar": "وزّع جلسات الورشة وراجع سعة الغرف خلال الجدول.",
+   "tags": [
+    "ورش",
+    "مواعيد",
+    "غرف"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1135/",
+   "bytes": 88303,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1135/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1136",
+   "title_en": "Mimo Archive Box Navigator",
+   "title_ar": "Mimo مستكشف صناديق الأرشيف",
+   "desc_ar": "فهرس صناديق الأرشيف حسب المجموعة واعرف مكان كل عنصر.",
+   "tags": [
+    "أرشيف",
+    "فهرسة",
+    "مجموعات"
+   ],
+   "category": "أدوات",
+   "icon": "🗃️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1136/",
+   "bytes": 88331,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1136/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1137",
+   "title_en": "Mimo Citizen Science Transect",
+   "title_ar": "Mimo خط عينات العلم المجتمعي",
+   "desc_ar": "وزّع عينات على خط ميداني وقارن الملاحظات بين أجزائه.",
+   "tags": [
+    "عينات",
+    "علم",
+    "ميدان"
+   ],
+   "category": "تجارب",
+   "icon": "🔬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1137/",
+   "bytes": 88365,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1137/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1138",
+   "title_en": "Mimo Park Trail Signage Planner",
+   "title_ar": "Mimo مخطط لافتات مسار الحديقة",
+   "desc_ar": "حط لافتات إرشاد على مسار الحديقة وراجع وضوح الطريق للزوار.",
+   "tags": [
+    "حديقة",
+    "لافتات",
+    "مسارات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1138/",
+   "bytes": 88373,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1138/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1139",
+   "title_en": "Mimo Equipment Checkout Desk",
+   "title_ar": "Mimo مكتب إعارة المعدات",
+   "desc_ar": "تابع استعارة المعدات المشتركة ورجوعها خلال يوم الورشة.",
+   "tags": [
+    "معدات",
+    "إعارة",
+    "ورشة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1139/",
+   "bytes": 88331,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1139/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1140",
+   "title_en": "Mimo Co-op Harvest Board",
+   "title_ar": "Mimo لوحة حصاد التعاونية",
+   "desc_ar": "نسّق دفعات الحصاد ومواعيد الاستلام لتعاونية غذائية صغيرة.",
+   "tags": [
+    "حصاد",
+    "تعاونية",
+    "استلام"
+   ],
+   "category": "تطبيقات",
+   "icon": "🥕",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc10/mimo-heavy-1140/",
+   "bytes": 88346,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1140/index.html"
+   ]
+  }
+ ]
+}

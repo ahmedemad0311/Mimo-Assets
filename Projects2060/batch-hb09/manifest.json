@@ -1,0 +1,386 @@
+{
+ "batch_number": 9,
+ "destination_folder": "batch-hb09",
+ "sites": [
+  {
+   "slug": "mimo-heavy-1001",
+   "title_en": "Mimo Globe Grid Cartographer",
+   "title_ar": "Mimo رسام شبكة الكرة الأرضية",
+   "desc_ar": "حوّل إحداثيات خطوط الطول والعرض لشبكة مسطحة بسيطة.",
+   "tags": [
+    "خرائط",
+    "إحداثيات",
+    "إسقاط"
+   ],
+   "category": "تجارب",
+   "icon": "🌍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1001/",
+   "bytes": 57004,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1001/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1002",
+   "title_en": "Mimo Cosmic Distance Composer",
+   "title_ar": "Mimo مقياس المسافات الكونية",
+   "desc_ar": "حوّل مسافات فلكية لنموذج مصغر بمقياس تختاره.",
+   "tags": [
+    "فضاء",
+    "مسافات",
+    "مقياس"
+   ],
+   "category": "تجارب",
+   "icon": "🪐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1002/",
+   "bytes": 57107,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1002/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1003",
+   "title_en": "Mimo Polarity Playground",
+   "title_ar": "Mimo ملعب قطبية الروابط",
+   "desc_ar": "قارن فروق السالبية بين أزواج القيم اللي تدخلها.",
+   "tags": [
+    "روابط",
+    "كيمياء",
+    "قيم"
+   ],
+   "category": "تجارب",
+   "icon": "⚛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1003/",
+   "bytes": 56961,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1003/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1004",
+   "title_en": "Mimo Shape Morph Studio",
+   "title_ar": "Mimo استوديو تحوّل الأشكال",
+   "desc_ar": "امزج بين شكلين نقطة بنقطة وشوف المضلع الناتج.",
+   "tags": [
+    "أشكال",
+    "مزج",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔺",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1004/",
+   "bytes": 57060,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1004/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1005",
+   "title_en": "Mimo Leaf Vein Lab",
+   "title_ar": "Mimo مختبر عروق الورقة",
+   "desc_ar": "ولّد رسمة عروق متفرعة بإعدادات طول وزاوية.",
+   "tags": [
+    "نباتات",
+    "فروع",
+    "توليد"
+   ],
+   "category": "إبداعي",
+   "icon": "🍃",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1005/",
+   "bytes": 57030,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1005/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1006",
+   "title_en": "Mimo Ink Flow Studio",
+   "title_ar": "Mimo استوديو تدفق الحبر",
+   "desc_ar": "صمم مسار حبر ناعم واضبط الانحناء والسُمك.",
+   "tags": [
+    "حبر",
+    "مسارات",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🖋️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1006/",
+   "bytes": 57049,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1006/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1007",
+   "title_en": "Mimo Kinetic Type Lab",
+   "title_ar": "Mimo مختبر حركة الكتابة",
+   "desc_ar": "خطط توقيت حركة الكلمات وولّد تأخيرات CSS.",
+   "tags": [
+    "كتابة",
+    "حركة",
+    "CSS"
+   ],
+   "category": "إبداعي",
+   "icon": "💫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1007/",
+   "bytes": 57062,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1007/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1008",
+   "title_en": "Mimo Playlist Energy Arc",
+   "title_ar": "Mimo قوس طاقة قائمة الأغاني",
+   "desc_ar": "رتب أغانيك حسب مدتها وطاقة كل واحدة.",
+   "tags": [
+    "أغاني",
+    "ترتيب",
+    "طاقة"
+   ],
+   "category": "أدوات",
+   "icon": "🎧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1008/",
+   "bytes": 56983,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1008/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1009",
+   "title_en": "Mimo Beat Frequency Mixer",
+   "title_ar": "Mimo خلاط تردد النبضات",
+   "desc_ar": "قارن ترددين قريبين وقدّر غلاف الخفقان بينهما.",
+   "tags": [
+    "تردد",
+    "نبضات",
+    "صوت"
+   ],
+   "category": "تجارب",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1009/",
+   "bytes": 57054,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1009/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1010",
+   "title_en": "Mimo Voice Leading Desk",
+   "title_ar": "Mimo مكتب انتقال الأصوات",
+   "desc_ar": "قارن جذور الكوردات وقدّر أقصر حركة نصفية بينها.",
+   "tags": [
+    "كوردات",
+    "نغمات",
+    "انتقال"
+   ],
+   "category": "أدوات",
+   "icon": "🎼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1010/",
+   "bytes": 57087,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1010/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1011",
+   "title_en": "Mimo Solar Dial Lab",
+   "title_ar": "Mimo مختبر المزولة الشمسية",
+   "desc_ar": "قدّر زاوية الشمس واتجاه الظل من الموقع والوقت المدخل.",
+   "tags": [
+    "شمس",
+    "ظل",
+    "زاوية"
+   ],
+   "category": "تجارب",
+   "icon": "🌞",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1011/",
+   "bytes": 57215,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1011/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1012",
+   "title_en": "Mimo Tide Toy Studio",
+   "title_ar": "Mimo استوديو نموذج المد والجزر",
+   "desc_ar": "استكشف منحنى مد وجزر تجريبي من موجتين توافقيتين.",
+   "tags": [
+    "مد",
+    "جزر",
+    "موجات"
+   ],
+   "category": "تجارب",
+   "icon": "🌊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1012/",
+   "bytes": 57222,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1012/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1013",
+   "title_en": "Mimo Truss Sketcher",
+   "title_ar": "Mimo رسام الجمالون",
+   "desc_ar": "ارسم هيكل جمالون مثلثي واحسب الأعضاء واللوحات.",
+   "tags": [
+    "هياكل",
+    "مثلثات",
+    "هندسة"
+   ],
+   "category": "تجارب",
+   "icon": "🏗️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1013/",
+   "bytes": 56992,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1013/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1014",
+   "title_en": "Mimo Elevator Flow Planner",
+   "title_ar": "Mimo مخطط تدفق المصعد",
+   "desc_ar": "قدّر حركة المصعد في الساعة حسب سعته وزمنه.",
+   "tags": [
+    "مصعد",
+    "تدفق",
+    "تقدير"
+   ],
+   "category": "أدوات",
+   "icon": "🛗",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1014/",
+   "bytes": 57245,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1014/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1015",
+   "title_en": "Mimo Hydraulic Head Lab",
+   "title_ar": "Mimo مختبر ضغط عمود المياه",
+   "desc_ar": "قدّر الضغط والطاقة من ارتفاع عمود سائل.",
+   "tags": [
+    "ضغط",
+    "مياه",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "💦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1015/",
+   "bytes": 57053,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1015/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1016",
+   "title_en": "Mimo Lever Torque Desk",
+   "title_ar": "Mimo مكتب عزم الرافعة",
+   "desc_ar": "قارن قوة الحمل وأذرع الرافعة لتقدير الجهد المثالي.",
+   "tags": [
+    "رافعة",
+    "عزم",
+    "قوة"
+   ],
+   "category": "تجارب",
+   "icon": "🛠️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1016/",
+   "bytes": 57026,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1016/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1017",
+   "title_en": "Mimo Text Complexity Map",
+   "title_ar": "Mimo خريطة تعقيد النص",
+   "desc_ar": "حلل تنوع المفردات وطول الكلمات والجمل.",
+   "tags": [
+    "نصوص",
+    "مفردات",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "📝",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1017/",
+   "bytes": 56981,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1017/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1018",
+   "title_en": "Mimo Story Branch Studio",
+   "title_ar": "Mimo استوديو فروع الحكاية",
+   "desc_ar": "اربط مشاهد الحكاية باختيارات وتفرعات تدخلها.",
+   "tags": [
+    "حكاية",
+    "مشاهد",
+    "اختيارات"
+   ],
+   "category": "إبداعي",
+   "icon": "🌳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1018/",
+   "bytes": 56970,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1018/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1019",
+   "title_en": "Mimo Tree Ring Composer",
+   "title_ar": "Mimo مؤلف حلقات الشجرة",
+   "desc_ar": "ولّد حلقات نمو زخرفية حسب عدد السنين والتغير.",
+   "tags": [
+    "حلقات",
+    "شجرة",
+    "نمط"
+   ],
+   "category": "إبداعي",
+   "icon": "🪵",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1019/",
+   "bytes": 57044,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1019/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1020",
+   "title_en": "Mimo Spiral Plot Studio",
+   "title_ar": "Mimo استوديو رسم الحلزون",
+   "desc_ar": "ارسم حلزونًا لوغاريتميًا واضبط دوراته ومعدل نموه.",
+   "tags": [
+    "حلزون",
+    "منحنيات",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🌀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb09/mimo-heavy-1020/",
+   "bytes": 57025,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1020/index.html"
+   ]
+  }
+ ]
+}

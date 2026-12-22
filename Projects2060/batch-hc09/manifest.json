@@ -1,0 +1,387 @@
+{
+ "batch": 9,
+ "destination_folder": "batch-hc09",
+ "range": "1101-1120",
+ "projects": [
+  {
+   "slug": "mimo-heavy-1101",
+   "title_en": "Mimo Journeyline Experience Mapper",
+   "title_ar": "Mimo خريطة رحلة التجربة",
+   "desc_ar": "ارسم رحلة العميل بين المراحل ونقاط التفاعل وخط شعوره المتغير.",
+   "tags": [
+    "رحلة عميل",
+    "تجربة",
+    "مراحل"
+   ],
+   "category": "تطبيقات",
+   "icon": "🛤️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1101/",
+   "bytes": 88387,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1101/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1102",
+   "title_en": "Mimo Service Blueprint Theatre",
+   "title_ar": "Mimo مسرح مخطط الخدمة",
+   "desc_ar": "قارن خطوات الخدمة قدام العميل وخلف الكواليس وقت التسليم.",
+   "tags": [
+    "خدمة",
+    "تسليم",
+    "تنظيم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1102/",
+   "bytes": 88316,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1102/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1103",
+   "title_en": "Mimo Insight Constellation Board",
+   "title_ar": "Mimo لوحة كوكبة الرؤى",
+   "desc_ar": "جمّع ملاحظات البحث حسب الموضوع واكتشف أقوى مجموعات الأفكار.",
+   "tags": [
+    "بحث",
+    "ملاحظات",
+    "رؤى"
+   ],
+   "category": "أدوات",
+   "icon": "✨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1103/",
+   "bytes": 88373,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1103/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1104",
+   "title_en": "Mimo Persona Signal Profile",
+   "title_ar": "Mimo ملف إشارات الجمهور",
+   "desc_ar": "كوّن ملف مبسط للجمهور من أهدافه واحتياجاته ونقاط تعثره.",
+   "tags": [
+    "جمهور",
+    "احتياجات",
+    "بحث"
+   ],
+   "category": "تطبيقات",
+   "icon": "👤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1104/",
+   "bytes": 88336,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1104/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1105",
+   "title_en": "Mimo Heuristic Path Auditor",
+   "title_ar": "Mimo مدقق مسار الاستخدام",
+   "desc_ar": "راجع واجهة تجريبية خطوة بخطوة وسجل فحوص سهولة الاستخدام.",
+   "tags": [
+    "واجهة",
+    "مراجعة",
+    "استخدام"
+   ],
+   "category": "أدوات",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1105/",
+   "bytes": 88356,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1105/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1106",
+   "title_en": "Mimo Roadmap Flight Plan",
+   "title_ar": "Mimo خطة مسار المنتج",
+   "desc_ar": "رتّب مراحل المنتج على خريطة طريق وقارن مسارات التسليم.",
+   "tags": [
+    "منتج",
+    "مراحل",
+    "خطة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🗓️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1106/",
+   "bytes": 88318,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1106/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1107",
+   "title_en": "Mimo Influence Matrix Studio",
+   "title_ar": "Mimo استوديو مصفوفة التأثير",
+   "desc_ar": "وزّع أصحاب المصلحة حسب الاهتمام والتأثير وحدد مجموعات التواصل.",
+   "tags": [
+    "تأثير",
+    "مصفوفة",
+    "فريق"
+   ],
+   "category": "أدوات",
+   "icon": "⚖️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1107/",
+   "bytes": 88379,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1107/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1108",
+   "title_en": "Mimo Feature Value Matrix",
+   "title_ar": "Mimo مصفوفة قيمة الخصائص",
+   "desc_ar": "رتّب أفكار الخصائص حسب قيمة المستخدم ومجهود التنفيذ.",
+   "tags": [
+    "خصائص",
+    "قيمة",
+    "أولوية"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧩",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1108/",
+   "bytes": 88345,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1108/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1109",
+   "title_en": "Mimo Risk Radar Room",
+   "title_ar": "Mimo غرفة رادار المخاطر",
+   "desc_ar": "ارسم مخاطر المشروع حسب احتمالها وتأثيرها على مجال الرادار.",
+   "tags": [
+    "مخاطر",
+    "احتمال",
+    "تأثير"
+   ],
+   "category": "أدوات",
+   "icon": "📡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1109/",
+   "bytes": 88308,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1109/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1110",
+   "title_en": "Mimo Experiment Hypothesis Canvas",
+   "title_ar": "Mimo لوحة فرضية التجربة",
+   "desc_ar": "وصل فرضية المنتج بالتجربة ومقياس النتيجة والقرار.",
+   "tags": [
+    "فرضية",
+    "تجربة",
+    "قياس"
+   ],
+   "category": "تجارب",
+   "icon": "🧪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1110/",
+   "bytes": 88364,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1110/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1111",
+   "title_en": "Mimo Variant Signal Simulator",
+   "title_ar": "Mimo محاكي إشارات النسخ",
+   "desc_ar": "قارن نسختين من الواجهة بمنحنى استجابة تجريبي بسيط.",
+   "tags": [
+    "نسخ",
+    "مقارنة",
+    "استجابة"
+   ],
+   "category": "تجارب",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1111/",
+   "bytes": 88337,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1111/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1112",
+   "title_en": "Mimo Conversion Funnel Observatory",
+   "title_ar": "Mimo مرصد مسار التحويل",
+   "desc_ar": "تابع زوار المسار خطوة بخطوة وقارن التحويل في كل مرحلة.",
+   "tags": [
+    "تحويل",
+    "زيارات",
+    "مراحل"
+   ],
+   "category": "تطبيقات",
+   "icon": "🔻",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1112/",
+   "bytes": 88366,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1112/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1113",
+   "title_en": "Mimo Retention Cohort Heatmap",
+   "title_ar": "Mimo خريطة عودة المجموعات",
+   "desc_ar": "شوف رجوع مجموعات المستخدمين عبر الوقت على خريطة حرارية.",
+   "tags": [
+    "مستخدمون",
+    "عودة",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "🟧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1113/",
+   "bytes": 88360,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1113/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1114",
+   "title_en": "Mimo Feedback Triage Observatory",
+   "title_ar": "Mimo مرصد فرز الملاحظات",
+   "desc_ar": "رتّب آراء المستخدمين حسب الاستعجال والموضوع على لوحة الفرز.",
+   "tags": [
+    "ملاحظات",
+    "فرز",
+    "دعم"
+   ],
+   "category": "تطبيقات",
+   "icon": "📥",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1114/",
+   "bytes": 88344,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1114/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1115",
+   "title_en": "Mimo Release Notes Chronicle",
+   "title_ar": "Mimo سجل ملاحظات الإصدارات",
+   "desc_ar": "رتّب تحديثات الإصدار في سجل واضح واعرض تسلسلها.",
+   "tags": [
+    "إصدارات",
+    "تحديثات",
+    "سجل"
+   ],
+   "category": "تطبيقات",
+   "icon": "📜",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1115/",
+   "bytes": 88347,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1115/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1116",
+   "title_en": "Mimo Incident Timeline Switchboard",
+   "title_ar": "Mimo لوحة خط الحوادث",
+   "desc_ar": "كوّن خط زمني للحادث من التنبيهات والإجراءات ونقاط التعافي.",
+   "tags": [
+    "حوادث",
+    "تنبيهات",
+    "تعافي"
+   ],
+   "category": "تطبيقات",
+   "icon": "🚨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1116/",
+   "bytes": 88373,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1116/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1117",
+   "title_en": "Mimo Deploy Pipeline Monitor",
+   "title_ar": "Mimo مراقب خط النشر",
+   "desc_ar": "تابع بناء محاكى من الاختبارات والمراجعة للنشر وفحص الحالة.",
+   "tags": [
+    "نشر",
+    "اختبار",
+    "مراقبة"
+   ],
+   "category": "تجارب",
+   "icon": "🚀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1117/",
+   "bytes": 88359,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1117/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1118",
+   "title_en": "Mimo Keyboard Journey Mapper",
+   "title_ar": "Mimo خريطة تنقل لوحة المفاتيح",
+   "desc_ar": "تابع انتقال التركيز بين عناصر الواجهة واكشف مسار تنقل مقطوع.",
+   "tags": [
+    "إتاحة",
+    "تركيز",
+    "لوحة مفاتيح"
+   ],
+   "category": "أدوات",
+   "icon": "⌨️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1118/",
+   "bytes": 88392,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1118/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1119",
+   "title_en": "Mimo Interaction Cost Ledger",
+   "title_ar": "Mimo سجل تكلفة التفاعل",
+   "desc_ar": "قارن مسارات المهمة بعدد النقرات والمسافة والجهد التقديري.",
+   "tags": [
+    "تفاعل",
+    "نقرات",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "🧮",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1119/",
+   "bytes": 88360,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1119/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-1120",
+   "title_en": "Mimo Product Metrics Cockpit",
+   "title_ar": "Mimo قمرة مؤشرات المنتج",
+   "desc_ar": "رتّب مؤشرات المنتج في لوحة مباشرة وقارن اتجاهاتها.",
+   "tags": [
+    "مؤشرات",
+    "منتج",
+    "لوحة"
+   ],
+   "category": "تطبيقات",
+   "icon": "📟",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc09/mimo-heavy-1120/",
+   "bytes": 88349,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-1120/index.html"
+   ]
+  }
+ ]
+}
