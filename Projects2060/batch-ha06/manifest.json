@@ -1,0 +1,384 @@
+{
+ "projects": [
+  {
+   "slug": "mimo-heavy-1150",
+   "title_en": "Mimo Doppler",
+   "title_ar": "دوبلر",
+   "desc_ar": "موجات من مصدر متحرك: الموجات قدامه بتتكدس ووراه بتتباعد، وتردد كل اتجاه محسوب.",
+   "tags": [
+    "موجات",
+    "مصدر",
+    "تردد"
+   ],
+   "category": "تجارب",
+   "icon": "📡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1150/",
+   "bytes": 7844,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1150/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1151",
+   "title_en": "Mimo Lens Optics",
+   "title_ar": "بصريات عدسة",
+   "desc_ar": "عدسة مجمعة أو مفرقة: بعد الصورة والتكبير ونوعها محسوبين من معادلة العدسة، مع الأشعة.",
+   "tags": [
+    "عدسة",
+    "بؤري",
+    "تكبير"
+   ],
+   "category": "تجارب",
+   "icon": "🔬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1151/",
+   "bytes": 8846,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1151/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1152",
+   "title_en": "Mimo Projectile",
+   "title_ar": "رمية مقذوف",
+   "desc_ar": "حركة مقذوف بمقاومة هوا: المدى وأعلى نقطة، وزرار بيجرب الزوايا ويطلع الأبعد.",
+   "tags": [
+    "رمية",
+    "مدى",
+    "زاوية"
+   ],
+   "category": "تجارب",
+   "icon": "🎯",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1152/",
+   "bytes": 8863,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1152/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1153",
+   "title_en": "Mimo FFT Scope",
+   "title_ar": "تحليل فورييه",
+   "desc_ar": "تحويل فورييه سريع حقيقي على ١٢٨ عينة: ضيف نغمات وشوف القمم في الطيف.",
+   "tags": [
+    "فورييه",
+    "طيف",
+    "نغمات"
+   ],
+   "category": "أدوات",
+   "icon": "📶",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1153/",
+   "bytes": 8257,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1153/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1154",
+   "title_en": "Mimo Graph Search",
+   "title_ar": "بحث في رسم",
+   "desc_ar": "رسم بياني بأوزان: قارن البحث بالاتساع مع دايكسترا، والمسار والتكلفة بيتحسبوا.",
+   "tags": [
+    "رسم",
+    "مسار",
+    "تكلفة"
+   ],
+   "category": "تجارب",
+   "icon": "🕸️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1154/",
+   "bytes": 9821,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1154/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1155",
+   "title_en": "Mimo Sonic Boom",
+   "title_ar": "مخروط الصوت",
+   "desc_ar": "مخروط ماخ لجسم أسرع من الصوت، بزاوية بتضيق مع السرعة وموجات متكدسة حواليه.",
+   "tags": [
+    "ماخ",
+    "مخروط",
+    "سرعة"
+   ],
+   "category": "تجارب",
+   "icon": "💥",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1155/",
+   "bytes": 7897,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1155/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1156",
+   "title_en": "Mimo Standing Waves",
+   "title_ar": "موجات واقفة",
+   "desc_ar": "توافقيات وتر مثبت من الطرفين: العقد بتبان على الوتر والتردد النسبي بيتحسب من التوتر.",
+   "tags": [
+    "وتر",
+    "عقد",
+    "توافقي"
+   ],
+   "category": "تجارب",
+   "icon": "🎸",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1156/",
+   "bytes": 7729,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1156/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1157",
+   "title_en": "Mimo Polariscope",
+   "title_ar": "استقطاب",
+   "desc_ar": "فلترين استقطاب بزوايا مختلفة وقانون مالوس، مع فلتر وسط بزاوية ٤٥ يرجّع الضوء.",
+   "tags": [
+    "فلتر",
+    "ضوء",
+    "زاوية"
+   ],
+   "category": "تجارب",
+   "icon": "🕶️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1157/",
+   "bytes": 8153,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1157/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1158",
+   "title_en": "Mimo Beam Deflection",
+   "title_ar": "ترخيم كمرة",
+   "desc_ar": "ترخيم كابولي مقابل كمرة مثبتة من الطرفين، بالحمل والعزم وحالة القرب من الحد.",
+   "tags": [
+    "كمرة",
+    "حمل",
+    "ترخيم"
+   ],
+   "category": "تجارب",
+   "icon": "🏗️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1158/",
+   "bytes": 8563,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1158/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1159",
+   "title_en": "Mimo Escapement",
+   "title_ar": "سقّاطة",
+   "desc_ar": "سقّاطة ساعة ميكانيكية: بندول بيفتح ويقفل على ترس، وكل تكة بتعد سنّة.",
+   "tags": [
+    "بندول",
+    "ترس",
+    "تكة"
+   ],
+   "category": "تجارب",
+   "icon": "⏰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1159/",
+   "bytes": 7943,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1159/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1160",
+   "title_en": "Mimo Color Temperature",
+   "title_ar": "حرارة اللون",
+   "desc_ar": "مشهد بيتلوّن بحرارة ضوء من ١٨٠٠ لـ ٩٠٠٠ كلفن، مع تحويل حقيقي من كلفن لـ RGB.",
+   "tags": [
+    "كلفن",
+    "ضوء",
+    "مشهد"
+   ],
+   "category": "إبداعي",
+   "icon": "💡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1160/",
+   "bytes": 7466,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1160/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1161",
+   "title_en": "Mimo Exposure Triangle",
+   "title_ar": "مثلث التعريض",
+   "desc_ar": "فتحة وشاتر وحساسية: التعريض وضباب الحركة والتشويش بيتحسبوا، والصورة بتتغير معاهم.",
+   "tags": [
+    "فتحة",
+    "شاتر",
+    "حساسية"
+   ],
+   "category": "إبداعي",
+   "icon": "📷",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1161/",
+   "bytes": 8210,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1161/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1162",
+   "title_en": "Mimo Bit Depth",
+   "title_ar": "عمق البت",
+   "desc_ar": "تقليل بتات اللون من ٨ لـ ١: المستويات وعدد الألوان والخطوات الظاهرة في التدرج.",
+   "tags": [
+    "بتات",
+    "تدرج",
+    "مستويات"
+   ],
+   "category": "إبداعي",
+   "icon": "🎚️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1162/",
+   "bytes": 7731,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1162/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1163",
+   "title_en": "Mimo CMYK Plates",
+   "title_ar": "طبعات CMYK",
+   "desc_ar": "فصل لون لأربع طبعات CMYK بنسبها، مع إزاحة تسجيل بتوضح حواف الطبع.",
+   "tags": [
+    "حبر",
+    "طبعات",
+    "إزاحة"
+   ],
+   "category": "إبداعي",
+   "icon": "🖨️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1163/",
+   "bytes": 7799,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1163/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1164",
+   "title_en": "Mimo Halftone",
+   "title_ar": "هافتون",
+   "desc_ar": "شبكة نقط بحجم متغير بتعمل تدرج: كثافة وزاوية الشبكة بيتغيروا وعدد النقط بيتعد.",
+   "tags": [
+    "نقط",
+    "شبكة",
+    "تدرج"
+   ],
+   "category": "إبداعي",
+   "icon": "🔘",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1164/",
+   "bytes": 7345,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1164/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1165",
+   "title_en": "Mimo Bar Race",
+   "title_ar": "سباق الأعمدة",
+   "desc_ar": "سباق أعمدة بين ١٢ شهر: الترتيب بيتغير كل شهر والمتصدر بيتحسب لحظيًا.",
+   "tags": [
+    "ترتيب",
+    "شهور",
+    "سباق"
+   ],
+   "category": "إبداعي",
+   "icon": "🏁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1165/",
+   "bytes": 8000,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1165/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1166",
+   "title_en": "Mimo Sankey Flow",
+   "title_ar": "مخطط تدفق",
+   "desc_ar": "مخطط سانكي لميزانية: تدفقات بعرض بيتناسب مع الكمية من المصدر للهدف.",
+   "tags": [
+    "تدفق",
+    "ميزانية",
+    "عرض"
+   ],
+   "category": "إبداعي",
+   "icon": "🔀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1166/",
+   "bytes": 8285,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1166/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1167",
+   "title_en": "Mimo Treemap",
+   "title_ar": "خريطة شجرة",
+   "desc_ar": "مخطط شجرة بمستويين: مساحة كل مربع بتتناسب مع قيمته، والإجمالي بيتحسب.",
+   "tags": [
+    "مساحة",
+    "أجزاء",
+    "إجمالي"
+   ],
+   "category": "إبداعي",
+   "icon": "🟦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1167/",
+   "bytes": 8316,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1167/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1168",
+   "title_en": "Mimo Sparklines",
+   "title_ar": "خطوط صغيرة",
+   "desc_ar": "ست سلاسل في مساحة ضيقة، كل واحدة باتجاهها ومكسبها، بخط أو بمساحة.",
+   "tags": [
+    "سلاسل",
+    "اتجاه",
+    "صغير"
+   ],
+   "category": "أدوات",
+   "icon": "📈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1168/",
+   "bytes": 7940,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1168/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1169",
+   "title_en": "Mimo Activity Heatmap",
+   "title_ar": "خريطة نشاط",
+   "desc_ar": "خريطة حرارية لسنة كاملة: كل مربع يوم وشدته حجم النشاط، مع الانقطاعات.",
+   "tags": [
+    "سنة",
+    "نشاط",
+    "انقطاع"
+   ],
+   "category": "أدوات",
+   "icon": "🗓️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha06/mimo-heavy-1169/",
+   "bytes": 7229,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha06/mimo-heavy-1169/index.html"
+  }
+ ]
+}

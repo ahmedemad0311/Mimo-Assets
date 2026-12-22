@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>موجات واقفة · Mimo</title>
+<meta name="description" content="توافقيات وتر مثبت من الطرفين: العقد بتبان على الوتر والتردد النسبي بيتحسب من التوتر.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>موجات واقفة</h1><span class="en">MIMO STANDING WAVES</span></header>
+<p class="lead">اختار التوافقي وشوف العقد، وشد الوتر بيغير التردد.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الوتر</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_h">توافقي أعلى</button><button id="b_pause">إيقاف</button></div>
+  <label style="margin-top:10px">التوتر <span id="v_t">0.60</span></label>
+  <input id="s_t" type="range" min="10" max="100" value="60">
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">1</b><span>توافقي</span></div>
+    <div class="kpi"><b id="k_o">0</b><span>عقد</span></div>
+    <div class="kpi"><b id="k_f">0</b><span>تردد نسبي</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>العقد</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">الوتر المثبت من الطرفين بيرن على ترددات محددة بس: الأساسي ومضاعفاته. عدد العقد بيساوي رقم التوافقي زائد واحد، والوتر شد ما يزيد التردد ما يزيد معاه.</p>
+</div>
+
+<footer><span>Mimo · MIMO STANDING WAVES</span><span>mimo-heavy-1156 · batch-ha06</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, n=1, tension=0.6, paused=false, t=0;
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
+    var x0=w*0.06, x1=w*0.94, mid=h*0.5, amp=h*0.28*Math.min(1,0.4+tension);
+    cx.strokeStyle='rgba(255,255,255,0.10)'; cx.lineWidth=1;
+    cx.beginPath(); cx.moveTo(x0,mid); cx.lineTo(x1,mid); cx.stroke();
+    for(var k=1;k<n;k++){
+      var nx=x0+(x1-x0)*(k/n);
+      cx.fillStyle='rgba(255,165,59,0.9)'; cx.beginPath(); cx.arc(nx,mid,4,0,6.2832); cx.fill();
+    }
+    cx.beginPath();
+    for(var i=0;i<=200;i++){
+      var u=i/200, px=x0+(x1-x0)*u;
+      var py=mid-Math.sin(u*Math.PI*n)*Math.cos(t*3*tension)*amp;
+      if(i===0) cx.moveTo(px,py); else cx.lineTo(px,py);
+    }
+    cx.strokeStyle='#5ee0c0'; cx.lineWidth=2.6; cx.stroke();
+    cx.fillStyle='#ff4757';
+    [x0,x1].forEach(function(px){ cx.beginPath(); cx.arc(px,mid,5,0,6.2832); cx.fill(); });
+    document.getElementById('k_n').textContent=n;
+    document.getElementById('k_o').textContent=n-1;
+    document.getElementById('k_f').textContent=(n*Math.sqrt(tension)).toFixed(2);
+    window.__ok=1; window.__probe={harmonic:n,tension:+tension.toFixed(2),nodes:n-1};
+  }
+  function fit(){ view=fitCanvas(cv,0.5); }
+  document.getElementById('b_h').onclick=function(){ n=n>=6?1:n+1; render(); if(window.MIMO_SFX) MIMO_SFX.beep(400+n*90,.09,'triangle'); };
+  document.getElementById('b_pause').onclick=function(){ paused=!paused; if(window.MIMO_SFX) MIMO_SFX.beep(paused?420:820,.09); };
+  document.getElementById('s_t').oninput=function(){ tension=+this.value/100; document.getElementById('v_t').textContent=tension.toFixed(2); render(); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+  setInterval(function(){ if(!paused){ t+=0.04; render(); } },50);
+})();
+
+</script>
+</body>
+</html>

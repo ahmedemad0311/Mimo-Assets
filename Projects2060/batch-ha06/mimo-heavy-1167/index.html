@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>خريطة شجرة · Mimo</title>
+<meta name="description" content="مخطط شجرة بمستويين: مساحة كل مربع بتتناسب مع قيمته، والإجمالي بيتحسب.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>خريطة شجرة</h1><span class="en">MIMO TREEMAP</span></header>
+<p class="lead">المساحة بتتناسب مع القيمة، فبتشوف أكبر جزء على طول.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>المربعات</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_new">بيانات جديدة</button><button id="b_depth">مستوى أعمق</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">0</b><span>مربعات</span></div>
+    <div class="kpi"><b id="k_t">0</b><span>الإجمالي</span></div>
+    <div class="kpi"><b id="k_d">2</b><span>مستويات</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>المساحة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">مخطط الشجرة بيقسّم مساحة على الأجزاء بحيث مساحة كل جزء بتتناسب مع قيمته. بيبان أسرع من الأعمدة لما تكون عايز تعرف مين بياكل أكبر جزء من الإجمالي.</p>
+</div>
+
+<footer><span>Mimo · MIMO TREEMAP</span><span>mimo-heavy-1167 · batch-ha06</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, groups=[], depth=2, count=0, total=0;
+  function reset(){
+    groups=[];
+    var gnames=['سكن','أكل','مواصلات','تعليم','صحة'];
+    gnames.forEach(function(g){
+      var kids=[];
+      var n=2+Math.floor(Math.random()*3);
+      for(var i=0;i<n;i++) kids.push({name:g+' '+(i+1), v:5+Math.random()*30});
+      groups.push({name:g, kids:kids});
+    });
+  }
+  function layout(items,x,y,w,h,out){
+    var sum=items.reduce(function(a,b){ return a+b.v; },0);
+    var horiz=w>=h, acc=0;
+    items.forEach(function(it){
+      var frac=it.v/sum;
+      if(horiz){
+        var ww=w*frac;
+        out.push({x:x+acc,y:y,w:ww,h:h,item:it});
+        acc+=ww;
+      } else {
+        var hh=h*frac;
+        out.push({x:x,y:y+acc,w:w,h:hh,item:it});
+        acc+=hh;
+      }
+    });
+    return out;
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
+    var outer=layout(groups.map(function(g){ return {name:g.name, v:g.kids.reduce(function(a,k){ return a+k.v; },0), kids:g.kids}; }), w*0.04,h*0.08,w*0.92,h*0.84,[]);
+    count=0; total=0;
+    var cols=['#ff4757','#ffa53b','#5ee0c0','#2f6df6','#c86bff'];
+    outer.forEach(function(o,i){
+      cx.fillStyle='rgba(255,255,255,0.04)'; cx.fillRect(o.x,o.y,o.w,o.h);
+      cx.strokeStyle=cols[i%cols.length]; cx.lineWidth=2; cx.strokeRect(o.x,o.y,o.w,o.h);
+      if(depth>1){
+        var inner=layout(o.item.kids.map(function(k){ return {name:k.name,v:k.v}; }), o.x+3,o.y+18,o.w-6,o.h-22,[]);
+        inner.forEach(function(q){
+          cx.fillStyle=cols[i%cols.length]; cx.globalAlpha=0.35+0.5*(q.item.v/40);
+          cx.fillRect(q.x,q.y,q.w,q.h); cx.globalAlpha=1; count++; total+=q.item.v;
+        });
+      } else { count++; total+=o.item.v; }
+      cx.fillStyle='#dfe7ef'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+      cx.fillText(o.item.name, o.x+5, o.y+13);
+    });
+    document.getElementById('k_n').textContent=count;
+    document.getElementById('k_t').textContent=Math.round(total);
+    document.getElementById('k_d').textContent=depth;
+    window.__ok=1; window.__probe={tiles:count,total:Math.round(total),depth:depth};
+  }
+  function fit(){ view=fitCanvas(cv,0.7); }
+  document.getElementById('b_new').onclick=function(){ reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
+  document.getElementById('b_depth').onclick=function(){ depth=depth===2?1:2; render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  reset(); fit(); render();
+})();
+
+</script>
+</body>
+</html>
