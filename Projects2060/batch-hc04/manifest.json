@@ -1,0 +1,482 @@
+{
+ "batch": 4,
+ "destination_folder": "batch-hc04",
+ "range": "876-900",
+ "projects": [
+  {
+   "slug": "mimo-heavy-876",
+   "title_en": "Mimo Panelorama",
+   "title_ar": "Mimo ستريب الكوميكس",
+   "desc_ar": "كوّن شريط كوميكس بإيقاع اللوحات وتتابع الكلام ومسار قراءة واضح.",
+   "tags": [
+    "كوميكس",
+    "لوحات",
+    "قصص"
+   ],
+   "category": "إبداعي",
+   "icon": "💬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-876/",
+   "bytes": 44759,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-876/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-877",
+   "title_en": "Mimo Sleeve Signal",
+   "title_ar": "Mimo غلاف الأسطوانة",
+   "desc_ar": "صمّم غلاف موسيقى بطبقات هندسية وعلامة متحركة في المنتصف.",
+   "tags": [
+    "غلاف",
+    "موسيقى",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "💿",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-877/",
+   "bytes": 44724,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-877/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-878",
+   "title_en": "Mimo Logo Motion Lab",
+   "title_ar": "Mimo معمل حركة الشعار",
+   "desc_ar": "كوّن شعار متحرك من أشكال وتوقيتات ومراحل ظهور مختلفة.",
+   "tags": [
+    "شعار",
+    "حركة",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔴",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-878/",
+   "bytes": 44731,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-878/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-879",
+   "title_en": "Mimo Gradient Forge",
+   "title_ar": "Mimo مسبك التدرجات",
+   "desc_ar": "اخلط طبقات وألوان مختلفة وشوف تأثير التدرج على المساحة.",
+   "tags": [
+    "ألوان",
+    "تدرج",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🌈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-879/",
+   "bytes": 44701,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-879/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-880",
+   "title_en": "Mimo Riso Pattern Press",
+   "title_ar": "Mimo مطبعة أنماط الريزو",
+   "desc_ar": "رتّب طبقات الحبر فوق بعض واطبع نقش متكرر بألوان جريئة.",
+   "tags": [
+    "طباعة",
+    "نقوش",
+    "حبر"
+   ],
+   "category": "إبداعي",
+   "icon": "🖨️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-880/",
+   "bytes": 44718,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-880/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-881",
+   "title_en": "Mimo Podcast Console",
+   "title_ar": "Mimo كونسول البودكاست",
+   "desc_ar": "رتّب المقاطع على مسارات صوتية وشغّل مراجعة لتتابعها.",
+   "tags": [
+    "بودكاست",
+    "صوت",
+    "مونتاج"
+   ],
+   "category": "أدوات",
+   "icon": "🎙️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-881/",
+   "bytes": 44734,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-881/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-882",
+   "title_en": "Mimo Voice Booth",
+   "title_ar": "Mimo كابينة الصوت",
+   "desc_ar": "شكّل مستوى الصوت للكلام وراقب الإشارة وهي بتتغير مع الوقت.",
+   "tags": [
+    "صوت",
+    "تسجيل",
+    "موجة"
+   ],
+   "category": "أدوات",
+   "icon": "🎤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-882/",
+   "bytes": 44704,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-882/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-883",
+   "title_en": "Mimo Soundscape Painter",
+   "title_ar": "Mimo رسّام المشهد الصوتي",
+   "desc_ar": "وزّع مصادر الصوت في مساحة واسمع المشهد الصوتي بشكل مباشر.",
+   "tags": [
+    "صوت",
+    "مساحة",
+    "موسيقى"
+   ],
+   "category": "إبداعي",
+   "icon": "🎧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-883/",
+   "bytes": 44755,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-883/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-884",
+   "title_en": "Mimo Scene Rail",
+   "title_ar": "Mimo خط المشاهد",
+   "desc_ar": "رتّب لحظات القصة في مشاهد وغيّر ترتيب القطع السينمائي.",
+   "tags": [
+    "مشاهد",
+    "فيلم",
+    "مونتاج"
+   ],
+   "category": "إبداعي",
+   "icon": "🎬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-884/",
+   "bytes": 44673,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-884/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-885",
+   "title_en": "Mimo Frame Bloom",
+   "title_ar": "Mimo تفتّح الإطارات",
+   "desc_ar": "كوّن إطارات متتابعة وشغّلها كحلقة حركة قصيرة.",
+   "tags": [
+    "أنيميشن",
+    "إطارات",
+    "حركة"
+   ],
+   "category": "إبداعي",
+   "icon": "🌀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-885/",
+   "bytes": 44677,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-885/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-886",
+   "title_en": "Mimo Kinetic Letterpress",
+   "title_ar": "Mimo مطبعة الحروف المتحركة",
+   "desc_ar": "رتّب حروف متحركة على بوستر وشغّل توقيت حركتها.",
+   "tags": [
+    "حروف",
+    "بوستر",
+    "حركة"
+   ],
+   "category": "إبداعي",
+   "icon": "🔤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-886/",
+   "bytes": 44775,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-886/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-887",
+   "title_en": "Mimo Roomlight Composer",
+   "title_ar": "Mimo مؤلف إضاءة الغرفة",
+   "desc_ar": "حط مصادر إضاءة في الغرفة وشوف درجات اللون وهي بتتداخل.",
+   "tags": [
+    "إضاءة",
+    "غرفة",
+    "ألوان"
+   ],
+   "category": "إبداعي",
+   "icon": "💡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-887/",
+   "bytes": 44753,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-887/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-888",
+   "title_en": "Mimo Tile Interior Lab",
+   "title_ar": "Mimo معمل بلاط الديكور",
+   "desc_ar": "رتّب البلاط على مخطط الغرفة واختبر نقشة متكررة.",
+   "tags": [
+    "بلاط",
+    "ديكور",
+    "نقوش"
+   ],
+   "category": "إبداعي",
+   "icon": "🔶",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-888/",
+   "bytes": 44716,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-888/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-889",
+   "title_en": "Mimo Gallery Wall Planner",
+   "title_ar": "Mimo مخطط حائط المعرض",
+   "desc_ar": "رتّب اللوحات على الحائط واضبط المسافات بينها.",
+   "tags": [
+    "معرض",
+    "لوحات",
+    "ترتيب"
+   ],
+   "category": "أدوات",
+   "icon": "🖼️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-889/",
+   "bytes": 44716,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-889/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-890",
+   "title_en": "Mimo Coverflow Studio",
+   "title_ar": "Mimo استوديو ترتيب الألبوم",
+   "desc_ar": "رتّب المقاطع في تسلسل إصدار موسيقي وشوف انتقالها من الغلاف للتراك.",
+   "tags": [
+    "ألبوم",
+    "موسيقى",
+    "ترتيب"
+   ],
+   "category": "إبداعي",
+   "icon": "🎵",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-890/",
+   "bytes": 44783,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-890/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-891",
+   "title_en": "Mimo Jacket Draft",
+   "title_ar": "Mimo مسودة غلاف الكتاب",
+   "desc_ar": "صمّم غلاف كتاب مع كعب وعنوان ورسمة بتلف حوالين الغلاف.",
+   "tags": [
+    "كتاب",
+    "غلاف",
+    "نشر"
+   ],
+   "category": "إبداعي",
+   "icon": "📕",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-891/",
+   "bytes": 44734,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-891/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-892",
+   "title_en": "Mimo Poster Grid Lab",
+   "title_ar": "Mimo معمل شبكة البوستر",
+   "desc_ar": "حط عناصر التصميم على شبكة وحدات واضبط توازن التكوين.",
+   "tags": [
+    "بوستر",
+    "شبكة",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🧩",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-892/",
+   "bytes": 44739,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-892/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-893",
+   "title_en": "Mimo Cinemagraph Bench",
+   "title_ar": "Mimo منضدة الصورة المتحركة",
+   "desc_ar": "حدد منطقة حركة وشوف صورة ثابتة فيها شريط واحد بيتحرك.",
+   "tags": [
+    "صورة",
+    "حركة",
+    "فيديو"
+   ],
+   "category": "إبداعي",
+   "icon": "🎞️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-893/",
+   "bytes": 44783,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-893/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-894",
+   "title_en": "Mimo Texture Synth",
+   "title_ar": "Mimo مركّب الخامات",
+   "desc_ar": "كوّن طبقات نسيج رقمية وغيّر شكل سطح الخامة.",
+   "tags": [
+    "خامات",
+    "نسيج",
+    "فن"
+   ],
+   "category": "إبداعي",
+   "icon": "🪨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-894/",
+   "bytes": 44690,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-894/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-895",
+   "title_en": "Mimo Shader Garden",
+   "title_ar": "Mimo حديقة الألوان الحية",
+   "desc_ar": "كوّن مجال ألوان متحرك من موجات وطبقات متدرجة.",
+   "tags": [
+    "ألوان",
+    "موجات",
+    "فن توليدي"
+   ],
+   "category": "إبداعي",
+   "icon": "🌺",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-895/",
+   "bytes": 44722,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-895/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-896",
+   "title_en": "Mimo Puppet Rig Studio",
+   "title_ar": "Mimo استوديو تحريك الدمية",
+   "desc_ar": "حط مفاصل الدمية ووصل هيكلها واختبر دورة حركة قصيرة.",
+   "tags": [
+    "دمى",
+    "تحريك",
+    "مفاصل"
+   ],
+   "category": "إبداعي",
+   "icon": "🪆",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-896/",
+   "bytes": 44737,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-896/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-897",
+   "title_en": "Mimo Vector Glyph Workshop",
+   "title_ar": "Mimo ورشة الرمز المتجهي",
+   "desc_ar": "ابني أيقونة من نقاط تحكم وشوف مسارات الشكل.",
+   "tags": [
+    "أيقونات",
+    "متجهات",
+    "تصميم"
+   ],
+   "category": "أدوات",
+   "icon": "✒️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-897/",
+   "bytes": 44737,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-897/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-898",
+   "title_en": "Mimo Wireframe Orchard",
+   "title_ar": "Mimo بستان مخططات الواجهات",
+   "desc_ar": "رتّب شاشات الواجهة ووصل مسارات التنقل بينها.",
+   "tags": [
+    "واجهات",
+    "تطبيقات",
+    "تدفق"
+   ],
+   "category": "أدوات",
+   "icon": "📱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-898/",
+   "bytes": 44741,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-898/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-899",
+   "title_en": "Mimo Package Shape Lab",
+   "title_ar": "Mimo معمل شكل العبوة",
+   "desc_ar": "كوّن شبكة طي العبوة وشوف أوجهها الأمامية والجانبية والعلوية.",
+   "tags": [
+    "عبوات",
+    "تغليف",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "📦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-899/",
+   "bytes": 44760,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-899/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-900",
+   "title_en": "Mimo Color Grade Bench",
+   "title_ar": "Mimo منضدة تدرّج الألوان السينمائي",
+   "desc_ar": "وازن ألوان الظلال والدرجات المتوسطة والإضاءة في مشهد سينمائي.",
+   "tags": [
+    "ألوان",
+    "سينما",
+    "تدرج"
+   ],
+   "category": "أدوات",
+   "icon": "🎨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-900/",
+   "bytes": 44814,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-900/index.html"
+   ]
+  }
+ ]
+}
