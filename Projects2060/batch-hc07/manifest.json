@@ -1,0 +1,482 @@
+{
+ "batch": 7,
+ "destination_folder": "batch-hc07",
+ "range": "951-975",
+ "projects": [
+  {
+   "slug": "mimo-heavy-951",
+   "title_en": "Mimo World Atlas Quest",
+   "title_ar": "Mimo تحدي أطلس العالم",
+   "desc_ar": "استكشف خريطة مبسطة وحدد المناطق ووصل الأدلة بتحدي جغرافي.",
+   "tags": [
+    "جغرافيا",
+    "خريطة",
+    "تعليم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-951/",
+   "bytes": 67648,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-951/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-952",
+   "title_en": "Mimo History Waveform",
+   "title_ar": "Mimo موجة التاريخ",
+   "desc_ar": "رتّب أحداث مهمة على خط زمني وشوف كل فترة بتوصل للي بعدها إزاي.",
+   "tags": [
+    "تاريخ",
+    "أحداث",
+    "خط زمني"
+   ],
+   "category": "تطبيقات",
+   "icon": "🏺",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-952/",
+   "bytes": 67632,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-952/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-953",
+   "title_en": "Mimo Sentence Builder",
+   "title_ar": "Mimo بانِي الجملة",
+   "desc_ar": "رتّب كلمات في جملة وشوف تركيبها بيتغير إزاي.",
+   "tags": [
+    "لغة",
+    "جمل",
+    "تعلم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-953/",
+   "bytes": 67597,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-953/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-954",
+   "title_en": "Mimo Phrase Bridge",
+   "title_ar": "Mimo جسر العبارات",
+   "desc_ar": "وصل عبارات مفيدة في مسار حوار وكون كتيب عبارات صغير.",
+   "tags": [
+    "عبارات",
+    "حوار",
+    "لغة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌉",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-954/",
+   "bytes": 67593,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-954/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-955",
+   "title_en": "Mimo Morse Lantern",
+   "title_ar": "Mimo فانوس مورس",
+   "desc_ar": "حوّل رسالة قصيرة لنقط وشرط مورس وشوف فكها قدامك.",
+   "tags": [
+    "مورس",
+    "إشارات",
+    "تشفير"
+   ],
+   "category": "تجارب",
+   "icon": "🔦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-955/",
+   "bytes": 67571,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-955/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-956",
+   "title_en": "Mimo Binary Workshop",
+   "title_ar": "Mimo ورشة النظام الثنائي",
+   "desc_ar": "كوّن بايت من الخانات وشوف نمط الثنائي بيتحول لقيمة مقروءة إزاي.",
+   "tags": [
+    "ثنائي",
+    "برمجة",
+    "بتات"
+   ],
+   "category": "تجارب",
+   "icon": "💾",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-956/",
+   "bytes": 67618,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-956/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-957",
+   "title_en": "Mimo Logic Escape Room",
+   "title_ar": "Mimo غرفة هروب المنطق",
+   "desc_ar": "حل تسلسل من إشارات وبوابات عشان تلاقي مخرج الغرفة.",
+   "tags": [
+    "منطق",
+    "ألغاز",
+    "إشارات"
+   ],
+   "category": "ألعاب",
+   "icon": "🚪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-957/",
+   "bytes": 67601,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-957/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-958",
+   "title_en": "Mimo Fraction Kitchen",
+   "title_ar": "Mimo مطبخ الكسور",
+   "desc_ar": "قسّم وصفة لأجزاء وقارن حصص كل واحد في طبق مشترك.",
+   "tags": [
+    "كسور",
+    "وصفات",
+    "رياضيات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🥧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-958/",
+   "bytes": 67571,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-958/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-959",
+   "title_en": "Mimo Coordinate Trek",
+   "title_ar": "Mimo رحلة الإحداثيات",
+   "desc_ar": "ارسم طريق على مستوى الإحداثيات واتبع النقاط بالترتيب.",
+   "tags": [
+    "إحداثيات",
+    "مسارات",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "📍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-959/",
+   "bytes": 67611,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-959/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-960",
+   "title_en": "Mimo Times Table Tower",
+   "title_ar": "Mimo برج جدول الضرب",
+   "desc_ar": "رصّ نواتج الضرب في برج واكتشف الناتج اللي بعده.",
+   "tags": [
+    "ضرب",
+    "رياضيات",
+    "تعلم"
+   ],
+   "category": "ألعاب",
+   "icon": "🗼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-960/",
+   "bytes": 67582,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-960/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-961",
+   "title_en": "Mimo Equation Launch",
+   "title_ar": "Mimo إطلاق المعادلة",
+   "desc_ar": "وازن المعادلة كأنها حمولة صاروخ وحل قيمة المجهول.",
+   "tags": [
+    "معادلات",
+    "رياضيات",
+    "توازن"
+   ],
+   "category": "تجارب",
+   "icon": "🚀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-961/",
+   "bytes": 67571,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-961/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-962",
+   "title_en": "Mimo Periodic Explorer",
+   "title_ar": "Mimo مستكشف الجدول الدوري",
+   "desc_ar": "تصفح شبكة عناصر مبسطة واكتشف عائلاتها من ترتيبها.",
+   "tags": [
+    "عناصر",
+    "كيمياء",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "⚛️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-962/",
+   "bytes": 67642,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-962/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-963",
+   "title_en": "Mimo Reaction Balancer",
+   "title_ar": "Mimo موازن التفاعلات",
+   "desc_ar": "حط أعداد الذرات على الجانبين ووازن معادلة كيميائية مبسطة.",
+   "tags": [
+    "تفاعلات",
+    "ذرات",
+    "كيمياء"
+   ],
+   "category": "تجارب",
+   "icon": "🧪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-963/",
+   "bytes": 67638,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-963/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-964",
+   "title_en": "Mimo Food Web Studio",
+   "title_ar": "Mimo استوديو الشبكة الغذائية",
+   "desc_ar": "وصل الكائنات في شبكة غذائية وتابع اتجاه انتقال الطاقة.",
+   "tags": [
+    "غذاء",
+    "كائنات",
+    "بيئة"
+   ],
+   "category": "تجارب",
+   "icon": "🕸️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-964/",
+   "bytes": 67640,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-964/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-965",
+   "title_en": "Mimo Anatomy Explorer",
+   "title_ar": "Mimo مستكشف الجسم",
+   "desc_ar": "استكشف خريطة جسم مبسطة واختار منطقة عشان تتبع أجهزة مرتبطة بيها.",
+   "tags": [
+    "جسم",
+    "أجهزة",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "🫀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-965/",
+   "bytes": 67635,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-965/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-966",
+   "title_en": "Mimo Moon Phase Lab",
+   "title_ar": "Mimo معمل أطوار القمر",
+   "desc_ar": "قدّم دورة القمر وقارن شكل الجزء المضيء في كل طور.",
+   "tags": [
+    "قمر",
+    "فضاء",
+    "أطوار"
+   ],
+   "category": "تجارب",
+   "icon": "🌙",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-966/",
+   "bytes": 67583,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-966/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-967",
+   "title_en": "Mimo Strata Story",
+   "title_ar": "Mimo حكاية الطبقات الصخرية",
+   "desc_ar": "كوّن طبقات أرضية وحط حفريات على خط الزمن الجيولوجي.",
+   "tags": [
+    "صخور",
+    "حفريات",
+    "جيولوجيا"
+   ],
+   "category": "تجارب",
+   "icon": "🪨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-967/",
+   "bytes": 67624,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-967/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-968",
+   "title_en": "Mimo Cloud Classifier",
+   "title_ar": "Mimo مصنّف السحب",
+   "desc_ar": "رتّب أشكال السحب حسب شكلها وارتفاعها في ساحة تعليمية صغيرة.",
+   "tags": [
+    "سحب",
+    "طقس",
+    "تعلم"
+   ],
+   "category": "تجارب",
+   "icon": "☁️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-968/",
+   "bytes": 67602,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-968/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-969",
+   "title_en": "Mimo Map Projection Lab",
+   "title_ar": "Mimo معمل إسقاط الخريطة",
+   "desc_ar": "قارن تمدد شبكة الكرة الأرضية لما تفردها على خريطة مسطحة.",
+   "tags": [
+    "خرائط",
+    "إسقاط",
+    "جغرافيا"
+   ],
+   "category": "تجارب",
+   "icon": "🗺️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-969/",
+   "bytes": 67649,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-969/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-970",
+   "title_en": "Mimo Interval Ear Trainer",
+   "title_ar": "Mimo مدرب الأذن الموسيقية",
+   "desc_ar": "قارن نغمتين وحدد المسافة بينهما في تمرين استماع مرئي.",
+   "tags": [
+    "موسيقى",
+    "نغمات",
+    "أذن"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-970/",
+   "bytes": 67649,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-970/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-971",
+   "title_en": "Mimo Tuning Fork Bench",
+   "title_ar": "Mimo منضدة ضبط النغمة",
+   "desc_ar": "اضبط وتر على نغمة مرجعية وراقب فرق الطبقة على المؤشر.",
+   "tags": [
+    "نغمات",
+    "ضبط",
+    "موسيقى"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎵",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-971/",
+   "bytes": 67625,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-971/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-972",
+   "title_en": "Mimo Rhythm Ear Trainer",
+   "title_ar": "Mimo مدرب إيقاع الأذن",
+   "desc_ar": "اسمع نبضات قصيرة وردد النبرات على شبكة الإيقاع.",
+   "tags": [
+    "إيقاع",
+    "استماع",
+    "موسيقى"
+   ],
+   "category": "ألعاب",
+   "icon": "🥁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-972/",
+   "bytes": 67595,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-972/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-973",
+   "title_en": "Mimo Typing Skyline",
+   "title_ar": "Mimo أفق الطباعة",
+   "desc_ar": "اكتب فقرة قصيرة وشوف كلماتك وهي بتبني أفق متصاعد.",
+   "tags": [
+    "طباعة",
+    "سرعة",
+    "كلمات"
+   ],
+   "category": "ألعاب",
+   "icon": "⌨️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-973/",
+   "bytes": 67562,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-973/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-974",
+   "title_en": "Mimo Memory Tiles",
+   "title_ar": "Mimo بلاطات الذاكرة",
+   "desc_ar": "اكشف أزواج الرموز المتطابقة وسجل كل تطابق على اللوحة.",
+   "tags": [
+    "ذاكرة",
+    "مطابقة",
+    "ألغاز"
+   ],
+   "category": "ألعاب",
+   "icon": "🃏",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-974/",
+   "bytes": 67575,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-974/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-975",
+   "title_en": "Mimo Code Flow Academy",
+   "title_ar": "Mimo أكاديمية تدفق الكود",
+   "desc_ar": "وصل لبنات كود صغيرة وتابع ترتيب تنفيذها في التدفق.",
+   "tags": [
+    "برمجة",
+    "تدفق",
+    "تعليم"
+   ],
+   "category": "تجارب",
+   "icon": "🧑‍💻",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc07/mimo-heavy-975/",
+   "bytes": 67605,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-975/index.html"
+   ]
+  }
+ ]
+}
