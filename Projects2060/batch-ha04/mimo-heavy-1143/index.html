@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>شموع سعر · Mimo</title>
+<meta name="description" content="رسم شموع لسعر متولّد بمشي عشوائي: فتح وإغلاق وأعلى وأقل، مع تقلّب بيتغير.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>شموع سعر</h1><span class="en">MIMO MARKET CANDLES</span></header>
+<p class="lead">شموع بتتكوّن لحظيًا من مشي عشوائي، والتقلب بيحدد عرض الحركة.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>السعر</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_run">تشغيل / إيقاف</button><button id="b_new">سهم جديد</button><button id="b_vol">تقلب أعلى</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_p">0</b><span>السعر</span></div>
+    <div class="kpi"><b id="k_c">0</b><span>شمعة</span></div>
+    <div class="kpi"><b id="k_v">0</b><span>التقلب</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الشمعة</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">كل شمعة بتلخص فترة: الفتح والإغلاق والأعلى والأقل. الجسم الأخضر يعني الإغلاق أعلى من الفتح، والأحمر العكس. الشموع دي متولّدة بمشي عشوائي، فمش بيانات سوق حقيقية.</p>
+</div>
+
+<footer><span>Mimo · MIMO MARKET CANDLES</span><span>mimo-heavy-1143 · batch-ha04</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, candles=[], price=100, vol=0.012, running=true, period=0, open=100, high=100, low=100, ticks=0;
+  function newCandle(){ open=price; high=price; low=price; ticks=0; }
+  function tick(){
+    price=Math.max(1,price*(1+(Math.random()-0.5)*vol*2));
+    if(price>high) high=price; if(price<low) low=price;
+    ticks++;
+    if(ticks>=6){ candles.push({o:open,c:price,h:high,l:low}); if(candles.length>60) candles.shift(); newCandle(); }
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
+    var all=candles.concat([{o:open,c:price,h:high,l:low}]);
+    var mx=Math.max.apply(null,all.map(function(c){ return c.h; })), mn=Math.min.apply(null,all.map(function(c){ return c.l; }));
+    var span=Math.max(0.01,mx-mn), top=h*0.12, bot=h*0.86;
+    var sy=function(v){ return bot-((v-mn)/span)*(bot-top); };
+    var n=Math.max(1,all.length), bw=(w*0.92)/n;
+    cx.strokeStyle='rgba(255,255,255,0.08)';
+    for(var i=0;i<=4;i++){ var y=top+(bot-top)*i/4; cx.beginPath(); cx.moveTo(w*0.04,y); cx.lineTo(w*0.96,y); cx.stroke(); }
+    all.forEach(function(c,i){
+      var x=w*0.04+i*bw+bw*0.5, up=c.c>=c.o;
+      cx.strokeStyle=up?'#3ddc84':'#ff4757'; cx.lineWidth=1;
+      cx.beginPath(); cx.moveTo(x,sy(c.h)); cx.lineTo(x,sy(c.l)); cx.stroke();
+      cx.fillStyle=up?'rgba(61,220,132,0.85)':'rgba(255,71,87,0.85)';
+      var y1=sy(Math.max(c.o,c.c)), y2=sy(Math.min(c.o,c.c));
+      cx.fillRect(x-bw*0.32,y1,Math.max(1.5,bw*0.64),Math.max(1.5,y2-y1));
+    });
+    cx.fillStyle='#dfe7ef'; cx.font='12px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText(price.toFixed(2), w*0.04, h*0.08);
+    document.getElementById('k_p').textContent=price.toFixed(2);
+    document.getElementById('k_c').textContent=candles.length;
+    document.getElementById('k_v').textContent=(vol*100).toFixed(1)+'%';
+    window.__ok=1; window.__probe={price:+price.toFixed(2),candles:candles.length,vol:+vol.toFixed(3)};
+  }
+  function fit(){ view=fitCanvas(cv,0.62); }
+  document.getElementById('b_run').onclick=function(){ running=!running; if(window.MIMO_SFX) MIMO_SFX.beep(running?820:420,.09); };
+  document.getElementById('b_new').onclick=function(){ candles=[]; price=100; newCandle(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
+  document.getElementById('b_vol').onclick=function(){ vol=vol>=0.03?0.006:vol*1.7; render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  newCandle(); fit(); render();
+  setInterval(function(){ if(running){ tick(); render(); } },180);
+})();
+
+</script>
+</body>
+</html>

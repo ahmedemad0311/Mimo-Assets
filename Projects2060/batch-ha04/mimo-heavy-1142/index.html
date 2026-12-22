@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تتابع كوردات · Mimo</title>
+<meta name="description" content="تتابع أربع كوردات من درجات المقام، بيتشغّل بالتتابع وبيتسمع فعليًا، مع تغيير المقام.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تتابع كوردات</h1><span class="en">MIMO CHORD SEQUENCER</span></header>
+<p class="lead">أربع كوردات من المقام بتتسمع بالتتابع، وغيّر المقام تسمع نفس التتابع بغيره.</p>
+
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>التتابع</h2><div class="line"></div></div>
+  <canvas id="cv"></canvas>
+  <div class="row" style="margin-top:10px"><button id="b_play">شغّل</button><button id="b_next">كورد جديد</button><button id="b_key">غيّر المقام</button></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_s">0</b><span>الخطوة</span></div>
+    <div class="kpi"><b id="k_c">0</b><span>كوردات</span></div>
+    <div class="kpi"><b id="k_k">C</b><span>المقام</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">02</span><h2>الانسجام</h2><div class="line"></div></div>
+  <p class="lead" style="margin:0">التتابع ده مبني على درجات المقام: الأول والرابع والخامس والسادس. دوس على أي خطوة تسمعها لوحدها، والتشغيل بيمشي عليهم بالتتابع بمعدل ثابت.</p>
+</div>
+
+<footer><span>Mimo · MIMO CHORD SEQUENCER</span><span>mimo-heavy-1142 · batch-ha04</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
+<script>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+
+(function(){
+  var cv=document.getElementById('cv'), view=null, prog=[0,3,4,5], root=0, playing=false, step=0, timer=null, tick=0;
+  var NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var DEG=[0,2,4,5,7,9,11];
+  function chordAt(deg){
+    var base=261.63*Math.pow(2,(root+DEG[deg%7])/12);
+    return [base, base*Math.pow(2,4/12), base*Math.pow(2,7/12)];
+  }
+  function playChord(i){
+    var f=chordAt(prog[i]);
+    if(window.MIMO_SFX) f.forEach(function(fr,k){ setTimeout(function(){ MIMO_SFX.beep(fr,0.42,'sine'); },k*40); });
+  }
+  function render(){
+    if(!view) return;
+    var cx=view.cx,w=view.w,h=view.h;
+    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    var n=prog.length, bw=(w*0.9)/n;
+    prog.forEach(function(d,i){
+      var x=w*0.05+i*bw, on=(playing&&i===step);
+      cx.fillStyle=on?'#ff4757':'#1a1f27';
+      cx.fillRect(x+4,h*0.2,bw-8,h*0.5);
+      cx.fillStyle=on?'#fff':'#cfd8e3'; cx.font='700 16px Cairo,sans-serif'; cx.textAlign='center';
+      cx.fillText(NAMES[(root+DEG[d%7])%12], x+bw/2, h*0.5);
+      cx.font='10px Cairo,sans-serif'; cx.fillStyle='#9aa1a9';
+      cx.fillText(['I','II','III','IV','V','VI','VII'][d%7], x+bw/2, h*0.62);
+    });
+    cx.fillStyle='#9aa1a9'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('المقام '+NAMES[root]+' · '+(playing?'شغال':'واقف'), w*0.05, h*0.86);
+    document.getElementById('k_s').textContent=step+1;
+    document.getElementById('k_c').textContent=prog.length;
+    document.getElementById('k_k').textContent=NAMES[root];
+    window.__ok=1; window.__probe={chords:prog.length,step:step,playing:playing?1:0,key:NAMES[root]};
+  }
+  function fit(){ view=fitCanvas(cv,0.6); }
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*view.w;
+    var i=Math.floor((x-view.w*0.05)/((view.w*0.9)/prog.length));
+    if(i<0||i>=prog.length) return;
+    step=i; playChord(i); render();
+  });
+  document.getElementById('b_play').onclick=function(){
+    playing=!playing; document.getElementById('b_play').textContent=playing?'وقّف':'شغّل';
+    if(playing){ playChord(step); timer=setInterval(function(){ step=(step+1)%prog.length; playChord(step); render(); },900); }
+    else if(timer){ clearInterval(timer); timer=null; }
+    render();
+  };
+  document.getElementById('b_next').onclick=function(){
+    prog=[]; var pool=[0,1,2,3,4,5,6];
+    for(var i=0;i<4;i++) prog.push(pool[Math.floor(Math.random()*pool.length)]);
+    render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.09);
+  };
+  document.getElementById('b_key').onclick=function(){ root=(root+5)%12; render(); playChord(0); };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
+})();
+
+</script>
+</body>
+</html>

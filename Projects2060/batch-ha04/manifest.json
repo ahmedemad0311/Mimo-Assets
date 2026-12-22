@@ -1,0 +1,61 @@
+{
+ "projects": [
+  {
+   "slug": "mimo-heavy-1141",
+   "title_en": "Mimo Depth Field",
+   "title_ar": "مجال العمق",
+   "desc_ar": "مجال جزيئات بعمق حقيقي: مسافة تركيز بتخلي طبقة واضحة والباقي ضباب، مع تركيز تلقائي.",
+   "tags": [
+    "عمق",
+    "تركيز",
+    "ضباب"
+   ],
+   "category": "إبداعي",
+   "icon": "🔭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha04/mimo-heavy-1141/",
+   "bytes": 8379,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha04/mimo-heavy-1141/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1142",
+   "title_en": "Mimo Chord Sequencer",
+   "title_ar": "تتابع كوردات",
+   "desc_ar": "تتابع أربع كوردات من درجات المقام، بيتشغّل بالتتابع وبيتسمع فعليًا، مع تغيير المقام.",
+   "tags": [
+    "كورد",
+    "تتابع",
+    "مقام"
+   ],
+   "category": "إبداعي",
+   "icon": "🎼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha04/mimo-heavy-1142/",
+   "bytes": 8537,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha04/mimo-heavy-1142/index.html"
+  },
+  {
+   "slug": "mimo-heavy-1143",
+   "title_en": "Mimo Market Candles",
+   "title_ar": "شموع سعر",
+   "desc_ar": "رسم شموع لسعر متولّد بمشي عشوائي: فتح وإغلاق وأعلى وأقل، مع تقلّب بيتغير.",
+   "tags": [
+    "شموع",
+    "سعر",
+    "تقلب"
+   ],
+   "category": "تجارب",
+   "icon": "📉",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha04/mimo-heavy-1143/",
+   "bytes": 8416,
+   "has_card": true,
+   "kind": "new",
+   "dest_repo": "Mimo-Assets",
+   "dest_path": "Projects2060/batch-ha04/mimo-heavy-1143/index.html"
+  }
+ ]
+}

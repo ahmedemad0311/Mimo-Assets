@@ -1,0 +1,481 @@
+{
+ "batch_number": 7,
+ "destination_folder": "batch-hb07",
+ "sites": [
+  {
+   "slug": "mimo-heavy-751",
+   "title_en": "Mimo Cell Loop",
+   "title_ar": "Mimo دورة الخلايا",
+   "desc_ar": "شغّل لعبة الحياة على شبكة ببذرة وكثافة تختارها.",
+   "tags": [
+    "خلايا",
+    "محاكاة",
+    "شبكة"
+   ],
+   "category": "تجارب",
+   "icon": "🧫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-751/",
+   "bytes": 55977,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-751/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-752",
+   "title_en": "Mimo Particle Bloom",
+   "title_ar": "Mimo ازدهار الجسيمات",
+   "desc_ar": "ولّد حقل جسيمات عشوائي بانتشار وعدد تختارهم.",
+   "tags": [
+    "جسيمات",
+    "حركة",
+    "توليد"
+   ],
+   "category": "إبداعي",
+   "icon": "✨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-752/",
+   "bytes": 55784,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-752/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-753",
+   "title_en": "Mimo Mandelbrot Window",
+   "title_ar": "Mimo نافذة ماندلبروت",
+   "desc_ar": "استكشف مجموعة ماندلبروت بتكبير ومركز وعمق تختارهم.",
+   "tags": [
+    "فراكتال",
+    "رياضيات",
+    "استكشاف"
+   ],
+   "category": "تجارب",
+   "icon": "🌀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-753/",
+   "bytes": 55967,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-753/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-754",
+   "title_en": "Mimo SIR Sandbox",
+   "title_ar": "Mimo محاكاة SIR",
+   "desc_ar": "استكشف نموذجًا تعليميًا للمصابين والمتعافين والحساسين.",
+   "tags": [
+    "محاكاة",
+    "نموذج",
+    "تعليم"
+   ],
+   "category": "تجارب",
+   "icon": "🧪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-754/",
+   "bytes": 56003,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-754/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-755",
+   "title_en": "Mimo Predator Prey Studio",
+   "title_ar": "Mimo استوديو المفترس والفريسة",
+   "desc_ar": "حاكي تغير مجموعات المفترسات والفرائس بمعادلات بسيطة.",
+   "tags": [
+    "بيئة",
+    "مجموعات",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🦊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-755/",
+   "bytes": 56006,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-755/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-756",
+   "title_en": "Mimo Interference Atlas",
+   "title_ar": "Mimo أطلس التداخل الموجي",
+   "desc_ar": "شوف مجموع موجتين وغيّر فرق الطور بينهما.",
+   "tags": [
+    "موجات",
+    "طور",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-756/",
+   "bytes": 55853,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-756/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-757",
+   "title_en": "Mimo Tessellation Studio",
+   "title_ar": "Mimo استوديو التبليط",
+   "desc_ar": "كرّر نمطًا هندسيًا على شبكة من الصفوف والأعمدة.",
+   "tags": [
+    "أنماط",
+    "تبليط",
+    "هندسة"
+   ],
+   "category": "إبداعي",
+   "icon": "🔷",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-757/",
+   "bytes": 55850,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-757/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-758",
+   "title_en": "Mimo Flexbox Playground",
+   "title_ar": "Mimo ملعب Flexbox",
+   "desc_ar": "عاين ترتيب عناصر Flexbox وولّد قاعدة CSS مناسبة.",
+   "tags": [
+    "CSS",
+    "Flexbox",
+    "واجهات"
+   ],
+   "category": "أدوات",
+   "icon": "🧩",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-758/",
+   "bytes": 55951,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-758/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-759",
+   "title_en": "Mimo Type Scale Lab",
+   "title_ar": "Mimo مختبر مقياس الخط",
+   "desc_ar": "ولّد درجات أحجام كتابة من حجم ونسبة تختارهم.",
+   "tags": [
+    "خطوط",
+    "نسب",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔤",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-759/",
+   "bytes": 55806,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-759/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-760",
+   "title_en": "Mimo Shadow Studio",
+   "title_ar": "Mimo استوديو الظلال",
+   "desc_ar": "اضبط إزاحة الظل وضبابيته وانتشاره وشوف CSS.",
+   "tags": [
+    "ظلال",
+    "CSS",
+    "واجهات"
+   ],
+   "category": "إبداعي",
+   "icon": "🌘",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-760/",
+   "bytes": 56048,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-760/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-761",
+   "title_en": "Mimo Transform Matrix Lab",
+   "title_ar": "Mimo مختبر مصفوفة التحويل",
+   "desc_ar": "حوّل الإزاحة والدوران والتكبير لمصفوفة CSS.",
+   "tags": [
+    "تحويل",
+    "مصفوفة",
+    "CSS"
+   ],
+   "category": "أدوات",
+   "icon": "🔄",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-761/",
+   "bytes": 55990,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-761/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-762",
+   "title_en": "Mimo Clamp Type Generator",
+   "title_ar": "Mimo مولّد الخط المرن",
+   "desc_ar": "ولّد قاعدة CSS لحجم خط يتغير بين حدين مع الشاشة.",
+   "tags": [
+    "خطوط",
+    "استجابة",
+    "CSS"
+   ],
+   "category": "أدوات",
+   "icon": "↔️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-762/",
+   "bytes": 56034,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-762/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-763",
+   "title_en": "Mimo CSS Unit Bridge",
+   "title_ar": "Mimo جسر وحدات CSS",
+   "desc_ar": "حوّل الأطوال بين px وrem وem وvw حسب إعداداتك.",
+   "tags": [
+    "CSS",
+    "وحدات",
+    "تحويل"
+   ],
+   "category": "أدوات",
+   "icon": "📏",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-763/",
+   "bytes": 56076,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-763/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-764",
+   "title_en": "Mimo Entity Forge",
+   "title_ar": "Mimo مسبك كيانات HTML",
+   "desc_ar": "حوّل الرموز لكيانات HTML أو فك الكيانات لنص.",
+   "tags": [
+    "HTML",
+    "ترميز",
+    "نصوص"
+   ],
+   "category": "أدوات",
+   "icon": "📜",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-764/",
+   "bytes": 55658,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-764/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-765",
+   "title_en": "Mimo Unicode Observatory",
+   "title_ar": "Mimo مرصد يونيكود",
+   "desc_ar": "افحص نقاط Unicode وعدد وحدات UTF-16 في نص قصير.",
+   "tags": [
+    "Unicode",
+    "حروف",
+    "برمجة"
+   ],
+   "category": "أدوات",
+   "icon": "🔣",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-765/",
+   "bytes": 55707,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-765/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-766",
+   "title_en": "Mimo IPv4 Subnet Desk",
+   "title_ar": "Mimo مكتب شبكات IPv4",
+   "desc_ar": "احسب عنوان الشبكة والبث والمدى من CIDR.",
+   "tags": [
+    "IPv4",
+    "شبكات",
+    "CIDR"
+   ],
+   "category": "أدوات",
+   "icon": "🌐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-766/",
+   "bytes": 55608,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-766/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-767",
+   "title_en": "Mimo Date Span Calculator",
+   "title_ar": "Mimo حاسبة الفاصل الزمني",
+   "desc_ar": "احسب الأيام بين تاريخين بصيغة واضحة من غير ساعات.",
+   "tags": [
+    "تواريخ",
+    "أيام",
+    "حساب"
+   ],
+   "category": "أدوات",
+   "icon": "📆",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-767/",
+   "bytes": 55744,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-767/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-768",
+   "title_en": "Mimo Overlap Checker",
+   "title_ar": "Mimo كاشف تعارض الأوقات",
+   "desc_ar": "اختبر تداخل فترتين أو كفاية الوقت الفاصل بينهما.",
+   "tags": [
+    "مواعيد",
+    "تعارض",
+    "فاصل"
+   ],
+   "category": "أدوات",
+   "icon": "🕒",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-768/",
+   "bytes": 55892,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-768/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-769",
+   "title_en": "Mimo Color Temperature Bench",
+   "title_ar": "Mimo طاولة حرارة اللون",
+   "desc_ar": "قدّر لون RGB تقريبيًا من درجة حرارة كلفن.",
+   "tags": [
+    "ألوان",
+    "كلفن",
+    "إضاءة"
+   ],
+   "category": "إبداعي",
+   "icon": "💡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-769/",
+   "bytes": 55747,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-769/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-770",
+   "title_en": "Mimo Harmonic Series Studio",
+   "title_ar": "Mimo استوديو التوافقيات",
+   "desc_ar": "استكشف ترددات التوافقيات وسعاتها من التردد الأساسي.",
+   "tags": [
+    "صوت",
+    "توافقيات",
+    "تردد"
+   ],
+   "category": "إبداعي",
+   "icon": "🎼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-770/",
+   "bytes": 55923,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-770/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-771",
+   "title_en": "Mimo Chord Atlas",
+   "title_ar": "Mimo أطلس الكوردات",
+   "desc_ar": "اعرف نغمات الكورد من الدرجة والجذر اللي تختارهم.",
+   "tags": [
+    "موسيقى",
+    "كوردات",
+    "نغمات"
+   ],
+   "category": "أدوات",
+   "icon": "🎹",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-771/",
+   "bytes": 55798,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-771/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-772",
+   "title_en": "Mimo Metronome Studio",
+   "title_ar": "Mimo استوديو المترونوم",
+   "desc_ar": "احسب توقيت النقرات وطول المازورة حسب السرعة والميزان.",
+   "tags": [
+    "إيقاع",
+    "سرعة",
+    "موسيقى"
+   ],
+   "category": "أدوات",
+   "icon": "🥁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-772/",
+   "bytes": 55850,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-772/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-773",
+   "title_en": "Mimo Fibonacci Explorer",
+   "title_ar": "Mimo مستكشف فيبوناتشي",
+   "desc_ar": "ولّد متتالية فيبوناتشي وتابع اقتراب نسبة حدين.",
+   "tags": [
+    "متتاليات",
+    "رياضيات",
+    "نسب"
+   ],
+   "category": "تجارب",
+   "icon": "➰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-773/",
+   "bytes": 55881,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-773/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-774",
+   "title_en": "Mimo Permutation Deck",
+   "title_ar": "Mimo مجموعة التباديل",
+   "desc_ar": "ولّد ترتيبات مختلفة لقائمة قصيرة مع حد للنتائج.",
+   "tags": [
+    "ترتيبات",
+    "رياضيات",
+    "توليد"
+   ],
+   "category": "تجارب",
+   "icon": "🔀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-774/",
+   "bytes": 55724,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-774/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-775",
+   "title_en": "Mimo Interpolation Bench",
+   "title_ar": "Mimo طاولة الاستيفاء",
+   "desc_ar": "احسب قيمة بين نقطتين بمنحنى خطي أو سلس أو تربيعي.",
+   "tags": [
+    "استيفاء",
+    "منحنيات",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "📈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hb07/mimo-heavy-775/",
+   "bytes": 56064,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-775/index.html"
+   ]
+  }
+ ]
+}
