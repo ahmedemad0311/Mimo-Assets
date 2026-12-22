@@ -1,0 +1,482 @@
+{
+ "batch": 6,
+ "destination_folder": "batch-hc06",
+ "range": "926-950",
+ "projects": [
+  {
+   "slug": "mimo-heavy-926",
+   "title_en": "Mimo Fourier Wave Bench",
+   "title_ar": "Mimo معمل موجات فورييه",
+   "desc_ar": "اخلط مكونات موجية بسيطة وشوف تأثيرها على الإشارة الناتجة.",
+   "tags": [
+    "موجات",
+    "إشارة",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-926/",
+   "bytes": 60345,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-926/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-927",
+   "title_en": "Mimo Regression Studio",
+   "title_ar": "Mimo استوديو تحليل الاتجاه",
+   "desc_ar": "حط نقاط قياس وقارن اتجاه خط بسيط بعينة البيانات.",
+   "tags": [
+    "بيانات",
+    "اتجاه",
+    "إحصاء"
+   ],
+   "category": "تجارب",
+   "icon": "📈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-927/",
+   "bytes": 60307,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-927/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-928",
+   "title_en": "Mimo Probability Garden",
+   "title_ar": "Mimo حديقة الاحتمالات",
+   "desc_ar": "كرّر تجارب عشوائية وشوف توزيع النتائج بيتضح مع الوقت.",
+   "tags": [
+    "احتمالات",
+    "تجارب",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "🎲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-928/",
+   "bytes": 60324,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-928/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-929",
+   "title_en": "Mimo Sort Bench",
+   "title_ar": "Mimo منصة الترتيب",
+   "desc_ar": "قارن طرق ترتيب الأرقام وشوف الأعمدة وهي بتتحرك لمكانها.",
+   "tags": [
+    "برمجة",
+    "ترتيب",
+    "خوارزميات"
+   ],
+   "category": "تجارب",
+   "icon": "🏁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-929/",
+   "bytes": 60236,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-929/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-930",
+   "title_en": "Mimo Graph Theory Playground",
+   "title_ar": "Mimo ملعب نظرية الرسوم",
+   "desc_ar": "ابني شبكة نقط وروابط واستكشف المسارات الممكنة بينها.",
+   "tags": [
+    "رسوم بيانية",
+    "شبكات",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "🕸️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-930/",
+   "bytes": 60301,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-930/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-931",
+   "title_en": "Mimo Fractal Observatory",
+   "title_ar": "Mimo مرصد الأنماط الكسيرية",
+   "desc_ar": "قرّب على مجال كسيري ملون وغيّر تفاصيله المتحركة.",
+   "tags": [
+    "كسور",
+    "ألوان",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-931/",
+   "bytes": 60307,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-931/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-932",
+   "title_en": "Mimo Vector Field Cartographer",
+   "title_ar": "Mimo خريطة مجال المتجهات",
+   "desc_ar": "حط نقاط عينة وراقب اتجاهات المجال المتغيرة على المستوى.",
+   "tags": [
+    "متجهات",
+    "رياضيات",
+    "مجال"
+   ],
+   "category": "تجارب",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-932/",
+   "bytes": 60349,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-932/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-933",
+   "title_en": "Mimo Queue Theory Lab",
+   "title_ar": "Mimo معمل طوابير الانتظار",
+   "desc_ar": "غيّر معدل الوصول والخدمة وشوف الطابور بيتحرك في نموذج مبسط.",
+   "tags": [
+    "طوابير",
+    "أنظمة",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🧍",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-933/",
+   "bytes": 60322,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-933/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-934",
+   "title_en": "Mimo Logic Gate Academy",
+   "title_ar": "Mimo أكاديمية البوابات المنطقية",
+   "desc_ar": "وصل بوابات منطقية وتابع الإشارة جوه دائرة رقمية صغيرة.",
+   "tags": [
+    "منطق",
+    "دوائر",
+    "برمجة"
+   ],
+   "category": "تجارب",
+   "icon": "🔣",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-934/",
+   "bytes": 60340,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-934/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-935",
+   "title_en": "Mimo Sequence Analyzer",
+   "title_ar": "Mimo محلل المتتاليات",
+   "desc_ar": "استكشف نمط أرقام متكرر وحاول تكتشف الحد اللي بعده.",
+   "tags": [
+    "أرقام",
+    "أنماط",
+    "تحليل"
+   ],
+   "category": "أدوات",
+   "icon": "🔢",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-935/",
+   "bytes": 60309,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-935/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-936",
+   "title_en": "Mimo Magnetic Field Explorer",
+   "title_ar": "Mimo مستكشف المجال المغناطيسي",
+   "desc_ar": "حط أقطاب وشوف خطوط المجال في نموذج تعليمي مبسط.",
+   "tags": [
+    "مغناطيس",
+    "فيزياء",
+    "مجال"
+   ],
+   "category": "تجارب",
+   "icon": "🧲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-936/",
+   "bytes": 60328,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-936/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-937",
+   "title_en": "Mimo Prism Light Bench",
+   "title_ar": "Mimo منضدة منشور الضوء",
+   "desc_ar": "مرر شعاع في منشور وشوف تفرق الألوان في نموذج مبسط.",
+   "tags": [
+    "ضوء",
+    "منشور",
+    "ألوان"
+   ],
+   "category": "تجارب",
+   "icon": "🌈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-937/",
+   "bytes": 60289,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-937/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-938",
+   "title_en": "Mimo Thermal Transfer Lab",
+   "title_ar": "Mimo معمل انتقال الحرارة",
+   "desc_ar": "حط مصادر حرارة وراقب انتشار درجة الحرارة بشكل مبسط.",
+   "tags": [
+    "حرارة",
+    "فيزياء",
+    "انتقال"
+   ],
+   "category": "تجارب",
+   "icon": "🌡️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-938/",
+   "bytes": 60332,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-938/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-939",
+   "title_en": "Mimo Titration Bench",
+   "title_ar": "Mimo منضدة المعايرة",
+   "desc_ar": "ضيف قطرات للعينة وتابع تغيّر اللون على مقياس تعليمي للحموضة.",
+   "tags": [
+    "كيمياء",
+    "حموضة",
+    "ألوان"
+   ],
+   "category": "تجارب",
+   "icon": "🧪",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-939/",
+   "bytes": 60326,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-939/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-940",
+   "title_en": "Mimo Genome Helix Studio",
+   "title_ar": "Mimo استوديو اللولب الجيني",
+   "desc_ar": "رتّب أزواج القواعد على سلم DNA وافحص طفرة مبسطة.",
+   "tags": [
+    "DNA",
+    "جينات",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "🧬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-940/",
+   "bytes": 60328,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-940/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-941",
+   "title_en": "Mimo Statistics Boxplotter",
+   "title_ar": "Mimo راسم صندوق الإحصاء",
+   "desc_ar": "ضيف قيمة للعينة وشوف ملخص التوزيع يتغير على مخطط الصندوق.",
+   "tags": [
+    "إحصاء",
+    "بيانات",
+    "مخطط"
+   ],
+   "category": "أدوات",
+   "icon": "📊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-941/",
+   "bytes": 60337,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-941/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-942",
+   "title_en": "Mimo Packet Network Lab",
+   "title_ar": "Mimo معمل شبكة الحزم",
+   "desc_ar": "ابعت حزم خلال شبكة نقط وتابع طريقها وحالة وصولها.",
+   "tags": [
+    "شبكات",
+    "حزم",
+    "برمجة"
+   ],
+   "category": "تجارب",
+   "icon": "📡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-942/",
+   "bytes": 60308,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-942/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-943",
+   "title_en": "Mimo Calculus Curve Room",
+   "title_ar": "Mimo غرفة منحنيات التفاضل",
+   "desc_ar": "ارسم دالة متغيرة وتابع المماس والميل التقريبي عند نقطة.",
+   "tags": [
+    "تفاضل",
+    "منحنيات",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "📐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-943/",
+   "bytes": 60337,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-943/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-944",
+   "title_en": "Mimo Geometry Compass",
+   "title_ar": "Mimo فرجار الهندسة",
+   "desc_ar": "حط نقاط إنشاء هندسي واكتشف شكل بيتكوّن على المستوى.",
+   "tags": [
+    "هندسة",
+    "إنشاء",
+    "أشكال"
+   ],
+   "category": "تجارب",
+   "icon": "📏",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-944/",
+   "bytes": 60303,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-944/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-945",
+   "title_en": "Mimo Binary Tree Nursery",
+   "title_ar": "Mimo مشتل الشجرة الثنائية",
+   "desc_ar": "ضيف قيم لشجرة متفرعة وراقب شكلها وهو بيتغير.",
+   "tags": [
+    "شجرة",
+    "برمجة",
+    "بيانات"
+   ],
+   "category": "تجارب",
+   "icon": "🌲",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-945/",
+   "bytes": 60298,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-945/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-946",
+   "title_en": "Mimo Search Algorithm Trail",
+   "title_ar": "Mimo مسار خوارزمية البحث",
+   "desc_ar": "حط أهداف على خط أرقام وقارن البحث الخطي بالبحث الثنائي.",
+   "tags": [
+    "بحث",
+    "برمجة",
+    "خوارزميات"
+   ],
+   "category": "تجارب",
+   "icon": "🔎",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-946/",
+   "bytes": 60334,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-946/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-947",
+   "title_en": "Mimo Fluid Vortex Desk",
+   "title_ar": "Mimo منضدة دوامات السوائل",
+   "desc_ar": "حط مصادر دوامة وشوف حركة سائل مبسطة حواليها.",
+   "tags": [
+    "سوائل",
+    "دوامات",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🌀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-947/",
+   "bytes": 60314,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-947/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-948",
+   "title_en": "Mimo Resonance Chamber",
+   "title_ar": "Mimo غرفة الرنين",
+   "desc_ar": "غيّر تردد المصدر واستكشف استجابة رنين مبسطة.",
+   "tags": [
+    "رنين",
+    "تردد",
+    "صوت"
+   ],
+   "category": "تجارب",
+   "icon": "🎼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-948/",
+   "bytes": 60278,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-948/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-949",
+   "title_en": "Mimo Crystal Lattice Bench",
+   "title_ar": "Mimo منضدة الشبكة البلورية",
+   "desc_ar": "ضيف ذرات لشبكة وراقب شكل البلورة المتكرر في نموذج مبسط.",
+   "tags": [
+    "بلورات",
+    "ذرات",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "💎",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-949/",
+   "bytes": 60362,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-949/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-950",
+   "title_en": "Mimo Signal Noise Filter",
+   "title_ar": "Mimo مرشح تشويش الإشارة",
+   "desc_ar": "اخلط إشارة بضوضاء قابلة للتغيير وشوف نتيجة تنعيم بسيطة.",
+   "tags": [
+    "إشارة",
+    "ضوضاء",
+    "بيانات"
+   ],
+   "category": "أدوات",
+   "icon": "📉",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-950/",
+   "bytes": 60328,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-950/index.html"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "batch": 2,
+ "destination_folder": "batch-hc02",
+ "range": "826-850",
+ "projects": [
+  {
+   "slug": "mimo-heavy-826",
+   "title_en": "Mimo Metro Mesh",
+   "title_ar": "Mimo شبكة المترو",
+   "desc_ar": "خطّط شبكة مترو بين الأحياء وشوف ربط المحطات بعد ما ترسم المسار.",
+   "tags": [
+    "مترو",
+    "محطات",
+    "تخطيط"
+   ],
+   "category": "تطبيقات",
+   "icon": "🚇",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-826/",
+   "bytes": 29237,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-826/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-827",
+   "title_en": "Mimo Traffic Flow Lab",
+   "title_ar": "Mimo معمل حركة المرور",
+   "desc_ar": "ضيف تقاطعات وشغّل تدفق العربيات بين الشوارع.",
+   "tags": [
+    "مرور",
+    "شوارع",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🚦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-827/",
+   "bytes": 29235,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-827/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-828",
+   "title_en": "Mimo Aquifer Watch",
+   "title_ar": "Mimo مراقب المياه الجوفية",
+   "desc_ar": "حط آبار على خريطة القطاع وتابع مستوى المياه مع تغيّر السحب.",
+   "tags": [
+    "مياه جوفية",
+    "آبار",
+    "بيئة"
+   ],
+   "category": "تجارب",
+   "icon": "💧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-828/",
+   "bytes": 29240,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-828/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-829",
+   "title_en": "Mimo Floodline Studio",
+   "title_ar": "Mimo مرسم خط الفيضان",
+   "desc_ar": "حدّد المناطق المعرضة وجرّب تأثير ارتفاع منسوب المياه عليها.",
+   "tags": [
+    "فيضان",
+    "مناخ",
+    "خريطة"
+   ],
+   "category": "تجارب",
+   "icon": "🌧️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-829/",
+   "bytes": 29260,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-829/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-830",
+   "title_en": "Mimo Solar Farm Designer",
+   "title_ar": "Mimo مصمم مزرعة الطاقة الشمسية",
+   "desc_ar": "رتّب صفوف الألواح وقارن تعرضها للشمس خلال اليوم.",
+   "tags": [
+    "طاقة شمسية",
+    "ألواح",
+    "تصميم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🔆",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-830/",
+   "bytes": 29277,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-830/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-831",
+   "title_en": "Mimo Room Tone Planner",
+   "title_ar": "Mimo مخطط صوت الغرفة",
+   "desc_ar": "وزّع السماعات وشوف انتشار الصوت ونقطة الاستماع الأنسب.",
+   "tags": [
+    "صوت",
+    "سماعات",
+    "غرف"
+   ],
+   "category": "أدوات",
+   "icon": "🔊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-831/",
+   "bytes": 29254,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-831/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-832",
+   "title_en": "Mimo Launch Pad",
+   "title_ar": "Mimo منصة الإطلاق",
+   "desc_ar": "جهّز منصة الإطلاق وتابع مسار الصاروخ لحد المدار.",
+   "tags": [
+    "فضاء",
+    "صواريخ",
+    "مدار"
+   ],
+   "category": "تجارب",
+   "icon": "🚀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-832/",
+   "bytes": 29242,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-832/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-833",
+   "title_en": "Mimo Robo Assembly Bench",
+   "title_ar": "Mimo منضدة تجميع الروبوت",
+   "desc_ar": "ركّب وحدات الروبوت واختبر توازنه قبل ما تطوّره.",
+   "tags": [
+    "روبوت",
+    "تركيب",
+    "هندسة"
+   ],
+   "category": "تجارب",
+   "icon": "🤖",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-833/",
+   "bytes": 29262,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-833/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-834",
+   "title_en": "Mimo Firebreak Command",
+   "title_ar": "Mimo خطة احتواء الحريق",
+   "desc_ar": "ارسم حواجز النار في الغابة واختبر تأثيرها على انتشار الحريق.",
+   "tags": [
+    "حرائق",
+    "غابات",
+    "سلامة"
+   ],
+   "category": "تجارب",
+   "icon": "🔥",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-834/",
+   "bytes": 29284,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-834/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-835",
+   "title_en": "Mimo Bridge Load Studio",
+   "title_ar": "Mimo معمل أحمال الجسور",
+   "desc_ar": "ضيف دعامات للجسر واختبر قدرة سطحه على تحمل الأحمال.",
+   "tags": [
+    "جسور",
+    "هندسة",
+    "أحمال"
+   ],
+   "category": "تجارب",
+   "icon": "🌉",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-835/",
+   "bytes": 29260,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-835/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-836",
+   "title_en": "Mimo Crop Rotation Desk",
+   "title_ar": "Mimo مخطط دورة المحاصيل",
+   "desc_ar": "قسّم الحقول وبدّل المحاصيل عشان تتابع صحة التربة.",
+   "tags": [
+    "زراعة",
+    "محاصيل",
+    "تربة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌾",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-836/",
+   "bytes": 29276,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-836/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-837",
+   "title_en": "Mimo Battery Cycle Lab",
+   "title_ar": "Mimo معمل دورات البطارية",
+   "desc_ar": "شغّل دورات شحن وتفريغ وتابع الحرارة والسعة المتوقعة.",
+   "tags": [
+    "بطارية",
+    "شحن",
+    "طاقة"
+   ],
+   "category": "تجارب",
+   "icon": "🔋",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-837/",
+   "bytes": 29238,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-837/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-838",
+   "title_en": "Mimo Satellite Pathfinder",
+   "title_ar": "Mimo مخطط مسار القمر الصناعي",
+   "desc_ar": "حط قمرك الصناعي في المدار وقارن مساره بهدف المهمة.",
+   "tags": [
+    "قمر صناعي",
+    "مدار",
+    "فضاء"
+   ],
+   "category": "تجارب",
+   "icon": "🛰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-838/",
+   "bytes": 29287,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-838/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-839",
+   "title_en": "Mimo Stormfront Tracker",
+   "title_ar": "Mimo متعقّب جبهة العاصفة",
+   "desc_ar": "ضيف مراكز ضغط وتابع حركة العاصفة على خريطة المنطقة.",
+   "tags": [
+    "عواصف",
+    "طقس",
+    "ضغط"
+   ],
+   "category": "تجارب",
+   "icon": "🌪️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-839/",
+   "bytes": 29273,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-839/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-840",
+   "title_en": "Mimo Glacier Margin Lab",
+   "title_ar": "Mimo معمل حافة الجليد",
+   "desc_ar": "ارسم حدود الجليد وقارن مكانها بعد موسم دافئ.",
+   "tags": [
+    "جليد",
+    "مناخ",
+    "ذوبان"
+   ],
+   "category": "تجارب",
+   "icon": "🧊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-840/",
+   "bytes": 29216,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-840/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-841",
+   "title_en": "Mimo Volcano Pressure Lab",
+   "title_ar": "Mimo معمل ضغط البركان",
+   "desc_ar": "تابع حجرة الصهارة وغيّر ضغطها وشوف شكل الثوران المحاكى.",
+   "tags": [
+    "بركان",
+    "صهارة",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "🌋",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-841/",
+   "bytes": 29268,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-841/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-842",
+   "title_en": "Mimo Waterworks Control",
+   "title_ar": "Mimo تحكم محطة المياه",
+   "desc_ar": "وصل الخزانات والصمامات وشغّل المياه في مراحل المعالجة.",
+   "tags": [
+    "مياه",
+    "معالجة",
+    "محطة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🚰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-842/",
+   "bytes": 29248,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-842/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-843",
+   "title_en": "Mimo Harbor Crane Planner",
+   "title_ar": "Mimo مخطط رافعة الميناء",
+   "desc_ar": "رتّب الحاويات وخطط حركة الرافعة عشان تفتح ممر التحميل.",
+   "tags": [
+    "ميناء",
+    "حاويات",
+    "لوجستيات"
+   ],
+   "category": "تطبيقات",
+   "icon": "⚓",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-843/",
+   "bytes": 29278,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-843/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-844",
+   "title_en": "Mimo Exit Route Mapper",
+   "title_ar": "Mimo خريطة مخارج الطوارئ",
+   "desc_ar": "حط المخارج وحدد طريق إخلاء آمن جوه مخطط المبنى.",
+   "tags": [
+    "طوارئ",
+    "إخلاء",
+    "مسارات"
+   ],
+   "category": "أدوات",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-844/",
+   "bytes": 29260,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-844/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-845",
+   "title_en": "Mimo Urban Shade Lab",
+   "title_ar": "Mimo معمل ظل المدينة",
+   "desc_ar": "ازرع أشجار على الشوارع وشوف تأثير الظل على حرارة الأحياء.",
+   "tags": [
+    "مدن",
+    "ظل",
+    "حرارة"
+   ],
+   "category": "تجارب",
+   "icon": "🌳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-845/",
+   "bytes": 29225,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-845/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-846",
+   "title_en": "Mimo Deep Sky Logger",
+   "title_ar": "Mimo سجل السماء العميقة",
+   "desc_ar": "سجّل مواقع النجوم في مجال التلسكوب وابني خريطة للرصد.",
+   "tags": [
+    "تلسكوب",
+    "نجوم",
+    "رصد"
+   ],
+   "category": "أدوات",
+   "icon": "🔭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-846/",
+   "bytes": 29256,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-846/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-847",
+   "title_en": "Mimo Aquaculture Steward",
+   "title_ar": "Mimo راعي المزرعة السمكية",
+   "desc_ar": "وازن الأسماك والمياه ومناطق المعيشة في مزرعة سمكية صغيرة.",
+   "tags": [
+    "أسماك",
+    "مياه",
+    "استزراع"
+   ],
+   "category": "تجارب",
+   "icon": "🐟",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-847/",
+   "bytes": 29273,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-847/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-848",
+   "title_en": "Mimo Wastewater Works",
+   "title_ar": "Mimo محطة معالجة الصرف",
+   "desc_ar": "شغّل المياه على مراحل المعالجة وتابع درجة صفائها.",
+   "tags": [
+    "مياه",
+    "معالجة",
+    "بيئة"
+   ],
+   "category": "تجارب",
+   "icon": "♻️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-848/",
+   "bytes": 29276,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-848/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-849",
+   "title_en": "Mimo River Delta Mapper",
+   "title_ar": "Mimo خريطة دلتا النهر",
+   "desc_ar": "ارسم فروع النهر وقارن تدفق المياه وهي واصلة للساحل.",
+   "tags": [
+    "أنهار",
+    "دلتا",
+    "جغرافيا"
+   ],
+   "category": "تجارب",
+   "icon": "🏞️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-849/",
+   "bytes": 29248,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-849/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-850",
+   "title_en": "Mimo Material Stress Atlas",
+   "title_ar": "Mimo أطلس إجهاد المواد",
+   "desc_ar": "ضيف نقاط اختبار على سطح المادة وتابع توزيع الإجهاد.",
+   "tags": [
+    "مواد",
+    "إجهاد",
+    "هندسة"
+   ],
+   "category": "تجارب",
+   "icon": "🧱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-850/",
+   "bytes": 29276,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-850/index.html"
+   ]
+  }
+ ]
+}

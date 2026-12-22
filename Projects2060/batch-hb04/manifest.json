@@ -1,0 +1,481 @@
+{
+ "batch_number": 4,
+ "destination_folder": "batch-hb04",
+ "sites": [
+  {
+   "slug": "mimo-heavy-676",
+   "title_en": "Mimo Badge Forge",
+   "title_ar": "Mimo مسبك الشارات",
+   "desc_ar": "صمّم شارة نصية واضبط المسافات واستدارة الحواف.",
+   "tags": [
+    "شارات",
+    "واجهات",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🏷️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-676/",
+   "bytes": 44980,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-676/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-677",
+   "title_en": "Mimo Poster Compose",
+   "title_ar": "Mimo تكوين الملصق",
+   "desc_ar": "خطط لتوزيع عنوان الملصق والنص على مساحة التصميم.",
+   "tags": [
+    "ملصقات",
+    "تخطيط",
+    "كتابة"
+   ],
+   "category": "إبداعي",
+   "icon": "🖼️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-677/",
+   "bytes": 45129,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-677/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-678",
+   "title_en": "Mimo Barcode Studio",
+   "title_ar": "Mimo استوديو الخطوط",
+   "desc_ar": "حوّل كلمة لنمط خطوط زخرفي قابل لإعادة التوليد.",
+   "tags": [
+    "أنماط",
+    "خطوط",
+    "توليد"
+   ],
+   "category": "إبداعي",
+   "icon": "▥",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-678/",
+   "bytes": 44968,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-678/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-679",
+   "title_en": "Mimo Graph Theory Desk",
+   "title_ar": "Mimo مكتب نظرية الرسوم",
+   "desc_ar": "افحص رؤوس وروابط رسم بياني واحسب درجة كل رأس.",
+   "tags": [
+    "رسوم بيانية",
+    "روابط",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "🕸️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-679/",
+   "bytes": 44993,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-679/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-680",
+   "title_en": "Mimo Network Planner",
+   "title_ar": "Mimo مخطط الشبكة",
+   "desc_ar": "قارن روابط شبكتك الحالية بعدد روابط الشبكة الكاملة.",
+   "tags": [
+    "شبكات",
+    "عُقد",
+    "اتصال"
+   ],
+   "category": "تجارب",
+   "icon": "🖧",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-680/",
+   "bytes": 44961,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-680/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-681",
+   "title_en": "Mimo Function Plotter",
+   "title_ar": "Mimo رسام الدوال",
+   "desc_ar": "ارسم دالة مدعومة على مدى تختاره وشوف تغير قيمها.",
+   "tags": [
+    "دوال",
+    "رياضيات",
+    "رسم"
+   ],
+   "category": "تجارب",
+   "icon": "📉",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-681/",
+   "bytes": 44977,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-681/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-682",
+   "title_en": "Mimo Integral Lab",
+   "title_ar": "Mimo مختبر التكامل",
+   "desc_ar": "قدّر التكامل المحدد بطريقة شبه المنحرف.",
+   "tags": [
+    "تكامل",
+    "رياضيات",
+    "تقريب"
+   ],
+   "category": "تجارب",
+   "icon": "∫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-682/",
+   "bytes": 44925,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-682/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-683",
+   "title_en": "Mimo Vector Field Bench",
+   "title_ar": "Mimo طاولة المتجهات",
+   "desc_ar": "افحص اتجاه ومقدار متجه ثنائي الأبعاد.",
+   "tags": [
+    "متجهات",
+    "اتجاه",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "➡️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-683/",
+   "bytes": 44935,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-683/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-684",
+   "title_en": "Mimo Lissajous Lab",
+   "title_ar": "Mimo مختبر ليساجو",
+   "desc_ar": "غيّر تردد وطور منحنى ليساجو وشوف شكله.",
+   "tags": [
+    "منحنيات",
+    "تردد",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "〰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-684/",
+   "bytes": 44956,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-684/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-685",
+   "title_en": "Mimo Pendulum Lab",
+   "title_ar": "Mimo مختبر البندول",
+   "desc_ar": "قدّر زمن دورة بندول بسيط بافتراض الزوايا الصغيرة.",
+   "tags": [
+    "بندول",
+    "جاذبية",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "🔔",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-685/",
+   "bytes": 44982,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-685/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-686",
+   "title_en": "Mimo Projectile Desk",
+   "title_ar": "Mimo مكتب المقذوفات",
+   "desc_ar": "قدّر مدى وارتفاع المقذوف من سرعته وزاويته.",
+   "tags": [
+    "مقذوفات",
+    "حركة",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "🚀",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-686/",
+   "bytes": 44993,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-686/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-687",
+   "title_en": "Mimo Gear Ratio Lab",
+   "title_ar": "Mimo مختبر التروس",
+   "desc_ar": "احسب سرعة الخرج ونسبة العزم بين ترسين.",
+   "tags": [
+    "تروس",
+    "سرعة",
+    "ميكانيكا"
+   ],
+   "category": "تجارب",
+   "icon": "⚙️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-687/",
+   "bytes": 44907,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-687/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-688",
+   "title_en": "Mimo Battery Runtime Desk",
+   "title_ar": "Mimo مكتب عمر البطارية",
+   "desc_ar": "قدّر مدة التشغيل من سعة البطارية وحمل ثابت.",
+   "tags": [
+    "بطارية",
+    "طاقة",
+    "تقدير"
+   ],
+   "category": "أدوات",
+   "icon": "🔋",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-688/",
+   "bytes": 44997,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-688/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-689",
+   "title_en": "Mimo Lens Bench",
+   "title_ar": "Mimo طاولة العدسات",
+   "desc_ar": "استخدم معادلة العدسة الرقيقة لتقدير الصورة والتكبير.",
+   "tags": [
+    "عدسات",
+    "بصريات",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "🔭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-689/",
+   "bytes": 44992,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-689/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-690",
+   "title_en": "Mimo Decibel Mixer",
+   "title_ar": "Mimo خلاط الديسيبل",
+   "desc_ar": "اجمع مستويات الصوت بالطريقة اللوغاريتمية الصحيحة.",
+   "tags": [
+    "صوت",
+    "ديسيبل",
+    "موجات"
+   ],
+   "category": "تجارب",
+   "icon": "🔊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-690/",
+   "bytes": 45010,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-690/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-691",
+   "title_en": "Mimo Envelope Designer",
+   "title_ar": "Mimo مصمم الغلاف الصوتي",
+   "desc_ar": "اضبط مراحل الهجوم والاضمحلال والاستدامة والتحرير.",
+   "tags": [
+    "صوت",
+    "موجة",
+    "تركيب"
+   ],
+   "category": "إبداعي",
+   "icon": "🎚️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-691/",
+   "bytes": 45123,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-691/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-692",
+   "title_en": "Mimo Bitrate Desk",
+   "title_ar": "Mimo مكتب معدل البت",
+   "desc_ar": "قدّر حجم ملف الوسائط من معدل البت والمدة.",
+   "tags": [
+    "فيديو",
+    "حجم ملفات",
+    "بت"
+   ],
+   "category": "أدوات",
+   "icon": "💾",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-692/",
+   "bytes": 44931,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-692/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-693",
+   "title_en": "Mimo Gradient Code",
+   "title_ar": "Mimo كود التدرج",
+   "desc_ar": "ولّد كود CSS لتدرج خطي بين لونين وبزاوية تختارها.",
+   "tags": [
+    "تدرج",
+    "ألوان",
+    "CSS"
+   ],
+   "category": "إبداعي",
+   "icon": "🌈",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-693/",
+   "bytes": 44943,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-693/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-694",
+   "title_en": "Mimo File Size Bench",
+   "title_ar": "Mimo طاولة حجم الصورة",
+   "desc_ar": "قدّر حجم صورة خام من أبعادها وعمق اللون.",
+   "tags": [
+    "صور",
+    "حجم ملفات",
+    "بيانات"
+   ],
+   "category": "أدوات",
+   "icon": "🗃️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-694/",
+   "bytes": 44977,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-694/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-695",
+   "title_en": "Mimo Savings Orbit",
+   "title_ar": "Mimo مدار الادخار",
+   "desc_ar": "قدّر نمو مساهمات شهرية بمعدل سنوي تدخله بنفسك.",
+   "tags": [
+    "ادخار",
+    "نمو",
+    "تقدير"
+   ],
+   "category": "أدوات",
+   "icon": "💰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-695/",
+   "bytes": 44956,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-695/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-696",
+   "title_en": "Mimo Loan Planner",
+   "title_ar": "Mimo مخطط القرض",
+   "desc_ar": "قدّر القسط الشهري وإجمالي الفائدة لقرض ثابت.",
+   "tags": [
+    "قرض",
+    "أقساط",
+    "فائدة"
+   ],
+   "category": "أدوات",
+   "icon": "🧮",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-696/",
+   "bytes": 44956,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-696/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-697",
+   "title_en": "Mimo Fuel Desk",
+   "title_ar": "Mimo مكتب الوقود",
+   "desc_ar": "قدّر الوقود والتكلفة حسب المسافة وكفاءة العربية.",
+   "tags": [
+    "وقود",
+    "مسافة",
+    "تكلفة"
+   ],
+   "category": "أدوات",
+   "icon": "⛽",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-697/",
+   "bytes": 44989,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-697/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-698",
+   "title_en": "Mimo Lane Capacity",
+   "title_ar": "Mimo سعة الحارات",
+   "desc_ar": "قدّر تدفق العربيات من الكثافة والسرعة وعدد الحارات.",
+   "tags": [
+    "مرور",
+    "سرعة",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🚦",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-698/",
+   "bytes": 44997,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-698/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-699",
+   "title_en": "Mimo Queue Theory Desk",
+   "title_ar": "Mimo مكتب نظرية الطوابير",
+   "desc_ar": "افحص معدل الوصول والخدمة في نموذج طابور مبسط.",
+   "tags": [
+    "طوابير",
+    "انتظار",
+    "رياضيات"
+   ],
+   "category": "تجارب",
+   "icon": "⏳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-699/",
+   "bytes": 44985,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-699/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-700",
+   "title_en": "Mimo Exchange Bench",
+   "title_ar": "Mimo منصة التحويل",
+   "desc_ar": "حوّل مبلغًا بمعدل تدخله بنفسك من غير أسعار مباشرة.",
+   "tags": [
+    "تحويل",
+    "معدل",
+    "رسوم"
+   ],
+   "category": "أدوات",
+   "icon": "💱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-700/",
+   "bytes": 45028,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-700/index.html"
+   ]
+  }
+ ]
+}

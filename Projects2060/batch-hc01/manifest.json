@@ -1,0 +1,482 @@
+{
+ "batch": 1,
+ "destination_folder": "batch-hc01",
+ "range": "801-825",
+ "projects": [
+  {
+   "slug": "mimo-heavy-801",
+   "title_en": "Mimo Coral Cartographer",
+   "title_ar": "Mimo رسّام خريطة الشعاب",
+   "desc_ar": "حط مستعمرات مرجان وراقب الشعاب وهي بتتغيّر مع الضوء والتيار.",
+   "tags": [
+    "مرجان",
+    "بيئة بحرية",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🪸",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-801/",
+   "bytes": 17602,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-801/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-802",
+   "title_en": "Mimo Orbit Foundry",
+   "title_ar": "Mimo مصنع المدارات",
+   "desc_ar": "ضيف كواكب وعدّل الجاذبية وشغّل حركة النظام الشمسي.",
+   "tags": [
+    "فضاء",
+    "مدارات",
+    "فيزياء"
+   ],
+   "category": "تجارب",
+   "icon": "🪐",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-802/",
+   "bytes": 17512,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-802/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-803",
+   "title_en": "Mimo Flowfield Atelier",
+   "title_ar": "Mimo مرسم مسارات التدفق",
+   "desc_ar": "حط نقاط قوة وشوف الجسيمات وهي بترسم مسارات حرة على اللوحة.",
+   "tags": [
+    "فن توليدي",
+    "جسيمات",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🌊",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-803/",
+   "bytes": 17537,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-803/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-804",
+   "title_en": "Mimo Maze Architect",
+   "title_ar": "Mimo مهندس المتاهة",
+   "desc_ar": "ولّد متاهة جديدة وعلّم نقط البداية والنهاية ودوّر على طريق الحل.",
+   "tags": [
+    "متاهة",
+    "ألغاز",
+    "مسارات"
+   ],
+   "category": "ألعاب",
+   "icon": "🧩",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-804/",
+   "bytes": 17519,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-804/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-805",
+   "title_en": "Mimo Pocket Terrarium",
+   "title_ar": "Mimo حديقة الجيب",
+   "desc_ar": "رتّب نباتاتك وقدّم المواسم وشوف البيئة الصغيرة وهي بتنمو.",
+   "tags": [
+    "حديقة",
+    "نباتات",
+    "بيئة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-805/",
+   "bytes": 17536,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-805/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-806",
+   "title_en": "Mimo Tessera Tile Lab",
+   "title_ar": "Mimo معمل البلاط الهندسي",
+   "desc_ar": "لفّ البلاطات وغيّر ألوانها عشان تعمل نقشة هندسية متكررة.",
+   "tags": [
+    "نقوش",
+    "تصميم",
+    "بلاطات"
+   ],
+   "category": "إبداعي",
+   "icon": "🔷",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-806/",
+   "bytes": 17561,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-806/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-807",
+   "title_en": "Mimo Pulse Grid",
+   "title_ar": "Mimo شبكة الإيقاع",
+   "desc_ar": "كوّن إيقاع من 16 خطوة واسمعه بمركّب صوتي مباشر.",
+   "tags": [
+    "موسيقى",
+    "إيقاع",
+    "صوت"
+   ],
+   "category": "إبداعي",
+   "icon": "🥁",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-807/",
+   "bytes": 17479,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-807/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-808",
+   "title_en": "Mimo Terrain Sculptor",
+   "title_ar": "Mimo نحّات التضاريس",
+   "desc_ar": "ارفع التلال وشكّل الأحواض وبعدين شغّل محاكاة التعرية.",
+   "tags": [
+    "تضاريس",
+    "نحت",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "⛰️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-808/",
+   "bytes": 17542,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-808/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-809",
+   "title_en": "Mimo Star Threader",
+   "title_ar": "Mimo ناسج النجوم",
+   "desc_ar": "حط نجوم على الخريطة ووصلها عشان تكوّن كوكبة جديدة.",
+   "tags": [
+    "نجوم",
+    "كوكبات",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "✨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-809/",
+   "bytes": 17498,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-809/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-810",
+   "title_en": "Mimo Pendulum Bench",
+   "title_ar": "Mimo معمل البندول",
+   "desc_ar": "غيّر طول البندول وزاوية البداية وشوفه بيتأرجح قدامك.",
+   "tags": [
+    "بندول",
+    "فيزياء",
+    "حركة"
+   ],
+   "category": "تجارب",
+   "icon": "⚖️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-810/",
+   "bytes": 17482,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-810/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-811",
+   "title_en": "Mimo Spectrum Mixer",
+   "title_ar": "Mimo خلاط الموجات",
+   "desc_ar": "امزج 3 موجات صوتية وراقب شكلها وإنت بتغيّر تردد كل واحدة.",
+   "tags": [
+    "صوت",
+    "موجات",
+    "تردد"
+   ],
+   "category": "إبداعي",
+   "icon": "🎚️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-811/",
+   "bytes": 17512,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-811/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-812",
+   "title_en": "Mimo Wayfinder Atlas",
+   "title_ar": "Mimo أطلس الطرق",
+   "desc_ar": "ضيف أماكن وارسم طرق بينها وقارن طول كل مسار.",
+   "tags": [
+    "خرائط",
+    "تخطيط",
+    "مسارات"
+   ],
+   "category": "أدوات",
+   "icon": "🗺️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-812/",
+   "bytes": 17482,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-812/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-813",
+   "title_en": "Mimo Circuit Bench",
+   "title_ar": "Mimo منصة الدوائر",
+   "desc_ar": "ركّب مسارات ومفاتيح ووصل مصدر الكهرباء بالمصابيح.",
+   "tags": [
+    "دوائر",
+    "منطق",
+    "كهرباء"
+   ],
+   "category": "ألعاب",
+   "icon": "🔌",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-813/",
+   "bytes": 17522,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-813/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-814",
+   "title_en": "Mimo Tiny Biome",
+   "title_ar": "Mimo عالم بيئي صغير",
+   "desc_ar": "ابدأ بيئة مصغّرة وغيّر الموسم عشان تتابع تغيّر الكائنات.",
+   "tags": [
+    "بيئة",
+    "كائنات",
+    "محاكاة"
+   ],
+   "category": "تجارب",
+   "icon": "🦠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-814/",
+   "bytes": 17522,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-814/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-815",
+   "title_en": "Mimo Mosaic Memory",
+   "title_ar": "Mimo فسيفساء الذاكرة",
+   "desc_ar": "لوّن مربعات الفسيفساء واعكسها عشان تعمل تصميم متوازن.",
+   "tags": [
+    "فسيفساء",
+    "بكسل",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🎨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-815/",
+   "bytes": 17539,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-815/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-816",
+   "title_en": "Mimo Wind Atlas",
+   "title_ar": "Mimo أطلس الرياح",
+   "desc_ar": "حط مراكز ضغط على الخريطة وشوف مسارات الرياح وهي بتتحرك.",
+   "tags": [
+    "طقس",
+    "رياح",
+    "خريطة"
+   ],
+   "category": "تجارب",
+   "icon": "💨",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-816/",
+   "bytes": 17527,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-816/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-817",
+   "title_en": "Mimo Night Bloom",
+   "title_ar": "Mimo زهور الليل",
+   "desc_ar": "اطلق انفجارات جسيمات ملونة في السما واعمل عرضك الختامي.",
+   "tags": [
+    "ألعاب نارية",
+    "جسيمات",
+    "فن"
+   ],
+   "category": "إبداعي",
+   "icon": "🎆",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-817/",
+   "bytes": 17488,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-817/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-818",
+   "title_en": "Mimo Polyomino Works",
+   "title_ar": "Mimo مصنع القطع الهندسية",
+   "desc_ar": "لفّ القطع وحطها على اللوحة عشان تكمل صفوف وتجمع نقاط.",
+   "tags": [
+    "قطع",
+    "ألغاز",
+    "لوحة"
+   ],
+   "category": "ألعاب",
+   "icon": "🧱",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-818/",
+   "bytes": 17543,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-818/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-819",
+   "title_en": "Mimo Poster Type",
+   "title_ar": "Mimo حروف البوستر",
+   "desc_ar": "صمّم بوستر متحرك وعدّل العنوان والمسافات والزاوية واللون.",
+   "tags": [
+    "خطوط",
+    "بوستر",
+    "تصميم"
+   ],
+   "category": "إبداعي",
+   "icon": "🔠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-819/",
+   "bytes": 17426,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-819/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-820",
+   "title_en": "Mimo Molecule Builder",
+   "title_ar": "Mimo مركّب الجزيئات",
+   "desc_ar": "ضيف ذرات ووصل القريبة منها عشان تبني تركيب جزيئي.",
+   "tags": [
+    "جزيئات",
+    "ذرات",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "🧬",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-820/",
+   "bytes": 17522,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-820/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-821",
+   "title_en": "Mimo Cellular Loom",
+   "title_ar": "Mimo ناسج الخلايا",
+   "desc_ar": "ابدأ نمط خلايا وشغّل أجيال متتابعة من المحاكاة.",
+   "tags": [
+    "خلايا",
+    "أنماط",
+    "علوم"
+   ],
+   "category": "تجارب",
+   "icon": "🧫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-821/",
+   "bytes": 17497,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-821/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-822",
+   "title_en": "Mimo Sun Tracker",
+   "title_ar": "Mimo متعقّب الشمس",
+   "desc_ar": "وزّع ألواح الطاقة وغيّر اتجاهها مع حركة الشمس.",
+   "tags": [
+    "شمس",
+    "طاقة",
+    "ألواح"
+   ],
+   "category": "تجارب",
+   "icon": "☀️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-822/",
+   "bytes": 17468,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-822/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-823",
+   "title_en": "Mimo Deep Ping",
+   "title_ar": "Mimo رادار الأعماق",
+   "desc_ar": "ابعت نبضات سونار واقرأ صداها عشان تحدد الأجسام المخفية.",
+   "tags": [
+    "سونار",
+    "رادار",
+    "لعبة"
+   ],
+   "category": "ألعاب",
+   "icon": "📡",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-823/",
+   "bytes": 17494,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-823/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-824",
+   "title_en": "Mimo Mirror Bloom",
+   "title_ar": "Mimo زهرة المرايا",
+   "desc_ar": "ارسم على لوحة بتكرر كل حركة بشكل متماثل حول المركز.",
+   "tags": [
+    "مرايا",
+    "ماندالا",
+    "رسم"
+   ],
+   "category": "إبداعي",
+   "icon": "🌼",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-824/",
+   "bytes": 17505,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-824/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-825",
+   "title_en": "Mimo Grid Tactician",
+   "title_ar": "Mimo تكتيك الشبكة",
+   "desc_ar": "حرّك القطع بين المربعات وسجّل النقلات في لغز تكتيكي صغير.",
+   "tags": [
+    "تكتيك",
+    "قطع",
+    "لعبة"
+   ],
+   "category": "ألعاب",
+   "icon": "♟️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-825/",
+   "bytes": 17526,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-825/index.html"
+   ]
+  }
+ ]
+}

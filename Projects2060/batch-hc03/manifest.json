@@ -1,0 +1,482 @@
+{
+ "batch": 3,
+ "destination_folder": "batch-hc03",
+ "range": "851-875",
+ "projects": [
+  {
+   "slug": "mimo-heavy-851",
+   "title_en": "Mimo Idea Canopy",
+   "title_ar": "Mimo مظلة الأفكار",
+   "desc_ar": "كبّر خريطة أفكار من فكرة أساسية واربط الفروع ببعض ونضّف الروابط الضعيفة.",
+   "tags": [
+    "أفكار",
+    "خريطة ذهنية",
+    "تخطيط"
+   ],
+   "category": "أدوات",
+   "icon": "🌿",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-851/",
+   "bytes": 37032,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-851/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-852",
+   "title_en": "Mimo Sprint Board",
+   "title_ar": "Mimo لوحة السبرنت",
+   "desc_ar": "حرّك بطاقات الشغل بين 3 مراحل وراجع إيه الجاهز للتسليم.",
+   "tags": [
+    "مهام",
+    "فريق",
+    "تنظيم"
+   ],
+   "category": "تطبيقات",
+   "icon": "📋",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-852/",
+   "bytes": 36996,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-852/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-853",
+   "title_en": "Mimo Weekstream",
+   "title_ar": "Mimo جدول الأسبوع",
+   "desc_ar": "وزّع المواعيد على أيام الأسبوع وشوف إزاي توازن اليوم المزدحم.",
+   "tags": [
+    "أسبوع",
+    "مواعيد",
+    "جدول"
+   ],
+   "category": "أدوات",
+   "icon": "🗓️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-853/",
+   "bytes": 36982,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-853/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-854",
+   "title_en": "Mimo Focus Dial",
+   "title_ar": "Mimo عداد التركيز",
+   "desc_ar": "حدد وقت للتركيز وشوف العداد بيتحرك لحد نهاية الفترة.",
+   "tags": [
+    "تركيز",
+    "وقت",
+    "إنتاجية"
+   ],
+   "category": "أدوات",
+   "icon": "⏱️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-854/",
+   "bytes": 36976,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-854/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-855",
+   "title_en": "Mimo Study Deck",
+   "title_ar": "Mimo بطاقات المذاكرة",
+   "desc_ar": "كوّن بطاقات للمذاكرة واقلبها وتابع المفاهيم اللي محتاجة مراجعة.",
+   "tags": [
+    "مذاكرة",
+    "بطاقات",
+    "تعليم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🃏",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-855/",
+   "bytes": 37009,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-855/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-856",
+   "title_en": "Mimo Lexicon Garden",
+   "title_ar": "Mimo حديقة المفردات",
+   "desc_ar": "اجمع كلمات جديدة واربط معانيها ببعض وكوّن خريطة مفردات.",
+   "tags": [
+    "كلمات",
+    "لغة",
+    "تعليم"
+   ],
+   "category": "تطبيقات",
+   "icon": "📚",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-856/",
+   "bytes": 37005,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-856/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-857",
+   "title_en": "Mimo Budget Beacon",
+   "title_ar": "Mimo مؤشر الميزانية",
+   "desc_ar": "سجّل مصروفاتك قدام حد الشهر وشوف المتبقي في الميزانية.",
+   "tags": [
+    "ميزانية",
+    "مصروفات",
+    "فلوس"
+   ],
+   "category": "أدوات",
+   "icon": "💰",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-857/",
+   "bytes": 36992,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-857/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-858",
+   "title_en": "Mimo Fair Share Splitter",
+   "title_ar": "Mimo تقسيمة عادلة",
+   "desc_ar": "وزّع الفاتورة على المجموعة وقارن نصيب كل شخص.",
+   "tags": [
+    "فاتورة",
+    "تقسيم",
+    "مجموعة"
+   ],
+   "category": "أدوات",
+   "icon": "🧾",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-858/",
+   "bytes": 36979,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-858/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-859",
+   "title_en": "Mimo Pantry Pilot",
+   "title_ar": "Mimo منظم المخزن",
+   "desc_ar": "تابع مخزون المطبخ وشغّل مراجعة سريعة للحاجات اللي قربت تخلص.",
+   "tags": [
+    "مخزن",
+    "مطبخ",
+    "قائمة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🥫",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-859/",
+   "bytes": 36962,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-859/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-860",
+   "title_en": "Mimo Weekly Meals",
+   "title_ar": "Mimo وجبات الأسبوع",
+   "desc_ar": "رتّب وجبات الأسبوع وراجع توازن خطة الأكل.",
+   "tags": [
+    "وجبات",
+    "أسبوع",
+    "تخطيط"
+   ],
+   "category": "تطبيقات",
+   "icon": "🍽️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-860/",
+   "bytes": 36919,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-860/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-861",
+   "title_en": "Mimo Route Ledger",
+   "title_ar": "Mimo سجل الرحلة",
+   "desc_ar": "حط محطات الرحلة على المسار ورتبها في خط سير أوضح.",
+   "tags": [
+    "رحلة",
+    "محطات",
+    "مسار"
+   ],
+   "category": "تطبيقات",
+   "icon": "🧳",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-861/",
+   "bytes": 36951,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-861/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-862",
+   "title_en": "Mimo Seatweaver",
+   "title_ar": "Mimo منظم مقاعد الضيوف",
+   "desc_ar": "وزّع الضيوف على الطاولات وراجع الأماكن الفاضية في الخريطة.",
+   "tags": [
+    "ضيوف",
+    "مقاعد",
+    "مناسبة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🪑",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-862/",
+   "bytes": 36984,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-862/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-863",
+   "title_en": "Mimo Milestone Rail",
+   "title_ar": "Mimo سكة المراحل",
+   "desc_ar": "رتّب مراحل المشروع على خط زمني وقارن تقدم المسارات.",
+   "tags": [
+    "مشاريع",
+    "مراحل",
+    "زمن"
+   ],
+   "category": "تطبيقات",
+   "icon": "🛤️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-863/",
+   "bytes": 36993,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-863/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-864",
+   "title_en": "Mimo Meeting Clock",
+   "title_ar": "Mimo ساعة الاجتماع",
+   "desc_ar": "ابني جدول الاجتماع بالوقت وشوف توزيع الدقايق على البنود.",
+   "tags": [
+    "اجتماع",
+    "وقت",
+    "جدول أعمال"
+   ],
+   "category": "أدوات",
+   "icon": "🕒",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-864/",
+   "bytes": 36991,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-864/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-865",
+   "title_en": "Mimo Decision Compass",
+   "title_ar": "Mimo بوصلة القرار",
+   "desc_ar": "قارن اختياراتك على مصفوفة بسيطة وشوف نقاط قوة كل اختيار.",
+   "tags": [
+    "قرار",
+    "اختيارات",
+    "مقارنة"
+   ],
+   "category": "أدوات",
+   "icon": "🧭",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-865/",
+   "bytes": 37007,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-865/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-866",
+   "title_en": "Mimo Goal Staircase",
+   "title_ar": "Mimo سلم الأهداف",
+   "desc_ar": "قسّم هدفك لخطوات صغيرة واطلع درجة مع كل خطوة تخلصها.",
+   "tags": [
+    "أهداف",
+    "عادات",
+    "تقدم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🪜",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-866/",
+   "bytes": 36982,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-866/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-867",
+   "title_en": "Mimo Reading Current",
+   "title_ar": "Mimo تيار القراءة",
+   "desc_ar": "سجل جلسات القراءة وتابع تقدمك ناحية الفصل الجاي.",
+   "tags": [
+    "قراءة",
+    "كتب",
+    "تقدم"
+   ],
+   "category": "تطبيقات",
+   "icon": "📖",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-867/",
+   "bytes": 36983,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-867/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-868",
+   "title_en": "Mimo Journal Flow",
+   "title_ar": "Mimo سيل اليوميات",
+   "desc_ar": "سجل ملاحظات قصيرة وارجع تابع شكل أسبوعك في عرض بصري.",
+   "tags": [
+    "يوميات",
+    "كتابة",
+    "ملاحظات"
+   ],
+   "category": "أدوات",
+   "icon": "📝",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-868/",
+   "bytes": 36991,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-868/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-869",
+   "title_en": "Mimo Pulse Journal",
+   "title_ar": "Mimo سجل النشاط والنبض",
+   "desc_ar": "سجل الحركة والتمرين وشوف خط بسيط لتغير النبض والنشاط.",
+   "tags": [
+    "نشاط",
+    "لياقة",
+    "نبض"
+   ],
+   "category": "تطبيقات",
+   "icon": "❤️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-869/",
+   "bytes": 36994,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-869/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-870",
+   "title_en": "Mimo Sleep Orbit",
+   "title_ar": "Mimo مدار النوم",
+   "desc_ar": "سجل مواعيد النوم وقارن إيقاعها على مدار أسبوع.",
+   "tags": [
+    "نوم",
+    "صحة",
+    "أسبوع"
+   ],
+   "category": "تطبيقات",
+   "icon": "🌙",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-870/",
+   "bytes": 36952,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-870/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-871",
+   "title_en": "Mimo Training Circuit",
+   "title_ar": "Mimo دائرة التمرين",
+   "desc_ar": "كوّن دائرة تمارين من محطات وشغّل جولة كاملة.",
+   "tags": [
+    "تمرين",
+    "لياقة",
+    "جولات"
+   ],
+   "category": "تطبيقات",
+   "icon": "🏋️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-871/",
+   "bytes": 36969,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-871/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-872",
+   "title_en": "Mimo Home Energy Map",
+   "title_ar": "Mimo خريطة طاقة البيت",
+   "desc_ar": "اربط الأجهزة بتدفق الطاقة في البيت واكتشف أعلى استهلاك محاكى.",
+   "tags": [
+    "بيت",
+    "طاقة",
+    "أجهزة"
+   ],
+   "category": "تطبيقات",
+   "icon": "🏠",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-872/",
+   "bytes": 37016,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-872/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-873",
+   "title_en": "Mimo Desk Layout",
+   "title_ar": "Mimo تصميم المكتب",
+   "desc_ar": "رتّب مساحة الشغل وشوف إذا الأساسيات راكبة بشكل مريح.",
+   "tags": [
+    "مكتب",
+    "ترتيب",
+    "تصميم"
+   ],
+   "category": "أدوات",
+   "icon": "🖥️",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-873/",
+   "bytes": 36979,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-873/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-874",
+   "title_en": "Mimo Lesson Ladder",
+   "title_ar": "Mimo سلم الدروس",
+   "desc_ar": "رتّب الدروس بالترتيب وتابع تقدم كل وحدة تعليمية.",
+   "tags": [
+    "دروس",
+    "تعلم",
+    "تقدم"
+   ],
+   "category": "تطبيقات",
+   "icon": "🎓",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-874/",
+   "bytes": 36949,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-874/index.html"
+   ]
+  },
+  {
+   "slug": "mimo-heavy-875",
+   "title_en": "Mimo Subscription Sentinel",
+   "title_ar": "Mimo مراقب التجديدات",
+   "desc_ar": "رتّب الفواتير المتكررة على التقويم وراجع مواعيد التجديد الجاية.",
+   "tags": [
+    "اشتراكات",
+    "تجديد",
+    "تقويم"
+   ],
+   "category": "أدوات",
+   "icon": "🔔",
+   "url": "https://ahmedemad0311.github.io/Mimo-Assets/mimo-heavy-875/",
+   "bytes": 37035,
+   "has_card": true,
+   "files": [
+    "mimo-heavy-875/index.html"
+   ]
+  }
+ ]
+}

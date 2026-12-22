@@ -1,0 +1,249 @@
+[
+ {
+  "slug": "mimo-chord-circles",
+  "title_en": "Mimo Chord Circles",
+  "title_ar": "دايرة الكوردات",
+  "desc_ar": "دايرة الكوينتس: دوس على أي كورد تسمعه، مع كبير وصغير وأربيجيو وجيران الكورد.",
+  "tags": [
+   "كورد",
+   "دايرة",
+   "نغمات"
+  ],
+  "category": "إبداعي",
+  "icon": "🎹",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-chord-circles/",
+  "bytes": 8366,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-chord-circles/index.html"
+ },
+ {
+  "slug": "mimo-drum-grid",
+  "title_en": "Mimo Drum Grid",
+  "title_ar": "شبكة إيقاع",
+  "desc_ar": "سيكوينسر إيقاع بأربع طبقات و١٦ خطوة وسرعة متغيرة، والصوت بيتولّد في المتصفح.",
+  "tags": [
+   "إيقاع",
+   "خطوات",
+   "صوت"
+  ],
+  "category": "إبداعي",
+  "icon": "🥁",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-drum-grid/",
+  "bytes": 9270,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-drum-grid/index.html"
+ },
+ {
+  "slug": "mimo-kinetic-type",
+  "title_en": "Mimo Kinetic Type",
+  "title_ar": "حركة النص",
+  "desc_ar": "حركة نص بأربع منحنيات (خطي وease-in وease-out وback) بتتابع بين الكلمات وشريط تقدم.",
+  "tags": [
+   "حركة",
+   "نص",
+   "منحنى"
+  ],
+  "category": "إبداعي",
+  "icon": "🔤",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-kinetic-type/",
+  "bytes": 8093,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-kinetic-type/index.html"
+ },
+ {
+  "slug": "mimo-maze-gen",
+  "title_en": "Mimo Maze Gen",
+  "title_ar": "متاهة",
+  "desc_ar": "توليد متاهات بالحفر العشوائي وحلها ببحث بالعمق مع تحريك المسار خطوة بخطوة.",
+  "tags": [
+   "متاهة",
+   "توليد",
+   "حل"
+  ],
+  "category": "إبداعي",
+  "icon": "🌀",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-maze-gen/",
+  "bytes": 9469,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-maze-gen/index.html"
+ },
+ {
+  "slug": "mimo-orbit-lab",
+  "title_en": "Mimo Orbit Lab",
+  "title_ar": "مختبر المدارات",
+  "desc_ar": "محاكي مدارات بجاذبية حقيقية: حدد مكان الإطلاق والسرعة وشوف القمر بيقع ولا بيدور ولا بيفلت.",
+  "tags": [
+   "مدار",
+   "جاذبية",
+   "سرعة"
+  ],
+  "category": "تجارب",
+  "icon": "🛰️",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-orbit-lab/",
+  "bytes": 9205,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-orbit-lab/index.html"
+ },
+ {
+  "slug": "mimo-pathfinding",
+  "title_en": "Mimo Pathfinding",
+  "title_ar": "البحث عن مسار",
+  "desc_ar": "مقارنة بين البحث بالاتساع وA* على شبكة بحواجز، بمسار مرسوم وعدد خانات مزارة.",
+  "tags": [
+   "مسار",
+   "بحث",
+   "حواجز"
+  ],
+  "category": "تجارب",
+  "icon": "🧭",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-pathfinding/",
+  "bytes": 10226,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-pathfinding/index.html"
+ },
+ {
+  "slug": "mimo-reaction-diffusion",
+  "title_en": "Mimo Reaction Diffusion",
+  "title_ar": "انتشار تفاعلي",
+  "desc_ar": "نموذج جراي-سكوت للتفاعل والانتشار: بقع وخطوط بتتكوّن من فرق بسيط في المعدلين.",
+  "tags": [
+   "تفاعل",
+   "انتشار",
+   "بقع"
+  ],
+  "category": "تجارب",
+  "icon": "🧪",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-reaction-diffusion/",
+  "bytes": 8850,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-reaction-diffusion/index.html"
+ },
+ {
+  "slug": "mimo-sort-race",
+  "title_en": "Mimo Sort Derby",
+  "title_ar": "مضمار الترتيب",
+  "desc_ar": "أربع خوارزميات ترتيب بتشتغل في نفس الوقت على نفس الأرقام، بمقارنات ونقلات وعداد للأسرع.",
+  "tags": [
+   "ترتيب",
+   "مقارنة",
+   "سرعة"
+  ],
+  "category": "تجارب",
+  "icon": "📊",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-sort-race/",
+  "bytes": 9688,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-sort-race/index.html"
+ },
+ {
+  "slug": "mimo-terrain-erosion",
+  "title_en": "Mimo Terrain Erosion",
+  "title_ar": "تعرية الأرض",
+  "desc_ar": "توليد تضاريس من ضوضاء، وبعدين مطر بينحت الأخاديد، بعرض مستوي أو ثلاثي.",
+  "tags": [
+   "تضاريس",
+   "مطر",
+   "تعرية"
+  ],
+  "category": "إبداعي",
+  "icon": "⛰️",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-terrain-erosion/",
+  "bytes": 8642,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-terrain-erosion/index.html"
+ },
+ {
+  "slug": "mimo-audio-spectrum",
+  "title_en": "Mimo Audio Spectrum",
+  "title_ar": "طيف النغمة",
+  "desc_ar": "طيف نغمة بتوافقياتها: تشوف الأساسي والتوافقيات والموجة في الزمن، والصوت بيتسمع فعليًا.",
+  "tags": [
+   "طيف",
+   "نغمة",
+   "توافقيات"
+  ],
+  "category": "إبداعي",
+  "icon": "🎚️",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-audio-spectrum/",
+  "bytes": 8522,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-audio-spectrum/index.html"
+ },
+ {
+  "slug": "mimo-city-grid",
+  "title_en": "Mimo City Grid",
+  "title_ar": "شبكة مدينة",
+  "desc_ar": "توليد مدينة بإسقاط أيزومتريك بمباني بارتفاعات مختلفة ونوافذ مضيئة بالليل.",
+  "tags": [
+   "مدينة",
+   "إسقاط",
+   "ليل"
+  ],
+  "category": "إبداعي",
+  "icon": "🏙️",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-city-grid/",
+  "bytes": 8797,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-city-grid/index.html"
+ },
+ {
+  "slug": "mimo-particle-flow",
+  "title_en": "Mimo Particle Flow",
+  "title_ar": "تدفق الجزيئات",
+  "desc_ar": "مجال متدفق بمئات الجزيئات اللي بترسم خطوط منحنية حسب متجه المجال في مكانها.",
+  "tags": [
+   "مجال",
+   "جزيئات",
+   "خطوط"
+  ],
+  "category": "إبداعي",
+  "icon": "🌊",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-particle-flow/",
+  "bytes": 8026,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-particle-flow/index.html"
+ },
+ {
+  "slug": "mimo-weather-map",
+  "title_en": "Mimo Weather Map",
+  "title_ar": "خريطة طقس",
+  "desc_ar": "خريطة ضغط بخطوط متساوية ورياح بتلف حوالين المنخفض، بنظام جديد كل ضغطة.",
+  "tags": [
+   "ضغط",
+   "رياح",
+   "خطوط"
+  ],
+  "category": "تجارب",
+  "icon": "🌦️",
+  "url": "https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-ha01/mimo-weather-map/",
+  "bytes": 8919,
+  "has_card": true,
+  "kind": "new",
+  "dest_repo": "Mimo-Assets",
+  "dest_path": "Projects2060/batch-ha01/mimo-weather-map/index.html"
+ }
+]
