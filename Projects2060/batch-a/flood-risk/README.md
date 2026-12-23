@@ -6,4 +6,4 @@ A flood risk model. It computes rain runoff across basins and the pipe network, 
 
 > مخاطر الفيضان: يحسب جريان المطر على الأحواض وشبكة المواسير، ويقول لك أي شارع بيغرق وإلى أي عمق في كل عاصفة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

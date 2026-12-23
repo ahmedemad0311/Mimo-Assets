@@ -6,4 +6,4 @@ Five penalties each: shoot at the goal while the keeper moves on the same beat, 
 
 > خمس ركلات لكل فريق. اضرب والحارس بيتحرك في نفس اللحظة، وبعدها الخصم بيضرب عليك بنفس المنطق.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A brush on grainy paper: every dab is transparent and builds up, the wetness let
 
 > فرشة على ورق خشن. كل لمسة شفافة وبتتراكم، فاللون بيغمق كل ما تعدي على نفس المكان، والبلل بيخلي الحدود تسيح بره. ملمس الورق بيقطع الشفافية عشان تبان حبيبات الصبغة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

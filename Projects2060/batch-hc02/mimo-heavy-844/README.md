@@ -1,0 +1,7 @@
+# Mimo Exit Route Mapper
+
+**Category:** Tools · **Live:** [Mimo-Assets/Projects2060/batch-hc02/mimo-heavy-844/](https://ahmedemad0311.github.io/Mimo-Assets/Projects2060/batch-hc02/mimo-heavy-844/)
+
+> حط المخارج وحدد طريق إخلاء آمن جوه مخطط المبنى.
+
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A chess opening explorer. Pick an opening and watch its moves play out on the bo
 
 > مستكشف الافتتاحيات: تختار افتتاحية شطرنج وتشوف نقلاتها بتتلعب على الرقعة نقلة نقلة، مع خطة اللعب والأفكار الأساسية لكل دور.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

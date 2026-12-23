@@ -6,4 +6,4 @@ What is in the kitchen, how much and until when: items sort by nearest expiry, t
 
 > سجل اللي في المطبخ بعدد وتاريخ انتهاء. الحاجات بتترتب بالأقرب انتهاءً، واللي باقي له تلات أيام أو أقل بياخد علامة برتقالي، واللي خلص بيتحط في آخر القائمة. زوّد أو قلّل أو شيل بضغطة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A fractions lab. Adding, subtracting, multiplying, dividing and comparing with m
 
 > مختبر الكسور: جمع وطرح وضرب وقسمة ومقارنة بقطع متحركة، والخطوات مكتوبة بالعربي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

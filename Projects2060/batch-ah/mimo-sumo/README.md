@@ -6,4 +6,4 @@ A sumo ring: each tap adds force, the opponent pushes back, and the position dec
 
 > حلبة ودفع: كل ضغطة بتزيد قوتك لحظة، والخصم بيدفع بقوة عشوائية، والموضع بيترجح ناحية الأقوى.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

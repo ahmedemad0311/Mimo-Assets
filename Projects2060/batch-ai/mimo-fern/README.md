@@ -6,4 +6,4 @@ A fern grown from one repeated rule: every frond gives two, each turned by the s
 
 > سرخس بيتولّد بقاعدة متكررة: كل فرع بيدّي فرعين بزاوية ونسبة ثابتة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

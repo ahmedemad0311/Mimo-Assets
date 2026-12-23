@@ -6,4 +6,4 @@ A table, nine balls and six pockets: drag from the cue ball to aim, the drag len
 
 > طاولة وتسع كرات وست جيوب. اسحب من الكرة البيضا في الاتجاه المعاكس للتصويب، وطول السحب هو القوة. كل كرة بتتصادم بالزاوية اللي بين مراكزها، والسرعة بتتقسم عليها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

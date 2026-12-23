@@ -6,4 +6,4 @@ The difference between two dates in days, weeks and months, the working days wit
 
 > الفرق بين تاريخين: تحسب الفرق بين أي تاريخين بالأيام والأسابيع والشهور، وتشوف أيام الشغل (الجمعة والسبت أجازة) والتاريخ اللي بعد كام يوم من غير حساب يدوي.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

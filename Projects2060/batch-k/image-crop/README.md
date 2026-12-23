@@ -6,4 +6,4 @@ An image crop tool. Crop at a set ratio, drag the frame, resize it from the corn
 
 > أداة قص الصور: قص بنسبة محددة: اسحب الإطار، كبّره من الأركان، قاعدة التلتات فوق الصورة، ومعاينة الناتج قبل التنزيل.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

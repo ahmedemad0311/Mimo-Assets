@@ -6,4 +6,4 @@ X and O against the computer at three levels. A random one, a medium one that at
 
 > لعبة X و O ضد الكمبيوتر بتلات مستويات: عشوائي، متوسط بيهاجم ويدافع، وصعب بيلعب بأفضل حركة ممكنة (مينيماكس) فصعب تكسبه. بتحسب فوزك وتعادلاتك وخسارتك وبتفضل محفوظة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

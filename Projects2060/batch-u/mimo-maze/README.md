@@ -6,4 +6,4 @@ A maze generated fresh every time, with a hint button that reveals the way from 
 
 > متاهة بتتولّد قدامك كل مرة بشكل جديد، ودوس حل وشوف الطريق من البداية للنهاية بيتكشف خطوة خطوة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 500 live web projects.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 1000 live web projects.

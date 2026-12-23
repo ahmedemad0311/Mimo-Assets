@@ -6,4 +6,4 @@ The first desktop-style version of Mimo Space. That version was rebuilt as Mimo 
 
 > الصفحة دي انتقلت لـ Mimo Space: النسخة القديمة من سطح المكتب اتطوّرت وبقت Mimo Space.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 500 live web projects.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 1000 live web projects.

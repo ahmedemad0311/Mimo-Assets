@@ -6,4 +6,4 @@ The same palette through an eye missing one cone: pick the type, move the severi
 
 > لو مستقبل لون واحد ناقص، إشارتين بس بيوصلوا للمخ، وألوان كتير بتفرق عندنا بتتقارب عنده. اختار النوع وحرّك الشدة وشوف الأزواج اللي بقت متشابهة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

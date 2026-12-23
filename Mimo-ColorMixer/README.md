@@ -6,4 +6,4 @@ Mix red, green and blue with sliders and see the colour in front of you with its
 
 > اخلط الأحمر والأخضر والأزرق بالسلايدر وشوف اللون قدامك مع كوده بصيغ HEX وRGB وHSL بتنسخها بدوسة، وتحفظ ألوانك في لوحة بترجع لها بعدين.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 500 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
