@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>رد فعل · Mimo</title>
-<meta name="description" content="اختبار رد فعل بهدف بيظهر عشوائي وبيصغر مع المستوى، بقياس بالمللي ثانية ومتوسط وأحسن زمن.">
+<meta name="description" content="الهدف بيظهر في مكان عشوائي وبيصغر كل مستوى، والزمن بيتقاس بالمللي ثانية.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,24 +42,37 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>رد فعل</h1><span class="en">MIMO REACTION</span></header>
-<p class="lead">الهدف بيظهر في مكان عشوائي وبيصغر كل مستوى، والزمن بيتقاس بالمللي ثانية.</p>
+<p class="lead">الهدف بيظهر في مكان عشوائي وبيصغر كل مستوى، والزمن بيتقاس بالمللي ثانية. وفيه وضع تاني: شاشة بتنوّر أخضر ولازم تدوس أول ما تنوّر.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>الهدف</h2><div class="line"></div></div>
+<section class="panel">
+  <div class="phead"><h2>الهدف</h2><span class="line"></span><span class="idx">01</span></div>
   <canvas id="cv"></canvas>
-  <div class="row" style="margin-top:10px"><button id="b_go">ابدأ</button><button id="b_hard">صعّب</button></div>
-  <div class="kpis">
-    <div class="kpi"><b id="k_ms">—</b><span>آخر زمن</span></div>
-    <div class="kpi"><b id="k_avg">—</b><span>المتوسط</span></div>
-    <div class="kpi"><b id="k_best">—</b><span>أحسن</span></div>
+  <div class="row" style="margin-top:12px">
+    <button id="b_go" class="on">ابدأ</button>
+    <button id="b_hard">صعّب</button>
+    <button id="b_m1" class="on">هدف متحرك</button>
+    <button id="b_m2">شاشة خضرا</button>
+    <button id="b_reset">من الأول</button>
   </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>القياس</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">الهدف بيظهر في مكان عشوائي وبيصغر مع كل مستوى، والزمن بيتقاس من لحظة ظهوره لحد ما تدوس عليه. الدوس قبل ما يظهر بيتحسب خطأ وبيتصفر.</p>
-</div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_ms">—</b><span>آخر زمن (مللي)</span></div>
+    <div class="kpi"><b id="k_avg">—</b><span>متوسط آخر ٥</span></div>
+    <div class="kpi"><b id="k_best">—</b><span>أحسن (مللي)</span></div>
+    <div class="kpi"><b id="k_lvl">١</b><span>المستوى</span></div>
+    <div class="kpi"><b id="k_hit">٠</b><span>ضربات صح</span></div>
+    <div class="kpi"><b id="k_err">٠</b><span>أخطاء</span></div>
+  </div>
+</section>
 
-<footer><span>Mimo · MIMO REACTION</span><span>Mimo-Reaction · batch-rep1</span></footer>
+<section class="panel">
+  <div class="phead"><h2>القياس</h2><span class="line"></span><span class="idx">02</span></div>
+  <canvas id="sp"></canvas>
+  <p id="msg" style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:10px 0 0">في وضع الهدف: الهدف بيظهر في مكان عشوائي وبيصغر مع كل مستوى. في وضع الشاشة الخضرا: الشاشة بتفضل غامقة وبتنوّر أخضر بعد لحظة عشوائية. الدوس قبل الإشارة بيتحسب خطأ في الوضعين.</p>
+</section>
+<style>.kpis{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}#cv{max-width:660px;margin:0 auto}#sp{max-width:760px;margin:0 auto}</style>
+
+<footer><span>Mimo · MIMO REACTION</span><span>Mimo-Reaction · batch-ha26</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -90,53 +103,120 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 })();
 </script>
 <script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
 
-(function(){
-  var cv=document.getElementById('cv'), view=null, active=false, t0=0, times=[], miss=0, tx=0.5, ty=0.5, rr=0.09, hard=1, best=null;
-  function spawn(){
-    tx=0.12+Math.random()*0.76; ty=0.12+Math.random()*0.76;
-    rr=Math.max(0.035,0.10/hard);
-    t0=performance.now(); active=true;
-    render();
+var cv=document.getElementById('cv'), sp=document.getElementById('sp');
+var level=1, active=false, target=null, tShow=0, wait=null, times=[], errs=0, hits=0, mode='target', green=false;
+try{ var bb=+(localStorage.getItem('mimo-react-best')||0); if(bb) document.getElementById('k_best').textContent=ar(bb); }catch(e){}
+function radius(){ return Math.max(16, 62-level*4); }
+function draw(){
+  var g=fitCanvas(cv,0.5), cx=g.cx, w=g.w, h=g.h;
+  cx.clearRect(0,0,w,h);
+  if(mode==='green'&&green){
+    cx.fillStyle='#16a34a'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#fff'; cx.font='900 22px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+    cx.fillText('دوس!', w/2, h/2);
+    return;
   }
-  function render(){
-    if(!view) return;
-    var cx=view.cx,w=view.w,h=view.h;
-    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
-    if(active){
-      var R=Math.min(w,h)*rr;
-      var g=cx.createRadialGradient(tx*w,ty*h,0,tx*w,ty*h,R*1.6);
-      g.addColorStop(0,'rgba(255,71,87,0.95)'); g.addColorStop(1,'rgba(255,71,87,0)');
-      cx.fillStyle=g; cx.beginPath(); cx.arc(tx*w,ty*h,R*1.6,0,6.2832); cx.fill();
-      cx.fillStyle='#ff4757'; cx.beginPath(); cx.arc(tx*w,ty*h,R,0,6.2832); cx.fill();
-    } else {
-      cx.fillStyle='#9aa1a9'; cx.font='700 15px Cairo,sans-serif'; cx.textAlign='center';
-      cx.fillText(miss?'دوست قبل الهدف — دوس ابدأ':'دوس ابدأ والهدف هيظهر في أي لحظة', w/2, h/2);
-    }
-    var avg=times.length?Math.round(times.reduce(function(a,b){return a+b;},0)/times.length):null;
-    document.getElementById('k_ms').textContent=times.length?Math.round(times[times.length-1])+' ms':'—';
-    document.getElementById('k_avg').textContent=avg?avg+' ms':'—';
-    document.getElementById('k_best').textContent=best?Math.round(best)+' ms':'—';
-    window.__ok=1; window.__probe={active:active?1:0,times:times.length,hard:hard};
+  cx.fillStyle='#0a0a0f'; cx.fillRect(0,0,w,h);
+  cx.strokeStyle='rgba(255,255,255,.045)';
+  for(var x=0;x<w;x+=32){ cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,h);cx.stroke(); }
+  for(var y=0;y<h;y+=32){ cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke(); }
+  if(target){
+    var r=radius();
+    var gr=cx.createRadialGradient(target.x,target.y,2,target.x,target.y,r*2.2);
+    gr.addColorStop(0,'rgba(255,71,87,.35)'); gr.addColorStop(1,'rgba(255,71,87,0)');
+    cx.fillStyle=gr; cx.beginPath(); cx.arc(target.x,target.y,r*2.2,0,7); cx.fill();
+    cx.beginPath(); cx.arc(target.x,target.y,r,0,7);
+    cx.fillStyle='#ff4757'; cx.fill();
+    cx.beginPath(); cx.arc(target.x,target.y,r*0.55,0,7); cx.fillStyle='#fff'; cx.fill();
+    cx.beginPath(); cx.arc(target.x,target.y,r*0.28,0,7); cx.fillStyle='#ff4757'; cx.fill();
+  } else {
+    cx.fillStyle='#5c626a'; cx.font='600 13px Cairo,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+    cx.fillText(active?(mode==='green'?'استنى الأخضر…':'استنى الهدف…'):'اضغط ابدأ', w/2, h/2);
   }
-  function fit(){ view=fitCanvas(cv,0.62); }
-  cv.addEventListener('pointerdown',function(e){
-    var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-    if(!active){ miss=1; render(); return; }
-    var d=Math.hypot(x-tx,y-ty);
-    if(d<=rr*1.5){
-      var dt=performance.now()-t0; times.push(dt);
-      if(!best||dt<best) best=dt;
-      active=false; hard=Math.min(4,hard+0.15);
-      if(window.MIMO_SFX) MIMO_SFX.beep(880,.08,'triangle');
-      render(); setTimeout(spawn,700+Math.random()*700);
-    } else { miss=1; active=false; render(); if(window.MIMO_SFX) MIMO_SFX.beep(300,.14,'sawtooth'); }
+}
+function drawSp(){
+  var g=fitCanvas(sp,0.24), cx=g.cx, w=g.w, h=g.h;
+  cx.clearRect(0,0,w,h);
+  if(times.length<2){ cx.fillStyle='#5c626a';cx.font='11px Cairo,sans-serif';cx.textAlign='center';cx.fillText('كل ضغطة بتتسجل هنا',w/2,h/2); return; }
+  var mx=Math.max.apply(null,times), mn=Math.min.apply(null,times);
+  cx.beginPath();
+  times.slice(-30).forEach(function(v,i,arr){
+    var x=8+(w-16)*i/Math.max(1,arr.length-1);
+    var y=8+(h-20)*(1-(v-mn)/Math.max(1,mx-mn));
+    i?cx.lineTo(x,y):cx.moveTo(x,y);
   });
-  document.getElementById('b_go').onclick=function(){ miss=0; if(!active) spawn(); };
-  document.getElementById('b_hard').onclick=function(){ hard=Math.min(4,hard+0.35); if(window.MIMO_SFX) MIMO_SFX.beep(600,.08); render(); };
-  window.addEventListener('resize',function(){ fit(); render(); });
-  fit(); render();
-})();
+  cx.strokeStyle='#ffa53b'; cx.lineWidth=2; cx.stroke();
+}
+function show(){
+  if(mode==='green'){ green=true; tShow=performance.now(); draw(); MIMO_SFX.beep(720,.08,'sine'); return; }
+  var g=cv.getBoundingClientRect();
+  var r=radius(), pad=r+10;
+  target={x:pad+Math.random()*(g.width-pad*2), y:pad+Math.random()*(g.height-pad*2)};
+  tShow=performance.now(); draw();
+  MIMO_SFX.beep(720,.06,'sine');
+}
+function next(){
+  active=true; target=null; green=false; draw();
+  wait=setTimeout(show, 600+Math.random()*1400);
+}
+function record(ms){
+  times.push(ms); hits++;
+  document.getElementById('k_hit').textContent=ar(hits);
+  document.getElementById('k_ms').textContent=ar(ms);
+  var last5=times.slice(-5);
+  var avg=Math.round(last5.reduce(function(a,b){return a+b},0)/last5.length);
+  document.getElementById('k_avg').textContent=ar(avg);
+  var cur=document.getElementById('k_best').textContent;
+  var prev=cur==='—'?1e9:(function(){var m=cur.match(/[٠-٩0-9]/g);if(!m)return 1e9;return +m.map(function(c){var i='٠١٢٣٤٥٦٧٨٩'.indexOf(c);return i>=0?i:c}).join('')})()||1e9;
+  if(ms<prev){ document.getElementById('k_best').textContent=ar(ms); try{localStorage.setItem('mimo-react-best',String(ms))}catch(e){} }
+  level=Math.min(12,level+1);
+  document.getElementById('k_lvl').textContent=ar(level);
+  MIMO_SFX.beep(880,.07,'square');
+  target=null; green=false; draw(); drawSp();
+  setTimeout(next, 450);
+}
+cv.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(!active) return;
+  var g=cv.getBoundingClientRect();
+  var x=e.clientX-g.left, y=e.clientY-g.top;
+  if(mode==='green'){
+    if(!green){ errs++; document.getElementById('k_err').textContent=ar(errs);
+      document.getElementById('msg').textContent='دوست قبل ما الشاشة تنوّر أخضر، دي بتتحسب خطأ. استنى الإشارة.'; MIMO_SFX.beep(180,.14,'sawtooth'); return; }
+    record(Math.round(performance.now()-tShow)); return;
+  }
+  if(!target){
+    errs++; document.getElementById('k_err').textContent=ar(errs);
+    document.getElementById('msg').textContent='دوست قبل ما الهدف يظهر، دي بتتحسب خطأ. استنى الهدف يبان الأول.';
+    MIMO_SFX.beep(180,.14,'sawtooth'); return;
+  }
+  var dx=x-target.x, dy=y-target.y;
+  if(Math.sqrt(dx*dx+dy*dy)<=radius()+6){ record(Math.round(performance.now()-tShow)); }
+  else { errs++; document.getElementById('k_err').textContent=ar(errs);
+    document.getElementById('msg').textContent='دوست بره الهدف. جرّب تاني، الهدف لسه مكانه.'; }
+});
+function setMode(m){
+  mode=m;
+  document.getElementById('b_m1').classList.toggle('on',m==='target');
+  document.getElementById('b_m2').classList.toggle('on',m==='green');
+  if(wait) clearTimeout(wait);
+  active=false; target=null; green=false; draw();
+  document.getElementById('msg').textContent = m==='green'? 'وضع الشاشة الخضرا: دوس أول ما الشاشة تنوّر، والدوس قبلها بيتحسب خطأ.' : 'وضع الهدف: الهدف بيظهر في مكان عشوائي وبيصغر مع كل مستوى.';
+}
+document.getElementById('b_m1').onclick=function(){setMode('target')};
+document.getElementById('b_m2').onclick=function(){setMode('green')};
+document.getElementById('b_go').onclick=function(){ if(!active) next(); };
+document.getElementById('b_hard').onclick=function(){ level=Math.min(12,level+2); document.getElementById('k_lvl').textContent=ar(level);
+  document.getElementById('msg').textContent='المستوى '+ar(level)+'، الهدف بقى أصغر.'; draw(); };
+document.getElementById('b_reset').onclick=function(){ if(wait)clearTimeout(wait); active=false;target=null;green=false;times=[];errs=0;hits=0;level=1;
+  document.getElementById('k_ms').textContent='—';document.getElementById('k_avg').textContent='—';document.getElementById('k_lvl').textContent='١';
+  document.getElementById('k_err').textContent='٠';document.getElementById('k_hit').textContent='٠';draw();drawSp();};
+draw(); drawSp();
+window.__ok=1; window.__probe={level:level,mode:mode};
+addEventListener('resize',function(){draw();drawSp();});
 
 </script>
 </body>
