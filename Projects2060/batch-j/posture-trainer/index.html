@@ -2,298 +2,242 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MIMOPOSTURE · مدرب الوقفة</title>
-<meta name="description" content="ست نقاط فحص في جسمك من الجنب: راسك، كتافك، ظهرك، حوضك، ركبك ووزنك. تعلّم على اللي عندك، والمجسّم بيتحرك معاك، ويطلعلك سكور وتمرين تصحيح لكل نقطة.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
+<title>مدرب الوقفة · Mimo</title>
+<meta name="description" content="ست نقاط فحص في الجسم من الجنب، سكور، وتمرين تصحيح لكل نقطة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4757'/%3E%3Ctext x='32' y='44' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-
-
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
---bg:#0d0d0d;--p1:#151515;--p2:#131317;--p3:#101010;
---ln:#242424;--ln2:#2f2f2f;--ink:#f2f2f2;--dim:#a4b0be;--dim2:#8b8b8b;
---acc:#ff4757;--acc-soft:rgba(255,71,87,.10);--acc-line:rgba(255,71,87,.42);--amber:#ffa502;
---r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;
-font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.65;
-font-variant-numeric:tabular-nums}
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-background:radial-gradient(820px 460px at 88% -8%,var(--acc-soft),transparent 72%),
-radial-gradient(700px 380px at -12% 104%,rgba(255,165,2,.045),transparent 70%)}
-.prog{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--acc),var(--amber));transition:width .12s linear}
-.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 56px}
-.hd{padding:30px 0 20px;border-bottom:1px solid var(--ln);margin-bottom:20px;
-animation:open .7s cubic-bezier(.2,1.05,.3,1) both}
-@keyframes open{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
-.kick{display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
-color:var(--acc);text-transform:uppercase;margin-bottom:12px}
-.mute{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);
-background:var(--p3);color:var(--dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
-.mute:hover{border-color:var(--acc);color:var(--ink)}
-.mute.off{color:#5a5a5a}
-.mute.off .wv{opacity:.2}
-.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);
-animation:blip 2.6s ease-in-out infinite}
-@keyframes blip{50%{opacity:.35}}
-.hd h1{font-size:clamp(1.55rem,6.4vw,2.6rem);font-weight:900;line-height:1.14;letter-spacing:-.01em}
-.hd h1 span{background:linear-gradient(90deg,var(--acc),var(--amber),var(--acc));
-background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-animation:shine 7s linear infinite}
-@keyframes shine{to{background-position:220% 0}}
-.en{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;color:var(--dim2);margin-top:9px;direction:ltr;text-align:right}
-.sub{color:var(--dim);font-size:.94rem;max-width:60ch;margin-top:10px}
-main{display:grid;gap:14px}
-main>*{min-width:0}
-.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px;
-transition:border-color .25s,box-shadow .25s}
-.card:hover{border-color:var(--ln2)}
-.card>h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:4px}
-.card>h2::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--acc);flex:0 0 auto}
-.card>h2 small{font-weight:400;color:var(--dim2);font-size:.76rem;letter-spacing:.02em}
-.note{color:var(--dim2);font-size:.8rem;line-height:1.7;margin-top:10px}
-.note b{color:var(--dim);font-weight:700}
-.ctl{display:flex;flex-direction:column;gap:2px;margin-top:14px}
-.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem}
-.ctl .lb span{color:var(--dim)}
-.ctl .lb b{font-family:var(--mono);font-size:.82rem;color:var(--ink);direction:ltr;
-background:var(--p3);border:1px solid var(--ln);border-radius:7px;padding:2px 8px;font-weight:600}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;direction:ltr}
-input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#262626}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;
-border-radius:50%;background:var(--acc);border:3px solid #0d0d0d;box-shadow:0 0 0 1px var(--acc-line),0 2px 8px rgba(0,0,0,.6);
-transition:transform .15s}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
-input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#262626}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0d0d0d}
-select,input[type=number],input[type=text]{background:var(--p3);border:1px solid var(--ln2);color:var(--ink);
-border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem;min-height:44px;width:100%;
-transition:border-color .2s,box-shadow .2s}
-select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
-.btn{min-height:44px;padding:11px 16px;border-radius:11px;border:1px solid var(--ln2);background:#181818;
-color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
-transition:transform .16s,border-color .16s,background .16s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{transform:translateY(-2px);border-color:var(--acc-line)}
-.btn:active{transform:translateY(0) scale(.985)}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
-.btn.pri:hover{filter:brightness(1.08)}
-.btn.gh{background:transparent}
-.btn.sm{min-height:36px;padding:7px 12px;font-size:.79rem;border-radius:9px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:0 1 auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin-top:14px}
-.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
-.kpi b{display:block;font-size:1.42rem;font-weight:900;line-height:1.15;direction:ltr;text-align:right;
-font-family:var(--mono);letter-spacing:-.02em}
-.kpi b small{font-size:.66rem;font-weight:600;color:var(--dim2);margin-inline-start:4px;letter-spacing:.04em}
-.kpi span{display:block;font-size:.74rem;color:var(--dim2);margin-top:3px}
-.kpi.hot b{color:var(--acc)}
-.kpi.ok b{color:#3ddc97}
-.kpi.warn b{color:var(--amber)}
-.cv{display:block;width:100%;border-radius:12px;background:#0a0a0a;border:1px solid var(--ln);touch-action:pan-y}
-.sw{appearance:none;-webkit-appearance:none;width:48px;height:30px;border-radius:99px;background:#262626;
-border:1px solid var(--ln2);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:0 0 auto;margin:0}
-.sw::before{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
-background:#8b8b8b;transition:transform .22s cubic-bezier(.2,.9,.3,1),background .2s}
-.sw:checked{background:var(--acc);border-color:var(--acc)}
-.sw:checked::before{transform:translateX(-18px);background:#fff}
-.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:10px}
-.tbl th{text-align:right;font-weight:600;color:var(--dim2);font-size:.74rem;letter-spacing:.03em;
-padding:7px 6px;border-bottom:1px solid var(--ln2);white-space:nowrap}
-.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
-.tbl tr:last-child td{border-bottom:0}
-.tbl .num{font-family:var(--mono);direction:ltr;text-align:left;white-space:nowrap}
-.tbl tr.sel td{background:var(--acc-soft)}
-.tbl tr.hl td{background:rgba(255,165,2,.07)}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;padding:2px 8px;border-radius:99px;
-border:1px solid var(--ln2);color:var(--dim);white-space:nowrap}
-.tag.a{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
-.tag.w{border-color:rgba(255,165,2,.35);color:var(--amber);background:rgba(255,165,2,.08)}
-.tag.g{border-color:rgba(61,220,151,.3);color:#3ddc97;background:rgba(61,220,151,.07)}
-.bar{height:8px;border-radius:5px;background:#202020;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--amber));
-transition:width .5s cubic-bezier(.2,.9,.3,1)}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
-.rv.in{opacity:1;transform:none}
-.ft{margin-top:26px;padding-top:16px;border-top:1px solid var(--ln);color:var(--dim2);
-font-size:.76rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ft span{font-family:var(--mono);direction:ltr}
-.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
-.scroll-x::-webkit-scrollbar{height:6px}
-.scroll-x::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
-@media(min-width:820px){
-main{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
-main .span2{grid-column:1/-1}
-.card.stick{position:sticky;top:14px}
-}
-@media(max-width:520px){
-.tbl{table-layout:fixed;width:100%}
-.tbl th,.tbl td{padding:7px 4px;font-size:.76rem;white-space:normal!important;overflow-wrap:anywhere}
-.tbl .num{text-align:right}
-.wrap{padding:0 13px 44px}
-.hd{padding:22px 0 16px}
-.card{padding:14px}
-.kpi b{font-size:1.28rem}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-
-
-:root{--acc:#ff6348;--acc-soft:rgba(255,99,72,.10);--acc-line:rgba(255,99,72,.42)}
-.kpi.hot b,.tag.a{color:#ff6348}
-
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div class="prog" id="prog"></div>
-<div class="wrap">
-<header class="hd">
-  <div class="kick"><i></i>Mimo · الطب والجسم
-    <button class="mute" id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
-  </div>
-  <h1><span>مدرب الوقفة</span></h1>
-  <div class="en">MIMOPOSTURE</div>
-  <p class="sub">ست نقاط فحص في جسمك من الجنب: راسك، كتافك، ظهرك، حوضك، ركبك ووزنك. تعلّم على اللي عندك، والمجسّم بيتحرك معاك، ويطلعلك سكور وتمرين تصحيح لكل نقطة.</p>
-</header>
-<main>
+<header><h1>مدرب الوقفة</h1><span class="en">MIMOPOSTURE</span></header>
+<p class="lead">ست نقاط فحص في جسمك من الجنب: راسك، كتافك، ظهرك، حوضك، ركبك ووزنك. علّم على اللي عندك، شوف السكور، وخد تمرين تصحيح لكل نقطة.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<section class="card stick rv">
-  <h2>نقاط الفحص <small>علّم على اللي عندك</small></h2>
-  <div id="checks" style="display:grid;gap:7px;margin-top:12px"></div>
-  <div class="row" style="margin-top:14px">
-    <button class="btn pri" id="all">علّم الكل</button>
-    <button class="btn gh" id="none">امسح</button>
-  </div>
-  <p class="note">قف طبيعي قدام المراية ومن الجنب، ومتبذلش مجهود عشان تبقى مستقيم. اللي بتشوفه وقتها هو اللي بيتقاس.</p>
-</section>
-
-<section class="card rv">
-  <h2>المجسّم <small id="figNote">من الجنب</small></h2>
-  <svg id="fig" viewBox="0 0 300 340" style="width:100%;height:auto;display:block;background:var(--p2);border:1px solid var(--ln);border-radius:14px"></svg>
+<section class="panel">
+  <div class="phead"><h2>جسمك من الجنب</h2><span class="line"></span><span class="idx">01</span></div>
+  <canvas id="fig" style="height:300px"></canvas>
+  <p id="figNote" style="color:var(--dim);font-size:.76rem;text-align:center;margin:8px 0 0">النقط الحمرا هي اللي علّمت عليها. جرّب تعمل النقط كلها وتشوف السكور.</p>
   <div class="kpis" id="kpis"></div>
+  <div style="margin-top:12px">
+    <div style="display:flex;justify-content:space-between;font-size:.74rem;color:var(--dim)"><span>سكور الوقفة</span><span id="scoreTxt">١٠٠٪</span></div>
+    <div id="scoreBar" style="height:8px;background:#1a1a20;border-radius:6px;overflow:hidden;margin-top:5px"><i id="scoreFill" style="display:block;height:100%;width:100%;background:var(--ac);transition:width .2s"></i></div>
+  </div>
+  <p id="readout" style="font-size:.84rem;color:#cfd6dd;line-height:1.8;margin:12px 0 0"></p>
 </section>
 
-<section class="card rv">
-  <h2>الانحراف <small>عن خط الجاذبية</small></h2>
-  <div class="bar" style="margin-top:12px"><i id="scoreBar" style="width:0"></i></div>
-  <p class="note" id="readout"></p>
+<section class="panel">
+  <div class="phead"><h2>نقاط الفحص</h2><span class="line"></span><span class="idx">02</span></div>
+  <p style="color:var(--dim);font-size:.78rem;margin:0 0 10px">دوس على النقطة اللي عندك. كل نقطة ليها سبب وتمرين تصحيح.</p>
+  <div id="checks" style="display:grid;gap:8px"></div>
+  <div class="row" style="margin-top:12px">
+    <button id="all">علّم الكل</button>
+    <button id="none">امسح</button>
+  </div>
 </section>
 
-<section class="card rv span2">
-  <h2>تمرين التصحيح <small>للي علّمت عليه بس</small></h2>
-  <div id="tips" style="display:grid;gap:9px;margin-top:12px"></div>
+<section class="panel">
+  <div class="phead"><h2>تمارين التصحيح</h2><span class="line"></span><span class="idx">03</span></div>
+  <div id="tips"></div>
 </section>
 
-</main>
-<footer class="ft"><span>Mimo · MIMOPOSTURE</span><span>posture-trainer · batch-j</span></footer>
-</div>
+<section class="panel">
+  <div class="phead"><h2>روتين ٣ دقايق كل يوم</h2><span class="line"></span><span class="idx">04</span></div>
+  <div class="steps">
+    <div class="step"><b>١</b><span>دقيقة وقفة على الحيط: ضهرك على الحيط، كتفك وحوضك لامسينه.</span></div>
+    <div class="step"><b>٢</b><span>دقيقة سحب الدقن للورا ١٠ مرات، ولف الكتاف لورا ١٠ مرات.</span></div>
+    <div class="step"><b>٣</b><span>دقيقة شد البطن ٥ ثواني × ١٠، وانت واقف مش قاعد.</span></div>
+  </div>
+  <p style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:12px 0 0">
+    الفحص ده مش تشخيص طبي. لو عندك ألم مستمر في الضهر أو الرقبة، روح لدكتور قبل ما تعمل أي تمرين.
+    أحسن حاجة تعملها طول اليوم إنك تظبط ارتفاع الشاشة وتقوم كل نص ساعة.
+  </p>
+</section>
+
+<style>
+.chk{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:right;font-size:.82rem;padding:10px 12px;border-radius:12px}
+.chk.on{border-color:var(--ac);color:#fff;background:rgba(255,71,87,.1)}
+.tip{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.tip h3{font-size:.86rem;margin:0 0 4px}
+.tip p{margin:0 0 6px;font-size:.78rem;color:#cfd6dd;line-height:1.8}
+.tip ul{margin:0;padding-inline-start:18px}
+.tip li{font-size:.77rem;color:var(--dim);line-height:1.9}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{display:flex;gap:9px;align-items:flex-start;background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px}
+.step b{color:var(--ac)}
+.step span{font-size:.77rem;color:#cfd6dd;line-height:1.7}
+</style>
+
+<footer><span>Mimo · MIMOPOSTURE</span><span>posture-trainer · batch-j</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
-'use strict';
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
 
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const mb=$('#mute');
-if(mb){mb.addEventListener('click',()=>{const off=mb.classList.toggle('off');mb.setAttribute('aria-pressed',String(off));
-  if(window.MimoSFX)MimoSFX.mute(off); if(window.__muteHook)window.__muteHook(off);});}
-const prog=$('#prog');
-addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight||1;
-  prog.style.width=(h.scrollTop/max*100)+'%';},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
-$$('.rv').forEach(el=>io.observe(el));
-function fit(cv,h){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(h*dpr));
-  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {ctx:x,w:r.width,h:h};}
-function sfx(n){if(window.MimoSFX&&MimoSFX.play)MimoSFX.play(n||'pop');}
-
-
-const CHECKS=[
- {k:'head',t:'الراس مايل لقدام',tip:'دقنك لقدام من خط كتفك: اسحب الدقن لورا شوية، وحط شاشة الموبايل في مستوى عينك.',
+var ARD='٠١٢٣٤٥٦٧٨٩';
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var CHECKS=[
+ {k:'head',t:'الراس مايل لقدام',pt:[0.50,0.20],tip:'دقنك لقدام من خط كتفك: اسحب الدقن لورا شوية، وحط شاشة الموبايل في مستوى عينك.',
   fix:['اسحب الدقن للورا كأنك بتعمل دقن مزدوجة، ١٠ مرات.','كل ٣٠ دقيقة على الموبايل: ابص لفوق ٢٠ ثانية.']},
- {k:'shoulders',t:'الكتاف مدورة لقدام',tip:'الكتف بيتلف لقدام فبيسحب الصدر جوه: افتح صدرك ولف كتافك لورا وانت واقف.',
+ {k:'shoulders',t:'الكتاف مدورة لقدام',pt:[0.468,0.27],tip:'الكتف بيتلف لقدام فبيسحب الصدر جوه: افتح صدرك ولف كتافك لورا وانت واقف.',
   fix:['افرد إيديك على جنب ولف الكتاف لورا ١٠ مرات.','حط إيدك على قايم الباب ولف جسمك براحتك ٢٠ ثانية لكل ناحية.']},
- {k:'spine',t:'الظهر مقوّس زيادة',tip:'تقويس زيادة في أسفل الضهر: شد بطنك لفوق شوية وحوضك هيرجع لوحده.',
+ {k:'spine',t:'الظهر مقوّس زيادة',pt:[0.522,0.40],tip:'تقويس زيادة في أسفل الضهر: شد بطنك لفوق شوية وحوضك هيرجع لوحده.',
   fix:['ارقد على ضهرك، لف ركبك وارفع الحوض ١٠ مرات.','شد عضلات البطن ٥ ثواني وانت واقف، ١٠ مرات.']},
- {k:'pelvis',t:'الحوض مايل لقدام',tip:'الحوض مايل فبيخلي البطن لقدام: خد نفس وسيب البطن يطلع، وبعدها ارفعه من غير ما تحبس نفسك.',
+ {k:'pelvis',t:'الحوض مايل لقدام',pt:[0.512,0.53],tip:'الحوض مايل فبيخلي البطن لقدام: خد نفس وسيب البطن يطلع، وبعدها ارفعه من غير ما تحبس نفسك.',
   fix:['ارقد على ضهرك وحط إيدك تحت أسفل ضهرك وشد البطن ١٠ مرات.','قف على رجل واحدة ٢٠ ثانية لكل ناحية.']},
- {k:'knees',t:'الركب مقفولة لورا',tip:'الركبة بتقفل للخلف: خليها مرنة شوية وحمّل الوزن على وسط القدم.',
+ {k:'knees',t:'الركب مقفولة لورا',pt:[0.492,0.715],tip:'الركبة بتقفل للخلف: خليها مرنة شوية وحمّل الوزن على وسط القدم.',
   fix:['قف وحط الوزن على وسط القدم ٣٠ ثانية.','انزل نص صبعة بنزين على الحيط ١٠ مرات.']},
- {k:'weight',t:'الوزن على ناحية',tip:'واقف على رجل واحدة أكتر من التانية: وزّع الوزن على الاتنين بالتساوي.',
+ {k:'weight',t:'الوزن على ناحية',pt:[0.525,0.895],tip:'واقف على رجل واحدة أكتر من التانية: وزّع الوزن على الاتنين بالتساوي.',
   fix:['قف على الاتنين وحاول تحس بالوزن في وسط كل قدم.','شيل حاجة من جنب واحد بس من الشنطة.']}
 ];
-const S={on:new Set()};
-const fig=$('#fig');
+var on={};
+var cv=document.getElementById('fig'), view=null;
+function draw(){
+  if(!view) view=window.fitCanvas(cv,0.62);
+  var cx=view.cx,W=view.w,H=view.h;
+  cx.clearRect(0,0,W,H);
+  // ground
+  cx.strokeStyle='#26262e'; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(W*0.12,H*0.93); cx.lineTo(W*0.88,H*0.93); cx.stroke();
+  // vertical reference
+  cx.strokeStyle='rgba(255,165,59,.35)'; cx.setLineDash([4,5]);
+  cx.beginPath(); cx.moveTo(W*0.5,H*0.06); cx.lineTo(W*0.5,H*0.93); cx.stroke(); cx.setLineDash([]);
+  // body: side view
+  var s=H/300;
+  cx.strokeStyle='#e8edf2'; cx.lineWidth=3.4*s; cx.lineCap='round'; cx.lineJoin='round';
+  // head
+  cx.beginPath(); cx.arc(W*0.50,H*0.12,13*s,0,Math.PI*2); cx.stroke();
+  // neck, chest, waist, pelvis: a clean side profile
+  cx.beginPath();
+  cx.moveTo(W*0.50,H*0.175);
+  cx.quadraticCurveTo(W*0.465,H*0.245,W*0.475,H*0.315);   // chest forward
+  cx.quadraticCurveTo(W*0.495,H*0.375,W*0.525,H*0.425);   // waist
+  cx.quadraticCurveTo(W*0.535,H*0.490,W*0.505,H*0.545);   // pelvis
+  cx.stroke();
+  // arm hanging
+  cx.beginPath(); cx.moveTo(W*0.478,H*0.315); cx.quadraticCurveTo(W*0.455,H*0.42,W*0.462,H*0.50); cx.stroke();
+  // front leg
+  cx.beginPath(); cx.moveTo(W*0.505,H*0.545); cx.quadraticCurveTo(W*0.487,H*0.64,W*0.492,H*0.715); cx.lineTo(W*0.497,H*0.895); cx.stroke();
+  // back leg
+  cx.beginPath(); cx.moveTo(W*0.512,H*0.552); cx.quadraticCurveTo(W*0.545,H*0.645,W*0.535,H*0.720); cx.lineTo(W*0.545,H*0.895); cx.stroke();
+  // feet
+  cx.beginPath(); cx.moveTo(W*0.497,H*0.895); cx.lineTo(W*0.462,H*0.905); cx.stroke();
+  cx.beginPath(); cx.moveTo(W*0.545,H*0.895); cx.lineTo(W*0.582,H*0.905); cx.stroke();
+  // markers
+  CHECKS.forEach(function(c){
+    var x=W*c.pt[0], y=H*c.pt[1], active=!!on[c.k];
+    cx.beginPath(); cx.arc(x,y,active?9*s:6*s,0,Math.PI*2);
+    cx.fillStyle=active?'rgba(255,71,87,.28)':'rgba(255,255,255,.07)';
+    cx.fill();
+    cx.lineWidth=active?2.4*s:1.6*s;
+    cx.strokeStyle=active?'#ff4757':'#3a3a44'; cx.stroke();
+    if(active){ cx.beginPath(); cx.arc(x,y,2.6*s,0,Math.PI*2); cx.fillStyle='#ff4757'; cx.fill(); }
+  });
+}
 function renderChecks(){
-  const box=$('#checks'); box.innerHTML='';
-  CHECKS.forEach(c=>{
-    const b=document.createElement('button');
-    b.type='button'; b.className='btn sm '+(S.on.has(c.k)?'pri':'gh');
-    b.style.cssText='width:100%;justify-content:space-between;font-size:.8rem';
-    b.innerHTML='<span>'+c.t+'</span><span style="font-size:.7rem;opacity:.75">'+(S.on.has(c.k)?'✓':'—')+'</span>';
-    b.onclick=()=>{S.on.has(c.k)?S.on.delete(c.k):S.on.add(c.k);renderChecks();draw();sfx('pop');};
+  var box=document.getElementById('checks'); box.innerHTML='';
+  CHECKS.forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chk'+(on[c.k]?' on':'');
+    b.innerHTML='<span>'+c.t+'</span><span style="font-size:.72rem;opacity:.8">'+(on[c.k]?'✓':'—')+'</span>';
+    b.onclick=function(){
+      on[c.k]=!on[c.k];
+      if(window.MIMO_SFX) MIMO_SFX.beep(on[c.k]?560:380,.08,'triangle');
+      render();
+    };
     box.appendChild(b);
   });
 }
-function draw(){
-  const on=k=>S.on.has(k);
-  const sh=on('shoulders')?14:0;
-  const hd=on('head')?18:0;
-  const sp=on('spine')?-10:0;
-  const pv=on('pelvis')?-8:0;
-  const kn=on('knees')?8:0;
-  const wt=on('weight')?10:0;
-  const ankle=[150,318], knee=[150+kn,250], hip=[150+pv,178];
-  const mid=[150+pv+sp,138];
-  const shoulder=[150+sh,105];
-  const neck=[150+sh+hd*0.35,88];
-  const head=[152+sh+hd,70];
-  const ear=[152+sh+hd,70];
-  const foot=[150+kn+10,322];
-  const p=[ankle,knee,hip,mid,shoulder,neck].map(q=>q[0]+','+q[1]).join(' ');
-  const dev=Math.abs(ear[0]-ankle[0]);
-  const svg=`
-  <line x1="150" y1="24" x2="150" y2="332" stroke="#2a2a2a" stroke-dasharray="4 5"/>
-  <line x1="40" y1="322" x2="260" y2="322" stroke="#2a2a2a"/>
-  <polyline points="${p}" fill="none" stroke="#ff4757" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <polyline points="${knee[0]},${knee[1]} ${foot[0]},${foot[1]}" fill="none" stroke="#8b8b8b" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="${head[0]}" cy="${head[1]}" r="17" fill="none" stroke="#f2f2f2" stroke-width="5"/>
-  <circle cx="${shoulder[0]}" cy="${shoulder[1]}" r="5" fill="#ffa502"/>
-  <circle cx="${hip[0]}" cy="${hip[1]}" r="5" fill="#ffa502"/>
-  <line x1="${ear[0]}" y1="${ear[1]}" x2="${ear[0]}" y2="322" stroke="rgba(255,71,87,.35)" stroke-width="2"/>
-  <text x="${ear[0]+12}" y="40" fill="#8b8b8b" font-size="11" font-family="ui-monospace,monospace">${Math.round(dev)}px</text>`;
-  fig.innerHTML=svg;
-  const n=S.on.size;
-  const score=Math.max(0,100-n*15);
-  $('#scoreBar').style.width=score+'%';
-  $('#scoreBar').style.background=score>=85?'linear-gradient(90deg,#3ddc97,#ffa502)':(score>=55?'linear-gradient(90deg,#ffa502,#ff4757)':'linear-gradient(90deg,#ff4757,#8b0f1c)');
-  const band=score>=85?'وقفة مستقيمة':(score>=55?'وقفة متعبة شوية':'وقفة محتاجة تصحيح');
-  $('#figNote').textContent=band;
-  $('#kpis').innerHTML=[
-    {v:fmt(score),s:'سكور الوقفة من ١٠٠',c:score>=85?'ok':(score>=55?'warn':'hot')},
-    {v:fmt(n),s:'نقطة فيها انحراف',c:n?'hot':'ok'},
-    {v:Math.round(dev)+'px',s:'إزاحة الراس عن الكعب',c:dev>18?'warn':''},
-    {v:fmt(6-n),s:'نقطة سليمة',c:''}
-  ].map(k=>'<div class="kpi '+k.c+'"><b>'+k.v+'</b><span>'+k.s+'</span></div>').join('');
-  const off=CHECKS.filter(c=>S.on.has(c.k));
-  $('#readout').textContent = n===0
-    ? 'مفيش انحرافات معلّمة. لو حسّيت بوجع في الرقبة أو أسفل الضهر، الفحص ده مش بديل عن دكتور عظام أو أخصائي علاج طبيعي.'
-    : 'عندك '+n+' انحراف، والسكور '+score+' من ١٠٠. أسوأ حاجة دلوقتي: '+off[0].t+'. التمارين تحت مرتّبة على اللي علّمت عليه.';
-  $('#tips').innerHTML = off.length
-    ? off.map(c=>'<div style="background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px"><b style="font-size:.87rem">'+c.t+'</b><p class="note" style="margin-top:4px">'+c.tip+'</p><p class="note" style="margin-top:4px;color:var(--dim)">• '+c.fix.join('<br>• ')+'</p></div>').join('')
-    : '<p class="note">مفيش تمارين مطلوبة. علّم على أي نقطة من الشمال وتمرينها هيظهر هنا.</p>';
+function render(){
+  var keys=CHECKS.filter(function(c){return on[c.k]});
+  var n=keys.length, score=Math.max(0,100-n*15);
+  document.getElementById('kpis').innerHTML=
+    '<div class="kpi"><b>'+ar(score)+'٪</b><span>سكور الوقفة</span></div>'
+    +'<div class="kpi"><b>'+ar(n)+' / '+ar(CHECKS.length)+'</b><span>نقاط عندك</span></div>'
+    +'<div class="kpi"><b>'+(n?keys[0].t:'ولا نقطة')+'</b><span>أول نقطة</span></div>';
+  document.getElementById('scoreTxt').textContent=ar(score)+'٪';
+  document.getElementById('scoreFill').style.width=score+'%';
+  document.getElementById('scoreFill').style.background=score>70?'#ff4757':(score>40?'#ffa53b':'#5ee0c0');
+  document.getElementById('readout').textContent = n===0
+    ? 'مفيش ولا نقطة متعلّمة، يعني وقفتك من الجنب مظبوطة. جرّب تعمل فحص تاني بعد ساعة قدام الكمبيوتر.'
+    : ('عندك '+ar(n)+' نقطة من '+ar(CHECKS.length)+': '+keys.map(function(c){return c.t}).join('، ')+'. التمارين تحت بتصلّح كل نقطة لوحدها، وابدأ بواحدة بس لمدة أسبوع.');
+  document.getElementById('figNote').textContent = n
+    ? ('النقط الحمرا ('+ar(n)+') هي اللي علّمت عليها. الباقي أخضر فاتح يعني مظبوط.')
+    : 'مفيش نقط متعلّمة. دوس على أي نقطة تحت عشان تشوفها على الجسم.';
+  var tips=document.getElementById('tips');
+  if(!n){ tips.innerHTML='<p style="color:var(--dim);font-size:.8rem;margin:0">علّم على نقطة من فوق عشان يطلعلك تمرين التصحيح بتاعها.</p>'; }
+  else {
+    tips.innerHTML=keys.map(function(c){
+      return '<div class="tip"><h3>'+c.t+'</h3><p>'+c.tip+'</p><ul>'+c.fix.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></div>';
+    }).join('');
+  }
+  renderChecks(); draw();
+  window.__probe={checked:n,score:score,points:CHECKS.length};
+  window.__ok=1;
 }
-$('#all').onclick=()=>{CHECKS.forEach(c=>S.on.add(c.k));renderChecks();draw();};
-$('#none').onclick=()=>{S.on.clear();renderChecks();draw();};
-renderChecks(); draw();
+document.getElementById('all').onclick=function(){ CHECKS.forEach(function(c){on[c.k]=true}); render(); };
+document.getElementById('none').onclick=function(){ on={}; render(); };
+window.addEventListener('resize',function(){ view=null; draw(); });
+render();
 
-})();
 </script>
 </body>
 </html>
