@@ -46,7 +46,7 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 
 <div class="panel">
   <div class="phead"><span class="idx">01</span><h2>الجملة</h2><div class="line"></div></div>
-  <div class="row"><button data-s="0">جملة ١</button><button data-s="1">جملة ٢</button><button data-s="2">جملة ٣</button><button data-s="3">جملة ٤</button><button data-s="4">جملة ٥</button><button id="b_speak">اسمع</button></div>
+  <div class="row" id="srow"><button id="b_speak">اسمع</button></div>
   <div class="kpis">
     <div class="kpi"><b id="k_d">3</b><span>لهجات</span></div>
     <div class="kpi"><b id="k_w">0</b><span>كلمات مختلفة</span></div>
@@ -120,10 +120,30 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
     {q:'الولد ده شاطر في المدرسة',
      v:[['الولد','ده','شاطر','في','المدرسة'],['الولد','ده','شاطر','في','المدرسة'],['الولد','ده','شاطر','في','المدرسة']],
      note:'كلمة «شاطر» في مصر معناها مجتهد، وفي لهجات تانية معناها مختلف خالص.'},
+    {q:'مش معايا فلوس',
+     v:[['مش','معايا','فلوس'],['مش','معايا','فلوس','خالص'],['ما','معايا','فلوس']],
+     note:'الصعيد بيقول «ما» بدل «مش»، والإسكندرية بتزوّد «خالص» في الآخر للتأكيد.'},
+    {q:'الجو حر النهارده',
+     v:[['الجو','حر','النهارده'],['الدنيا','حرّانة','النهارده'],['الجو','حامي','النهارده']],
+     note:'الإسكندرية بتوصف الجو بـ«الدنيا حرّانة»، والصعيد بيقول «حامي» بدل «حر».'},
+    {q:'استنى شوية',
+     v:[['استنى','شوية'],['استنى','لحظة'],['اقعد','شوية']],
+     note:'«لحظة» في الإسكندرية، و«اقعد» في الصعيد معناها استنى مش اقعد فعلاً.'},
     {q:'تعالى نتكلم شوية',
      v:[['تعالى','نتكلم','شوية'],['تعالى','نتكلم','شوية'],['تعالى','نتكلم','شويّة']],
      note:'التصغير والتشديد في «شويّة» من أوضح علامات النطق الصعيدي.'}
   ];
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  (function(){
+    var row=document.getElementById('srow'), sp=document.getElementById('b_speak');
+    S.forEach(function(x,i){
+      var b=document.createElement('button');
+      b.setAttribute('data-s',String(i));
+      b.textContent='جملة '+String(i+1).replace(/[0-9]/g,function(d){return ARD[+d]});
+      row.insertBefore(b,sp);
+    });
+    var kn=document.getElementById('k_n'); if(kn) kn.textContent='١/'+String(S.length).replace(/[0-9]/g,function(d){return ARD[+d]});
+  })();
   function render(){
     var s=S[cur], box=document.getElementById('cols'); box.innerHTML='';
     diffCount=0;
