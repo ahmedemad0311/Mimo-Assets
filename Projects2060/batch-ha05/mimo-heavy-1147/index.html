@@ -42,24 +42,34 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>مطر حروف</h1><span class="en">MIMO TYPE RAIN</span></header>
-<p class="lead">حروف بتقع بسرعات مختلفة، وهبّة ريح بتدفعهم كلهم في اتجاه.</p>
+<p class="lead">مطر حروف عربية بسرعات مختلفة وريح بتدفعهم، وحروف بتعيد نفسها من فوق.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>المطر</h2><div class="line"></div></div>
+<section class="panel">
+  <div class="phead"><h2>مطر الحروف</h2><span class="line"></span><span class="idx">01</span></div>
   <canvas id="cv"></canvas>
-  <div class="row" style="margin-top:10px"><button id="b_add">حروف أكتر</button><button id="b_wind">هبّة ريح</button><button id="b_clear">مسح</button></div>
-  <div class="kpis">
-    <div class="kpi"><b id="k_n">0</b><span>حرف</span></div>
-    <div class="kpi"><b id="k_s">0</b><span>سرعة</span></div>
-    <div class="kpi"><b id="k_w">0</b><span>ريح</span></div>
+  <div class="row" style="margin-top:12px">
+    <button id="b_more">حروف أكتر</button>
+    <button id="b_wind">هبّة ريح</button>
+    <button id="b_clear">مسح</button>
   </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>الحركة</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">كل حرف بيقع بسرعة مختلفة وبيتأثر بالريح. الحروف بتعيد نفسها من فوق لما توصل تحت، والهبّة بتدفعهم كلهم في اتجاه واحد.</p>
-</div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_n">٠</b><span>حرف</span></div>
+    <div class="kpi"><b id="k_s">٠</b><span>أسرع حرف</span></div>
+    <div class="kpi"><b id="k_w">٠</b><span>الريح</span></div>
+  </div>
+</section>
+<section class="panel">
+  <div class="phead"><h2>التحكم</h2><span class="line"></span><span class="idx">02</span></div>
+  <label for="sp">السرعة</label>
+  <input id="sp" type="range" min="30" max="220" value="100">
+  <label for="wd" style="margin-top:10px">الريح</label>
+  <input id="wd" type="range" min="-100" max="100" value="18">
+  <p id="msg" style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:10px 0 0">حروف عربية بتنزل بسرعات مختلفة، والريح بتدفعها يمين وشمال، وأول ما توصل تحت بترجع تطلع من فوق تاني.</p>
+</section>
+<style>#cv{max-width:760px;margin:0 auto}.kpis{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}</style>
 
-<footer><span>Mimo · MIMO TYPE RAIN</span><span>mimo-heavy-1147 · batch-ha05</span></footer>
+<footer><span>Mimo · MIMO TYPE RAIN</span><span>mimo-heavy-1147 · batch-ha27</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -90,38 +100,56 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 })();
 </script>
 <script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
 
-(function(){
-  var cv=document.getElementById('cv'), view=null, chars=[], wind=0, N=140;
-  var ALPHA='ابتثجحخدذرزسشصضطظعغفقكلمنهوي0123456789';
-  function spawn(){ return {x:Math.random(),y:Math.random(),v:0.002+Math.random()*0.006,c:ALPHA[Math.floor(Math.random()*ALPHA.length)],s:10+Math.random()*10}; }
-  function reset(){ chars=[]; for(var i=0;i<N;i++) chars.push(spawn()); }
-  function render(){
-    if(!view) return;
-    var cx=view.cx,w=view.w,h=view.h;
-    cx.fillStyle='rgba(6,8,13,0.28)'; cx.fillRect(0,0,w,h);
-    cx.textAlign='center';
-    chars.forEach(function(c){
-      c.y+=c.v; c.x+=wind*0.0015;
-      if(c.y>1.02){ c.y=-0.02; c.x=Math.random(); }
-      if(c.x<-0.05) c.x=1.05; if(c.x>1.05) c.x=-0.05;
-      cx.fillStyle='rgba(94,224,192,'+(0.25+c.v*80)+')';
-      cx.font=Math.round(c.s)+'px monospace';
-      cx.fillText(c.c,c.x*w,c.y*h);
-    });
-    document.getElementById('k_n').textContent=chars.length;
-    document.getElementById('k_s').textContent=Math.round(chars[0].v*1000);
-    document.getElementById('k_w').textContent=wind.toFixed(2);
-    window.__ok=1; window.__probe={chars:chars.length,wind:+wind.toFixed(2)};
+var cv=document.getElementById('cv');
+var CH='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+var drops=[], wind=18, speedMul=1, raf=null, last=0;
+function size(){ var g=fitCanvas(cv,0.55); return g; }
+function mk(n){
+  var g=cv.getBoundingClientRect();
+  for(var i=0;i<n;i++){
+    drops.push({x:Math.random()*Math.max(40,g.width), y:Math.random()*-g.height,
+      v:40+Math.random()*120, ch:CH[Math.floor(Math.random()*CH.length)],
+      sz:13+Math.random()*17, o:0.25+Math.random()*0.65});
   }
-  function fit(){ view=fitCanvas(cv,0.72); if(view){ view.cx.fillStyle='#06080d'; view.cx.fillRect(0,0,view.w,view.h); } }
-  document.getElementById('b_add').onclick=function(){ for(var i=0;i<40;i++) chars.push(spawn()); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
-  document.getElementById('b_wind').onclick=function(){ wind=(Math.random()*2-1)*1.4; if(window.MIMO_SFX) MIMO_SFX.beep(520,.12,'sawtooth'); };
-  document.getElementById('b_clear').onclick=function(){ chars=[]; if(view){ view.cx.fillStyle='#06080d'; view.cx.fillRect(0,0,view.w,view.h); } if(window.MIMO_SFX) MIMO_SFX.beep(400,.1); };
-  window.addEventListener('resize',function(){ fit(); render(); });
-  reset(); fit(); render();
-  setInterval(function(){ wind*=0.995; render(); },40);
-})();
+}
+function stats(){
+  document.getElementById('k_n').textContent=ar(drops.length);
+  var mx=0; for(var i=0;i<drops.length;i++) if(drops[i].v>mx) mx=drops[i].v;
+  document.getElementById('k_s').textContent=drops.length?ar(Math.round(mx)):'٠';
+  document.getElementById('k_w').textContent=ar(Math.round(wind));
+}
+function frame(ts){
+  var g=fitCanvas(cv,0.55), cx=g.cx, w=g.w, h=g.h;
+  var dt=Math.min(50, ts-(last||ts)); last=ts;
+  cx.clearRect(0,0,w,h);
+  cx.fillStyle='#08080d'; cx.fillRect(0,0,w,h);
+  cx.textAlign='center'; cx.textBaseline='middle';
+  for(var i=0;i<drops.length;i++){
+    var d=drops[i];
+    d.y += d.v*speedMul*dt/1000;
+    d.x += wind*dt/1000;
+    if(d.y>h+30){ d.y=-30; d.x=Math.random()*w; }
+    if(d.x<-40) d.x=w+30; if(d.x>w+40) d.x=-30;
+    cx.globalAlpha=d.o; cx.fillStyle='#eceff2'; cx.font='700 '+d.sz+'px Cairo,sans-serif';
+    cx.shadowColor='rgba(255,71,87,.85)'; cx.shadowBlur=4;
+    cx.fillText(d.ch, d.x, d.y);
+    cx.shadowBlur=0;
+  }
+  cx.globalAlpha=1;
+  raf=requestAnimationFrame(frame);
+}
+document.getElementById('b_more').onclick=function(){ mk(30); stats(); MIMO_SFX.beep(520,.06,'square'); };
+document.getElementById('b_wind').onclick=function(){ wind=(Math.random()<0.5?-1:1)*(60+Math.random()*70); document.getElementById('wd').value=Math.max(-100,Math.min(100,wind)); stats(); MIMO_SFX.beep(320,.12,'sine'); };
+document.getElementById('b_clear').onclick=function(){ drops=[]; stats(); };
+document.getElementById('sp').oninput=function(){ speedMul=+this.value/100; };
+document.getElementById('wd').oninput=function(){ wind=+this.value; stats(); };
+mk(60); stats();
+if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
+window.__ok=1; window.__probe={letters:drops.length};
+addEventListener('resize',function(){});
 
 </script>
 </body>
