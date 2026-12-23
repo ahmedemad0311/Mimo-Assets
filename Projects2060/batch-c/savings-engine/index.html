@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>محرك التوفير · Mimo</title>
-<meta name="description" content="خطة توفير بفائدة مركبة: شهور للهدف، المبلغ النهائي، ومكسب العائد على منحنى.">
+<meta name="description" content="محاكي هدف توفير بفايدة مركبة وتضخم: مدة الوصول وتاريخه والفايدة والهدف الحقيقي.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,24 +42,34 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>محرك التوفير</h1><span class="en">MIMO SAVINGS ENGINE</span></header>
-<p class="lead">إيداع شهري وعائد سنوي، والمنحنى بيوريك امتى توصل لهدفك.</p>
-
-<style>.row label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;font-size:.8rem}.row label input{max-width:130px}</style><div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>خطتك</h2><div class="line"></div></div>
-  <div class="row"><label>الهدف <input id="i_g" type="number" value="200000"></label><label>إيداع شهري <input id="i_m" type="number" value="4000"></label></div>
-  <div class="row"><label>عائد سنوي % <input id="i_r" type="number" value="12" step="0.5"></label><label>بداية <input id="i_s" type="number" value="5000"></label></div>
+<p class="lead">إيداع شهري وعائد وتضخم، وشوف الهدف هيوصلك إمتى وقيمته الحقيقية كام.</p>
+<style>.row label{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:1;min-width:0;font-size:.72rem;white-space:nowrap;overflow:hidden}.row label input,.row label select{max-width:none;width:100%;box-sizing:border-box}.row label select{padding:8px}</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>بيانات الخطة</h2><div class="line"></div></div>
+  <div class="row"><label>الهدف <input id="goal" type="number" value="200000"></label><label>اللي معاك دلوقتي <input id="cur" type="number" value="5000"></label></div>
+  <div class="row"><label>بتوفر شهرياً <input id="dep" type="number" value="4000"></label><label>العائد السنوي % <input id="ret" type="number" value="12" step="0.5"></label></div>
+  <div class="row"><label>التضخم السنوي % <input id="inf" type="number" value="10" step="0.5"></label><label>زيادة شهرية تجربها <input id="extra" type="number" value="0"></label></div>
+  <label style="margin-top:10px">اسحب الزيادة الشهرية <span id="v_x">0</span> ج</label>
+  <input id="s_x" type="range" min="0" max="5000" step="100" value="0">
   <div class="kpis">
-    <div class="kpi"><b id="k_m">0</b><span>شهور للهدف</span></div>
-    <div class="kpi"><b id="k_f">0</b><span>المبلغ النهائي</span></div>
-    <div class="kpi"><b id="k_i">0</b><span>مكسب العائد</span></div>
+    <div class="kpi"><b id="k_m">—</b><span>الهدف يتحقق بعد</span></div>
+    <div class="kpi"><b id="k_d">—</b><span>تاريخ الوصول</span></div>
+    <div class="kpi"><b id="k_c">—</b><span>إجمالي اللي هتحطه</span></div>
+    <div class="kpi"><b id="k_i">—</b><span>الفايدة</span></div>
+    <div class="kpi"><b id="k_r">—</b><span>الهدف الحقيقي بعد التضخم</span></div>
   </div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>النمو</h2><div class="line"></div></div>
+  <div class="phead"><span class="idx">02</span><h2>مسار الرصيد</h2><div class="line"></div></div>
   <canvas id="cv"></canvas>
+  <div class="kpis">
+    <div class="kpi"><b id="k_g">—</b><span>الرصيد النهائي</span></div>
+    <div class="kpi"><b id="k_p">—</b><span>قوة الشرا الحقيقية</span></div>
+    <div class="kpi"><b id="k_f">—</b><span>فرق الزيادة</span></div>
+  </div>
 </div>
 
-<footer><span>Mimo · MIMO SAVINGS ENGINE</span><span>savings-engine · batch-rep4</span></footer>
+<footer><span>Mimo · MIMO SAVINGS ENGINE</span><span>savings-engine · batch-rep7</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -93,43 +103,57 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 
 (function(){
   var cv=document.getElementById('cv'), view=null;
-  function calc(){
-    var goal=+document.getElementById('i_g').value||1, dep=+document.getElementById('i_m').value||0;
-    var rate=Math.max(0,+document.getElementById('i_r').value||0)/100/12;
-    var bal=+document.getElementById('i_s').value||0;
-    var path=[bal], months=0, paid=bal;
-    while(months<600 && bal<goal){
-      bal=bal*(1+rate)+dep; paid+=dep; months++; path.push(bal);
+  function v(id){ return +document.getElementById(id).value||0; }
+  function sim(extra){
+    var goal=Math.max(1,v('goal')), cur=v('cur'), dep=Math.max(0,v('dep')+extra);
+    var rate=Math.max(0,v('ret'))/100/12, inf=Math.max(0,v('inf'))/100;
+    var bal=cur, months=0, paid=cur, path=[bal], contrib=[cur];
+    while(months<720&&bal<goal){
+      bal=bal*(1+rate)+dep; paid+=dep; months++; path.push(bal); contrib.push(paid);
       if(dep===0&&rate===0) break;
     }
-    var last=path[path.length-1];
-    return {months:months,path:path,final:last,paid:paid,interest:Math.max(0,last-paid),goal:goal};
+    var realGoal=goal*Math.pow(1+inf,months/12);
+    return {months:months,path:path,contrib:contrib,final:bal,paid:paid,interest:bal-paid,realGoal:realGoal,goal:goal,
+            realValue:bal/Math.pow(1+inf,months/12)};
   }
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
   function render(){
-    var r=calc();
-    document.getElementById('k_m').textContent=r.months;
-    document.getElementById('k_f').textContent=Math.round(r.final).toLocaleString('en-US');
-    document.getElementById('k_i').textContent=Math.round(r.interest).toLocaleString('en-US');
+    var r=sim(0), r2=sim(v('extra'));
+    var d=new Date(); d.setMonth(d.getMonth()+r.months);
+    document.getElementById('k_m').textContent=r.months+' شهر';
+    document.getElementById('k_d').textContent=d.toLocaleDateString('ar-EG',{year:'numeric',month:'long'});
+    document.getElementById('k_c').textContent=fmt(r.paid)+' ج';
+    document.getElementById('k_i').textContent=fmt(Math.max(0,r.interest))+' ج';
+    document.getElementById('k_r').textContent=fmt(r.realGoal)+' ج';
+    document.getElementById('k_g').textContent=fmt(r.final)+' ج';
+    document.getElementById('k_p').textContent=fmt(r.realValue)+' ج';
+    document.getElementById('k_f').textContent=(r.months-r2.months)+' شهر';
+    document.getElementById('v_x').textContent=v('extra');
     if(!view) return;
     var cx=view.cx,w=view.w,h=view.h;
     cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
-    var maxv=Math.max(r.goal,r.final), n=Math.max(2,r.path.length);
-    cx.strokeStyle='#2b313b'; cx.setLineDash([4,4]); cx.beginPath();
-    var gy=h*0.9-(r.goal/maxv)*(h*0.76);
-    cx.moveTo(w*0.06,gy); cx.lineTo(w*0.96,gy); cx.stroke(); cx.setLineDash([]);
+    var n=Math.max(2,r.path.length), maxv=Math.max(r.goal,r.final);
+    var gy=h*0.9-(r.goal/maxv)*(h*0.74);
+    cx.strokeStyle='#2f6df6'; cx.setLineDash([4,4]); cx.beginPath(); cx.moveTo(w*0.05,gy); cx.lineTo(w*0.96,gy); cx.stroke(); cx.setLineDash([]);
+    cx.strokeStyle='#3a4150'; cx.lineWidth=2; cx.beginPath();
+    r.contrib.forEach(function(c,i){
+      var px=w*0.05+(i/(n-1))*w*0.91, py=h*0.9-(c/maxv)*(h*0.74);
+      if(i===0) cx.moveTo(px,py); else cx.lineTo(px,py);
+    });
+    cx.stroke();
     cx.strokeStyle='#5ee0c0'; cx.lineWidth=2.4; cx.beginPath();
-    r.path.forEach(function(v,i){
-      var x=w*0.06+(i/(n-1))*w*0.9, y=h*0.9-(v/maxv)*(h*0.76);
-      if(i===0) cx.moveTo(x,y); else cx.lineTo(x,y);
+    r.path.forEach(function(b,i){
+      var px=w*0.05+(i/(n-1))*w*0.91, py=h*0.9-(b/maxv)*(h*0.74);
+      if(i===0) cx.moveTo(px,py); else cx.lineTo(px,py);
     });
     cx.stroke();
     cx.fillStyle='#9aa1a9'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
-    cx.fillText('الهدف '+Math.round(r.goal).toLocaleString('en-US'), w*0.06, gy-6);
-    cx.fillText(r.months+' شهر', w*0.06, h*0.97);
-    window.__ok=1; window.__probe={months:r.months,final:Math.round(r.final),interest:Math.round(r.interest)};
+    cx.fillText('الأخضر: الرصيد · الرمادي: من جيبك · الأزرق: الهدف', w*0.05, h*0.12);
+    window.__ok=1; window.__probe={months:r.months,final:Math.round(r.final),interest:Math.round(r.interest),realGoal:Math.round(r.realGoal)};
   }
-  function fit(){ view=fitCanvas(cv,0.6); }
+  function fit(){ view=fitCanvas(cv,0.55); }
   Array.prototype.forEach.call(document.querySelectorAll('input'),function(el){ el.addEventListener('input',render); });
+  document.getElementById('s_x').addEventListener('input',function(){ document.getElementById('extra').value=this.value; render(); });
   window.addEventListener('resize',function(){ fit(); render(); });
   fit(); render();
 })();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>تكلفة طباعة · Mimo</title>
-<meta name="description" content="احسب تكلفة الطلب: ورق وحبر وتجهيز، مع سعر النسخة وتوزيع التكلفة مرسوم.">
+<meta name="description" content="تكلفة الطبعة كاملة: ورق وحبر وماكينة وتشغيل وهالك وتكاليف ثابتة، بسعر بيع ونقطة تعادل.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,25 +42,31 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>تكلفة طباعة</h1><span class="en">MIMO PRESS COST</span></header>
-<p class="lead">حدد عدد النسخ والصفحات وتغطية الحبر، والتكلفة بتتوزع قدامك على ورق وحبر وتجهيز.</p>
-
-<style>.row label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;font-size:.8rem}.row label input{max-width:130px}</style><div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>الطلب</h2><div class="line"></div></div>
-  <div class="row"><label>نسخ <input id="i_n" type="number" value="500" min="1"></label><label>ورق <input id="i_p" type="number" value="8" min="1"></label></div>
-  <div class="row"><label>تغطية حبر % <input id="i_c" type="number" value="35" min="1" max="100"></label><label>سعر الورقة <input id="i_s" type="number" value="1.2" step="0.1"></label></div>
-  <div class="row"><button data-s="1">وش واحد</button><button data-s="2">وشين</button><button data-p="a4">A4</button><button data-p="a3">A3</button></div>
+<p class="lead">كل بند بيتحسب للنسخة، ومعاه سعر البيع اللي يحقق هامشك ونقطة التعادل.</p>
+<style>.row label{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:1;min-width:0;font-size:.72rem;white-space:nowrap;overflow:hidden}.row label input,.row label select{max-width:none;width:100%;box-sizing:border-box}.row label select{padding:8px}</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>الطلبية</h2><div class="line"></div></div>
+  <div class="row"><label>عدد النسخ <input id="copies" type="number" value="500"></label><label>تكاليف ثابتة <input id="fixed" type="number" value="150"></label></div>
+  <div class="row"><label>أوراق لكل نسخة <input id="sheets" type="number" value="4" step="0.5"></label><label>سعر الورقة <input id="pp" type="number" value="1.2" step="0.1"></label></div>
+  <div class="row"><label>تكلفة الحبر للصفحة <input id="ip" type="number" value="0.35" step="0.05"></label><label>صفحات لكل نسخة <input id="pages" type="number" value="8"></label></div>
+  <div class="row"><label>دقايق ماكينة للنسخة <input id="mm" type="number" value="1.5" step="0.1"></label><label>سعر دقيقة الماكينة <input id="mp" type="number" value="0.9" step="0.1"></label></div>
+  <div class="row"><label>دقايق تشغيل للنسخة <input id="rm" type="number" value="2" step="0.1"></label><label>أجر التشغيل/ساعة <input id="rw" type="number" value="60"></label></div>
+  <div class="row"><label>الهالك % <input id="waste" type="number" value="4"></label><label>هامش الربح % <input id="margin" type="number" value="25"></label></div>
   <div class="kpis">
-    <div class="kpi"><b id="k_t">0</b><span>تكلفة الطلب</span></div>
-    <div class="kpi"><b id="k_u">0</b><span>تكلفة النسخة</span></div>
-    <div class="kpi"><b id="k_s">0</b><span>ورق</span></div>
+    <div class="kpi"><b id="k_c">—</b><span>تكلفة النسخة</span></div>
+    <div class="kpi"><b id="k_t">—</b><span>إجمالي التكلفة</span></div>
+    <div class="kpi"><b id="k_s">—</b><span>سعر البيع للنسخة</span></div>
+    <div class="kpi"><b id="k_p">—</b><span>الربح</span></div>
+    <div class="kpi"><b id="k_b">—</b><span>نقطة التعادل</span></div>
   </div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>توزيع التكلفة</h2><div class="line"></div></div>
+  <div class="phead"><span class="idx">02</span><h2>التوزيع ونقطة التعادل</h2><div class="line"></div></div>
   <canvas id="cv"></canvas>
+  <p class="lead" style="margin:8px 0 0">التكاليف الثابتة بتتوزع على الكمية، فكل ما الكمية تكبر تكلفة النسخة تقل — والخط الأحمر بيوضح كده.</p>
 </div>
 
-<footer><span>Mimo · MIMO PRESS COST</span><span>press-cost · batch-rep4</span></footer>
+<footer><span>Mimo · MIMO PRESS COST</span><span>press-cost · batch-rep7</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -93,47 +99,57 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <script>
 
 (function(){
-  var cv=document.getElementById('cv'), view=null, sides=1, paper='a4';
-  function calc(){
-    var n=+document.getElementById('i_n').value||1, p=+document.getElementById('i_p').value||1;
-    var cov=Math.min(100,Math.max(1,+document.getElementById('i_c').value||1))/100;
-    var sp=+document.getElementById('i_s').value||1;
-    var area=(paper==='a3'?0.125:0.0625);
-    var sheets=Math.ceil(n*p/sides);
-    var paperCost=sheets*sp;
-    var inkMl=sheets*cov*area*(paper==='a3'?2:1)*1.1;
-    var inkCost=inkMl*2.4;
-    var labor=sheets*0.12+ (n*0.02);
-    var fixed=15;
-    var total=paperCost+inkCost+labor+fixed;
-    return {n:n,p:p,sheets:sheets,paperCost:paperCost,inkCost:inkCost,labor:labor,fixed:fixed,total:total,inkMl:inkMl};
+  var cv=document.getElementById('cv'), view=null;
+  function v(id){ return +document.getElementById(id).value||0; }
+  function calc(copies){
+    var S=v('sheets'),Pp=v('pp'),Pi=v('ip'),Pgs=v('pages'),Mm=v('mm'),Pm=v('mp'),Rm=v('rm'),W=v('rw');
+    var waste=v('waste')/100, margin=v('margin')/100, fixed=v('fixed');
+    var paper=S*Pp, ink=Pgs*Pi, machine=Mm*Pm, run=Rm*W/60;
+    var direct=(paper+ink+machine+run)*(1+waste);
+    var n=Math.max(1,copies);
+    var cpc=direct+fixed/n;
+    var sale=margin<1?cpc/(1-margin):cpc;
+    return {paper:paper*(1+waste),ink:ink*(1+waste),machine:machine*(1+waste),run:run*(1+waste),direct:direct,
+            cpc:cpc,total:cpc*n,sale:sale,saleTotal:sale*n,profit:(sale-cpc)*n,fixed:fixed,
+            be:(sale-direct)>0?Math.ceil(fixed/(sale-direct)):null};
   }
   function render(){
-    var r=calc();
-    document.getElementById('k_t').textContent=r.total.toFixed(1)+' ج';
-    document.getElementById('k_u').textContent=(r.total/r.n).toFixed(2)+' ج';
-    document.getElementById('k_s').textContent=r.sheets;
+    var r=calc(v('copies'));
+    document.getElementById('k_c').textContent=r.cpc.toFixed(2)+' ج';
+    document.getElementById('k_t').textContent=Math.round(r.total).toLocaleString('en-US')+' ج';
+    document.getElementById('k_s').textContent=r.sale.toFixed(2)+' ج';
+    document.getElementById('k_p').textContent=Math.round(r.profit).toLocaleString('en-US')+' ج';
+    document.getElementById('k_b').textContent=r.be?r.be+' نسخة':'—';
     if(!view) return;
     var cx=view.cx,w=view.w,h=view.h;
     cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
-    var parts=[['ورق',r.paperCost,'#ff4757'],['حبر',r.inkCost,'#ffa53b'],['تجهيز',r.labor,'#5ee0c0'],['ثابت',r.fixed,'#2f6df6']];
-    var maxv=Math.max.apply(null,parts.map(function(p){ return p[1]; }));
-    var bw=(w*0.82)/parts.length;
-    parts.forEach(function(p,i){
-      var bh=(p[1]/maxv)*(h*0.6);
-      cx.fillStyle=p[2];
-      cx.fillRect(w*0.09+i*bw+bw*0.16, h*0.72-bh, bw*0.68, Math.max(2,bh));
-      cx.fillStyle='#9aa1a9'; cx.font='10px Cairo,sans-serif'; cx.textAlign='center';
-      cx.fillText(p[0], w*0.09+i*bw+bw*0.5, h*0.85);
-      cx.fillStyle='#dfe7ef';
-      cx.fillText(p[1].toFixed(0), w*0.09+i*bw+bw*0.5, h*0.72-bh-6);
+    var parts=[['ورق',r.paper,'#ff4757'],['حبر',r.ink,'#ffa53b'],['ماكينة',r.machine,'#5ee0c0'],['تشغيل',r.run,'#2f6df6']];
+    var sum=parts.reduce(function(a,b){ return a+b[1]; },0)||1, x=w*0.05, y=h*0.16;
+    parts.forEach(function(p){
+      var bw=w*0.9*(p[1]/sum);
+      cx.fillStyle=p[2]; cx.fillRect(x,y,bw,h*0.13);
+      if(bw>44){ cx.fillStyle='#0d0d0d'; cx.font='10px Cairo,sans-serif'; cx.textAlign='center'; cx.fillText(p[0],x+bw/2,y+h*0.085); }
+      x+=bw;
     });
-    window.__ok=1; window.__probe={total:+r.total.toFixed(1),sheets:r.sheets,ink:+r.inkMl.toFixed(1)};
+    var pts=[], maxN=Math.max(50,v('copies')*2);
+    for(var i=1;i<=40;i++){
+      var n=Math.round(maxN*i/40), rr=calc(n);
+      pts.push([n,rr.cpc]);
+    }
+    var maxC=Math.max.apply(null,pts.map(function(p){ return p[1]; }));
+    cx.strokeStyle='#ff4757'; cx.lineWidth=2; cx.beginPath();
+    pts.forEach(function(p,i){
+      var px=w*0.06+(i/39)*w*0.88, py=h*0.9-(p[1]/maxC)*(h*0.5);
+      if(i===0) cx.moveTo(px,py); else cx.lineTo(px,py);
+    });
+    cx.stroke();
+    cx.fillStyle='#9aa1a9'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('تكلفة النسخة على محور الكمية', w*0.06, h*0.36);
+    cx.fillText('١', w*0.06, h*0.96); cx.textAlign='right'; cx.fillText(String(maxN), w*0.94, h*0.96);
+    window.__ok=1; window.__probe={perCopy:+r.cpc.toFixed(2),total:Math.round(r.total),breakEven:r.be};
   }
-  function fit(){ view=fitCanvas(cv,0.6); }
+  function fit(){ view=fitCanvas(cv,0.55); }
   Array.prototype.forEach.call(document.querySelectorAll('input'),function(el){ el.addEventListener('input',render); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-s]'),function(b){ b.onclick=function(){ sides=+b.dataset.s; render(); if(window.MIMO_SFX) MIMO_SFX.beep(640,.07); }; });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-p]'),function(b){ b.onclick=function(){ paper=b.dataset.p; render(); if(window.MIMO_SFX) MIMO_SFX.beep(720,.07); }; });
   window.addEventListener('resize',function(){ fit(); render(); });
   fit(); render();
 })();

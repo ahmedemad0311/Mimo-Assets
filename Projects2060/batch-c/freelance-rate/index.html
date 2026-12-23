@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>سعر ساعتك · Mimo</title>
-<meta name="description" content="احسب سعر ساعتك من الدخل المستهدف والمصاريف والضريبة وساعات الشغل الفعلية.">
+<meta name="description" content="سعر ساعتك ويومك وشهرك من دخلك ومصاريفك وضرايبك وساعاتك المفوترة، وتسعير مشروع.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,25 +42,39 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>سعر ساعتك</h1><span class="en">MIMO FREELANCE RATE</span></header>
-<p class="lead">دخلك المستهدف والضريبة والساعات المدفوعة بيحددوا سعر ساعتك الحقيقي.</p>
-
-<style>.row label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;font-size:.8rem}.row label input{max-width:130px}</style><div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>أرقامك</h2><div class="line"></div></div>
-  <div class="row"><label>دخل شهري مستهدف <input id="i_i" type="number" value="25000"></label><label>مصاريف ثابتة <input id="i_e" type="number" value="6000"></label></div>
-  <div class="row"><label>ضريبة % <input id="i_t" type="number" value="15"></label><label>ساعات الشغل/أسبوع <input id="i_h" type="number" value="30"></label></div>
-  <div class="row"><label>أسابيع إجازة <input id="i_v" type="number" value="4"></label><label>أيام الشغل/أسبوع <input id="i_d" type="number" value="5"></label></div>
+<p class="lead">دخلك المستهدف وضريبتك وساعاتك المفوترة بيطلعوا سعر ساعتك، ومنه تسعّر أي مشروع.</p>
+<style>.row label{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:1;min-width:0;font-size:.72rem;white-space:nowrap;overflow:hidden}.row label input,.row label select{max-width:none;width:100%;box-sizing:border-box}.row label select{padding:8px}</style>
+<div class="panel">
+  <div class="phead"><span class="idx">01</span><h2>شغلك في السنة</h2><div class="line"></div></div>
+  <div class="row"><label>صافي دخل شهري محتاجه <input id="net" type="number" value="25000"></label><label>مصاريف شغل شهرياً <input id="exp" type="number" value="6000"></label></div>
+  <div class="row"><label>ضرائب واستقطاع % <input id="tax" type="number" value="15"></label><label>هامش أمان (شهور) <input id="safe" type="number" value="1"></label></div>
+  <div class="row"><label>أيام شغل/أسبوع <input id="days" type="number" value="5"></label><label>ساعات شغل/يوم <input id="hours" type="number" value="6"></label></div>
+  <div class="row"><label>أسابيع إجازة/سنة <input id="hol" type="number" value="4"></label><label>نسبة الساعات المفوترة % <input id="bill" type="number" value="70"></label></div>
   <div class="kpis">
-    <div class="kpi"><b id="k_h">0</b><span>سعر الساعة</span></div>
-    <div class="kpi"><b id="k_d">0</b><span>سعر اليوم</span></div>
-    <div class="kpi"><b id="k_m">0</b><span>سعر الشهر</span></div>
+    <div class="kpi"><b id="k_h">—</b><span>سعر الساعة</span></div>
+    <div class="kpi"><b id="k_d">—</b><span>سعر اليوم</span></div>
+    <div class="kpi"><b id="k_m">—</b><span>الشهر</span></div>
+    <div class="kpi"><b id="k_y">—</b><span>السنة</span></div>
   </div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>الساعات المدفوعة</h2><div class="line"></div></div>
+  <div class="phead"><span class="idx">02</span><h2>تسعير مشروع</h2><div class="line"></div></div>
+  <div class="row"><label>الساعات المتوقعة <input id="ph" type="number" value="30"></label><label>هامش مخاطرة % <input id="risk" type="number" value="15"></label></div>
+  <div class="row"><label>خصم للعميل % <input id="disc" type="number" value="0"></label><label>سعر الساعة المستخدم
+    <select id="base"><option value="1">سعرك المحسوب</option><option value="1.25">+٢٥٪</option><option value="1.5">+٥٠٪</option></select></label></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_p">—</b><span>السعر للعميل</span></div>
+    <div class="kpi"><b id="k_e">—</b><span>سعر ساعتك الفعلي</span></div>
+    <div class="kpi"><b id="k_b">—</b><span>سعر اليوم</span></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="phead"><span class="idx">03</span><h2>لو بتبيع ساعات أكتر</h2><div class="line"></div></div>
   <canvas id="cv"></canvas>
+  <p class="lead" style="margin:8px 0 0">نفس الدخل المستهدف: كل ما نسبة الساعات المفوترة تزيد، سعر الساعة المطلوب يقل.</p>
 </div>
 
-<footer><span>Mimo · MIMO FREELANCE RATE</span><span>freelance-rate · batch-rep4</span></footer>
+<footer><span>Mimo · MIMO FREELANCE RATE</span><span>freelance-rate · batch-rep7</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -94,44 +108,61 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 
 (function(){
   var cv=document.getElementById('cv'), view=null;
+  function v(id){ return +document.getElementById(id).value||0; }
   function calc(){
-    var inc=+document.getElementById('i_i').value||0, exp=+document.getElementById('i_e').value||0;
-    var tax=Math.min(60,Math.max(0,+document.getElementById('i_t').value||0))/100;
-    var hw=Math.max(1,+document.getElementById('i_h').value||1), vac=+document.getElementById('i_v').value||0;
-    var dw=Math.max(1,+document.getElementById('i_d').value||1);
-    var weeks=Math.max(1,52-vac);
-    var billable=hw*(weeks/12);
-    var gross=(inc+exp)/(1-tax);
-    var hourly=gross/billable;
-    var full=40*(weeks/12);
-    return {hourly:hourly,day:hourly*(hw/dw),month:gross,billable:billable,weeks:weeks,nonbill:Math.max(0,full-billable)};
+    var net=v('net'), exp=v('exp'), tax=Math.min(70,Math.max(0,v('tax')))/100;
+    var safe=v('safe'), days=Math.max(1,v('days')), hours=Math.max(1,v('hours'));
+    var hol=v('hol'), share=Math.min(100,Math.max(5,v('bill')))/100;
+    var weeks=Math.max(1,52-hol);
+    var hoursMonth=days*hours*(weeks/12);
+    var billHours=Math.max(1,hoursMonth*share);
+    var gross=(net+exp)/(1-tax);
+    var need=gross*(1+safe/12*1);
+    var hourly=need/billHours;
+    return {hourly:hourly,day:hourly*hours,month:need,year:need*12,gross:gross,billHours:billHours,hoursMonth:hoursMonth,hours:hours,weeks:weeks,days:days};
+  }
+  function proj(r){
+    var base=r.hourly*(+document.getElementById('base').value||1);
+    var h=v('ph'), risk=v('risk')/100, disc=v('disc')/100;
+    var price=h*base*(1+risk)*(1-disc);
+    return {price:price,eff:h>0?price/h:0,day:base*(1+risk)*(1-disc)*r.hours,base:base};
   }
   function render(){
-    var r=calc();
-    document.getElementById('k_h').textContent=r.hourly.toFixed(0)+' ج';
-    document.getElementById('k_d').textContent=r.day.toFixed(0)+' ج';
-    document.getElementById('k_m').textContent=r.month.toFixed(0)+' ج';
+    var r=calc(), p=proj(r);
+    document.getElementById('k_h').textContent=Math.round(r.hourly)+' ج';
+    document.getElementById('k_d').textContent=Math.round(r.day)+' ج';
+    document.getElementById('k_m').textContent=Math.round(r.month).toLocaleString('en-US')+' ج';
+    document.getElementById('k_y').textContent=Math.round(r.year).toLocaleString('en-US')+' ج';
+    document.getElementById('k_p').textContent=Math.round(p.price).toLocaleString('en-US')+' ج';
+    document.getElementById('k_e').textContent=Math.round(p.eff)+' ج';
+    document.getElementById('k_b').textContent=Math.round(p.day)+' ج';
     if(!view) return;
     var cx=view.cx,w=view.w,h=view.h;
     cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
-    var total=r.billable+r.nonbill;
-    var bw=w*0.8, x=w*0.1;
-    cx.fillStyle='#ff4757'; cx.fillRect(x,h*0.3,bw*(r.billable/total),h*0.18);
-    cx.fillStyle='#2b313b'; cx.fillRect(x+bw*(r.billable/total),h*0.3,bw*(r.nonbill/total),h*0.18);
-    cx.fillStyle='#dfe7ef'; cx.font='11px Cairo,sans-serif'; cx.textAlign='left';
-    cx.fillText('مدفوعة '+Math.round(r.billable)+' ساعة', x, h*0.26);
-    cx.fillStyle='#9aa1a9';
-    cx.fillText('غير مدفوعة '+Math.round(r.nonbill)+' ساعة', x, h*0.58);
-    var weeks=r.weeks;
-    for(var i=0;i<Math.min(52,weeks);i++){
-      var bh=(i%4===0?h*0.16:h*0.1);
-      cx.fillStyle=i%4===0?'#5ee0c0':'#1f2530';
-      cx.fillRect(x+i*(bw/52), h*0.9-bh, Math.max(2,bw/52-2), bh);
+    var net=v('net'), exp=v('exp'), tax=Math.min(70,Math.max(0,v('tax')))/100, safe=v('safe');
+    var need=(net+exp)/(1-tax)*(1+safe/12);
+    var pts=[];
+    for(var s=20;s<=100;s+=5){
+      var bh=r.hoursMonth*(s/100);
+      pts.push([s, need/Math.max(1,bh)]);
     }
-    window.__ok=1; window.__probe={hourly:+r.hourly.toFixed(0),day:+r.day.toFixed(0),billable:Math.round(r.billable)};
+    var maxR=Math.max.apply(null,pts.map(function(q){ return q[1]; }));
+    cx.strokeStyle='#5ee0c0'; cx.lineWidth=2.2; cx.beginPath();
+    pts.forEach(function(q,i){
+      var px=w*0.07+(i/(pts.length-1))*w*0.86, py=h*0.86-(q[1]/maxR)*(h*0.62);
+      if(i===0) cx.moveTo(px,py); else cx.lineTo(px,py);
+    });
+    cx.stroke();
+    var share=Math.min(100,Math.max(20,v('bill')));
+    var idx=Math.round((share-20)/5), px=w*0.07+(idx/(pts.length-1))*w*0.86;
+    cx.strokeStyle='#ff4757'; cx.setLineDash([4,4]); cx.beginPath(); cx.moveTo(px,h*0.2); cx.lineTo(px,h*0.9); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle='#9aa1a9'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+    cx.fillText('سعر الساعة على محور نسبة الساعات المفوترة', w*0.07, h*0.13);
+    cx.fillText('٢٠٪', w*0.07, h*0.97); cx.textAlign='right'; cx.fillText('١٠٠٪', w*0.93, h*0.97);
+    window.__ok=1; window.__probe={hourly:Math.round(r.hourly),day:Math.round(r.day),project:Math.round(p.price),billableHours:Math.round(r.billHours)};
   }
-  function fit(){ view=fitCanvas(cv,0.6); }
-  Array.prototype.forEach.call(document.querySelectorAll('input'),function(el){ el.addEventListener('input',render); });
+  function fit(){ view=fitCanvas(cv,0.5); }
+  Array.prototype.forEach.call(document.querySelectorAll('input,select'),function(el){ el.addEventListener('input',render); el.addEventListener('change',render); });
   window.addEventListener('resize',function(){ fit(); render(); });
   fit(); render();
 })();
