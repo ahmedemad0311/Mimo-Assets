@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>زهر بوكر · Mimo</title>
-<meta name="description" content="خمس زهرات وأربع رميات: سيب اللي عايزه وارمِ الباقي، والترتيب من خمسة زي بعض لحد خلاص.">
+<meta name="description" content="زهر بوكر: خمس زهرات وأربع رميات: سيب اللي عايزه وارمِ الباقي، والترتيب من خمسة زي بعض لحد خلاص.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,24 +42,36 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>زهر بوكر</h1><span class="en">MIMO DICE POKER</span></header>
-<p class="lead">دوس على الزهرة تحتفظ بيها، وارمِ الباقي. كل يد ليها ترتيب ونقط، والرمية الرابعة هي آخر فرصة.</p>
+<p class="lead">زهر بوكر: خمس زهرات وأربع رميات، سيب اللي عايزه وارمِ الباقي، والترتيب من خمسة زي بعض لحد خلاص.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>الطاولة</h2><div class="line"></div></div>
+<section class="panel">
+  <div class="phead"><h2>الزهر</h2><span class="line"></span><span class="idx">01</span></div>
   <canvas id="cv"></canvas>
-  <div class="row" style="margin-top:10px"><button id="b_roll">ارمِ</button><button id="b_new">جولة جديدة</button></div>
-  <div class="kpis">
-    <div class="kpi"><b id="k_rolls">0</b><span>رميات</span></div>
-    <div class="kpi"><b id="k_hand">-</b><span>أحسن يد</span></div>
-    <div class="kpi"><b id="k_score">0</b><span>نقط</span></div>
+  <div class="row" style="margin-top:12px">
+    <button id="b_roll" class="on">ارمِ</button>
+    <button id="b_new">جولة جديدة</button>
   </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>الترتيب</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">خمس زهرات وأربع رميات. كل رمية بتقدر تسيب فيها اللي عايزه وترمي الباقي. الترتيب من الأقوى للأضعف: خمسة زي بعض، أربعة زي بعض، تلاتة واتنين، سلسلة، تلاتة زي بعض، دورين، دور، وخلاص.</p>
-</div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_hand">—</b><span>الترتيب</span></div>
+    <div class="kpi"><b id="k_roll">١</b><span>الرمية</span></div>
+    <div class="kpi"><b id="k_hold">٠</b><span>محتفظ بيهم</span></div>
+    <div class="kpi"><b id="k_best">—</b><span>أحسن ترتيب</span></div>
+  </div>
+  <p id="msg" style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:10px 0 0">دوس على الزهرة عشان تحتفظ بيها، وبعدها ارمي الباقي. عندك أربع رميات في الجولة. الترتيب بيتحدد بعد كل رمية من الخمس زهرات اللي قدامك، ولو مش عاجبك الناتج ارجع احتفظ بزهرة أو اتنين وارمِ الباقي تاني.</p>
+</section>
+<section class="panel">
+  <div class="phead"><h2>الترتيب من الأعلى للأقل</h2><span class="line"></span><span class="idx">02</span></div>
+  <div id="ranks" class="row"></div>
+  <p style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:10px 0 0">خمسة زي بعض أعلى ترتيب، بعدها أربعة زي بعض، ثم فل هاوس (تلاتة وشقين)، ثم ستريت، ثم تلاتة زي بعض، ثم دبل بير، ثم بير، وأقل حاجة خلاص يعني مفيش أي تجميع. أفضل ترتيب في الجلسة بيتحفظ في العداد اللي فوق.</p>
+</section>
+<style>
+#cv{max-width:520px;margin:0 auto}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.chip{background:#101016;border:1px solid var(--ln);border-radius:999px;padding:5px 10px;font-size:.74rem;color:var(--dim)}
+</style>
 
-<footer><span>Mimo · MIMO DICE POKER</span><span>mimo-dice-poker · batch-ah</span></footer>
+<footer><span>Mimo · MIMO DICE POKER</span><span>Mimo-DicePoker · batch-ha28</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -90,76 +102,84 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 })();
 </script>
 <script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
 
-(function(){
-  var cv=document.getElementById('cv'), view=null;
-  var dice=[0,0,0,0,0], held=[false,false,false,false,false], rolls=0, score=0, hand='-';
-  function fresh(){ for(var i=0;i<5;i++) dice[i]=1+Math.floor(Math.random()*6); }
-  function rollAll(){
-    if(rolls>=4) return;
-    for(var i=0;i<5;i++) if(!held[i]) dice[i]=1+Math.floor(Math.random()*6);
-    rolls++; window.MIMO_SFX.beep(520,.06);
-    score=score+score(dice); hand=name(dice);
-    render();
+var cv=document.getElementById('cv');
+var dice=[0,0,0,0,0], hold=[0,0,0,0,0], rollNo=1, best=null, rollAnim=null;
+var HANDS=[['خمسة زي بعض',50],['أربعة زي بعض',40],['فل هاوس',35],['ستريت',30],['ثلاثة زي بعض',25],['دبل بير',20],['بير',15],['خلاص',10]];
+document.getElementById('ranks').innerHTML=HANDS.map(function(h){ return '<span class="chip">'+h[0]+'</span>'; }).join('');
+function pip(c,x,y,s,v){
+  var u=s/4, r=Math.max(2.2,s*0.045);
+  var P={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]}[v]||[];
+  for(var i=0;i<P.length;i++){ c.beginPath(); c.arc(x+P[i][0]*u,y+P[i][1]*u,r,0,7); c.fillStyle=(v===1)?'#ff4757':'#eceff2'; c.fill(); }
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function draw(){
+  var g=fitCanvas(cv,0.30), cx=g.cx, w=g.w, h=g.h;
+  cx.clearRect(0,0,w,h);
+  var pw=w/5, s=Math.min(pw-14, h-14);
+  for(var i=0;i<5;i++){
+    var x=w-(i+1)*pw+(pw-s)/2, y=(h-s)/2;
+    rr(cx,x,y,s,s,10);
+    cx.fillStyle=hold[i]?'#241820':'#16161d'; cx.fill();
+    cx.lineWidth=2; cx.strokeStyle=hold[i]?'#ff4757':'#2b2b34'; cx.stroke();
+    if(dice[i]) pip(cx,x,y,s,dice[i]);
+    if(hold[i]){ cx.fillStyle='#ff8b95'; cx.font='700 10px Cairo,sans-serif'; cx.textAlign='center'; cx.fillText('محتفظ',x+s/2,y+s+11); }
   }
-  function counts(d){ var c={}; d.forEach(function(v){ c[v]=(c[v]||0)+1; }); return c; }
-  function name(d){
-    var c=counts(d), vals=Object.keys(c).map(Number).sort(function(a,b){return a-b});
-    var has=n=>vals.some(function(v){return c[v]===n});
-    var keys=Object.keys(c).map(Number).sort(function(a,b){return c[b]-c[a]});
-    if(has(5)) return 'خمسة زي بعض';
-    if(has(4)) return 'أربعة زي بعض';
-    if(has(3)&&has(2)) return 'تلاتة واتنين';
-    if(vals.length===5 && (vals[4]-vals[0]===4)) return 'سلسلة';
-    if(has(3)) return 'تلاتة زي بعض';
-    if(keys.filter(function(k){return c[k]===2}).length===2) return 'دورين';
-    if(has(2)) return 'دور';
-    return 'خلاص';
-  }
-  function score(d){
-    var n=name(d);
-    return {'خمسة زي بعض':50,'أربعة زي بعض':30,'تلاتة واتنين':25,'سلسلة':20,'تلاتة زي بعض':12,'دورين':8,'دور':4,'خلاص':0}[n]||0;
-  }
-  function render(){
-    if(!view) return;
-    var cx=view.cx, w=view.w, h=view.h;
-    cx.clearRect(0,0,w,h);
-    cx.fillStyle='#123a24'; cx.fillRect(0,0,w,h);
-    var s=Math.min(w/6.4, h/3.2);
-    dice.forEach(function(v,i){
-      var x=w/2+(i-2)*(s*1.15)-s/2, y=h/2-s/2;
-      cx.fillStyle=held[i]?'#ffa53b':'#f4f4f8';
-      cx.beginPath();
-      if(cx.roundRect) cx.roundRect(x,y,s,s,s*0.18); else cx.rect(x,y,s,s);
-      cx.fill();
-      var pips={1:[[0.5,0.5]],2:[[0.3,0.3],[0.7,0.7]],3:[[0.3,0.3],[0.5,0.5],[0.7,0.7]],
-        4:[[0.3,0.3],[0.7,0.3],[0.3,0.7],[0.7,0.7]],
-        5:[[0.3,0.3],[0.7,0.3],[0.5,0.5],[0.3,0.7],[0.7,0.7]],
-        6:[[0.3,0.25],[0.7,0.25],[0.3,0.5],[0.7,0.5],[0.3,0.75],[0.7,0.75]]}[v]||[];
-      cx.fillStyle='#12121a';
-      pips.forEach(function(p){ cx.beginPath(); cx.arc(x+p[0]*s, y+p[1]*s, s*0.08,0,6.2832); cx.fill(); });
-    });
-    document.getElementById('k_rolls').textContent=rolls;
-    document.getElementById('k_hand').textContent=hand;
-    document.getElementById('k_score').textContent=score;
-    window.__probe={rolls:rolls, score:score, hand:hand, dice:dice.join('')};
-  }
-  cv.addEventListener('pointerdown',function(e){
-    var r=cv.getBoundingClientRect();
-    var s=Math.min(r.width/6.4, r.height/3.2);
-    var x=e.clientX-r.left, y=e.clientY-r.top;
-    for(var i=0;i<5;i++){
-      var dx=r.width/2+(i-2)*(s*1.15)-s/2;
-      var dy=r.height/2-s/2;
-      if(x>dx && x<dx+s && y>dy && y<dy+s){ held[i]=!held[i]; window.MIMO_SFX.beep(600,.04); render(); return; }
-    }
-  });
-  document.getElementById('b_roll').onclick=rollAll;
-  document.getElementById('b_new').onclick=function(){ fresh(); held=[false,false,false,false,false]; rolls=0; score=0; hand='-'; window.MIMO_SFX.beep(460,.1); render(); };
-  function fit(){ view=window.fitCanvas(cv,0.6); render(); }
-  window.addEventListener('resize',fit);
-  fresh(); fit(); window.__ok=1;
-})();
+}
+function evaluate(v){
+  var c=[0,0,0,0,0,0,0]; v.forEach(function(d){c[d]++});
+  var kinds=c.slice(1).sort(function(a,b){return b-a});
+  var uniq=[]; for(var i=1;i<=6;i++) if(c[i]) uniq.push(i);
+  var straight=uniq.length===5 && uniq[4]-uniq[0]===4;
+  if(kinds[0]===5) return HANDS[0];
+  if(kinds[0]===4) return HANDS[1];
+  if(kinds[0]===3&&kinds[1]===2) return HANDS[2];
+  if(straight) return HANDS[3];
+  if(kinds[0]===3) return HANDS[4];
+  if(kinds[0]===2&&kinds[1]===2) return HANDS[5];
+  if(kinds[0]===2) return HANDS[6];
+  return HANDS[7];
+}
+function roll(){
+  if(rollNo>4){ document.getElementById('msg').textContent='خلصت الأربع رميات. اضغط جولة جديدة.'; return; }
+  var i=0;
+  rollAnim=setInterval(function(){
+    for(var k=0;k<5;k++) if(!hold[k]) dice[k]=1+Math.floor(Math.random()*6);
+    draw(); i++;
+    if(i>5){ clearInterval(rollAnim); rollAnim=null; finish(); }
+  },60);
+}
+function finish(){
+  var h=evaluate(dice);
+  document.getElementById('k_hand').textContent=h[0];
+  document.getElementById('k_roll').textContent=ar(rollNo);
+  var held=hold.reduce(function(a,b){return a+b},0);
+  document.getElementById('k_hold').textContent=ar(held);
+  if(best===null||h[1]>best[1]){ best=h; document.getElementById('k_best').textContent=h[0]; }
+  rollNo++;
+  document.getElementById('k_roll').textContent=ar(Math.min(rollNo,4));
+  MIMO_SFX.beep(520+rollNo*40,.07,'square');
+  draw();
+}
+cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*cv.width/r.width;
+  var i=4-Math.floor(x/(cv.width/5));
+  i=Math.max(0,Math.min(4,i));
+  if(rollNo>1){ hold[i]=hold[i]?0:1; draw();
+    document.getElementById('k_hold').textContent=ar(hold.reduce(function(a,b){return a+b},0)); }
+});
+document.getElementById('b_roll').onclick=roll;
+document.getElementById('b_new').onclick=function(){
+  dice=[0,0,0,0,0]; hold=[0,0,0,0,0]; rollNo=1;
+  document.getElementById('k_roll').textContent='١'; document.getElementById('k_hand').textContent='—';
+  document.getElementById('k_hold').textContent='٠';
+  document.getElementById('msg').textContent='جولة جديدة: ارمِ الزهر وابدأ تحتفظ باللي عاجبك.';
+  draw();
+};
+draw();
+window.__ok=1; window.__probe={rolls:rollNo};
 
 </script>
 </body>
