@@ -1,470 +1,477 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>محرك الشطرنج | Mimo Chess Engine</title>
-<meta name="description" content="محرك شطرنج حقيقي يلعب ضدك: توليد نقلات قانونية وبحث ألفا-بيتا.">
 <meta name="theme-color" content="#0d0d0d">
+<title>محرك الشطرنج · Mimo</title>
+<meta name="description" content="محرك شطرنج كامل بقواعدها: توليد النقلات، التقييم، وبحث ألفا-بيتا قبل كل نقلة.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0d0d0d;--pn:#151515;--ln:#222;--ln2:#2b2b2b;--tx:#fff;--mu:#a4b0be;--ac:#c0392b;--ac2:#ff4757;--glow:rgba(192,57,43,0.19)}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;-webkit-tap-highlight-color:transparent}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 85% -10%,rgba(217,161,59,.10),transparent 70%),radial-gradient(520px 400px at 5% 105%,rgba(255,71,87,.05),transparent 70%)}
-#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.wrap{position:relative;z-index:1;width:100%;max-width:1000px;margin:0 auto;padding:0 16px 50px}
-header{padding:32px 2px 14px;text-align:center}
-.kick{display:inline-flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.06em;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;background:#111}
-.kick b{color:var(--ac)}
-h1{font-size:clamp(1.65rem,6vw,2.6rem);font-weight:900;margin:14px 0 4px;animation:rise .8s both}
-h1 em{font-style:normal;display:inline-block;direction:ltr;margin-inline-start:.3em;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-.sub{color:var(--mu);font-size:.93rem;max-width:540px;margin:0 auto;animation:rise .8s .12s both}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes shine{to{background-position:200% 0}}
-.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
-main{display:grid;gap:12px;margin-top:8px}
-.boardwrap{animation:open .7s cubic-bezier(.2,1.15,.3,1) both;display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
-@keyframes open{from{opacity:0;transform:scale(.94) rotateX(9deg)}to{opacity:1;transform:none}}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:100%;aspect-ratio:1/1;border:1px solid #2b2b2b;border-radius:10px;overflow:hidden;direction:ltr;touch-action:manipulation;user-select:none}
-.sq{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;font-size:min(8.6vw,38px);line-height:1;cursor:pointer;transition:background .15s}
-.sq.light{background:#e8e2d6;color:#1b1b1b}
-.sq.dark{background:#5b5346;color:#f4f1ea}
-.sq.sel{box-shadow:inset 0 0 0 3px var(--ac)}
-.sq.target:after{content:'';position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(217,161,59,.75)}
-.sq.cap:after{content:'';position:absolute;inset:6%;border-radius:50%;border:3px solid rgba(217,161,59,.8)}
-.sq.last{background-image:linear-gradient(rgba(217,161,59,.22),rgba(217,161,59,.22))}
-.sq.check{box-shadow:inset 0 0 0 3px #ff4757}
-.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
-h2{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:#eaeaea}
-h2:after{content:'';flex:1;height:1px;background:#232323}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px;width:100%;max-width:430px}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:#131317;border:1px solid #262626;border-radius:12px;padding:10px}
-.stat b{display:block;font-size:.95rem;font-weight:900;color:var(--ac);line-height:1.3}
-.stat span{display:block;font-size:.68rem;color:#8d97a1;margin-top:2px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:430px}
-button{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid #2b2b2b;background:#1a1a1a;color:#dfe3e7;transition:.2s;min-height:44px}
-button:hover{border-color:var(--ac);color:#fff;transform:translateY(-1px)}
-button:active{transform:scale(.97)}
-button.primary{background:#c0392b;border-color:#c0392b;color:#171203}
-button.primary:hover{background:var(--ac);border-color:var(--ac);transform:scale(1.03)}
-button.on{background:var(--ac);border-color:var(--ac);color:#171203}
-.status{width:100%;max-width:430px;background:#131317;border:1px solid #262626;border-radius:12px;padding:10px 12px;font-size:.85rem;text-align:center}
-.status b{color:var(--ac)}
-.evalbar{width:100%;max-width:430px;height:8px;border-radius:99px;background:#262626;overflow:hidden;position:relative}
-.evalbar i{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
-.note{color:#8d97a1;font-size:.76rem;line-height:1.8;margin-top:10px}
-footer{margin-top:24px;text-align:center;color:#6f7883;font-size:.78rem}
-footer a{color:#9aa4ae;text-decoration:none;border-bottom:1px solid #2b2b2b}
-footer a:hover{color:var(--ac);border-color:var(--ac)}
-@media(min-width:820px){main{grid-template-columns:auto .8fr;align-items:start}.side{display:grid;gap:12px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
 </style>
 </head>
 <body>
-<div id="bar"></div>
-<div class="wrap">
-<header>
-  <span class="kick"><b>Mimo</b> · محرك ألعاب</span>
-  <h1>محرك الشطرنج <em>CHESS</em></h1>
-  <p class="sub">محرك يلعب شطرنجًا كاملًا: يولّد النقلات القانونية، يحسب التقييم، ويبحث بشجرة ألفا-بيتا قبل كل نقلة.</p>
-</header>
-<main>
-  <section class="boardwrap">
-    <div id="board"></div>
-    <div class="evalbar"><i id="evalfill" style="width:50%"></i></div>
-    <div class="status" id="status">دورك: الأبيض</div>
-    <div class="stats">
-      <div class="stat"><b class="mono" id="sDepth">-</b><span>عمق البحث</span></div>
-      <div class="stat"><b class="mono" id="sNodes">-</b><span>عقدة</span></div>
-      <div class="stat"><b class="mono" id="sEval">-</b><span>تقييم</span></div>
-      <div class="stat"><b class="mono" id="sMoves">-</b><span>نقلات</span></div>
-    </div>
-    <div class="btns">
-      <button class="primary" id="newgame">لعبة جديدة</button>
-      <button id="undo">تراجع</button>
-      <button id="side">العب بالأبيض</button>
-      <button id="lvl">مستوى: متوسط</button>
-    </div>
-  </section>
-  <section class="panel side">
-    <h2>المحرك</h2>
-    <p class="note" style="margin-top:0">التقييم: مادة + مواقع القطع + حرية الحركة. البحث: ألفا-بيتا بترتيب نقلات الأسر. المستويات تغيّر العمق من 2 إلى 4.</p>
-    <h2 style="margin-top:14px">آخر نقلة</h2>
-    <div class="mono" id="lastmove" style="font-size:.9rem;color:#cfd3d7">—</div>
-    <h2 style="margin-top:14px">سجل النقلات</h2>
-    <div class="mono" id="log" style="font-size:.8rem;color:#8d97a1;line-height:1.9;max-height:170px;overflow:auto">—</div>
-  </section>
-</main>
-<footer>من معرض <a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/" target="_blank" rel="noopener">Mimo</a> · قواعد كاملة: ترقية، تبييت، أسر أثناء المرور</footer>
-</div>
+<header><h1>محرك الشطرنج</h1><span class="en">MIMO CHESS ENGINE</span></header>
+<p class="lead">محرك يلعب شطرنج كامل: يولّد النقلات القانونية، يحسب التقييم، ويبحث بشجرة ألفا-بيتا قبل كل نقلة.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
+
+<section class="panel">
+  <div class="phead"><h2>الرقعـة</h2><span class="line"></span><span class="idx">01</span></div>
+  <div id="board"></div>
+  <div class="row" style="margin-top:12px;justify-content:center">
+    <button id="newgame">لعبة جديدة</button>
+    <button id="undo">تراجع</button>
+    <button id="side">العب بالأبيض</button>
+    <button id="lvl">مستوى: متوسط</button>
+  </div>
+  <p id="status" style="text-align:center;font-size:.88rem;color:#cfd6dd;margin:12px 0 0">دورك: الأبيض</p>
+  <div class="evalwrap" style="margin-top:10px"><i id="evalfill" style="width:50%"></i></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>المحرك</h2><span class="line"></span><span class="idx">02</span></div>
+  <table class="stat">
+    <tr><td>عمق البحث</td><td id="sDepth">2</td></tr>
+    <tr><td>عقد اتفحصت</td><td id="sNodes">0</td></tr>
+    <tr><td>التقييم</td><td id="sEval">0.0</td></tr>
+    <tr><td>نقلات قانونية</td><td id="sMoves">20</td></tr>
+  </table>
+  <p style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:10px 0 0">
+    التقييم: مادة + مواقع القطع + حرية الحركة. البحث: ألفا-بيتا بترتيب نقلات الأسر الأول، والمستويات تغيّر العمق من ١ إلى ٣.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>سجل النقلات</h2><span class="line"></span><span class="idx">03</span></div>
+  <div class="log" id="log"></div>
+  <p id="lastmove" style="font-size:.76rem;color:var(--dim);margin:8px 0 0">آخر نقلة: —</p>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>قواعد كاملة</h2><span class="line"></span><span class="idx">04</span></div>
+  <p style="font-size:.84rem;color:#cfd6dd;line-height:1.9;margin:0">
+    المحرك بيولّد النقلات القانونية كلها: البيدق، الحصان، الفيل، الرخ، الوزير والملك، مع التبييت وأسر المرور والترقية.
+    بعد كل نقلة بيتأكد إن الملك مش في كش، ولو مفيش نقلات قانونية بيعتبر كش مات أو تعادل.
+    كل حاجة بتتحسب في المتصفح، والبحث بيقف عند العمق اللي تختاره.
+  </p>
+</section>
+
+<style>
+#board{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#0a0a0f;border-radius:12px;padding:6px;aspect-ratio:1/1;max-width:560px;margin:0 auto;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,4.6vw,34px);line-height:1;border-radius:4px;cursor:pointer;user-select:none}
+.sq.l{background:#2b2b34}.sq.d{background:#191920}
+.sq.sel{outline:2px solid var(--ac);outline-offset:-2px}
+.sq.mv::after{content:'';position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(255,71,87,.55)}
+.sq.cap::after{content:'';position:absolute;inset:6%;border:3px solid rgba(255,71,87,.55);border-radius:50%}
+.sq.last{box-shadow:inset 0 0 0 2px rgba(255,165,59,.5)}
+.wp{color:#f4f7fb}.bp{color:#ff4757}
+.caps{display:flex;flex-wrap:wrap;gap:2px;min-height:26px;font-size:18px;align-items:center}
+.evalwrap{height:10px;background:#1a1a20;border-radius:6px;overflow:hidden;margin-top:8px;display:flex}
+.evalwrap i{display:block;height:100%;background:#f4f7fb;transition:width .25s}
+.log{max-height:180px;overflow:auto;font-size:.78rem;line-height:1.9;color:#b9c2cc}
+.log div{border-bottom:1px solid #1f1f27;padding:2px 0}
+table.stat{width:100%;border-collapse:collapse;font-size:.8rem}
+table.stat td{padding:5px 4px;border-bottom:1px solid var(--ln)}
+table.stat td:last-child{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+
+<footer><span>Mimo · MIMO CHESS ENGINE</span><span>chess-engine · batch-x</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
-"use strict";
-var START="rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR";
-var VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
-var PSTP=[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0];
-var PSTN=[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50];
-var PSTK=[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20];
-
-function parse(s){
-  var b=new Array(64);
-  for(var i=0;i<64;i++) b[i]=s[i]==='.'?'.':s[i];
-  return b;
-}
-function isWhite(p){return p!=='.'&&p===p.toUpperCase();}
-function isBlack(p){return p!=='.'&&p===p.toLowerCase();}
-function colorOf(p){return isWhite(p)?'w':'b';}
-function rc(i){return [i>>3,i&7];}
-function sq(r,c){return r*8+c;}
-function inside(r,c){return r>=0&&r<8&&c>=0&&c<8;}
-
-function newState(){
-  return {b:parse(START),turn:'w',castle:{K:true,Q:true,k:true,q:true},ep:-1,half:0,full:1};
-}
-function clone(st){
-  return {b:st.b.slice(),turn:st.turn,castle:{K:st.castle.K,Q:st.castle.Q,k:st.castle.k,q:st.castle.q},ep:st.ep,half:st.half,full:st.full};
-}
-var N_OFF=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-var K_OFF=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-var B_DIR=[[-1,-1],[-1,1],[1,-1],[1,1]];
-var R_DIR=[[-1,0],[1,0],[0,-1],[0,1]];
-
-function attacked(st,r,c,by){
-  var b=st.b,i,j,rr,cc,p;
-  // pawns
-  var pr=by==='w'?r+1:r-1;
-  for(var dc=-1;dc<=1;dc+=2){
-    cc=c+dc;
-    if(inside(pr,cc)){p=b[sq(pr,cc)];if(p!=='.'&&colorOf(p)===by&&p.toLowerCase()==='p')return true;}
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
   }
-  for(i=0;i<8;i++){
-    rr=r+N_OFF[i][0];cc=c+N_OFF[i][1];
-    if(inside(rr,cc)){p=b[sq(rr,cc)];if(p!=='.'&&colorOf(p)===by&&p.toLowerCase()==='n')return true;}
-  }
-  for(i=0;i<8;i++){
-    rr=r+K_OFF[i][0];cc=c+K_OFF[i][1];
-    if(inside(rr,cc)){p=b[sq(rr,cc)];if(p!=='.'&&colorOf(p)===by&&p.toLowerCase()==='k')return true;}
-  }
-  for(i=0;i<4;i++){
-    rr=r+B_DIR[i][0];cc=c+B_DIR[i][1];
-    while(inside(rr,cc)){
-      p=b[sq(rr,cc)];
-      if(p!=='.'){ if(colorOf(p)===by&&(p.toLowerCase()==='b'||p.toLowerCase()==='q'))return true; break; }
-      rr+=B_DIR[i][0];cc+=B_DIR[i][1];
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+/* Mimo chess engine: board 64 (a8..h1), pieces as 'wp','bk'... */
+var CHESS = (function(){
+  var START = 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR';
+  function newState(){
+    var b = new Array(64);
+    for(var i=0;i<64;i++){
+      var ch = START[i];
+      if(ch==='.'){ b[i]=null; continue; }
+      var c = (ch===ch.toUpperCase())?'w':'b';
+      b[i] = c + ch.toLowerCase();
     }
+    return {b:b, turn:'w', ep:-1, castle:'KQkq', half:0, full:1, hist:[]};
   }
-  for(i=0;i<4;i++){
-    rr=r+R_DIR[i][0];cc=c+R_DIR[i][1];
-    while(inside(rr,cc)){
-      p=b[sq(rr,cc)];
-      if(p!=='.'){ if(colorOf(p)===by&&(p.toLowerCase()==='r'||p.toLowerCase()==='q'))return true; break; }
-      rr+=R_DIR[i][0];cc+=R_DIR[i][1];
-    }
+  function clone(s){
+    return {b:s.b.slice(), turn:s.turn, ep:s.ep, castle:s.castle, half:s.half, full:s.full, hist:s.hist};
   }
-  return false;
-}
-function kingSq(st,color){
-  var k=color==='w'?'K':'k';
-  for(var i=0;i<64;i++) if(st.b[i]===k) return i;
-  return -1;
-}
-function inCheck(st,color){
-  var k=kingSq(st,color);
-  if(k<0) return false;
-  var p=rc(k);
-  return attacked(st,p[0],p[1],color==='w'?'b':'w');
-}
-function pseudo(st,color){
-  var b=st.b,mv=[],i,r,c,p,rr,cc,q,dir;
-  for(i=0;i<64;i++){
-    p=b[i];
-    if(p==='.'||colorOf(p)!==color) continue;
-    var t=p.toLowerCase(), pr=rc(i)[0], pc=rc(i)[1];
-    if(t==='p'){
-      var d=color==='w'?-1:1, start=color==='w'?6:1, last=color==='w'?0:7;
-      rr=pr+d;
-      if(inside(rr,pc)&&b[sq(rr,pc)]==='.'){
-        if(rr===last){ mv.push({f:i,t:sq(rr,pc),p:p,promo:'q'}); }
-        else{
-          mv.push({f:i,t:sq(rr,pc),p:p});
-          if(pr===start&&b[sq(pr+2*d,pc)]==='.'){
-            var epSq=sq(pr+d,pc);
-            mv.push({f:i,t:sq(pr+2*d,pc),p:p,ep:true});
+  function colorOf(p){ return p?p[0]:null; }
+  function typeOf(p){ return p?p[1]:null; }
+  function inside(r,c){ return r>=0&&r<8&&c>=0&&c<8; }
+  function sqName(i){ return 'abcdefgh'[i%8] + (8 - Math.floor(i/8)); }
+  function sqIndex(n){
+    var f = 'abcdefgh'.indexOf(n[0]), r = 8 - parseInt(n[1],10);
+    return r*8+f;
+  }
+  var DIR = {
+    n:[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],
+    b:[[-1,-1],[-1,1],[1,-1],[1,1]],
+    r:[[-1,0],[1,0],[0,-1],[0,1]],
+    k:[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]
+  };
+  function pseudo(s, color){
+    var out=[], b=s.b;
+    for(var i=0;i<64;i++){
+      var p=b[i]; if(!p||colorOf(p)!==color) continue;
+      var t=typeOf(p), r=Math.floor(i/8), c=i%8;
+      if(t==='p'){
+        var d = color==='w'?-1:1;
+        var one = (r+d)*8+c;
+        if(inside(r+d,c) && !b[one]){
+          if(r+d===0||r+d===7) out.push({from:i,to:one,promo:'q'});
+          else {
+            out.push({from:i,to:one});
+            var two=(r+2*d)*8+c;
+            if((color==='w'&&r===6)||(color==='b'&&r===1)) if(!b[two]) out.push({from:i,to:two,double:true});
           }
         }
-      }
-      for(var dc=-1;dc<=1;dc+=2){
-        cc=pc+dc;
-        if(!inside(rr,cc))continue;
-        q=b[sq(rr,cc)];
-        if(q!=='.'&&colorOf(q)!==color){
-          if(rr===last) mv.push({f:i,t:sq(rr,cc),p:p,promo:'q'});
-          else mv.push({f:i,t:sq(rr,cc),p:p});
-        } else if(q==='.'&&sq(rr,cc)===st.ep){
-          mv.push({f:i,t:sq(rr,cc),p:p,epCap:true});
+        [[d,-1],[d,1]].forEach(function(dd){
+          var rr=r+dd[0], cc=c+dd[1]; if(!inside(rr,cc)) return;
+          var j=rr*8+cc;
+          if(b[j] && colorOf(b[j])!==color){
+            if(rr===0||rr===7) out.push({from:i,to:j,cap:b[j],promo:'q'});
+            else out.push({from:i,to:j,cap:b[j]});
+          } else if(!b[j] && j===s.ep){
+            out.push({from:i,to:j,cap:(color==='w'?'bp':'wp'),ep:true});
+          }
+        });
+      } else if(t==='n'||t==='k'){
+        DIR[t].forEach(function(d){
+          var rr=r+d[0], cc=c+d[1]; if(!inside(rr,cc)) return;
+          var j=rr*8+cc;
+          if(!b[j]) out.push({from:i,to:j});
+          else if(colorOf(b[j])!==color) out.push({from:i,to:j,cap:b[j]});
+        });
+        if(t==='k'){
+          var rights = color==='w'?'KQ':'kq';
+          if(s.castle.indexOf(color==='w'?'K':'k')>=0 && !b[i+1] && !b[i+2] && b[i+3]===color+'r'
+             && !attacked(s, i, color==='w'?'b':'w') && !attacked(s, i+1, color==='w'?'b':'w') && !attacked(s, i+2, color==='w'?'b':'w'))
+            out.push({from:i,to:i+2,castle:'k'});
+          if(s.castle.indexOf(color==='w'?'Q':'q')>=0 && !b[i-1] && !b[i-2] && !b[i-3] && b[i-4]===color+'r'
+             && !attacked(s, i, color==='w'?'b':'w') && !attacked(s, i-1, color==='w'?'b':'w') && !attacked(s, i-2, color==='w'?'b':'w'))
+            out.push({from:i,to:i-2,castle:'q'});
         }
-      }
-    } else if(t==='n'){
-      for(i2=0;i2<8;i2++){
-        rr=pr+N_OFF[i2][0];cc=pc+N_OFF[i2][1];
-        if(!inside(rr,cc))continue;
-        q=b[sq(rr,cc)];
-        if(q==='.'||colorOf(q)!==color) mv.push({f:i,t:sq(rr,cc),p:p});
-      }
-    } else if(t==='k'){
-      for(var k2=0;k2<8;k2++){
-        rr=pr+K_OFF[k2][0];cc=pc+K_OFF[k2][1];
-        if(!inside(rr,cc))continue;
-        q=b[sq(rr,cc)];
-        if(q==='.'||colorOf(q)!==color) mv.push({f:i,t:sq(rr,cc),p:p});
-      }
-      // castling
-      if(color==='w'&&pr===7&&pc===4){
-        if(st.castle.K&&b[sq(7,5)]==='.'&&b[sq(7,6)]==='.'&&b[sq(7,7)]==='R'
-           &&!attacked(st,7,4,'b')&&!attacked(st,7,5,'b')&&!attacked(st,7,6,'b'))
-          mv.push({f:i,t:sq(7,6),p:p,castle:'K'});
-        if(st.castle.Q&&b[sq(7,3)]==='.'&&b[sq(7,2)]==='.'&&b[sq(7,1)]==='.'&&b[sq(7,0)]==='R'
-           &&!attacked(st,7,4,'b')&&!attacked(st,7,3,'b')&&!attacked(st,7,2,'b'))
-          mv.push({f:i,t:sq(7,2),p:p,castle:'Q'});
-      }
-      if(color==='b'&&pr===0&&pc===4){
-        if(st.castle.k&&b[sq(0,5)]==='.'&&b[sq(0,6)]==='.'&&b[sq(0,7)]==='r'
-           &&!attacked(st,0,4,'w')&&!attacked(st,0,5,'w')&&!attacked(st,0,6,'w'))
-          mv.push({f:i,t:sq(0,6),p:p,castle:'k'});
-        if(st.castle.q&&b[sq(0,3)]==='.'&&b[sq(0,2)]==='.'&&b[sq(0,1)]==='.'&&b[sq(0,0)]==='r'
-           &&!attacked(st,0,4,'w')&&!attacked(st,0,3,'w')&&!attacked(st,0,2,'w'))
-          mv.push({f:i,t:sq(0,2),p:p,castle:'q'});
-      }
-    } else {
-      var dirs = t==='b'?B_DIR : t==='r'?R_DIR : B_DIR.concat(R_DIR);
-      for(var d2=0;d2<dirs.length;d2++){
-        rr=pr+dirs[d2][0];cc=pc+dirs[d2][1];
-        while(inside(rr,cc)){
-          q=b[sq(rr,cc)];
-          if(q==='.') mv.push({f:i,t:sq(rr,cc),p:p});
-          else{ if(colorOf(q)!==color) mv.push({f:i,t:sq(rr,cc),p:p}); break; }
-          rr+=dirs[d2][0];cc+=dirs[d2][1];
-        }
+      } else {
+        var dirs = t==='q'?DIR.b.concat(DIR.r):DIR[t];
+        dirs.forEach(function(d){
+          var rr=r+d[0], cc=c+d[1];
+          while(inside(rr,cc)){
+            var j=rr*8+cc;
+            if(!b[j]) out.push({from:i,to:j});
+            else { if(colorOf(b[j])!==color) out.push({from:i,to:j,cap:b[j]}); break; }
+            rr+=d[0]; cc+=d[1];
+          }
+        });
       }
     }
+    return out;
   }
-  return mv;
-}
-var i2;
-function make(st,m){
-  var n=clone(st), b=n.b;
-  var from=m.f,to=m.t;
-  var piece=b[from];
-  var cap=b[to];
-  b[to]=piece; b[from]='.';
-  if(m.epCap){
-    var d=st.turn==='w'?1:-1;
-    b[to+d*8]='.';
+  function attacked(s, sq, by){
+    var b=s.b, r=Math.floor(sq/8), c=sq%8, i, rr, cc, j, d;
+    // pawns
+    var pd = by==='w'?1:-1; // a white pawn attacks upward, so it sits below
+    [[r+pd,c-1],[r+pd,c+1]].forEach(function(x){
+      if(inside(x[0],x[1])){ var p=b[x[0]*8+x[1]]; if(p===by+'p') i=1; }
+    });
+    if(i) return true;
+    for(var k=0;k<DIR.n.length;k++){
+      d=DIR.n[k]; rr=r+d[0]; cc=c+d[1];
+      if(inside(rr,cc) && b[rr*8+cc]===by+'n') return true;
+    }
+    for(k=0;k<DIR.k.length;k++){
+      d=DIR.k[k]; rr=r+d[0]; cc=c+d[1];
+      if(inside(rr,cc) && b[rr*8+cc]===by+'k') return true;
+    }
+    var rookDirs=DIR.r, bishopDirs=DIR.b;
+    for(k=0;k<rookDirs.length;k++){
+      d=rookDirs[k]; rr=r+d[0]; cc=c+d[1];
+      while(inside(rr,cc)){
+        j=rr*8+cc;
+        if(b[j]){
+          if(colorOf(b[j])===by && (typeOf(b[j])==='r'||typeOf(b[j])==='q')) return true;
+          break;
+        }
+        rr+=d[0]; cc+=d[1];
+      }
+    }
+    for(k=0;k<bishopDirs.length;k++){
+      d=bishopDirs[k]; rr=r+d[0]; cc=c+d[1];
+      while(inside(rr,cc)){
+        j=rr*8+cc;
+        if(b[j]){
+          if(colorOf(b[j])===by && (typeOf(b[j])==='b'||typeOf(b[j])==='q')) return true;
+          break;
+        }
+        rr+=d[0]; cc+=d[1];
+      }
+    }
+    return false;
   }
-  if(m.promo) b[to]=st.turn==='w'?'Q':'q';
-  if(m.castle==='K'){b[sq(7,5)]=b[sq(7,7)];b[sq(7,7)]='.';}
-  if(m.castle==='Q'){b[sq(7,3)]=b[sq(7,0)];b[sq(7,0)]='.';}
-  if(m.castle==='k'){b[sq(0,5)]=b[sq(0,7)];b[sq(0,7)]='.';}
-  if(m.castle==='q'){b[sq(0,3)]=b[sq(0,0)];b[sq(0,0)]='.';}
-  // castle rights
-  if(piece==='K'){n.castle.K=false;n.castle.Q=false;}
-  if(piece==='k'){n.castle.k=false;n.castle.q=false;}
-  if(from===63||to===63)n.castle.K=false;
-  if(from===56||to===56)n.castle.Q=false;
-  if(from===7||to===7)n.castle.k=false;
-  if(from===0||to===0)n.castle.q=false;
-  n.ep = m.ep ? (m.f+m.t)/2 : -1;
-  n.half = (cap!=='.'||piece.toLowerCase()==='p')?0:st.half+1;
-  n.turn = st.turn==='w'?'b':'w';
-  if(st.turn==='b') n.full=st.full+1;
-  return n;
-}
-function legal(st){
-  var out=[], ms=pseudo(st,st.turn);
-  for(var i=0;i<ms.length;i++){
-    var n=make(st,ms[i]);
-    if(!inCheck(n,st.turn)) out.push(ms[i]);
+  function kingSq(s, color){
+    for(var i=0;i<64;i++) if(s.b[i]===color+'k') return i;
+    return -1;
   }
-  return out;
-}
-function evaluate(st){
-  var s=0;
+  function make(s, mv){
+    var n = clone(s), b=n.b, color = colorOf(b[mv.from]), t=typeOf(b[mv.from]);
+    b[mv.to] = mv.promo ? color+mv.promo : b[mv.from];
+    b[mv.from] = null;
+    if(mv.ep){ b[mv.to + (color==='w'?8:-8)] = null; }
+    if(mv.castle==='k'){ b[mv.from+1]=b[mv.from+3]; b[mv.from+3]=null; }
+    if(mv.castle==='q'){ b[mv.from-1]=b[mv.from-4]; b[mv.from-4]=null; }
+    // castling rights
+    var cr = n.castle;
+    if(t==='k'){ cr = cr.replace(color==='w'?/[KQ]/g:/[kq]/g,''); }
+    if(mv.from===63||mv.to===63) cr=cr.replace('K','');
+    if(mv.from===56||mv.to===56) cr=cr.replace('Q','');
+    if(mv.from===7||mv.to===7) cr=cr.replace('k','');
+    if(mv.from===0||mv.to===0) cr=cr.replace('q','');
+    n.castle=cr;
+    n.ep = mv.double ? (mv.from + mv.to)/2 : -1;
+    n.turn = color==='w'?'b':'w';
+    n.hist = s.hist.concat([{mv:mv, prev:{ep:s.ep, castle:s.castle, half:s.half, full:s.full}}]);
+    n.half = (t==='p'||mv.cap)?0:s.half+1;
+    if(color==='b') n.full = s.full+1;
+    return n;
+  }
+  function legal(s){
+    var color=s.turn, out=[];
+    pseudo(s,color).forEach(function(mv){
+      var n=make(s,mv);
+      var k=kingSq(n,color);
+      if(k<0 || !attacked(n,k,color==='w'?'b':'w')) out.push(mv);
+    });
+    return out;
+  }
+  function inCheck(s,color){ return attacked(s, kingSq(s,color), color==='w'?'b':'w'); }
+  var VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+  var PST={
+    p:[0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+    n:[-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+    b:[-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+    r:[0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+    q:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+    k:[-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+  };
+  function evaluate(s){
+    var sc=0;
+    for(var i=0;i<64;i++){
+      var p=s.b[i]; if(!p) continue;
+      var t=typeOf(p), idx = colorOf(p)==='w' ? i : 63-i;
+      var v=VAL[t] + (PST[t]?PST[t][idx]:0);
+      sc += colorOf(p)==='w' ? v : -v;
+    }
+    return sc; // + favours white
+  }
+  function order(s, moves){
+    return moves.map(function(m){
+      var sc=0;
+      if(m.cap) sc += 10*VAL[typeOf(m.cap)] - VAL[typeOf(s.b[m.from])];
+      if(m.promo) sc += 800;
+      return {m:m, sc:sc};
+    }).sort(function(a,b){return b.sc-a.sc}).map(function(x){return x.m});
+  }
+  var NODES=0;
+  function negamax(s, depth, alpha, beta, color){
+    NODES++;
+    var moves = legal(s);
+    if(!moves.length){
+      if(inCheck(s,color)) return -99999 + (10-depth);
+      return 0;
+    }
+    if(depth===0) return color==='w' ? evaluate(s) : -evaluate(s);
+    var best=-1e9;
+    moves = order(s, moves);
+    for(var i=0;i<moves.length;i++){
+      var n = make(s, moves[i]);
+      var sc = -negamax(n, depth-1, -beta, -alpha, color==='w'?'b':'w');
+      if(sc>best) best=sc;
+      if(best>alpha) alpha=best;
+      if(alpha>=beta) break;
+    }
+    return best;
+  }
+  function best(s, depth){
+    NODES=0;
+    var color=s.turn, moves=order(s, legal(s));
+    var bestSc=-1e9, pick=null;
+    for(var i=0;i<moves.length;i++){
+      var n=make(s, moves[i]);
+      var sc=-negamax(n, depth-1, -1e9, 1e9, color==='w'?'b':'w');
+      if(sc>bestSc){ bestSc=sc; pick=moves[i]; }
+    }
+    return {mv:pick, score:color==='w'?bestSc:-bestSc, nodes:NODES};
+  }
+  function status(s){
+    var color=s.turn, moves=legal(s), chk=inCheck(s,color);
+    if(!moves.length) return chk?'checkmate':'stalemate';
+    if(s.half>=100) return 'draw';
+    return chk?'check':'playing';
+  }
+  return {newState:newState, clone:clone, legal:legal, make:make, evaluate:evaluate, best:best, status:status,
+          inCheck:inCheck, kingSq:kingSq, sqName:sqName, sqIndex:sqIndex, colorOf:colorOf, typeOf:typeOf, VAL:VAL};
+})();
+if(typeof module!=='undefined') module.exports = CHESS;
+
+
+var $=function(s){return document.querySelector(s)};
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var GLY={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
+var LEVELS=[{d:1,n:'سهل'},{d:2,n:'متوسط'},{d:3,n:'صعب'}];
+var lv=1, S=null, sel=-1, moves=[], lastFrom=-1, lastTo=-1, thinking=false, past=[], mySide='w', log=[];
+var elBoard=$('#board'), squares=[];
+function buildBoard(){
+  elBoard.innerHTML=''; squares=[];
   for(var i=0;i<64;i++){
-    var p=st.b[i];
-    if(p==='.')continue;
-    var t=p.toLowerCase(), v=VAL[t], j=isWhite(p)?i:63-i;
-    if(t==='p') v+=PSTP[j];
-    else if(t==='n') v+=PSTN[j];
-    else if(t==='k') v+=PSTK[j];
-    s += isWhite(p)? v : -v;
+    var d=document.createElement('div');
+    d.className='sq '+((Math.floor(i/8)+i%8)%2===0?'l':'d');
+    d.setAttribute('data-i',String(i));
+    d.onclick=function(e){ tap(+e.currentTarget.getAttribute('data-i')); };
+    elBoard.appendChild(d); squares.push(d);
   }
+}
+function glyph(p){ return GLY[p[0]][p[1]]; }
+function nota(mv, before){
+  var p=before.b[mv.from], t=p[1];
+  if(mv.castle) return mv.castle==='k'?'O-O':'O-O-O';
+  var s=(t==='p'?'':t.toUpperCase()) + (mv.cap?'x':'') + CHESS.sqName(mv.to);
+  if(mv.promo) s+='=Q';
   return s;
 }
-var nodes=0;
-function order(st,ms){
-  return ms.map(function(m){
-    var cap=st.b[m.t], sc=0;
-    if(cap!=='.') sc=10*VAL[cap.toLowerCase()]-VAL[m.p.toLowerCase()];
-    if(m.promo) sc+=800;
-    return {m:m,s:sc};
-  }).sort(function(a,b){return b.s-a.s;}).map(function(x){return x.m;});
-}
-function search(st,depth,alpha,beta){
-  nodes++;
-  var ms=legal(st);
-  if(ms.length===0){
-    if(inCheck(st,st.turn)) return -100000-depth;
-    return 0;
-  }
-  if(depth===0) return evaluate(st)*(st.turn==='w'?1:-1);
-  ms=order(st,ms);
-  var best=-1e9;
-  for(var i=0;i<ms.length;i++){
-    var n=make(st,ms[i]);
-    var sc=-search(n,depth-1,-beta,-alpha);
-    if(sc>best) best=sc;
-    if(best>alpha) alpha=best;
-    if(alpha>=beta) break;
-  }
-  return best;
-}
-function bestMove(st,depth){
-  var ms=order(st,legal(st)), best=null, bs=-1e9, alpha=-1e9;
-  nodes=0;
-  for(var i=0;i<ms.length;i++){
-    var n=make(st,ms[i]);
-    var sc=-search(n,depth-1,-1e9,-alpha);
-    if(sc>bs){bs=sc;best=ms[i];}
-    if(sc>alpha)alpha=sc;
-  }
-  return {m:best,score:bs};
-}
-
-var st=newState(), sel=-1, legalForSel=[], human='w', depth=3, history=[], lastMv=null, thinking=false, stack=[];
-var GLYPH={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
-function el(i){return document.getElementById(i);}
-function render(){
-  var board=el('board'), html='';
-  var chk=inCheck(st,st.turn), kSq=chk?kingSq(st,st.turn):-1;
+function draw(){
   for(var i=0;i<64;i++){
-    var r=i>>3,c=i&7;
-    var cls='sq '+(((r+c)%2===0)?'light':'dark');
-    if(i===sel)cls+=' sel';
-    if(lastMv&&(i===lastMv.f||i===lastMv.t))cls+=' last';
-    if(i===kSq)cls+=' check';
-    var tgt=legalForSel.filter(function(m){return m.t===i;});
-    if(tgt.length)cls+= (st.b[i]!=='.'||tgt[0].epCap)?' cap':' target';
-    var p=st.b[i];
-    html+='<div class="'+cls+'" data-i="'+i+'">'+(p==='.'?'':GLYPH[p])+'</div>';
+    var d=squares[i], p=S.b[i];
+    d.className='sq '+((Math.floor(i/8)+i%8)%2===0?'l':'d');
+    d.textContent=p?glyph(p):'';
+    if(p) d.classList.add(p);
+    if(i===sel) d.classList.add('sel');
+    if(i===lastFrom||i===lastTo) d.classList.add('last');
+    var t=moves.filter(function(m){return m.to===i})[0];
+    if(t) d.classList.add(t.cap?'cap':'mv');
   }
-  board.innerHTML=html;
-  var ev=evaluate(st);
-  el('sEval').textContent=(ev>0?'+':'')+(ev/100).toFixed(2);
-  el('sDepth').textContent=depth;
-  el('sNodes').textContent=nodes.toLocaleString('en-US');
-  el('sMoves').textContent=Math.ceil(history.length/2);
-  var fill=Math.max(3,Math.min(97,50+ev/12));
-  el('evalfill').style.width=fill+'%';
-  var ms=legal(st);
-  var stat;
-  if(ms.length===0){
-    stat=inCheck(st,st.turn)?'<b>كش مات</b> — '+(st.turn==='w'?'فاز الأسود':'فاز الأبيض'):'<b>تعادل</b> — لا نقلات قانونية';
-  } else if(thinking){
-    stat='المحرك يفكر…';
-  } else {
-    stat=(st.turn===human?'دورك':'دور المحرك')+' — '+(st.turn==='w'?'الأبيض':'الأسود')+(inCheck(st,st.turn)?' <b>في كش</b>':'');
-  }
-  el('status').innerHTML=stat;
-  el('bar').style.width=Math.min(100,history.length*4)+'%';
+  var st=CHESS.status(S), e=CHESS.evaluate(S)/100;
+  $('#sEval').textContent=(e>0?'+':'')+e.toFixed(1);
+  $('#sMoves').textContent=String(CHESS.legal(S).length);
+  $('#sDepth').textContent=String(LEVELS[lv].d);
+  $('#evalfill').style.width=Math.max(4,Math.min(96,50+e*4))+'%';
+  $('#status').textContent = st==='checkmate' ? ('كش مات — '+(S.turn==='w'?'الأسود كسب':'الأبيض كسب'))
+    : st==='stalemate' ? 'تعادل — مفيش نقلات قانونية'
+    : st==='draw' ? 'تعادل بقاعدة الخمسين نقلة'
+    : thinking ? 'المحرك بيفكر…'
+    : st==='check' ? 'كش على '+(S.turn==='w'?'الأبيض':'الأسود')
+    : (S.turn===mySide ? 'دورك: '+(S.turn==='w'?'الأبيض':'الأسود') : 'دور المحرك');
+  $('#log').innerHTML=log.map(function(x){return '<div>'+x+'</div>'}).join('') || '<div style="color:#5c6470">لسه مفيش نقلات</div>';
+  $('#lastmove').textContent='آخر نقلة: '+(log.length?log[log.length-1]:'—');
+  window.__probe={ply:log.length, legal:CHESS.legal(S).length, eval:Math.round(e*10)/10, status:st, side:mySide, depth:LEVELS[lv].d};
+  window.__ok=1;
 }
-function aiMove(){
-  if(thinking) return;
-  var ms=legal(st);
-  if(ms.length===0){render();return;}
-  thinking=true; render();
+function tap(i){
+  if(thinking || S.turn!==mySide) return;
+  var st=CHESS.status(S); if(st==='checkmate'||st==='stalemate') return;
+  var target=moves.filter(function(m){return m.to===i})[0];
+  if(target){ play(target); return; }
+  var p=S.b[i];
+  if(p && p[0]===mySide){ sel=i; moves=CHESS.legal(S).filter(function(m){return m.from===i}); }
+  else { sel=-1; moves=[]; }
+  draw();
+}
+function play(mv){
+  var before=S;
+  lastFrom=mv.from; lastTo=mv.to; sel=-1; moves=[];
+  past.push(S); S=CHESS.make(S,mv);
+  log.push((Math.ceil(log.length/1)%2===0?'':'')+nota(mv,before));
+  if(window.MIMO_SFX) MIMO_SFX.beep(mv.cap?300:520,.07,'square');
+  draw();
+  var st=CHESS.status(S);
+  if(st==='checkmate'||st==='stalemate') return;
+  engineTurn();
+}
+function engineTurn(){
+  if(S.turn===mySide) return;
+  thinking=true; draw();
   setTimeout(function(){
-    var res=bestMove(st,depth);
-    if(res.m){
-      stack.push({st:st,last:lastMv,len:history.length});
-      var note2=notation(res.m,st);
-      st=make(st,res.m);
-      lastMv=res.m;
-      history.push(note2);
-      el('lastmove').textContent=history[history.length-1]+'  ('+(res.score>0?'+':'')+(res.score/100).toFixed(2)+')';
-      el('log').textContent=history.join(' ');
-    }
-    thinking=false; sel=-1; legalForSel=[]; render();
-  },60);
+    var r=CHESS.best(S, LEVELS[lv].d);
+    thinking=false;
+    if(r.mv){ var before=S; past.push(S); lastFrom=r.mv.from; lastTo=r.mv.to; S=CHESS.make(S,r.mv); log.push(nota(r.mv,before)); }
+    $('#sNodes').textContent=String(r.nodes);
+    if(window.MIMO_SFX) MIMO_SFX.beep(420,.07,'triangle');
+    draw();
+  }, 40);
 }
-function notation(m,stt){
-  var f=rc(m.f),t=rc(m.t);
-  var files='abcdefgh';
-  var p=stt.b[m.f];
-  var name=(p.toLowerCase()==='p'?'':p.toUpperCase());
-  var cap=stt.b[m.t]!=='.'?'x':'';
-  return name+files[f[1]]+(8-f[0])+cap+files[t[1]]+(8-t[0])+(m.promo?'Q':'');
-}
-el('board').addEventListener('click',function(ev){
-  var cell=ev.target.closest('.sq'); if(!cell||thinking)return;
-  if(st.turn!==human) return;
-  var i=+cell.dataset.i;
-  var p=st.b[i];
-  if(sel>=0){
-    var mv=legalForSel.filter(function(m){return m.t===i;})[0];
-    if(mv){
-      stack.push({st:st,last:lastMv,len:history.length});
-      var note=notation(mv,st);
-      st=make(st,mv); lastMv=mv; history.push(note); if(window.MimoSFX)MimoSFX.play('tick');
-      el('lastmove').textContent=history[history.length-1];
-      el('log').textContent=history.join(' ');
-      sel=-1; legalForSel=[]; render();
-      if(!thinking) aiMove();
-      return;
-    }
-  }
-  if(p!=='.'&&colorOf(p)===human){
-    sel=i;
-    legalForSel=legal(st).filter(function(m){return m.f===i;});
-  } else { sel=-1; legalForSel=[]; }
-  render();
-});
-el('newgame').addEventListener('click',function(){
-  st=newState(); sel=-1; legalForSel=[]; history=[]; lastMv=null; nodes=0; stack=[];
-  el('log').textContent='—'; el('lastmove').textContent='—';
-  render();
-  if(human==='b') aiMove();
-});
-el('undo').addEventListener('click',function(){
-  if(thinking||!stack.length)return;
-  var e1=stack.pop();
-  st=e1.st; lastMv=e1.last; history=history.slice(0,e1.len);
-  if(st.turn!==human&&stack.length){
-    var e2=stack.pop();
-    st=e2.st; lastMv=e2.last; history=history.slice(0,e2.len);
-  }
-  sel=-1; legalForSel=[]; nodes=0;
-  el('log').textContent=history.length?history.join(' '):'—';
-  el('lastmove').textContent=history.length?history[history.length-1]:'—';
-  render();
-});
-el('side').addEventListener('click',function(){
-  human=human==='w'?'b':'w';
-  this.textContent=human==='w'?'العب بالأبيض':'العب بالأسود';
-  st=newState(); history=[]; lastMv=null; sel=-1; legalForSel=[]; nodes=0; stack=[];
-  el('log').textContent='—'; el('lastmove').textContent='—';
-  render();
-  if(human==='b') aiMove();
-});
-el('lvl').addEventListener('click',function(){
-  depth = depth===2?3:depth===3?4:2;
-  this.textContent='مستوى: '+(depth===2?'سهل':depth===3?'متوسط':'صعب');
-  render();
-});
-render();
-})();
+$('#newgame').onclick=function(){
+  S=CHESS.newState(); past=[]; log=[]; sel=-1; moves=[]; lastFrom=lastTo=-1; thinking=false;
+  $('#sNodes').textContent='0'; draw(); engineTurn();
+};
+$('#undo').onclick=function(){
+  if(thinking) return;
+  if(past.length) S=past.pop();
+  if(past.length && S.turn!==mySide) S=past.pop();
+  log=log.slice(0,-1); sel=-1; moves=[]; lastFrom=lastTo=-1; draw();
+};
+$('#side').onclick=function(){
+  mySide = mySide==='w'?'b':'w';
+  $('#side').textContent = mySide==='w'?'العب بالأبيض':'العب بالأسود';
+  S=CHESS.newState(); past=[]; log=[]; sel=-1; moves=[]; lastFrom=lastTo=-1; thinking=false; draw(); engineTurn();
+};
+$('#lvl').onclick=function(){ lv=(lv+1)%LEVELS.length; $('#lvl').textContent='مستوى: '+LEVELS[lv].n; draw(); };
+buildBoard(); S=CHESS.newState(); draw();
+
 </script>
 </body>
 </html>
