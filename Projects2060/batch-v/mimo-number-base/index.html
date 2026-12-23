@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>أنظمة العد · Mimo</title>
-<meta name="description" content="تحويل بين الأنظمة مع خطوات القسمة مكتوبة ووزن كل خانة مرسوم.">
+<meta name="description" content="تحويل رقم بين أساسات ٢ و٨ و١٠ و١٦ و٣٦، مع رسم لوزن كل خانة في الأساس الحالي.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,28 +42,24 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>أنظمة العد</h1><span class="en">MIMO NUMBER BASE</span></header>
-<p class="lead">شوف خطوات القسمة اللي بتطلع الرقم في الأساس الجديد، ووزن كل خانة.</p>
+<p class="lead">نفس الرقم بأساسات مختلفة، والرسم بيوري وزن كل خانة.</p>
 
 <div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>التحويل</h2><div class="line"></div></div>
-  <div class="row"><input id="num" type="number" value="2026" style="direction:ltr;text-align:left"><input id="base" type="number" value="2" min="2" max="36" style="max-width:80px;direction:ltr"></div>
-  <div class="row" style="margin-top:8px"><button data-b="2">٢</button><button data-b="8">٨</button><button data-b="10">١٠</button><button data-b="16">١٦</button></div>
-  <div class="kpis">
-    <div class="kpi"><b id="k_r">0</b><span>الناتج</span></div>
-    <div class="kpi"><b id="k_d">0</b><span>عدد الخانات</span></div>
-    <div class="kpi"><b id="k_s">0</b><span>خطوات القسمة</span></div>
+  <div class="phead"><span class="idx">01</span><h2>الأساس</h2><div class="line"></div></div>
+  <div class="row">
+    <input id="in" type="text" value="255" style="direction:ltr;text-align:left">
+    <input id="from" type="number" value="10" min="2" max="36" style="max-width:90px;direction:ltr;text-align:left">
   </div>
+  <div class="row" style="margin-top:8px"><button id="b_2">٢</button><button id="b_8">٨</button><button id="b_16">١٦</button><button id="b_36">٣٦</button><button id="b_rand">عشوائي</button></div>
+  <div id="table" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:10px;font-size:.8rem"></div>
 </div>
 <div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>خطوات القسمة</h2><div class="line"></div></div>
-  <div id="steps" style="font-family:monospace;font-size:.78rem;color:#9aa1a9;direction:ltr;text-align:left;max-height:130px;overflow:auto"></div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">03</span><h2>الأوزان</h2><div class="line"></div></div>
+  <div class="phead"><span class="idx">02</span><h2>الخانات</h2><div class="line"></div></div>
   <canvas id="cv"></canvas>
+  <p class="lead" style="margin:10px 0 0">نفس الرقم بأساسات مختلفة: القيمة اللي بتشوفها هي نفسها، اللي بيتغير هو عدد الخانات ووزن كل خانة. الرسم بيوري وزن كل خانة في الأساس الحالي.</p>
 </div>
 
-<footer><span>Mimo · MIMO NUMBER BASE</span><span>mimo-number-base · batch-rep3</span></footer>
+<footer><span>Mimo · MIMO NUMBER BASE</span><span>Mimo-NumberBase · batch-rep1</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -96,46 +92,62 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <script>
 
 (function(){
-  var cv=document.getElementById('cv'), view=null, val=2026, base=2, digits=[], steps=[];
-  function convert(){
-    val=Math.max(0,Math.floor(+document.getElementById('num').value||0));
-    base=Math.max(2,Math.min(36,Math.floor(+document.getElementById('base').value||2)));
-    var D='0123456789abcdefghijklmnopqrstuvwxyz', v=val, out='';
-    steps=[];
-    if(v===0) out='0';
-    while(v>0){ var rem=v%base; steps.push([v,base,Math.floor(v/base),D[rem]]); out=D[rem]+out; v=Math.floor(v/base); }
-    digits=out.split('');
-    document.getElementById('k_r').textContent=out;
-    document.getElementById('k_d').textContent=digits.length;
-    document.getElementById('k_s').textContent=steps.length;
-    document.getElementById('steps').innerHTML=steps.map(function(s){
-      return s[0]+' ÷ '+s[1]+' = '+s[2]+' والباقي '+s[3];
-    }).join('<br>')||'الرقم صفر';
-    render();
+  var cv=document.getElementById('cv'), view=null, val=255, base=10, digits=[];
+  function toBase(n,b){
+    if(n===0) return '0';
+    var d='0123456789abcdefghijklmnopqrstuvwxyz', out='';
+    while(n>0){ out=d[n%b]+out; n=Math.floor(n/b); }
+    return out;
+  }
+  function fromBase(s,b){
+    var d='0123456789abcdefghijklmnopqrstuvwxyz', v=0;
+    s=s.toLowerCase().replace(/\s/g,'');
+    for(var i=0;i<s.length;i++){
+      var k=d.indexOf(s[i]); if(k<0||k>=b) return null;
+      v=v*b+k;
+    }
+    return v;
   }
   function render(){
+    var box=document.getElementById('table'); box.innerHTML='';
+    [2,8,10,16,36].forEach(function(b){
+      var d=document.createElement('div');
+      d.style.cssText='background:#101016;border:1px solid '+(b===base?'#ff4757':'#26262e')+';border-radius:9px;padding:6px 8px;direction:ltr;text-align:left';
+      d.textContent='base '+b+' → '+toBase(val,b);
+      box.appendChild(d);
+    });
+    digits=toBase(val,base).split('');
+    document.getElementById('from').value=base;
     if(!view) return;
     var cx=view.cx,w=view.w,h=view.h;
-    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
+    cx.fillStyle='#08090d'; cx.fillRect(0,0,w,h);
     var n=digits.length, bw=(w*0.86)/Math.max(1,n), maxv=Math.pow(base,n-1)||1;
     digits.forEach(function(ch,i){
-      var power=n-1-i, weight=Math.pow(base,power);
-      var bh=(weight/maxv)*(h*0.66);
-      cx.fillStyle='rgba(47,109,246,'+(0.35+0.5*(i+1)/n)+')';
-      cx.fillRect(w*0.07+i*bw+bw*0.18, h*0.8-Math.max(6,bh), bw*0.64, Math.max(6,bh));
+      var power=n-1-i, weight=Math.pow(base,power), bh=(weight/maxv)*(h*0.7);
+      cx.fillStyle='rgba(255,71,87,'+(0.35+0.5*(i+1)/n)+')';
+      cx.fillRect(w*0.07+i*bw+bw*0.18,h*0.82-Math.max(6,bh),bw*0.64,Math.max(6,bh));
       cx.fillStyle='#dfe7ef'; cx.font='11px monospace'; cx.textAlign='center';
-      cx.fillText(ch, w*0.07+i*bw+bw*0.5, h*0.9);
+      cx.fillText(ch, w*0.07+i*bw+bw*0.5, h*0.90);
     });
-    window.__ok=1; window.__probe={value:val,base:base,digits:n,steps:steps.length};
+    window.__ok=1; window.__probe={value:val,base:base,digits:n};
   }
-  function fit(){ view=fitCanvas(cv,0.4); }
-  document.getElementById('num').addEventListener('input',convert);
-  document.getElementById('base').addEventListener('input',convert);
-  Array.prototype.forEach.call(document.querySelectorAll('[data-b]'),function(b){
-    b.onclick=function(){ document.getElementById('base').value=b.dataset.b; convert(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.07); };
+  function fit(){ view=fitCanvas(cv,0.42); }
+  document.getElementById('in').addEventListener('input',function(){
+    var v=fromBase(this.value,base);
+    if(v!==null){ val=v; render(); }
   });
-  window.addEventListener('resize',function(){ fit(); convert(); });
-  fit(); convert();
+  document.getElementById('from').addEventListener('input',function(){
+    var b=Math.max(2,Math.min(36,+this.value||10)); base=b; render();
+  });
+  [['b_2',2],['b_8',8],['b_16',16],['b_36',36]].forEach(function(p){
+    document.getElementById(p[0]).onclick=function(){ base=p[1]; render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.07); };
+  });
+  document.getElementById('b_rand').onclick=function(){
+    val=Math.floor(Math.random()*100000); document.getElementById('in').value=toBase(val,base);
+    render(); if(window.MIMO_SFX) MIMO_SFX.beep(720,.08);
+  };
+  window.addEventListener('resize',function(){ fit(); render(); });
+  fit(); render();
 })();
 
 </script>
