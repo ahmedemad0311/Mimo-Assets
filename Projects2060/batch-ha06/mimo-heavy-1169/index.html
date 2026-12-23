@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>خريطة نشاط · Mimo</title>
-<meta name="description" content="خريطة حرارية لسنة كاملة: كل مربع يوم وشدته حجم النشاط، مع الانقطاعات.">
+<meta name="description" content="خريطة حرارية لسنة كاملة: كل مربع يوم وشدته حجم النشاط، مع الانقطاعات وأطول سلسلة.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,22 +42,45 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>خريطة نشاط</h1><span class="en">MIMO ACTIVITY HEATMAP</span></header>
-<p class="lead">سنة كاملة في مربعات، والفراغات بتوري أيام التوقف.</p>
+<p class="lead">سنة كاملة في مربعات، والشدة بتدل على حجم النشاط، والفراغات بتوري أيام التوقف.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>السنة</h2><div class="line"></div></div>
-  <canvas id="cv"></canvas>
-  <div class="row" style="margin-top:10px"><button id="b_new">بيانات جديدة</button><button id="b_gap">زوّد الانقطاعات</button></div>
-  <div class="kpis">
-    <div class="kpi"><b id="k_s">0</b><span>يوم فيه نشاط</span></div>
-    <div class="kpi"><b id="k_m">0</b><span>أعلى يوم</span></div>
-    <div class="kpi"><b id="k_a">0</b><span>المتوسط</span></div>
+<section class="panel">
+  <div class="phead"><h2>السنة</h2><span class="line"></span><span class="idx">01</span></div>
+  <canvas id="cv" style="height:200px"></canvas>
+  <div class="row" style="margin-top:12px">
+    <button id="b_new">بيانات جديدة</button>
+    <button id="b_gap">زوّد الانقطاعات</button>
+    <button id="b_less">قلّل الانقطاعات</button>
   </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>القراءة</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">كل مربع يوم، والشدة بتدل على حجم النشاط. الشكل ده بيبان فيه الانقطاعات والأيام التقيلة على طول: الصفوف المنتظمة معناها استمرارية، والفراغات معناها توقف.</p>
-</div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_a">٠</b><span>يوم فيه نشاط</span></div>
+    <div class="kpi"><b id="k_m">٠</b><span>أعلى يوم</span></div>
+    <div class="kpi"><b id="k_s">٠</b><span>المتوسط</span></div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:.72rem;color:var(--dim)">
+    <span>أقل</span>
+    <i style="width:12px;height:12px;border-radius:3px;background:#161620;display:inline-block"></i>
+    <i style="width:12px;height:12px;border-radius:3px;background:#5a2730;display:inline-block"></i>
+    <i style="width:12px;height:12px;border-radius:3px;background:#a83543;display:inline-block"></i>
+    <i style="width:12px;height:12px;border-radius:3px;background:#ff4757;display:inline-block"></i>
+    <span>أكتر</span>
+    <span id="sel" style="margin-inline-start:auto"></span>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>القراءة</h2><span class="line"></span><span class="idx">02</span></div>
+  <p style="font-size:.84rem;color:#cfd6dd;line-height:1.9;margin:0">
+    كل مربع يوم، والشدة بتدل على حجم النشاط. الشكل ده بيبان فيه الانقطاعات والأيام التقيلة على طول:
+    الصفوف المنتظمة معناها استمرارية، والفراغات معناها توقف. دوس على أي مربع تشوف تاريخه وقيمته.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>أطول السلاسل</h2><span class="line"></span><span class="idx">03</span></div>
+  <div id="streaks" style="font-size:.82rem;color:#cfd6dd;line-height:1.9"></div>
+</section>
 
 <footer><span>Mimo · MIMO ACTIVITY HEATMAP</span><span>mimo-heavy-1169 · batch-ha06</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
@@ -90,43 +113,94 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 })();
 </script>
 <script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
 
-(function(){
-  var cv=document.getElementById('cv'), view=null, days=[], gap=0.25;
-  function reset(){
-    days=[];
-    for(var i=0;i<371;i++){
-      var active=Math.random()>gap;
-      days.push(active?Math.floor(Math.random()*5)+1:0);
-    }
+var $=function(s){return document.querySelector(s)};
+var cv=$('#cv'), view=null, data=[], gapBoost=0, seed=7;
+function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
+function gen(){
+  data=[];
+  var today=new Date(); today.setHours(12,0,0,0);
+  var start=new Date(today); start.setDate(start.getDate()-364);
+  var momentum=0.4, gapLeft=0;
+  for(var i=0;i<365;i++){
+    var d=new Date(start); d.setDate(start.getDate()+i);
+    var weekend = d.getDay()===5 || d.getDay()===6;
+    if(gapLeft>0){ data.push({d:d, v:0}); gapLeft--; continue; }
+    if(rnd() < 0.035 + gapBoost*0.05){ gapLeft = 1+Math.floor(rnd()*4); data.push({d:d, v:0}); continue; }
+    momentum = Math.max(0.05, Math.min(1, momentum + (rnd()-0.45)*0.35));
+    var base = weekend ? momentum*0.55 : momentum;
+    var v = Math.round(base*(1+rnd()*7));
+    if(rnd()<0.05) v += 6+Math.floor(rnd()*8);
+    data.push({d:d, v:v});
   }
-  function render(){
-    if(!view) return;
-    var cx=view.cx,w=view.w,h=view.h;
-    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
-    var cols=53, rows=7;
-    var cell=Math.min((w*0.9)/cols,(h*0.8)/rows);
-    var ox=(w-cell*cols)/2, oy=(h-cell*rows)/2;
-    var COL=['#141a22','#1f4d3a','#2f7a52','#3fb36c','#5ee0c0'];
-    var maxv=0, sum=0, active=0;
-    days.forEach(function(v,i){
-      var c=Math.floor(i/7), r=i%7;
-      if(v>maxv) maxv=v;
-      if(v){ active++; sum+=v; }
-      cx.fillStyle=COL[Math.min(4,v)];
-      cx.fillRect(ox+c*cell+1, oy+r*cell+1, cell-2, cell-2);
-    });
-    document.getElementById('k_s').textContent=active;
-    document.getElementById('k_m').textContent=maxv;
-    document.getElementById('k_a').textContent=(sum/Math.max(1,active)).toFixed(1);
-    window.__ok=1; window.__probe={days:days.length,active:active,max:maxv};
+  compute();
+}
+function compute(){
+  var active=data.filter(function(x){return x.v>0});
+  var max=active.reduce(function(a,b){return Math.max(a,b.v)},0);
+  var sum=active.reduce(function(a,b){return a+b.v},0);
+  $('#k_a').textContent=ar(active.length);
+  $('#k_m').textContent=ar(max);
+  $('#k_s').textContent=ar(active.length?Math.round(sum/active.length):0);
+  // streaks
+  var best=0, run=0, bestEnd=null;
+  data.forEach(function(x){ if(x.v>0){ run++; if(run>best){best=run; bestEnd=x.d;} } else run=0; });
+  var cur=0;
+  for(var i=data.length-1;i>=0;i--){ if(data[i].v>0) cur++; else break; }
+  $('#streaks').innerHTML='أطول سلسلة: <b style="color:var(--ac2)">'+ar(best)+' يوم</b>'
+    + (bestEnd? ' (خلصت '+ar(bestEnd.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}))+')' : '')
+    + ' · السلسلة الحالية: <b style="color:var(--ac2)">'+ar(cur)+' يوم</b>';
+  window.__probe={days:data.length, active:active.length, max:max, avg:active.length?Math.round(sum/active.length):0, streak:best};
+  window.__ok=1;
+}
+function draw(){
+  if(!view) view=window.fitCanvas(cv,0.30);
+  var cx=view.cx, W=view.w, H=view.h;
+  cx.clearRect(0,0,W,H);
+  var max=Math.max(1,data.reduce(function(a,b){return Math.max(a,b.v)},0));
+  var cols=53, rows=7, pad=12, band=16;
+  var cell=Math.min((W-pad*2)/cols, (H-pad*2-band)/rows);
+  var ox=(W-(cell*cols))/2, oy=(H-(cell*rows)-band)/2 + band;
+  var shades=['#161620','#5a2730','#a83543','#ff4757'];
+  for(var i=0;i<data.length;i++){
+    var d=data[i], wk=Math.floor(i/7), dy=i%7;
+    var x=ox+wk*cell, y=oy+dy*cell;
+    var v=d.v, col;
+    if(v===0) col=shades[0];
+    else if(v<=max*0.25) col=shades[1];
+    else if(v<=max*0.6) col=shades[2];
+    else col=shades[3];
+    cx.fillStyle=col;
+    cx.fillRect(x, y, Math.max(1,cell-1.5), Math.max(1,cell-1.5));
   }
-  function fit(){ view=fitCanvas(cv,0.42); }
-  document.getElementById('b_new').onclick=function(){ reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(620,.1); };
-  document.getElementById('b_gap').onclick=function(){ gap=gap>=0.5?0.1:gap+0.12; reset(); render(); if(window.MIMO_SFX) MIMO_SFX.beep(700,.08); };
-  window.addEventListener('resize',function(){ fit(); render(); });
-  reset(); fit(); render();
-})();
+  // month labels
+  cx.fillStyle='#6b7280'; cx.font='10px Cairo,sans-serif'; cx.textAlign='left';
+  var lastM=-1;
+  for(var w=0;w<cols;w++){
+    var idx=w*7; if(idx>=data.length) break;
+    var m=data[idx].d.getMonth();
+    if(m!==lastM){ lastM=m; cx.fillText(data[idx].d.toLocaleDateString('ar-EG',{month:'short'}), ox+w*cell, oy-4); }
+  }
+  window.__ok=1;
+}
+cv.addEventListener('click',function(e){
+  var r=cv.getBoundingClientRect();
+  var W=view.w,H=view.h, cols=53, rows=7, pad=12, band=16;
+  var cell=Math.min((W-pad*2)/cols,(H-pad*2-band)/rows);
+  var ox=(W-(cell*cols))/2, oy=(H-(cell*rows)-band)/2 + band;
+  var wk=Math.floor((e.clientX-r.left-ox)/cell), dy=Math.floor((e.clientY-r.top-oy)/cell);
+  var i=wk*7+dy;
+  if(i<0||i>=data.length) return;
+  var d=data[i];
+  $('#sel').textContent=d.d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+' · '+ar(d.v)+' نشاط';
+});
+$('#b_new').onclick=function(){ seed=Math.floor(Math.random()*1e6)+1; gen(); draw(); };
+$('#b_gap').onclick=function(){ gapBoost=Math.min(3,gapBoost+1); gen(); draw(); };
+$('#b_less').onclick=function(){ gapBoost=Math.max(0,gapBoost-1); gen(); draw(); };
+window.addEventListener('resize',function(){ view=null; draw(); });
+gen(); draw();
 
 </script>
 </body>

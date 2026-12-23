@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>بريل · Mimo</title>
-<meta name="description" content="تحويل نص لبريل بخانات مرسومة نقط بنقط، مع النص البرايل الناتج.">
+<meta name="description" content="اكتب نص وشوف خانات بريل بنقطها والنص الجاهز للنسخ، مع وضع تدريب.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,24 +42,59 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 </head>
 <body>
 <header><h1>بريل</h1><span class="en">MIMO BRAILLE</span></header>
-<p class="lead">اكتب نص وشوف خانات بريل بنقطها والنص الجاهز للنسخ.</p>
+<p class="lead">اكتب نص وتشوف خانات بريل بنقطها والناتج الجاهز للنسخ، وتتدرّب على النقط في وضع التدريب.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>النص</h2><div class="line"></div></div>
-  <input id="in" type="text" value="MIMO 2026" style="direction:ltr;text-align:left">
+<section class="panel">
+  <div class="phead"><h2>النص</h2><span class="line"></span><span class="idx">01</span></div>
+  <label for="in">اكتب نص عربي أو إنجليزي</label>
+  <input id="in" type="text" value="mimo" placeholder="اكتب هنا…" autocomplete="off">
   <div class="kpis">
-    <div class="kpi"><b id="k_c">0</b><span>حرف</span></div>
-    <div class="kpi"><b id="k_d">0</b><span>خانة بريل</span></div>
-    <div class="kpi"><b id="k_r">—</b><span>الناتج</span></div>
+    <div class="kpi"><b id="k_c">٠</b><span>حرف</span></div>
+    <div class="kpi"><b id="k_r">٠</b><span>خانة بريل</span></div>
+    <div class="kpi"><b id="k_d">٠</b><span>نقطة مرفوعة</span></div>
   </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>الخانات</h2><div class="line"></div></div>
-  <canvas id="cv"></canvas>
-  <div id="out" style="margin-top:10px;font-size:1.4rem;color:#5ee0c0;direction:ltr;text-align:left;word-break:break-all"></div>
-</div>
+  <div style="margin-top:10px">
+    <div style="font-size:.74rem;color:var(--dim);margin-bottom:4px">الناتج — قابل للنسخ</div>
+    <div id="out" style="background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:1.3rem;letter-spacing:2px;word-break:break-all;direction:ltr;text-align:left;min-height:44px"></div>
+    <div class="row" style="margin-top:8px"><button id="copy">انسخ الناتج</button></div>
+  </div>
+</section>
 
-<footer><span>Mimo · MIMO BRAILLE</span><span>mimo-braille · batch-rep3</span></footer>
+<section class="panel">
+  <div class="phead"><h2>الخانات</h2><span class="line"></span><span class="idx">02</span></div>
+  <canvas id="cv" style="height:220px"></canvas>
+  <p style="color:var(--dim);font-size:.76rem;line-height:1.8;margin:8px 0 0">كل خانة ست نقط: عمودين × تلات صفوف. النقطة المرفوعة بتترسم مليانة.</p>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>وضع التدريب</h2><span class="line"></span><span class="idx">03</span></div>
+  <p style="font-size:.82rem;color:#cfd6dd;line-height:1.9;margin:0 0 10px">بيطلعلك حرف، وانت بتدوس على النقط الصح. النتيجة بتتحسب على طول.</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <div id="cell" style="display:grid;grid-template-columns:repeat(2,42px);gap:6px;background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px"></div>
+    <div>
+      <div style="font-size:.76rem;color:var(--dim)">الحرف المطلوب</div>
+      <div id="target" style="font-size:1.6rem;font-weight:900">—</div>
+      <div id="res" style="font-size:.8rem;color:var(--dim);margin-top:4px">دوس على النقط</div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="check">تحقّق</button>
+    <button id="next">حرف تاني</button>
+    <button id="clear">امسح النقط</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_ok">٠</b><span>صح</span></div>
+    <div class="kpi"><b id="k_bad">٠</b><span>غلط</span></div>
+  </div>
+</section>
+
+<style>
+#cell button{width:42px;height:42px;border-radius:50%;padding:0;font-size:0;background:#15151c;border:1px solid var(--ln)}
+#cell button.on{background:var(--ac);border-color:var(--ac)}
+</style>
+
+<footer><span>Mimo · MIMO BRAILLE</span><span>mimo-braille · batch-s</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -90,49 +125,109 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 })();
 </script>
 <script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
 
-(function(){
-  var cv=document.getElementById('cv'), view=null, cells=[];
-  var MAP={'A':1,'B':3,'C':9,'D':25,'E':17,'F':11,'G':27,'H':19,'I':10,'J':26,'K':5,'L':7,'M':13,'N':29,'O':21,'P':15,'Q':31,'R':23,'S':14,'T':30,'U':37,'V':39,'W':58,'X':45,'Y':61,'Z':53,
-  '1':2,'2':6,'3':18,'4':50,'5':34,'6':22,'7':54,'8':38,'9':46,'0':42,' ':0};
-  function render(){
-    if(!view) return;
-    var cx=view.cx,w=view.w,h=view.h;
-    cx.fillStyle='#07080d'; cx.fillRect(0,0,w,h);
-    var txt=(document.getElementById('in').value||'').toUpperCase();
-    cells=[]; var out='';
-    for(var i=0;i<txt.length;i++){
-      var c=txt[i];
-      if(c===' '){ out+=' '; continue; }
-      var code=MAP[c];
-      if(code===undefined){ out+='?'; continue; }
-      cells.push(code);
-      out+=String.fromCharCode(0x2800+code);
-    }
-    document.getElementById('out').textContent=out;
-    document.getElementById('k_c').textContent=txt.length;
-    document.getElementById('k_d').textContent=cells.length;
-    document.getElementById('k_r').textContent=out.slice(0,12);
-    var n=Math.max(1,cells.length), cw=Math.min((w*0.92)/n,(h*0.8)/2.2), gap=cw*0.2;
-    cells.forEach(function(code,i){
-      var x=w*0.04+i*(cw+gap), y=h*0.2;
-      cx.strokeStyle='#2b313b'; cx.lineWidth=1;
-      cx.strokeRect(x,y,cw,cw*2);
-      for(var d=0;d<6;d++){
-        if(code & (1<<d)){
-          var col=d<3?0:1, row=d<3?d:d-3;
-          cx.fillStyle='#ff4757';
-          cx.beginPath(); cx.arc(x+cw*(col?0.68:0.32), y+cw*0.36+row*cw*0.64, cw*0.17,0,6.2832); cx.fill();
-        }
-      }
-    });
-    window.__ok=1; window.__probe={chars:txt.length,cells:cells.length};
+var $=function(s){return document.querySelector(s)};
+// Latin braille patterns (dots 1-2-3 / 4-5-6)
+var MAP={'a':'1','b':'12','c':'14','d':'145','e':'15','f':'124','g':'1245','h':'125','i':'24','j':'245',
+ 'k':'13','l':'123','m':'134','n':'1345','o':'135','p':'1234','q':'12345','r':'1235','s':'234','t':'2345',
+ 'u':'136','v':'1236','w':'2456','x':'1346','y':'13456','z':'1356',
+ '0':'245','1':'1','2':'12','3':'14','4':'145','5':'15','6':'124','7':'1245','8':'125','9':'24',
+ ' ':'','.':'256','،':'2',',':'2','?':'26','!':'235','-':'36',':':'25'};
+function dotsFor(ch){
+  var k=ch.toLowerCase();
+  if(MAP[k]!==undefined) return MAP[k];
+  return '6'; // unknown character marker
+}
+function toBraille(txt){
+  var cells=[], prevDigit=false;
+  for(var i=0;i<txt.length;i++){
+    var ch=txt[i], isDigit=/[0-9]/.test(ch);
+    if(isDigit && !prevDigit) cells.push('3456'); // number sign
+    cells.push(dotsFor(ch));
+    prevDigit=isDigit;
   }
-  function fit(){ view=fitCanvas(cv,0.42); }
-  document.getElementById('in').addEventListener('input',render);
-  window.addEventListener('resize',function(){ fit(); render(); });
-  fit(); render();
-})();
+  return cells;
+}
+function cellChar(dots){
+  var v=0;
+  var pos={'1':1,'2':2,'3':4,'4':8,'5':16,'6':32};
+  for(var i=0;i<dots.length;i++) v += pos[dots[i]]||0;
+  return String.fromCharCode(0x2800+v);
+}
+function render(){
+  var txt=$('#in').value;
+  var cells=toBraille(txt);
+  $('#out').textContent=cells.map(cellChar).join('');
+  $('#k_c').textContent=ar(txt.length);
+  $('#k_r').textContent=ar(cells.length);
+  var dots=cells.reduce(function(a,c){return a+c.length},0);
+  $('#k_d').textContent=ar(dots);
+  drawCells(cells);
+  window.__probe={chars:txt.length, cells:cells.length, dots:dots, braille:$('#out').textContent.slice(0,20)};
+  window.__ok=1;
+}
+var view=null;
+function drawCells(cells){
+  var cv=$('#cv');
+  if(!view) view=window.fitCanvas(cv,0.32);
+  var cx=view.cx, W=view.w, H=view.h;
+  cx.clearRect(0,0,W,H);
+  var n=Math.max(1,Math.min(cells.length,26));
+  var bw=Math.min(46,(W-20)/n), gap=8, total=n*(bw+gap);
+  var startX=(W-total)/2+gap/2, top=H*0.18, r=Math.max(2.2,bw*0.11);
+  for(var i=0;i<n;i++){
+    var x=startX+i*(bw+gap), dots=cells[i]||'';
+    for(var d=1;d<=6;d++){
+      var col=(d-1)%2, row=Math.floor((d-1)/2);
+      var px=x+col*(bw*0.45)+bw*0.27, py=top+row*(bw*0.52);
+      var on=dots.indexOf(String(d))>=0;
+      cx.beginPath(); cx.arc(px,py,r,0,6.283);
+      cx.fillStyle=on?'#ff4757':'rgba(255,255,255,.09)';
+      cx.fill();
+    }
+  }
+  cx.fillStyle='#8b95a1'; cx.font='11px Cairo,sans-serif'; cx.textAlign='center';
+  cx.fillText(n<cells.length? ('أول '+n+' خانة من '+cells.length) : (cells.length+' خانة'), W/2, H-10);
+}
+$('#in').addEventListener('input',render);
+$('#copy').onclick=function(){
+  var t=$('#out').textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(t);
+  $('#copy').textContent='اتنسخ';
+  setTimeout(function(){ $('#copy').textContent='انسخ الناتج'; },1200);
+};
+// ---- trainer
+var LETTERS='abcdefghijklmnopqrstuvwxyz'.split('');
+var tgt='a', sel={}, ok=0, bad=0;
+function newTarget(){
+  tgt=LETTERS[Math.floor(Math.random()*LETTERS.length)];
+  sel={};
+  $('#target').textContent=tgt;
+  $('#res').textContent='دوس على النقط الصح';
+  paintCell();
+}
+function paintCell(){
+  var box=$('#cell'); box.innerHTML='';
+  for(var d=1;d<=6;d++){
+    var b=document.createElement('button');
+    b.setAttribute('data-d',String(d));
+    if(sel[d]) b.classList.add('on');
+    b.textContent=String(d);
+    b.onclick=(function(dd){ return function(){ sel[dd]=!sel[dd]; paintCell(); }; })(d);
+    box.appendChild(b);
+  }
+}
+$('#check').onclick=function(){
+  var want=dotsFor(tgt).split('').sort().join('');
+  var got=Object.keys(sel).filter(function(k){return sel[k]}).sort().join('');
+  if(want===got){ ok++; $('#res').textContent='صح، ده '+tgt+' فعلاً'; $('#k_ok').textContent=ar(ok); setTimeout(newTarget,900); }
+  else { bad++; $('#res').textContent='مش مظبوط. الصح: '+ (want? want.split('').map(function(d){return ar(d)}).join(' · ') : 'خانة فاضية'); $('#k_bad').textContent=ar(bad); }
+};
+$('#next').onclick=newTarget;
+$('#clear').onclick=function(){ sel={}; paintCell(); };
+newTarget(); render();
 
 </script>
 </body>

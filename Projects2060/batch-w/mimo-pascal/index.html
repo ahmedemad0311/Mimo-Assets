@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
 <title>مثلث باسكال · Mimo</title>
-<meta name="description" content="مثلث باسكال بأي عدد صفوف، وتلوين القابل للقسمة بيرسم مثلث سيربينسكي.">
+<meta name="description" content="مثلث باسكال بيتكوّن سطر ورا سطر، ولو لونت المضاعفات بيطلع شكل سيربينسكي.">
 <script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,23 +43,48 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 <body>
 <header><h1>مثلث باسكال</h1><span class="en">MIMO PASCAL</span></header>
 <p class="lead">لوّن الخلايا اللي بتقبل القسمة على رقم، هيطلع لك فركتال من غير ما ترسمه.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
 
-<div class="panel">
-  <div class="phead"><span class="idx">01</span><h2>المثلث</h2><div class="line"></div></div>
-  <canvas id="cv"></canvas>
-  <div class="row" style="margin-top:10px"><button id="b_mod">غيّر المقسوم</button><button id="b_rows">صفوف أكتر</button></div>
-  <div class="kpis">
-    <div class="kpi"><b id="k_r">16</b><span>صفوف</span></div>
-    <div class="kpi"><b id="k_m">2</b><span>المقسوم</span></div>
-    <div class="kpi"><b id="k_c">0</b><span>خلايا ملونة</span></div>
+<section class="panel">
+  <div class="phead"><h2>المثلث</h2><span class="line"></span><span class="idx">01</span></div>
+  <canvas id="cv" style="height:420px"></canvas>
+  <div class="row" style="margin-top:12px">
+    <button id="b_rows">صفوف أكتر</button>
+    <button id="b_mod">غيّر المقسوم</button>
+    <button id="b_reset">رجّع ١٦ صف</button>
   </div>
-</div>
-<div class="panel">
-  <div class="phead"><span class="idx">02</span><h2>سيربينسكي</h2><div class="line"></div></div>
-  <p class="lead" style="margin:0">مثلث باسكال بيتكوّن بجمع العددين اللي فوقه. لو لونت الخلايا اللي بتقبل القسمة على رقم، بيطلع شكل مثلث سيربينسكي — والفركتال ده مش مرسوم، هو نتيجة القسمة.</p>
-</div>
+  <div class="kpis">
+    <div class="kpi"><b id="k_r">١٦</b><span>صف</span></div>
+    <div class="kpi"><b id="k_m">٢</b><span>المقسوم</span></div>
+    <div class="kpi"><b id="k_c">٠</b><span>خلايا ملونة</span></div>
+  </div>
+</section>
 
-<footer><span>Mimo · MIMO PASCAL</span><span>mimo-pascal · batch-rep3</span></footer>
+<section class="panel">
+  <div class="phead"><h2>سيربينسكي</h2><span class="line"></span><span class="idx">02</span></div>
+  <p style="font-size:.84rem;color:#cfd6dd;line-height:1.9;margin:0">
+    مثلث باسكال بيتكوّن بجمع العددين اللي فوقه. لو لوّنت الخلايا اللي بتقبل القسمة على رقم، بيطلع شكل مثلث سيربينسكي،
+    والفركتال ده مش مرسوم، هو نتيجة القسمة. جرّب ٢ و٣ و٥ وشوف الشكل بيتغيّر إزاي.
+  </p>
+  <div id="coef" style="margin-top:10px;font-size:.8rem;color:#b9c2cc;line-height:1.9"></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>المعاملات</h2><span class="line"></span><span class="idx">03</span></div>
+  <p style="font-size:.82rem;color:#cfd6dd;line-height:1.9;margin:0 0 8px">
+    كل صف في المثلث هو معاملات مفكوك (a+b)ⁿ. الصف الخامس مثلاً ١ ٤ ٦ ٤ ١ معناه a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴.
+  </p>
+  <div class="tw"><table id="tbl"></table></div>
+</section>
+
+<style>
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.76rem}
+th,td{padding:5px 6px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--dim);font-size:.7rem}
+</style>
+
+<footer><span>Mimo · MIMO PASCAL</span><span>Mimo-Pascal · batch-x</span></footer>
 <button id="mute" aria-label="الصوت">🔊</button>
 <script>
 (function(){
@@ -90,40 +115,58 @@ footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-co
 })();
 </script>
 <script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
 
-(function(){
-  var cv=document.getElementById('cv'), view=null, rows=16, mod=2, colored=0;
-  function render(){
-    if(!view) return;
-    var cx=view.cx,w=view.w,h=view.h;
-    cx.fillStyle='#05070c'; cx.fillRect(0,0,w,h);
-    var tri=[];
-    for(var r=0;r<rows;r++){
-      tri.push([]);
-      for(var k=0;k<=r;k++) tri[r].push(k===0||k===r?1:(tri[r-1][k-1]+tri[r-1][k])%mod);
-    }
-    var cell=Math.min((w*0.92)/rows,(h*0.9)/rows), oy=h*0.05;
-    colored=0;
-    for(var r2=0;r2<rows;r2++){
-      for(var k2=0;k2<=r2;k2++){
-        var v=tri[r2][k2];
-        var x=w/2+(k2-r2/2)*cell, y=oy+r2*cell*0.86;
-        if(v===0){ cx.fillStyle='#ff4757'; colored++; }
-        else cx.fillStyle='rgba(94,224,192,0.35)';
-        cx.beginPath(); cx.arc(x,y,cell*0.34,0,6.2832); cx.fill();
+var $=function(s){return document.querySelector(s)};
+var rows=16, mod=2, cv=$('#cv'), view=null;
+function build(){
+  var out=[];
+  for(var n=0;n<rows;n++){
+    var row=[1];
+    for(var k=1;k<=n;k++) row.push(row[k-1]*(n-k+1)/k);
+    out.push(row.map(function(x){return Math.round(x)}));
+  }
+  return out;
+}
+function draw(){
+  if(!view) view=window.fitCanvas(cv,0.95);
+  var cx=view.cx, W=view.w, H=view.h;
+  cx.clearRect(0,0,W,H);
+  var tri=build(), cell=Math.min(W/(rows*1.05), H/rows), top=6, colored=0;
+  for(var n=0;n<tri.length;n++){
+    for(var k=0;k<tri[n].length;k++){
+      var x=W/2 + (k - n/2)*cell, y=top + n*cell;
+      var v=tri[n][k], div = v % mod === 0;
+      if(div) colored++;
+      if(rows<=20){
+        cx.fillStyle = div ? '#ff4757' : 'rgba(255,255,255,.10)';
+        cx.beginPath(); cx.arc(x, y, cell*0.34, 0, 6.283); cx.fill();
+      } else {
+        cx.fillStyle = div ? '#ff4757' : 'rgba(255,255,255,.06)';
+        cx.fillRect(x-cell*0.32, y-cell*0.32, cell*0.64, cell*0.64);
       }
     }
-    document.getElementById('k_r').textContent=rows;
-    document.getElementById('k_m').textContent=mod;
-    document.getElementById('k_c').textContent=colored;
-    window.__ok=1; window.__probe={rows:rows,mod:mod,colored:colored};
   }
-  function fit(){ view=fitCanvas(cv,0.86); }
-  document.getElementById('b_mod').onclick=function(){ mod=mod>=7?2:mod+1; render(); if(window.MIMO_SFX) MIMO_SFX.beep(560+mod*40,.08); };
-  document.getElementById('b_rows').onclick=function(){ rows=rows>=40?8:rows+8; render(); if(window.MIMO_SFX) MIMO_SFX.beep(660,.08); };
-  window.addEventListener('resize',function(){ fit(); render(); });
-  fit(); render();
-})();
+  $('#k_r').textContent=ar(rows);
+  $('#k_m').textContent=ar(mod);
+  $('#k_c').textContent=ar(colored);
+  var last=tri[tri.length-1];
+  $('#coef').innerHTML='<b style="color:var(--ac2)">الصف الأخير (n='+ar(rows-1)+'):</b> '
+    + last.slice(0,8).map(function(x){return ar(x)}).join(' · ') + (last.length>8?' …':'');
+  var h='<thead><tr><th>n</th><th>المعاملات</th><th>المجموع</th></tr></thead><tbody>';
+  for(var i=0;i<Math.min(8,tri.length);i++){
+    h+='<tr><td>'+ar(i)+'</td><td>'+tri[i].map(function(x){return ar(x)}).join(' ')+'</td><td>'+ar(Math.pow(2,i))+'</td></tr>';
+  }
+  $('#tbl').innerHTML=h+'</tbody>';
+  window.__probe={rows:rows, mod:mod, colored:colored, sum:tri[tri.length-1].reduce(function(a,b){return a+b},0)};
+  window.__ok=1;
+}
+$('#b_rows').onclick=function(){ rows = rows>=32?8:rows+4; draw(); };
+$('#b_mod').onclick=function(){ mod = mod===2?3:(mod===3?5:(mod===5?7:2)); draw(); };
+$('#b_reset').onclick=function(){ rows=16; mod=2; draw(); };
+window.addEventListener('resize',function(){ view=null; draw(); });
+draw();
 
 </script>
 </body>
