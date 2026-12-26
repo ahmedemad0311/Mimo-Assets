@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A grid dungeon crawler: generated floors, fog of war, enemies that chase, loot, potions and stairs.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Dungeon · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#42d392;--ac2:#ff5c72}
+#cv{aspect-ratio:20/13;height:auto!important}
+.log{max-height:150px;overflow:auto;font-size:.84rem;line-height:1.9;color:var(--mut)}
+.log b{color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Dungeon <small>الأقبية</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>انزل <em>دور ورا دور</em></h1>
+    <p>كل دور بيتولد من جديد: غرف وممرات، وحوش بعدد وصحة بتزيد، وذهب وجرعات. الهجوم بحركة واحدة ناحية العدو، وكل حركة بتدي الوحوش دورها. الضباب بيكشف حواليك بس.</p>
+    <div class="tags"><span class="tag">شبكة</span><span class="tag">ضباب حرب</span><span class="tag">أدوار</span><span class="tag">موبايل</span></div>
+  </div>
+<div class="stage"><canvas id="cv"></canvas></div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>الحالة <span class="k">كل دور بيتغير</span></h3>
+    <div class="grid g3">
+      <div class="stat"><b id="hp">30</b><span>صحة</span></div>
+      <div class="stat"><b id="floor">1</b><span>دور</span></div>
+      <div class="stat"><b id="gold">0</b><span>ذهب</span></div>
+    </div>
+    <p class="hint" style="margin-top:10px">امشي بـ <span class="kbd">WASD</span> أو الأسهم. دوس على العدو تهجم عليه. <span class="kbd">.</span> تستنى دور. البلوك الأخضر بينقلك لدور جديد.</p>
+  </div>
+  <div class="card"><h3>اليوميات</h3><div class="log" id="log"></div></div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Dungeon · الأقبية</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+(function(){
+const {$,el,randi,pick,toast}=Lab;
+const cv=$('#cv'), {ctx}=Lab.mkCanvas(cv);
+const CW=20,CH=13;
+let map=[],seen=[],px=1,py=1,hp=30,floor=1,gold=0,enemies=[],items=[],over=false,exitPos={x:18,y:11};
+function log(msg){ const l=$('#log'); l.insertBefore(el('div',{html:msg}),l.firstChild); }
+function free(){ let x,y,g=0; do{ x=randi(1,CW-2); y=randi(1,CH-2); g++; }
+  while((map[y][x]===1||(x===px&&y===py)||enemies.some(e=>e.x===x&&e.y===y)||(x===exitPos.x&&y===exitPos.y))&&g<500); return {x,y}; }
+function gen(){
+  map=[];seen=[];
+  for(let y=0;y<CH;y++){ map.push([]); seen.push([]);
+    for(let x=0;x<CW;x++){ const wall = x===0||y===0||x===CW-1||y===CH-1 || (Math.random()<.16 && !(x<4&&y<4));
+      map[y].push(wall?1:0); seen[y].push(false); } }
+  px=1;py=1;map[1][1]=0;map[1][2]=0;map[2][1]=0;
+  exitPos={x:CW-2,y:CH-2}; map[CH-2][CW-2]=0;
+  enemies=[]; items=[];
+  const n=2+Math.floor(floor*.9);
+  for(let i=0;i<n;i++){ const p=free(); enemies.push({x:p.x,y:p.y,hp:3+floor*2,dmg:2+Math.floor(floor*.7),name:pick(['عفريت','حارس','ظل','وحش'])}); }
+  for(let i=0;i<2+Math.floor(floor/2);i++){ const p=free(); items.push({x:p.x,y:p.y,kind:Math.random()<.6?'gold':'potion'}); }
+  reveal(); sync();
+}
+function reveal(){ for(let y=Math.max(0,py-3);y<=Math.min(CH-1,py+3);y++) for(let x=Math.max(0,px-4);x<=Math.min(CW-1,px+4);x++) seen[y][x]=true; }
+function sync(){ $('#hp').textContent=hp; $('#floor').textContent=floor; $('#gold').textContent=gold; }
+function turn(){
+  enemies.forEach(e=>{
+    const d=Math.abs(e.x-px)+Math.abs(e.y-py);
+    if(d<=6){
+      if(d===1){ hp-=e.dmg; log('<b>'+e.name+'</b> ضربك -'+e.dmg); Lab.tone({f:160,to:90,dur:.18,type:'sawtooth',gain:.09}); }
+      else { const dx=Math.sign(px-e.x), dy=Math.sign(py-e.y);
+        const opts=[[dx,0],[0,dy]].filter(([a,b])=>map[e.y+b]&&map[e.y+b][e.x+a]===0&&!(e.x+a===px&&e.y+b===py));
+        if(opts.length){ const o=pick(opts); e.x+=o[0]; e.y+=o[1]; } }
+    }
+  });
+  if(hp<=0&&!over){ over=true; log('<b style="color:#ff5c72">مات</b> في الدور '+floor); toast('خلصت — اضغط على الشاشة تبدأ من الأول'); }
+  sync(); reveal();
+}
+function pickup(){
+  const it=items.find(o=>o.x===px&&o.y===py);
+  if(it){ items=items.filter(o=>o!==it);
+    if(it.kind==='gold'){ gold+=5+floor; log('لقيت <b>ذهب</b> +'+(5+floor)); }
+    else { hp=Math.min(40,hp+8); log('شربت <b>جرعة</b> +8 صحة'); }
+    sync(); }
+  if(px===exitPos.x&&py===exitPos.y){ floor++; log('نزلت دور <b>'+floor+'</b>'); gen(); }
+}
+function move(dx,dy){
+  if(over){ restart(); return; }
+  const nx=px+dx, ny=py+dy;
+  const e=enemies.find(o=>o.x===nx&&o.y===ny);
+  if(e){ e.hp-=3+Math.floor(floor/2); Lab.tone({f:220,to:120,dur:.12,type:'square',gain:.1});
+    if(e.hp<=0){ enemies=enemies.filter(o=>o!==e); gold+=3+floor; log('قتلت <b>'+e.name+'</b> وحصلت '+(3+floor)+' ذهب'); Lab.tone({f:520,to:780,dur:.16}); }
+    else log('هجمت على <b>'+e.name+'</b> وفاضل له '+e.hp);
+    turn(); return; }
+  if(map[ny] && map[ny][nx]===0){ px=nx; py=ny; reveal(); pickup(); turn(); }
+}
+function restart(){ hp=30; floor=1; gold=0; over=false; $('#log').innerHTML=''; log('بدأت من الأول. بالتوفيق.'); gen(); }
+function draw(){
+  const r=cv.getBoundingClientRect(); const cw=r.width/CW, ch=r.height/CH;
+  ctx.clearRect(0,0,r.width,r.height);
+  for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){
+    const s=seen[y][x];
+    ctx.fillStyle = !s? '#08080c' : map[y][x]? '#16161f' : '#0e0e16';
+    ctx.fillRect(x*cw,y*ch,cw,ch);
+    if(s&&map[y][x]){ ctx.strokeStyle='#20202c'; ctx.strokeRect(x*cw+.5,y*ch+.5,cw-1,ch-1); }
+  }
+  if(seen[exitPos.y][exitPos.x]){ ctx.fillStyle='#42d392'; ctx.fillRect(exitPos.x*cw+cw*.2,exitPos.y*ch+ch*.2,cw*.6,ch*.6); }
+  items.forEach(i=>{ if(!seen[i.y][i.x]) return; ctx.font=Math.min(cw,ch)*.7+'px Cairo'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(i.kind==='gold'?'💰':'🧪',i.x*cw+cw/2,i.y*ch+ch/2); });
+  enemies.forEach(e=>{ if(!seen[e.y][e.x]) return; ctx.fillStyle='#ff5c72'; ctx.beginPath(); ctx.arc(e.x*cw+cw/2,e.y*ch+ch/2,Math.min(cw,ch)*.3,0,7); ctx.fill();
+    ctx.fillStyle='#0a0a10'; ctx.font='700 '+Math.min(cw,ch)*.4+'px Cairo'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(e.hp,e.x*cw+cw/2,e.y*ch+ch/2+1); });
+  ctx.fillStyle='#4de2c0'; ctx.beginPath(); ctx.arc(px*cw+cw/2,py*ch+ch/2,Math.min(cw,ch)*.32,0,7); ctx.fill();
+}
+Lab.loop(()=>draw());
+cv.addEventListener('pointerdown',()=>{ if(over) restart(); });
+Lab.keys({w:()=>move(0,-1),s:()=>move(0,1),a:()=>move(-1,0),d:()=>move(1,0),
+  ArrowUp:()=>move(0,-1),ArrowDown:()=>move(0,1),ArrowLeft:()=>move(-1,0),ArrowRight:()=>move(1,0),'.':()=>turn()});
+gen(); log('ابدا من الدور <b>1</b>. وصل للبلوك الأخضر تنزل دور جديد.');
+})();
+</script>
+</body>
+</html>

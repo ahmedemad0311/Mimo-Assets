@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An endless runner with double jump, slide, coins, rising speed and a day-night sky.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Runner · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#4de2c0;--ac2:#8b5cf6}
+#cv{aspect-ratio:16/9;height:auto!important}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Runner <small>عدّاء</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>اجري <em>ومتلمسش</em></h1>
+    <p>عدّاء بسيط في شكله ومحتاج توقيت صح: النطة التانية في الهوا بتنقذك، والانزلاق بيعديك تحت العوائق العالية. السرعة بتزيد مع الوقت، والعملات بتزود النقاط، وأحسن نتيجة بتتحفظ.</p>
+    <div class="tags"><span class="tag">canvas</span><span class="tag">نطة مزدوجة</span><span class="tag">سرعة متزايدة</span><span class="tag">أحسن نتيجة</span></div>
+  </div>
+<div class="stage"><canvas id="cv"></canvas></div>
+<div class="hud">
+  <div class="stat"><b id="sc">0</b><span>نقاط</span></div>
+  <div class="stat"><b id="best">0</b><span>أفضل نتيجة</span></div>
+  <div class="stat"><b id="spd">1.0×</b><span>السرعة</span></div>
+</div>
+<div class="row" style="margin-top:12px">
+  <button class="btn pri" id="go">ابدأ</button>
+  <span class="hint"><span class="kbd">مسافة</span> أو دوسة على الشاشة = نطة، ودوسة تانية في الهوا = نطة مزدوجة. <span class="kbd">↓</span> تنزلق تحت الحاجات العالية.</span>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Runner · عدّاء</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+(function(){
+const {$,store,randi,rand,fmt,toast}=Lab;
+const cv=$('#cv'), {ctx}=Lab.mkCanvas(cv);
+const S=store('runner:best',0);
+let W=960,H=540;
+const player={x:110,y:0,vy:0,w:34,h:48,jumps:0,slide:0};
+let obs=[],coins=[],parts=[],speed=320,dist=0,score=0,running=false,dead=false,t=0,spawnT=0,coinT=0,dayT=0;
+function ground(){ return H-70; }
+function reset(){
+  player.y=ground()-player.h; player.vy=0; player.jumps=0; player.slide=0;
+  obs=[];coins=[];parts=[];speed=320;dist=0;score=0;spawnT=.9;coinT=.6;dead=false;t=0;dayT=0;
+  $('#sc').textContent='0'; $('#spd').textContent='1.0×'; $('#best').textContent=fmt(S.get());
+}
+function jump(){
+  if(dead) return;
+  if(player.jumps<2){ player.vy = player.jumps===0?-660:-560; player.jumps++; Lab.tone({f:420,to:680,dur:.12,type:'triangle',gain:.08}); }
+}
+function slide(){ if(!dead){ player.slide=.55; Lab.noise({dur:.18,gain:.1}); } }
+function spawnObs(){
+  const high=Math.random()<.35;
+  obs.push({x:W+40,y:high?ground()-118:ground()-46,w:high?36:randi(26,44),h:high?44:46,high});
+}
+function spawnCoin(){ coins.push({x:W+40,y:ground()-randi(70,190),r:11}); }
+function update(dt){
+  if(!running||dead) return;
+  t+=dt; dayT+=dt;
+  speed=320+Math.min(520, t*11);
+  dist+=speed*dt; score=Math.floor(dist/10);
+  player.vy+=1900*dt; player.y+=player.vy*dt;
+  if(player.y>=ground()-player.h){ player.y=ground()-player.h; player.vy=0; player.jumps=0; }
+  if(player.slide>0) player.slide-=dt;
+  spawnT-=dt; if(spawnT<=0){ spawnObs(); spawnT=Math.max(.55, 1.15-t*.006)+rand(0,.35); }
+  coinT-=dt; if(coinT<=0){ spawnCoin(); coinT=rand(.9,1.9); }
+  obs.forEach(o=>o.x-=speed*dt); coins.forEach(c=>c.x-=speed*dt);
+  const ph = player.slide>0? player.h*.45 : player.h;
+  const py = player.slide>0? player.y+player.h-ph : player.y;
+  obs.forEach(o=>{
+    if(o.x < player.x+player.w && o.x+o.w > player.x && py+ph > o.y && py < o.y+o.h){
+      dead=true; running=false;
+      if(score>S.get()){ S.set(score); toast('رقم قياسي جديد'); }
+      $('#best').textContent=fmt(S.get());
+      for(let i=0;i<18;i++) parts.push({x:player.x+player.w/2,y:player.y+ph/2,vx:rand(-260,260),vy:rand(-320,80),t:0,c:'#ff6b81'});
+    }
+  });
+  coins.forEach(c=>{
+    if(Math.hypot(c.x-(player.x+player.w/2), c.y-(py+ph/2))<26){ c.got=true; score+=15; Lab.tone({f:880,to:1320,dur:.1,type:'sine',gain:.07}); }
+  });
+  obs=obs.filter(o=>o.x>-80); coins=coins.filter(c=>c.x>-40&&!c.got);
+  parts.forEach(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=900*dt;});
+  parts=parts.filter(p=>p.t<1.2);
+  $('#sc').textContent=fmt(score); $('#spd').textContent=(speed/320).toFixed(1)+'×';
+}
+function draw(){
+  const r=cv.getBoundingClientRect(); W=r.width; H=r.height;
+  ctx.clearRect(0,0,W,H);
+  const day=Math.sin(dayT*.12)*.5+.5;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,`hsl(${248-day*30} 45% ${7+day*6}%)`);
+  g.addColorStop(1,`hsl(${210-day*40} 40% ${12+day*8}%)`);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#ffffff10';
+  for(let i=0;i<5;i++){ const x=(i*260-(dist*.12)%260); ctx.fillRect(x,H*.32,120,H*.28); }
+  ctx.fillStyle='#0d0d14'; ctx.fillRect(0,ground(),W,H-ground());
+  ctx.strokeStyle='#2a2a3a'; ctx.beginPath(); ctx.moveTo(0,ground()); ctx.lineTo(W,ground()); ctx.stroke();
+  ctx.fillStyle='#1b1b26';
+  for(let i=0;i<20;i++){ const x=(i*90-(dist)%90); ctx.fillRect(x,ground()+10,46,4); }
+  coins.forEach(c=>{
+    ctx.fillStyle='#ffc66d'; ctx.beginPath(); ctx.arc(c.x,c.y,c.r,0,7); ctx.fill();
+    ctx.fillStyle='#0a0a10'; ctx.font='700 13px Cairo'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('$',c.x,c.y+1);
+  });
+  const ph = player.slide>0? player.h*.45 : player.h;
+  const py = player.slide>0? player.y+player.h-ph : player.y;
+  ctx.fillStyle='#4de2c0'; ctx.fillRect(player.x,py,player.w,ph);
+  ctx.fillStyle='#0a0a10'; ctx.fillRect(player.x+player.w-14,py+10,6,6);
+  obs.forEach(o=>{
+    ctx.fillStyle=o.high?'#ff5c72':'#8b5cf6';
+    ctx.fillRect(o.x,o.y,o.w,o.h);
+    ctx.fillStyle='#ffffff22'; ctx.fillRect(o.x+3,o.y+3,o.w-6,4);
+  });
+  parts.forEach(p=>{ ctx.globalAlpha=1-p.t/1.2; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,5,5); ctx.globalAlpha=1; });
+  if(dead){
+    ctx.fillStyle='#000000aa'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.font='900 34px Cairo'; ctx.fillText('خسرت',W/2,H/2-14);
+    ctx.font='700 18px Cairo'; ctx.fillStyle='#9aa0ae'; ctx.fillText('نتيجتك '+fmt(score)+' — اضغط ابدأ',W/2,H/2+26);
+  }
+}
+Lab.loop(dt=>{ update(Math.min(dt,.05)); draw(); });
+$('#go').addEventListener('click',()=>{ reset(); running=true; });
+cv.addEventListener('pointerdown',()=>{ if(dead){reset();running=true;return;} jump(); });
+Lab.keys({' ':()=>jump(),'ArrowUp':()=>jump(),'ArrowDown':()=>slide(),s:()=>slide()});
+reset(); draw();
+})();
+</script>
+</body>
+</html>
