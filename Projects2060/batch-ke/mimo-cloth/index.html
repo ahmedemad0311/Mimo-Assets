@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A cloth simulation: a mass-spring grid under gravity and wind that tears when stretched.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Cloth · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#4de2c0;--ac2:#a78bfa}
+.slab{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:860px){.slab{grid-template-columns:1fr}}
+.slab .stage canvas{aspect-ratio:16/10}
+.ctl{margin-bottom:12px}
+.ctl .fld{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ctl .val{color:var(--ac);font-size:.82rem}
+.seedline{font-size:.8rem;color:var(--mut);margin-top:8px}
+.seedline b{color:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Cloth <small>قماش</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>قماش <em>بيتمزق</em></h1>
+    <p>كل نقطة مربوطة بجيرانها بمسافة راحة، وكل إطار بيحل القيود مرتين. لو المسافة عدّت حد المط، الخيط بيتقطع ومبيترسمش.</p>
+    <div class="tags"><span class="tag">فيزياء</span><span class="tag">نوابض</span><span class="tag">canvas</span><span class="tag">تفاعل</span></div>
+  </div>
+<p class="hint">قماش: شبكة نقط مربوطة بنوابض، بتتأثر بالجاذبية والرياح وبتتمزق لو شديتها.</p>
+<div class="slab">
+  <div>
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="row" id="actions" style="margin-top:10px"></div>
+    <p class="seedline">البذرة: <b id="seed">—</b> · كل بذرة بتطلع نتيجة مختلفة بنفس الإعدادات · <span class="kbd">R</span> بذرة جديدة · <span class="kbd">S</span> حفظ الصورة</p>
+  </div>
+  <div class="card">
+    <h3>الإعدادات</h3>
+    <div id="controls"></div>
+    <p class="hint" style="margin-top:10px">الإعدادات والبذرة بيتحفظوا في اللينك، فتقدر ترجع لنفس اللوحة تاني.</p>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Cloth · قماش</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Studio — engine for the generative and visual pages.
+   window.Studio({ id, animate, controls, draw, setup, onPointer, seedLabel }) */
+(function () {
+  'use strict';
+  const { $, el, toast, clamp, rng, download, saveCanvas } = Lab;
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  window.Studio = function (cfg) {
+    const cv = $('#cv');
+    const { ctx } = Lab.mkCanvas(cv);
+    const ctlBox = $('#controls');
+    const params = {};
+    const state = { seed: cfg.seed == null ? Math.floor(Math.random() * 1e6) : cfg.seed, t: 0, paused: false };
+    let R = rng(hashSeed(String(state.seed)));
+
+    // build controls
+    const controls = cfg.controls || [];
+    controls.forEach(c => {
+      params[c.id] = c.value;
+      if (c.type === 'range') {
+        const out = el('b', { class: 'val', text: String(c.value) });
+        const inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step || 1, value: c.value });
+        inp.addEventListener('input', () => {
+          params[c.id] = parseFloat(inp.value);
+          out.textContent = (c.fmt ? c.fmt(params[c.id]) : params[c.id]);
+          if (c.onChange) c.onChange(params[c.id]);
+          changed();
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [
+          el('label', { class: 'fld' }, [el('span', { text: c.label }), out]), inp
+        ]));
+      } else if (c.type === 'select') {
+        const sel = el('select', {});
+        (c.options || []).forEach(o => {
+          const v = typeof o === 'string' ? o : o.value;
+          const t = typeof o === 'string' ? o : o.label;
+          sel.appendChild(el('option', { value: v, text: t }));
+        });
+        sel.value = c.value;
+        sel.addEventListener('change', () => { params[c.id] = sel.value; if (c.onChange) c.onChange(sel.value); changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), sel]));
+      } else if (c.type === 'color') {
+        const inp = el('input', { type: 'color', value: c.value, style: 'height:38px;padding:2px' });
+        inp.addEventListener('input', () => { params[c.id] = inp.value; changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'file') {
+        const inp = el('input', { type: 'file', accept: 'image/*', style: 'padding:8px;font-size:.8rem' });
+        inp.addEventListener('change', () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => { state.img = img; if (cfg.onFile) cfg.onFile(img, params, state); changed(); };
+          img.src = URL.createObjectURL(f);
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'check') {
+        const inp = el('input', { type: 'checkbox' });
+        inp.checked = !!c.value;
+        inp.addEventListener('change', () => { params[c.id] = inp.checked; changed(); });
+        ctlBox.appendChild(el('label', { class: 'chk', style: 'margin:6px 0' }, [inp, el('span', { text: c.label })]));
+      }
+    });
+
+    const seedOut = $('#seed');
+    if (seedOut) seedOut.textContent = state.seed;
+
+    function changed() {
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onChange) cfg.onChange(params, state, R);
+      if (cfg.static) renderOnce();
+    }
+    function regenerate() {
+      state.seed = Math.floor(Math.random() * 1e6);
+      if (seedOut) seedOut.textContent = state.seed;
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onReset) cfg.onReset(params, state, R);
+      if (cfg.static) renderOnce();
+      toast('بذرة جديدة: ' + state.seed);
+    }
+    function renderOnce() {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      cfg.draw(ctx, r.width, r.height, params, state, rng(hashSeed(String(state.seed) + JSON.stringify(params))));
+    }
+
+    // buttons
+    const actions = $('#actions');
+    if (actions) {
+      actions.appendChild(el('button', { class: 'btn pri', onclick: regenerate }, ['🎲 بذرة جديدة']));
+      if (cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: renderOnce }, ['↻ إعادة الرسم']));
+      if (!cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: () => { state.paused = !state.paused; } }, ['⏸ إيقاف']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { saveCanvas(cv, cfg.id + '-' + state.seed + '.png'); toast('الصورة اتحفظت'); } }, ['⬇️ PNG']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-params.json', JSON.stringify({ seed: state.seed, params }, null, 2), 'application/json'); toast('الإعدادات اتحفظت'); } }, ['📄 الإعدادات']));
+    }
+    if (cfg.onPointer) {
+      cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); });
+      cv.addEventListener('pointermove', e => { if (e.buttons) { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); } });
+    }
+    Lab.keys({ r: regenerate, s: () => saveCanvas(cv, cfg.id + '-' + state.seed + '.png') });
+
+    if (cfg.setup) cfg.setup(params, state, R);
+    if (cfg.static) { renderOnce(); window.addEventListener('resize', () => renderOnce()); }
+    else {
+      Lab.loop((dt) => {
+        if (state.paused) return;
+        state.t += dt;
+        const r = cv.getBoundingClientRect();
+        if (cfg.clear !== false) ctx.clearRect(0, 0, r.width, r.height);
+        cfg.draw(ctx, r.width, r.height, params, state, R, dt);
+      });
+    }
+    return { params, state, regenerate, renderOnce };
+  };
+})();
+
+</script>
+<script>
+Studio({id:'cloth', animate:true,
+  controls:[
+    {id:'res',label:'دقة الشبكة',type:'range',min:8,max:24,step:2,value:16},
+    {id:'gravity',label:'الجاذبية',type:'range',min:0,max:2,step:.1,value:.9},
+    {id:'wind',label:'الرياح',type:'range',min:0,max:2,step:.1,value:.3},
+    {id:'tear',label:'المط',type:'range',min:.5,max:3,step:.1,value:1.6}
+  ],
+  setup:(p,s)=>{ s.pts=null; },
+  onReset:(p,s)=>{ s.pts=null; },
+  onChange:(p,s)=>{ s.pts=null; },
+  onPointer:(x,y,p,s)=>{ if(!s.pts) return; s.pts.forEach(q=>{ const d=Math.hypot(q.x-x,q.y-y); if(d<60){ q.x+= (q.x-x)/d*4; q.y+=(q.y-y)/d*4; } }); },
+  draw:(ctx,w,h,p,s)=>{
+    const N=p.res;
+    if(!s.pts||s.pts.length!==N*N){ s.pts=[];
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++) s.pts.push({x:w*.2+x*(w*.6)/N, y:h*.15+y*(h*.5)/N, ox:w*.2+x*(w*.6)/N, oy:h*.15+y*(h*.5)/N, pin:y===0}); }
+    const P=s.pts;
+    P.forEach(q=>{ if(q.pin) return;
+      q.vy=(q.vy||0)+p.gravity*.6; q.vx=(q.vx||0)+Math.sin(s.t*1.5+q.oy*.02)*p.wind*.05;
+      q.vx*=.99; q.vy*=.99; q.x+=q.vx; q.y+=q.vy; });
+    const idx=(x,y)=>y*N+x;
+    for(let it=0;it<2;it++){
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+        const a=P[idx(x,y)];
+        [[1,0],[0,1]].forEach(([dx,dy])=>{ const nx=x+dx, ny=y+dy; if(nx>=N||ny>=N) return;
+          const b=P[idx(nx,ny)];
+          const rest=Math.hypot(b.ox-a.ox,b.oy-a.oy);
+          let ddx=b.x-a.x, ddy=b.y-a.y, d=Math.hypot(ddx,ddy)||.001;
+          if(d>rest*p.tear) return;
+          const diff=(d-rest)/d*.5;
+          if(!a.pin){ a.x+=ddx*diff; a.y+=ddy*diff; }
+          if(!b.pin){ b.x-=ddx*diff; b.y-=ddy*diff; }
+        });
+      }
+    }
+    ctx.fillStyle='#07070b'; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='#4de2c088'; ctx.lineWidth=1;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+      const a=P[idx(x,y)];
+      if(x<N-1){ const b=P[idx(x+1,y)]; if(Math.hypot(b.x-a.x,b.y-a.y)<Math.hypot(b.ox-a.ox,b.oy-a.oy)*p.tear){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
+      if(y<N-1){ const b=P[idx(x,y+1)]; if(Math.hypot(b.x-a.x,b.y-a.y)<Math.hypot(b.ox-a.ox,b.oy-a.oy)*p.tear){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
+    }
+    P.forEach(q=>{ if(q.pin){ ctx.fillStyle='#ff8ac0'; ctx.fillRect(q.x-2,q.y-2,4,4); } });
+  }
+});
+</script>
+</body>
+</html>
