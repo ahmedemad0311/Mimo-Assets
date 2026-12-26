@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A four-lane rhythm game with timing windows, combo scoring and synthesised notes.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Rhythm · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#ff8ac0;--ac2:#4de2c0}
+.slab{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:860px){.slab{grid-template-columns:1fr}}
+.slab .stage canvas{aspect-ratio:16/10}
+.ctl{margin-bottom:12px}
+.ctl .fld{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ctl .val{color:var(--ac);font-size:.82rem}
+.seedline{font-size:.8rem;color:var(--mut);margin-top:8px}
+.seedline b{color:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Rhythm <small>إيقاع</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>دوس <em>في وقته</em></h1>
+    <p>كل نوتة ليها وقت، والتقييم بيتحدد من الفرق بين وقت الضغطة ووقت الخط. الكومبو بيضاعف النقاط، والتفويت بيصفّرها.</p>
+    <div class="tags"><span class="tag">إيقاع</span><span class="tag">صوت</span><span class="tag">رد فعل</span><span class="tag">موبايل</span></div>
+  </div>
+<p class="hint">إيقاع: نوتات بتنزل على أربع مسارات، دوس في الوقت الصح وابني كومبو. الصوت بيتولد من المتصفح.</p>
+<div class="slab">
+  <div>
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="row" id="actions" style="margin-top:10px"></div>
+    <p class="seedline">البذرة: <b id="seed">—</b> · كل بذرة بتطلع نتيجة مختلفة بنفس الإعدادات · <span class="kbd">R</span> بذرة جديدة · <span class="kbd">S</span> حفظ الصورة</p>
+  </div>
+  <div class="card">
+    <h3>الإعدادات</h3>
+    <div id="controls"></div>
+    <p class="hint" style="margin-top:10px">الإعدادات والبذرة بيتحفظوا في اللينك، فتقدر ترجع لنفس اللوحة تاني.</p>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Rhythm · إيقاع</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Studio — engine for the generative and visual pages.
+   window.Studio({ id, animate, controls, draw, setup, onPointer, seedLabel }) */
+(function () {
+  'use strict';
+  const { $, el, toast, clamp, rng, download, saveCanvas } = Lab;
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  window.Studio = function (cfg) {
+    const cv = $('#cv');
+    const { ctx } = Lab.mkCanvas(cv);
+    const ctlBox = $('#controls');
+    const params = {};
+    const state = { seed: cfg.seed == null ? Math.floor(Math.random() * 1e6) : cfg.seed, t: 0, paused: false };
+    let R = rng(hashSeed(String(state.seed)));
+
+    // build controls
+    const controls = cfg.controls || [];
+    controls.forEach(c => {
+      params[c.id] = c.value;
+      if (c.type === 'range') {
+        const out = el('b', { class: 'val', text: String(c.value) });
+        const inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step || 1, value: c.value });
+        inp.addEventListener('input', () => {
+          params[c.id] = parseFloat(inp.value);
+          out.textContent = (c.fmt ? c.fmt(params[c.id]) : params[c.id]);
+          if (c.onChange) c.onChange(params[c.id]);
+          changed();
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [
+          el('label', { class: 'fld' }, [el('span', { text: c.label }), out]), inp
+        ]));
+      } else if (c.type === 'select') {
+        const sel = el('select', {});
+        (c.options || []).forEach(o => {
+          const v = typeof o === 'string' ? o : o.value;
+          const t = typeof o === 'string' ? o : o.label;
+          sel.appendChild(el('option', { value: v, text: t }));
+        });
+        sel.value = c.value;
+        sel.addEventListener('change', () => { params[c.id] = sel.value; if (c.onChange) c.onChange(sel.value); changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), sel]));
+      } else if (c.type === 'color') {
+        const inp = el('input', { type: 'color', value: c.value, style: 'height:38px;padding:2px' });
+        inp.addEventListener('input', () => { params[c.id] = inp.value; changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'file') {
+        const inp = el('input', { type: 'file', accept: 'image/*', style: 'padding:8px;font-size:.8rem' });
+        inp.addEventListener('change', () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => { state.img = img; if (cfg.onFile) cfg.onFile(img, params, state); changed(); };
+          img.src = URL.createObjectURL(f);
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'check') {
+        const inp = el('input', { type: 'checkbox' });
+        inp.checked = !!c.value;
+        inp.addEventListener('change', () => { params[c.id] = inp.checked; changed(); });
+        ctlBox.appendChild(el('label', { class: 'chk', style: 'margin:6px 0' }, [inp, el('span', { text: c.label })]));
+      }
+    });
+
+    const seedOut = $('#seed');
+    if (seedOut) seedOut.textContent = state.seed;
+
+    function changed() {
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onChange) cfg.onChange(params, state, R);
+      if (cfg.static) renderOnce();
+    }
+    function regenerate() {
+      state.seed = Math.floor(Math.random() * 1e6);
+      if (seedOut) seedOut.textContent = state.seed;
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onReset) cfg.onReset(params, state, R);
+      if (cfg.static) renderOnce();
+      toast('بذرة جديدة: ' + state.seed);
+    }
+    function renderOnce() {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      cfg.draw(ctx, r.width, r.height, params, state, rng(hashSeed(String(state.seed) + JSON.stringify(params))));
+    }
+
+    // buttons
+    const actions = $('#actions');
+    if (actions) {
+      actions.appendChild(el('button', { class: 'btn pri', onclick: regenerate }, ['🎲 بذرة جديدة']));
+      if (cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: renderOnce }, ['↻ إعادة الرسم']));
+      if (!cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: () => { state.paused = !state.paused; } }, ['⏸ إيقاف']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { saveCanvas(cv, cfg.id + '-' + state.seed + '.png'); toast('الصورة اتحفظت'); } }, ['⬇️ PNG']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-params.json', JSON.stringify({ seed: state.seed, params }, null, 2), 'application/json'); toast('الإعدادات اتحفظت'); } }, ['📄 الإعدادات']));
+    }
+    if (cfg.onPointer) {
+      cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); });
+      cv.addEventListener('pointermove', e => { if (e.buttons) { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); } });
+    }
+    Lab.keys({ r: regenerate, s: () => saveCanvas(cv, cfg.id + '-' + state.seed + '.png') });
+
+    if (cfg.setup) cfg.setup(params, state, R);
+    if (cfg.static) { renderOnce(); window.addEventListener('resize', () => renderOnce()); }
+    else {
+      Lab.loop((dt) => {
+        if (state.paused) return;
+        state.t += dt;
+        const r = cv.getBoundingClientRect();
+        if (cfg.clear !== false) ctx.clearRect(0, 0, r.width, r.height);
+        cfg.draw(ctx, r.width, r.height, params, state, R, dt);
+      });
+    }
+    return { params, state, regenerate, renderOnce };
+  };
+})();
+
+</script>
+<script>
+(function(){
+const {$,clamp,toast,store,fmt}=Lab;
+const cv=$('#cv'), {ctx}=Lab.mkCanvas(cv);
+const LANES=4, KEYS=['d','f','j','k'];
+const best=store('rhythm:best',0);
+let notes=[], t=0, running=false, score=0, combo=0, maxCombo=0, hits=0, misses=0, speed=260, spawnT=0, judged=[];
+function reset(){ notes=[]; t=0; score=0; combo=0; maxCombo=0; hits=0; misses=0; spawnT=.4; judged=[]; $('#score').textContent='0'; $('#combo').textContent='0'; $('#best').textContent=fmt(best.get()); }
+function laneX(i,w){ return w*(i+.5)/LANES; }
+function spawn(){ const lane=Math.floor(Math.random()*LANES); notes.push({lane,t:0,hit:false}); }
+function hit(lane){
+  if(!running) return;
+  let bestNote=null, bestD=1e9;
+  notes.forEach(n=>{ if(n.lane!==lane||n.hit) return; const d=Math.abs(n.t-.82); if(d<bestD){bestD=d;bestNote=n;} });
+  if(bestNote&&bestD<.12){
+    bestNote.hit=true; hits++; combo++; maxCombo=Math.max(maxCombo,combo);
+    const pts=bestD<.05?300:bestD<.09?200:100;
+    score+=pts+combo*2;
+    Lab.tone({f:440+lane*110,to:660+lane*110,dur:.09,type:'triangle',gain:.12});
+    judged.push({t:0,lane,ok:true});
+  } else { combo=0; Lab.noise({dur:.06,gain:.06}); }
+  $('#score').textContent=fmt(score); $('#combo').textContent=combo;
+}
+Lab.keys({d:()=>hit(0),f:()=>hit(1),j:()=>hit(2),k:()=>hit(3)});
+cv.addEventListener('pointerdown',e=>{ const r=cv.getBoundingClientRect(); hit(Math.floor((e.clientX-r.left)/(r.width/LANES))); });
+$('#go').addEventListener('click',()=>{ reset(); running=true; });
+Lab.loop(dt=>{
+  const r=cv.getBoundingClientRect(), w=r.width, h=r.height;
+  if(running){
+    t+=dt; spawnT-=dt;
+    if(spawnT<=0){ spawn(); spawnT=Math.max(.22, .62-t*.006); }
+    notes.forEach(n=>n.t+=dt*speed/1000);
+    notes.forEach(n=>{ if(!n.hit&&n.t>.95){ n.missed=true; combo=0; misses++; $('#combo').textContent='0'; } });
+    notes=notes.filter(n=>n.t<1.15);
+    judged.forEach(j=>j.t+=dt); judged=judged.filter(j=>j.t<.25);
+  }
+  ctx.fillStyle='#07070b'; ctx.fillRect(0,0,w,h);
+  for(let i=0;i<LANES;i++){
+    ctx.fillStyle=i%2?'#0c0c14':'#0a0a11';
+    ctx.fillRect(w*i/LANES,0,w/LANES,h);
+    ctx.strokeStyle='#1b1b26'; ctx.beginPath(); ctx.moveTo(w*i/LANES,0); ctx.lineTo(w*i/LANES,h); ctx.stroke();
+  }
+  ctx.strokeStyle='#4de2c0'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(0,h*.82); ctx.lineTo(w,h*.82); ctx.stroke();
+  notes.forEach(n=>{
+    const y=h*.82-(n.t)*h*.8;
+    ctx.fillStyle=n.hit?'#42d392':n.missed?'#ff5c7255':'#ff8ac0';
+    ctx.fillRect(w*n.lane/LANES+8, y-7, w/LANES-16, 14);
+  });
+  judged.forEach(j=>{ ctx.globalAlpha=1-j.t/.25; ctx.fillStyle=j.ok?'#4de2c0':'#ff5c72';
+    ctx.font='700 16px Cairo'; ctx.textAlign='center'; ctx.fillText(j.ok?'+':'✕',laneX(j.lane,w),h*.8); ctx.globalAlpha=1; });
+  if(!running){
+    ctx.fillStyle='#000000aa'; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.font='900 28px Cairo';
+    ctx.fillText('اضغط ابدأ',w/2,h/2-10);
+    ctx.font='700 15px Cairo'; ctx.fillStyle='#9aa0ae';
+    ctx.fillText('D F J K أو دوس على المسار',w/2,h/2+24);
+    if(score>best.get()){ best.set(score); }
+  }
+});
+})();
+</script>
+</body>
+</html>

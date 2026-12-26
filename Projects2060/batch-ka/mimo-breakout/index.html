@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Breakout with levels, multi-hit bricks, falling power-ups and a saved high score.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Breakout · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#4de2c0;--ac2:#ff8ac0}
+.slab{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:860px){.slab{grid-template-columns:1fr}}
+.slab .stage canvas{aspect-ratio:16/10}
+.ctl{margin-bottom:12px}
+.ctl .fld{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ctl .val{color:var(--ac);font-size:.82rem}
+.seedline{font-size:.8rem;color:var(--mut);margin-top:8px}
+.seedline b{color:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Breakout <small>كسّار الطوب</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>كسّر <em>كل الطوب</em></h1>
+    <p>الكرة بترتد من الحواف والمضرب، وكل طوبة ليها نقاط حياة، ولما المستوى يخلص بيتبني مستوى أوسع. المكافآت بتوسّع المضرب.</p>
+    <div class="tags"><span class="tag">أركيد</span><span class="tag">مستويات</span><span class="tag">canvas</span><span class="tag">موبايل</span></div>
+  </div>
+<p class="hint">كسّار الطوب: مضرب وطوب ومستويات، مع مضاعفات للكرة ومكافآت بتقع.</p>
+<div class="slab">
+  <div>
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="row" id="actions" style="margin-top:10px"></div>
+    <p class="seedline">البذرة: <b id="seed">—</b> · كل بذرة بتطلع نتيجة مختلفة بنفس الإعدادات · <span class="kbd">R</span> بذرة جديدة · <span class="kbd">S</span> حفظ الصورة</p>
+  </div>
+  <div class="card">
+    <h3>الإعدادات</h3>
+    <div id="controls"></div>
+    <p class="hint" style="margin-top:10px">الإعدادات والبذرة بيتحفظوا في اللينك، فتقدر ترجع لنفس اللوحة تاني.</p>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Breakout · كسّار الطوب</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Studio — engine for the generative and visual pages.
+   window.Studio({ id, animate, controls, draw, setup, onPointer, seedLabel }) */
+(function () {
+  'use strict';
+  const { $, el, toast, clamp, rng, download, saveCanvas } = Lab;
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  window.Studio = function (cfg) {
+    const cv = $('#cv');
+    const { ctx } = Lab.mkCanvas(cv);
+    const ctlBox = $('#controls');
+    const params = {};
+    const state = { seed: cfg.seed == null ? Math.floor(Math.random() * 1e6) : cfg.seed, t: 0, paused: false };
+    let R = rng(hashSeed(String(state.seed)));
+
+    // build controls
+    const controls = cfg.controls || [];
+    controls.forEach(c => {
+      params[c.id] = c.value;
+      if (c.type === 'range') {
+        const out = el('b', { class: 'val', text: String(c.value) });
+        const inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step || 1, value: c.value });
+        inp.addEventListener('input', () => {
+          params[c.id] = parseFloat(inp.value);
+          out.textContent = (c.fmt ? c.fmt(params[c.id]) : params[c.id]);
+          if (c.onChange) c.onChange(params[c.id]);
+          changed();
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [
+          el('label', { class: 'fld' }, [el('span', { text: c.label }), out]), inp
+        ]));
+      } else if (c.type === 'select') {
+        const sel = el('select', {});
+        (c.options || []).forEach(o => {
+          const v = typeof o === 'string' ? o : o.value;
+          const t = typeof o === 'string' ? o : o.label;
+          sel.appendChild(el('option', { value: v, text: t }));
+        });
+        sel.value = c.value;
+        sel.addEventListener('change', () => { params[c.id] = sel.value; if (c.onChange) c.onChange(sel.value); changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), sel]));
+      } else if (c.type === 'color') {
+        const inp = el('input', { type: 'color', value: c.value, style: 'height:38px;padding:2px' });
+        inp.addEventListener('input', () => { params[c.id] = inp.value; changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'file') {
+        const inp = el('input', { type: 'file', accept: 'image/*', style: 'padding:8px;font-size:.8rem' });
+        inp.addEventListener('change', () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => { state.img = img; if (cfg.onFile) cfg.onFile(img, params, state); changed(); };
+          img.src = URL.createObjectURL(f);
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'check') {
+        const inp = el('input', { type: 'checkbox' });
+        inp.checked = !!c.value;
+        inp.addEventListener('change', () => { params[c.id] = inp.checked; changed(); });
+        ctlBox.appendChild(el('label', { class: 'chk', style: 'margin:6px 0' }, [inp, el('span', { text: c.label })]));
+      }
+    });
+
+    const seedOut = $('#seed');
+    if (seedOut) seedOut.textContent = state.seed;
+
+    function changed() {
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onChange) cfg.onChange(params, state, R);
+      if (cfg.static) renderOnce();
+    }
+    function regenerate() {
+      state.seed = Math.floor(Math.random() * 1e6);
+      if (seedOut) seedOut.textContent = state.seed;
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onReset) cfg.onReset(params, state, R);
+      if (cfg.static) renderOnce();
+      toast('بذرة جديدة: ' + state.seed);
+    }
+    function renderOnce() {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      cfg.draw(ctx, r.width, r.height, params, state, rng(hashSeed(String(state.seed) + JSON.stringify(params))));
+    }
+
+    // buttons
+    const actions = $('#actions');
+    if (actions) {
+      actions.appendChild(el('button', { class: 'btn pri', onclick: regenerate }, ['🎲 بذرة جديدة']));
+      if (cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: renderOnce }, ['↻ إعادة الرسم']));
+      if (!cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: () => { state.paused = !state.paused; } }, ['⏸ إيقاف']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { saveCanvas(cv, cfg.id + '-' + state.seed + '.png'); toast('الصورة اتحفظت'); } }, ['⬇️ PNG']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-params.json', JSON.stringify({ seed: state.seed, params }, null, 2), 'application/json'); toast('الإعدادات اتحفظت'); } }, ['📄 الإعدادات']));
+    }
+    if (cfg.onPointer) {
+      cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); });
+      cv.addEventListener('pointermove', e => { if (e.buttons) { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); } });
+    }
+    Lab.keys({ r: regenerate, s: () => saveCanvas(cv, cfg.id + '-' + state.seed + '.png') });
+
+    if (cfg.setup) cfg.setup(params, state, R);
+    if (cfg.static) { renderOnce(); window.addEventListener('resize', () => renderOnce()); }
+    else {
+      Lab.loop((dt) => {
+        if (state.paused) return;
+        state.t += dt;
+        const r = cv.getBoundingClientRect();
+        if (cfg.clear !== false) ctx.clearRect(0, 0, r.width, r.height);
+        cfg.draw(ctx, r.width, r.height, params, state, R, dt);
+      });
+    }
+    return { params, state, regenerate, renderOnce };
+  };
+})();
+
+</script>
+<script>
+(function(){
+const {$,store,randi,fmt,toast}=Lab;
+const cv=$('#cv'), {ctx}=Lab.mkCanvas(cv);
+const best=store('breakout:best',0);
+let paddle={x:.5,w:.18}, balls=[], bricks=[], score=0, lives=3, level=1, running=false, powerups=[];
+function build(){
+  bricks=[];
+  const rows=4+level, cols=8;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    bricks.push({x:(c+.5)/cols, y:.12+r*.06, w:1/cols*.9, h:.045, hp:1+(r<2?1:0), hue:r*40});
+  }
+  balls=[{x:.5,y:.85,vx:.32,vy:-.42}];
+  paddle={x:.5,w:.18};
+}
+function reset(){ score=0; lives=3; level=1; build(); }
+function step(dt){
+  if(!running) return;
+  balls.forEach(b=>{
+    b.x+=b.vx*dt; b.y+=b.vy*dt;
+    if(b.x<.02||b.x>.98) b.vx*=-1;
+    if(b.y<.02) b.vy*=-1;
+    if(b.y>.9&&b.y<.95&&Math.abs(b.x-paddle.x)<paddle.w/2){ b.vy=-Math.abs(b.vy); b.vx+=(b.x-paddle.x)*1.2; Lab.tone({f:520,dur:.06,gain:.05}); }
+    if(b.y>1.02){ b.dead=true; }
+    bricks.forEach(br=>{
+      if(br.hp<=0) return;
+      if(Math.abs(b.x-br.x)<br.w/2+.01&&Math.abs(b.y-br.y)<br.h/2+.01){
+        br.hp--; b.vy*=-1; score+=10; Lab.tone({f:300+br.hue,dur:.05,gain:.05});
+        if(Math.random()<.08) powerups.push({x:br.x,y:br.y,t:0});
+      }
+    });
+  });
+  if(balls.every(b=>b.dead)){ lives--; balls=[{x:.5,y:.85,vx:.3,vy:-.4}]; if(lives<=0){ running=false; if(score>best.get()) best.set(score); } }
+  balls=balls.filter(b=>!b.dead);
+  powerups.forEach(p=>{ p.y+=dt*.4; if(Math.abs(p.x-paddle.x)<.1&&p.y>.86){ p.got=true; paddle.w=Math.min(.34,paddle.w+.05); score+=50; } });
+  powerups=powerups.filter(p=>p.y<1.05&&!p.got);
+  if(bricks.every(b=>b.hp<=0)){ level++; build(); }
+}
+Lab.loop(dt=>{
+  const r=cv.getBoundingClientRect(), w=r.width, h=r.height;
+  step(Math.min(dt,.04));
+  ctx.fillStyle='#07070b'; ctx.fillRect(0,0,w,h);
+  bricks.forEach(b=>{ if(b.hp<=0) return;
+    ctx.fillStyle='hsl('+b.hue+',80%,'+(b.hp>1?62:48)+'%)';
+    ctx.fillRect((b.x-b.w/2)*w,(b.y-b.h/2)*h,b.w*w,b.h*h); });
+  ctx.fillStyle='#4de2c0'; ctx.fillRect((paddle.x-paddle.w/2)*w,h*.92,paddle.w*w,h*.025);
+  balls.forEach(b=>{ ctx.beginPath(); ctx.arc(b.x*w,b.y*h,7,0,7); ctx.fill(); });
+  powerups.forEach(p=>{ ctx.fillStyle='#ffd166'; ctx.fillRect(p.x*w-5,p.y*h,10,10); });
+  ctx.fillStyle='#e8e8f0'; ctx.font='700 14px Cairo'; ctx.textAlign='left';
+  ctx.fillText('نقاط '+fmt(score)+' · قلوب '+lives+' · مستوى '+level+' · أفضل '+fmt(best.get()),10,20);
+  if(!running){ ctx.fillStyle='#000000aa'; ctx.fillRect(0,0,w,h); ctx.fillStyle='#fff'; ctx.textAlign='center';
+    ctx.font='900 26px Cairo'; ctx.fillText('اضغط ابدأ',w/2,h/2); }
+});
+cv.addEventListener('pointermove',e=>{ const r=cv.getBoundingClientRect(); paddle.x=Math.max(.09,Math.min(.91,(e.clientX-r.left)/r.width)); });
+Lab.keys({ArrowLeft:()=>{paddle.x=Math.max(.09,paddle.x-.05);},ArrowRight:()=>{paddle.x=Math.min(.91,paddle.x+.05);}});
+$('#go').addEventListener('click',()=>{ reset(); running=true; });
+reset();
+})();
+</script>
+</body>
+</html>

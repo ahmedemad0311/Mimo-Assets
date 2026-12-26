@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A turn-based card battle: energy per turn, attack, block, poison and heal cards against an enemy that hits back.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Card Battle · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#a78bfa;--ac2:#ff5c72}
+.slab{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:860px){.slab{grid-template-columns:1fr}}
+.slab .stage canvas{aspect-ratio:16/10}
+.ctl{margin-bottom:12px}
+.ctl .fld{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ctl .val{color:var(--ac);font-size:.82rem}
+.seedline{font-size:.8rem;color:var(--mut);margin-top:8px}
+.seedline b{color:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Card Battle <small>معركة كروت</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>طاقتك <em>محدودة</em></h1>
+    <p>كل دور عندك 3 طاقة وكروت عشوائية من المجموعة، والحماية بتتصفّر بعد ضربة العدو، فالترتيب هو اللي بيحدد إذا كنت هتكسب.</p>
+    <div class="tags"><span class="tag">كروت</span><span class="tag">أدوار</span><span class="tag">استراتيجية</span><span class="tag">موبايل</span></div>
+  </div>
+<p class="hint">معركة كروت: طاقة كل دور وكروت هجوم ودفاع وسم، والعدو بيرد. اختار كروتك صح.</p>
+<div class="slab">
+  <div>
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="row" id="actions" style="margin-top:10px"></div>
+    <p class="seedline">البذرة: <b id="seed">—</b> · كل بذرة بتطلع نتيجة مختلفة بنفس الإعدادات · <span class="kbd">R</span> بذرة جديدة · <span class="kbd">S</span> حفظ الصورة</p>
+  </div>
+  <div class="card">
+    <h3>الإعدادات</h3>
+    <div id="controls"></div>
+    <p class="hint" style="margin-top:10px">الإعدادات والبذرة بيتحفظوا في اللينك، فتقدر ترجع لنفس اللوحة تاني.</p>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Card Battle · معركة كروت</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Studio — engine for the generative and visual pages.
+   window.Studio({ id, animate, controls, draw, setup, onPointer, seedLabel }) */
+(function () {
+  'use strict';
+  const { $, el, toast, clamp, rng, download, saveCanvas } = Lab;
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  window.Studio = function (cfg) {
+    const cv = $('#cv');
+    const { ctx } = Lab.mkCanvas(cv);
+    const ctlBox = $('#controls');
+    const params = {};
+    const state = { seed: cfg.seed == null ? Math.floor(Math.random() * 1e6) : cfg.seed, t: 0, paused: false };
+    let R = rng(hashSeed(String(state.seed)));
+
+    // build controls
+    const controls = cfg.controls || [];
+    controls.forEach(c => {
+      params[c.id] = c.value;
+      if (c.type === 'range') {
+        const out = el('b', { class: 'val', text: String(c.value) });
+        const inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step || 1, value: c.value });
+        inp.addEventListener('input', () => {
+          params[c.id] = parseFloat(inp.value);
+          out.textContent = (c.fmt ? c.fmt(params[c.id]) : params[c.id]);
+          if (c.onChange) c.onChange(params[c.id]);
+          changed();
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [
+          el('label', { class: 'fld' }, [el('span', { text: c.label }), out]), inp
+        ]));
+      } else if (c.type === 'select') {
+        const sel = el('select', {});
+        (c.options || []).forEach(o => {
+          const v = typeof o === 'string' ? o : o.value;
+          const t = typeof o === 'string' ? o : o.label;
+          sel.appendChild(el('option', { value: v, text: t }));
+        });
+        sel.value = c.value;
+        sel.addEventListener('change', () => { params[c.id] = sel.value; if (c.onChange) c.onChange(sel.value); changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), sel]));
+      } else if (c.type === 'color') {
+        const inp = el('input', { type: 'color', value: c.value, style: 'height:38px;padding:2px' });
+        inp.addEventListener('input', () => { params[c.id] = inp.value; changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'file') {
+        const inp = el('input', { type: 'file', accept: 'image/*', style: 'padding:8px;font-size:.8rem' });
+        inp.addEventListener('change', () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => { state.img = img; if (cfg.onFile) cfg.onFile(img, params, state); changed(); };
+          img.src = URL.createObjectURL(f);
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'check') {
+        const inp = el('input', { type: 'checkbox' });
+        inp.checked = !!c.value;
+        inp.addEventListener('change', () => { params[c.id] = inp.checked; changed(); });
+        ctlBox.appendChild(el('label', { class: 'chk', style: 'margin:6px 0' }, [inp, el('span', { text: c.label })]));
+      }
+    });
+
+    const seedOut = $('#seed');
+    if (seedOut) seedOut.textContent = state.seed;
+
+    function changed() {
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onChange) cfg.onChange(params, state, R);
+      if (cfg.static) renderOnce();
+    }
+    function regenerate() {
+      state.seed = Math.floor(Math.random() * 1e6);
+      if (seedOut) seedOut.textContent = state.seed;
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onReset) cfg.onReset(params, state, R);
+      if (cfg.static) renderOnce();
+      toast('بذرة جديدة: ' + state.seed);
+    }
+    function renderOnce() {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      cfg.draw(ctx, r.width, r.height, params, state, rng(hashSeed(String(state.seed) + JSON.stringify(params))));
+    }
+
+    // buttons
+    const actions = $('#actions');
+    if (actions) {
+      actions.appendChild(el('button', { class: 'btn pri', onclick: regenerate }, ['🎲 بذرة جديدة']));
+      if (cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: renderOnce }, ['↻ إعادة الرسم']));
+      if (!cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: () => { state.paused = !state.paused; } }, ['⏸ إيقاف']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { saveCanvas(cv, cfg.id + '-' + state.seed + '.png'); toast('الصورة اتحفظت'); } }, ['⬇️ PNG']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-params.json', JSON.stringify({ seed: state.seed, params }, null, 2), 'application/json'); toast('الإعدادات اتحفظت'); } }, ['📄 الإعدادات']));
+    }
+    if (cfg.onPointer) {
+      cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); });
+      cv.addEventListener('pointermove', e => { if (e.buttons) { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); } });
+    }
+    Lab.keys({ r: regenerate, s: () => saveCanvas(cv, cfg.id + '-' + state.seed + '.png') });
+
+    if (cfg.setup) cfg.setup(params, state, R);
+    if (cfg.static) { renderOnce(); window.addEventListener('resize', () => renderOnce()); }
+    else {
+      Lab.loop((dt) => {
+        if (state.paused) return;
+        state.t += dt;
+        const r = cv.getBoundingClientRect();
+        if (cfg.clear !== false) ctx.clearRect(0, 0, r.width, r.height);
+        cfg.draw(ctx, r.width, r.height, params, state, R, dt);
+      });
+    }
+    return { params, state, regenerate, renderOnce };
+  };
+})();
+
+</script>
+<script>
+(function(){
+const {$,el,randi,toast,store}=Lab;
+let hp=50, ehp=60, energy=3, block=0, turn=1, over=false, log=[];
+const deck=[
+  {n:'ضربة',c:1,d:8,t:'atk'},{n:'ضربة قوية',c:2,d:16,t:'atk'},
+  {n:'درع',c:1,d:6,t:'def'},{n:'درع كبير',c:2,d:14,t:'def'},
+  {n:'سم',c:1,d:5,t:'poison'},{n:'شفاء',c:2,d:9,t:'heal'},
+  {n:'صاعقة',c:2,d:20,t:'atk'},{n:'تحصين',c:1,d:4,t:'def'}
+];
+let hand=[];
+function drawHand(){ hand=[]; for(let i=0;i<4;i++) hand.push(deck[randi(0,deck.length-1)]); }
+function render(){
+  $('#hp').textContent=hp; $('#ehp').textContent=ehp; $('#energy').textContent=energy; $('#block').textContent=block; $('#turn').textContent=turn;
+  const box=$('#hand'); box.innerHTML='';
+  hand.forEach((c,i)=>box.appendChild(el('button',{class:'cardbtn',disabled:over||energy<c.c,onclick:()=>play(i)},
+    [el('b',{text:c.n}), el('span',{text:'طاقة '+c.c}), el('small',{text:c.t==='atk'?'ضرر '+c.d:c.t==='def'?'حماية '+c.d:c.t==='heal'?'شفاء '+c.d:'سم '+c.d})])));
+  const l=$('#log'); l.innerHTML=''; log.slice(0,8).forEach(x=>l.appendChild(el('div',{html:x})));
+}
+function play(i){
+  const c=hand[i]; if(energy<c.c||over) return;
+  energy-=c.c; hand.splice(i,1);
+  if(c.t==='atk'){ ehp-=c.d; log.unshift('ضربت <b>'+c.n+'</b> -'+c.d); Lab.tone({f:320,to:180,dur:.1,type:'square',gain:.08}); }
+  if(c.t==='def'){ block+=c.d; log.unshift('عملت <b>'+c.n+'</b> +'+c.d+' حماية'); }
+  if(c.t==='heal'){ hp=Math.min(50,hp+c.d); log.unshift('شربت <b>'+c.n+'</b> +'+c.d); }
+  if(c.t==='poison'){ ehp-=c.d; log.unshift('سممت العدو <b>'+c.d+'</b>'); }
+  if(ehp<=0){ over=true; log.unshift('<b style="color:#42d392">كسبت!</b>'); }
+  render();
+}
+function endTurn(){
+  if(over) return;
+  const dmg=Math.max(0, randi(8,16)-block);
+  block=0; hp-=dmg; turn++; energy=3; drawHand();
+  log.unshift('العدو ضربك -'+dmg);
+  if(hp<=0){ over=true; log.unshift('<b style="color:#ff5c72">خسرت</b>'); }
+  render();
+}
+$('#end').addEventListener('click',endTurn);
+$('#again').addEventListener('click',()=>{ hp=50;ehp=60;energy=3;block=0;turn=1;over=false;log=[];drawHand();render(); });
+drawHand(); render();
+})();
+</script>
+</body>
+</html>

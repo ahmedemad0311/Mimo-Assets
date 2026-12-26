@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Placeholder text in Arabic or English, in the paragraph count and length you choose.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Placeholder · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#a78bfa;--ac2:#4de2c0}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Placeholder <small>نص بديل</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>نص <em>بديل</em></h1>
+    <p>الفقرة بتتجمّع من جمل مكتوبة مسبقًا بترتيب متغير، وعدد الفقرات والجمل في كل فقرة بيتحدد من الإعدادات.</p>
+    <div class="tags"><span class="tag">نص</span><span class="tag">تصميم</span><span class="tag">عربي</span><span class="tag">مباشر</span></div>
+  </div>
+<p class="hint">نص بديل: فقرات عربي أو إنجليزي بعدد تختاره، جاهزة للنسخ.</p>
+<div class="blab">
+  <div class="card">
+    <h3>المدخلات</h3>
+    <div id="form"></div>
+    <div class="row" id="bar" style="margin-top:10px"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>النتيجة <span class="k">بتتحدث مع الكتابة</span></h3>
+      <div id="out"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>آخر العمليات</h3>
+      <div id="history"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Placeholder · نص بديل</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Bench — engine for the input/output tool pages.
+   Bench({ id, fields:[{id,label,type,value,options,placeholder,rows,min,max,step}],
+           actions:[{label, primary, run(v)=>string|{html}|{table:{head,rows}} }],
+           run: (values, field)=> string|{...},  // live run on input
+           history: true, sample: values }) */
+(function () {
+  'use strict';
+  const { $, el, toast, copy, download, store } = Lab;
+
+  window.Bench = function (cfg) {
+    const form = $('#form');
+    const out = $('#out');
+    const bar = $('#bar');
+    const values = {};
+    const hist = store(cfg.id + ':hist', []);
+
+    (cfg.fields || []).forEach(f => {
+      values[f.id] = f.value != null ? f.value : '';
+      let input;
+      if (f.type === 'textarea') input = el('textarea', { rows: f.rows || 6, placeholder: f.placeholder || '' });
+      else if (f.type === 'select') {
+        input = el('select', {});
+        (f.options || []).forEach(o => input.appendChild(el('option', { value: o, text: o })));
+      } else input = el('input', { type: f.type || 'text', placeholder: f.placeholder || '' });
+      if (f.type === 'number' || f.type === 'range') { if (f.min != null) input.min = f.min; if (f.max != null) input.max = f.max; if (f.step != null) input.step = f.step; }
+      input.value = values[f.id];
+      input.addEventListener('input', () => { values[f.id] = input.value; if (cfg.run) render(); });
+      if (f.type === 'select') input.addEventListener('change', () => { values[f.id] = input.value; if (cfg.run) render(); });
+      const wrap = el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: f.label }), input]);
+      if (f.hint) wrap.appendChild(el('p', { class: 'hint', text: f.hint }));
+      form.appendChild(wrap);
+    });
+
+    function show(res) {
+      if (res == null) { out.textContent = ''; return; }
+      if (typeof res === 'string') { out.textContent = res; return; }
+      if (res.html) { out.innerHTML = res.html; return; }
+      if (res.table) {
+        const t = el('table', {}, [el('thead', {}, [el('tr', {}, res.table.head.map(h => el('th', { text: h })))]),
+        el('tbody', {}, res.table.rows.map(r => el('tr', {}, r.map(c => el('td', { text: String(c) })))))]); 
+        out.innerHTML = ''; out.appendChild(t); return;
+      }
+    }
+    function render() {
+      try { show(cfg.run(values)); }
+      catch (e) { show({ html: '<span style="color:var(--bad)">خطأ: ' + e.message + '</span>' }); }
+    }
+    function runAction(a) {
+      try {
+        const res = a.run(values);
+        show(res);
+        if (a.remember !== false && cfg.history) {
+          const h = hist.get(); h.unshift({ at: Date.now(), label: a.label, snap: JSON.stringify(values).slice(0, 400) });
+          hist.set(h.slice(0, 12)); drawHistory();
+        }
+      } catch (e) { show({ html: '<span style="color:var(--bad)">خطأ: ' + e.message + '</span>' }); }
+    }
+
+    (cfg.actions || []).forEach(a => {
+      bar.appendChild(el('button', { class: 'btn' + (a.primary ? ' pri' : ''), onclick: () => runAction(a) }, [a.label]));
+    });
+    if (cfg.actions) {
+      bar.appendChild(el('button', { class: 'btn', onclick: () => { copy(out.innerText); } }, ['📋 نسخ']));
+      bar.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-output.txt', out.innerText); toast('اتنزل'); } }, ['⬇️ تنزيل']));
+    }
+    if (cfg.sample) bar.appendChild(el('button', { class: 'btn', onclick: () => {
+      Object.assign(values, cfg.sample);
+      (cfg.fields || []).forEach((f, i) => { const inp = form.querySelectorAll('.ctl')[i].querySelector('input,textarea,select'); if (inp) inp.value = values[f.id]; });
+      render(); toast('مثال اتحط');
+    } }, ['✨ مثال']));
+
+    const hbox = $('#history');
+    function drawHistory() {
+      if (!hbox) return;
+      const h = hist.get(); hbox.innerHTML = '';
+      if (!h.length) { hbox.appendChild(el('p', { class: 'hint', text: 'لسه مفيش عمليات.' })); return; }
+      h.forEach((item, i) => hbox.appendChild(el('div', { class: 'item' }, [
+        el('div', { class: 'grow' }, [el('b', { text: item.label }), el('small', { text: new Date(item.at).toLocaleTimeString('ar-EG') })]),
+        el('button', { class: 'btn sm', onclick: () => { Object.assign(values, JSON.parse(item.snap));
+          (cfg.fields || []).forEach((f, k) => { const inp = form.querySelectorAll('.ctl')[k].querySelector('input,textarea,select'); if (inp) inp.value = values[f.id]; });
+          render(); toast('رجعت للحالة دي'); } }, ['استرجاع'])
+      ])));
+    }
+    if (hbox) drawHistory();
+    render();
+    return { values, render, show };
+  };
+})();
+
+</script>
+<script>
+Bench({id:'lorem',
+  fields:[
+    {id:'lang',label:'اللغة',type:'select',value:'ar',options:[{value:'ar',label:'عربي'},{value:'en',label:'إنجليزي'}]},
+    {id:'n',label:'عدد الفقرات',type:'number',value:'3'},
+    {id:'len',label:'طول الفقرة',type:'select',value:'متوسط',options:['قصير','متوسط','طويل']}
+  ],
+  run:v=>{
+    const ar=['المشروع بيتبني من الفكرة للكود للنشر، ومن غير أي مكتبة خارجية.','الواجهة بتشتغل على الموبايل والتابلت والكمبيوتر بنفس التجربة.','كل صفحة ليها هدف واحد واضح ومفيش حاجة زيادة بتشتت.','البيانات بتتخزن في المتصفح، فالشغل بيفضل موجود بعد ما تقفل الصفحة.','التصميم بسيط عشان المحتوى يبقى هو البطل مش الزخرفة.'];
+    const en=['The project is built from idea to code to deploy, with no external libraries.','The interface works the same on phone, tablet and desktop.','Every page has one clear job and nothing extra to distract.','Data is stored in the browser, so the work is still there after you close it.','The design stays simple so the content is the hero, not the decoration.'];
+    const pool=v.lang==='ar'?ar:en;
+    const count=v.len==='قصير'?2:v.len==='طويل'?5:3;
+    const paras=[];
+    const n=Math.max(1,Math.min(12,parseInt(v.n)||1));
+    for(let i=0;i<n;i++){
+      const parts=[];
+      for(let k=0;k<count;k++) parts.push(pool[(i*count+k)%pool.length]);
+      paras.push(parts.join(' '));
+    }
+    return paras.join('\n\n');
+  },
+  actions:[{label:'توليد',primary:true,run:v=>'النتيجة على اليمين'}]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A bill tracker: amount, due date and paid status, with what is still owed.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Bills · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#ff5c72;--ac2:#42d392}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Bills <small>فواتير</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>مفيش <em>فاتورة منسية</em></h1>
+    <p>كل فاتورة بمبلغها وميعادها وحالتها، والمتبقي بيتحسب من اللي لسه متدفعتش، والترتيب بأقرب ميعاد.</p>
+    <div class="tags"><span class="tag">فواتير</span><span class="tag">مال</span><span class="tag">سجلات</span><span class="tag">تصدير</span></div>
+  </div>
+<p class="hint">فواتير: فواتير شهرية بمبلغ وميعاد وحالة الدفع.</p>
+<div class="blab">
+  <div class="card">
+    <h3 id="form-title">إضافة</h3>
+    <div id="form"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn pri" id="save">حفظ</button>
+      <button class="btn" id="clear">تفريغ</button>
+    </div>
+    <p class="hint" style="margin-top:10px">كل حاجة بتتخزن في المتصفح بتاعك، مفيش سيرفر.</p>
+  </div>
+  <div>
+    <div class="grid g3" id="stats" style="margin-bottom:14px"></div>
+    <div class="card">
+      <h3>السجلات <span class="k" id="count"></span></h3>
+      <div class="row" style="margin-bottom:12px">
+        <input id="search" type="search" placeholder="بحث…" style="max-width:220px">
+        <select id="filter" style="max-width:170px"><option value="">كل التصنيفات</option></select>
+        <select id="sort" style="max-width:180px">
+          <option value="">بدون ترتيب</option>
+        </select>
+        <button class="btn sm" id="export">JSON</button>
+        <button class="btn sm" id="csv">CSV</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Bills · فواتير</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Board — engine for the record-keeping apps.
+   Board({ id, fields:[{id,label,type,options,required}], title, searchable, stats(records)=>[{label,value}],
+           seed:[records], sort:{field,dir} }) */
+(function () {
+  'use strict';
+  const { $, el, toast, store, download, copy } = Lab;
+
+  window.Board = function (cfg) {
+    const KEY = cfg.id + ':records';
+    const db = store(KEY, cfg.seed || []);
+    const state = { q: '', filter: '', sort: cfg.sort || null, editing: null };
+
+    const formBox = $('#form');
+    const listBox = $('#list');
+    const statsBox = $('#stats');
+
+    function fieldsHTML(rec) {
+      formBox.innerHTML = '';
+      cfg.fields.forEach(f => {
+        let inp;
+        if (f.type === 'select') {
+          inp = el('select', {});
+          (f.options || []).forEach(o => inp.appendChild(el('option', { value: o, text: o })));
+        } else if (f.type === 'textarea') inp = el('textarea', { rows: 3 });
+        else inp = el('input', { type: f.type || 'text' });
+        inp.value = rec && rec[f.id] != null ? rec[f.id] : (f.default || '');
+        inp.dataset.fid = f.id;
+        formBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: f.label }), inp]));
+      });
+    }
+
+    function readForm() {
+      const r = {};
+      formBox.querySelectorAll('[data-fid]').forEach(i => { r[i.dataset.fid] = i.value; });
+      return r;
+    }
+
+    function save() {
+      const rec = readForm();
+      const missing = cfg.fields.filter(f => f.required && !String(rec[f.id] || '').trim());
+      if (missing.length) { toast('محتاج: ' + missing.map(f => f.label).join(', ')); return; }
+      const list = db.get().slice();
+      if (state.editing) {
+        const i = list.findIndex(r => r.id === state.editing);
+        list[i] = Object.assign({}, list[i], rec);
+        state.editing = null;
+        toast('اتعدل');
+      } else {
+        rec.id = Date.now() + '-' + Math.floor(Math.random() * 999);
+        rec.created = new Date().toISOString().slice(0, 10);
+        list.unshift(rec);
+        toast('اتضاف');
+      }
+      db.set(list);
+      fieldsHTML(null);
+      render();
+    }
+
+    function edit(id) {
+      const rec = db.get().find(r => r.id === id);
+      state.editing = id;
+      fieldsHTML(rec);
+      $('#form-title').textContent = 'تعديل';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function remove(id) {
+      db.set(db.get().filter(r => r.id !== id));
+      toast('اتمسح');
+      render();
+    }
+
+    function visible() {
+      let list = db.get().slice();
+      if (state.q) {
+        const q = state.q.toLowerCase();
+        list = list.filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+      }
+      if (state.filter && cfg.filterField) list = list.filter(r => r[cfg.filterField] === state.filter);
+      if (state.sort) {
+        const { field, dir } = state.sort;
+        list.sort((a, b) => {
+          const x = a[field] || '', y = b[field] || '';
+          const n = parseFloat(x) - parseFloat(y);
+          const c = isNaN(n) ? String(x).localeCompare(String(y)) : n;
+          return dir === 'desc' ? -c : c;
+        });
+      }
+      return list;
+    }
+
+    function render() {
+      const list = visible();
+      listBox.innerHTML = '';
+      if (!list.length) listBox.appendChild(el('p', { class: 'hint', text: cfg.emptyText || 'مفيش حاجات هنا لسه. ضيف أول واحد من الفورم.' }));
+      list.forEach(r => {
+        const main = el('div', { class: 'grow' }, [
+          el('b', { text: r[cfg.fields[0].id] || '(بدون اسم)' }),
+          el('small', { text: cfg.fields.slice(1, 4).map(f => (r[f.id] || '')).filter(Boolean).join(' · ') })
+        ]);
+        const row = el('div', { class: 'item' }, [main,
+          el('button', { class: 'btn sm', onclick: () => edit(r.id) }, ['تعديل']),
+          el('button', { class: 'btn sm', onclick: () => remove(r.id) }, ['مسح'])]);
+        listBox.appendChild(row);
+      });
+      if (statsBox && cfg.stats) {
+        statsBox.innerHTML = '';
+        cfg.stats(db.get()).forEach(s => statsBox.appendChild(el('div', { class: 'stat' }, [el('b', { text: String(s.value) }), el('span', { text: s.label })])));
+      }
+      $('#count') && ($('#count').textContent = list.length + ' من ' + db.get().length);
+    }
+
+    $('#save') && $('#save').addEventListener('click', save);
+    $('#clear') && $('#clear').addEventListener('click', () => { state.editing = null; fieldsHTML(null); $('#form-title').textContent = cfg.addLabel || 'إضافة'; });
+    const search = $('#search');
+    if (search) search.addEventListener('input', () => { state.q = search.value; render(); });
+    const filt = $('#filter');
+    if (filt && cfg.filterField) {
+      (cfg.filterOptions || []).forEach(o => filt.appendChild(el('option', { value: o, text: o })));
+      filt.addEventListener('change', () => { state.filter = filt.value; render(); });
+    }
+    const sortSel = $('#sort');
+    if (sortSel && cfg.sortOptions) {
+      cfg.sortOptions.forEach(o => sortSel.appendChild(el('option', { value: o.value, text: o.label })));
+    }
+    if (sortSel) {
+      sortSel.addEventListener('change', () => {
+        const [field, dir] = sortSel.value.split(':');
+        state.sort = field ? { field, dir } : null; render();
+      });
+    }
+    $('#export') && $('#export').addEventListener('click', () => {
+      download(cfg.id + '.json', JSON.stringify(db.get(), null, 2), 'application/json'); toast('اتصدّر');
+    });
+    $('#csv') && $('#csv').addEventListener('click', () => {
+      const head = cfg.fields.map(f => f.label).join(',');
+      const rows = db.get().map(r => cfg.fields.map(f => '"' + String(r[f.id] || '').replace(/"/g, '""') + '"').join(','));
+      download(cfg.id + '.csv', [head].concat(rows).join('\n'), 'text/csv'); toast('اتصدّر CSV');
+    });
+
+    fieldsHTML(null);
+    render();
+    return { render, db };
+  };
+})();
+
+</script>
+<script>
+Board({id:'bills',
+  fields:[
+    {id:'name',label:'الفاتورة',required:true},
+    {id:'amount',label:'المبلغ',type:'number',required:true},
+    {id:'due',label:'الميعاد',type:'date'},
+    {id:'paid',label:'الحالة',type:'select',options:['متدفعتش','اتدفعت'],default:'متدفعتش'}
+  ],
+  filterField:'paid', filterOptions:['متدفعتش','اتدفعت'],
+  sortOptions:[{value:'due:asc',label:'أقرب ميعاد'}],
+  stats:r=>{const unpaid=r.filter(x=>x.paid!=='اتدفعت');
+    return [{label:'فواتير',value:r.length},{label:'متأخر',value:unpaid.length},{label:'متبقي',value:unpaid.reduce((a,x)=>a+(parseFloat(x.amount)||0),0).toFixed(0)}];}
+});
+</script>
+</body>
+</html>

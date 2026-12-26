@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Generate UUID v4, hex ids or random strings using the browser's crypto random source.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo IDs · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#4de2c0;--ac2:#ffd166}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo IDs <small>مولد معرفات</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>معرفات <em>عشوائية آمنة</em></h1>
+    <p>بيستخدم crypto.getRandomValues و randomUUID بدل Math.random، فالنتيجة مناسبة للاستخدام الحقيقي مش للعرض بس.</p>
+    <div class="tags"><span class="tag">UUID</span><span class="tag">عشوائي</span><span class="tag">أدوات</span><span class="tag">مباشر</span></div>
+  </div>
+<p class="hint">مولد معرفات: UUID v4 و v1 ونص عشوائي بطول تختاره.</p>
+<div class="blab">
+  <div class="card">
+    <h3>المدخلات</h3>
+    <div id="form"></div>
+    <div class="row" id="bar" style="margin-top:10px"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>النتيجة <span class="k">بتتحدث مع الكتابة</span></h3>
+      <div id="out"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>آخر العمليات</h3>
+      <div id="history"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo IDs · مولد معرفات</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Bench — engine for the input/output tool pages.
+   Bench({ id, fields:[{id,label,type,value,options,placeholder,rows,min,max,step}],
+           actions:[{label, primary, run(v)=>string|{html}|{table:{head,rows}} }],
+           run: (values, field)=> string|{...},  // live run on input
+           history: true, sample: values }) */
+(function () {
+  'use strict';
+  const { $, el, toast, copy, download, store } = Lab;
+
+  window.Bench = function (cfg) {
+    const form = $('#form');
+    const out = $('#out');
+    const bar = $('#bar');
+    const values = {};
+    const hist = store(cfg.id + ':hist', []);
+
+    (cfg.fields || []).forEach(f => {
+      values[f.id] = f.value != null ? f.value : '';
+      let input;
+      if (f.type === 'textarea') input = el('textarea', { rows: f.rows || 6, placeholder: f.placeholder || '' });
+      else if (f.type === 'select') {
+        input = el('select', {});
+        (f.options || []).forEach(o => input.appendChild(el('option', { value: o, text: o })));
+      } else input = el('input', { type: f.type || 'text', placeholder: f.placeholder || '' });
+      if (f.type === 'number' || f.type === 'range') { if (f.min != null) input.min = f.min; if (f.max != null) input.max = f.max; if (f.step != null) input.step = f.step; }
+      input.value = values[f.id];
+      input.addEventListener('input', () => { values[f.id] = input.value; if (cfg.run) render(); });
+      if (f.type === 'select') input.addEventListener('change', () => { values[f.id] = input.value; if (cfg.run) render(); });
+      const wrap = el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: f.label }), input]);
+      if (f.hint) wrap.appendChild(el('p', { class: 'hint', text: f.hint }));
+      form.appendChild(wrap);
+    });
+
+    function show(res) {
+      if (res == null) { out.textContent = ''; return; }
+      if (typeof res === 'string') { out.textContent = res; return; }
+      if (res.html) { out.innerHTML = res.html; return; }
+      if (res.table) {
+        const t = el('table', {}, [el('thead', {}, [el('tr', {}, res.table.head.map(h => el('th', { text: h })))]),
+        el('tbody', {}, res.table.rows.map(r => el('tr', {}, r.map(c => el('td', { text: String(c) })))))]); 
+        out.innerHTML = ''; out.appendChild(t); return;
+      }
+    }
+    function render() {
+      try { show(cfg.run(values)); }
+      catch (e) { show({ html: '<span style="color:var(--bad)">خطأ: ' + e.message + '</span>' }); }
+    }
+    function runAction(a) {
+      try {
+        const res = a.run(values);
+        show(res);
+        if (a.remember !== false && cfg.history) {
+          const h = hist.get(); h.unshift({ at: Date.now(), label: a.label, snap: JSON.stringify(values).slice(0, 400) });
+          hist.set(h.slice(0, 12)); drawHistory();
+        }
+      } catch (e) { show({ html: '<span style="color:var(--bad)">خطأ: ' + e.message + '</span>' }); }
+    }
+
+    (cfg.actions || []).forEach(a => {
+      bar.appendChild(el('button', { class: 'btn' + (a.primary ? ' pri' : ''), onclick: () => runAction(a) }, [a.label]));
+    });
+    if (cfg.actions) {
+      bar.appendChild(el('button', { class: 'btn', onclick: () => { copy(out.innerText); } }, ['📋 نسخ']));
+      bar.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-output.txt', out.innerText); toast('اتنزل'); } }, ['⬇️ تنزيل']));
+    }
+    if (cfg.sample) bar.appendChild(el('button', { class: 'btn', onclick: () => {
+      Object.assign(values, cfg.sample);
+      (cfg.fields || []).forEach((f, i) => { const inp = form.querySelectorAll('.ctl')[i].querySelector('input,textarea,select'); if (inp) inp.value = values[f.id]; });
+      render(); toast('مثال اتحط');
+    } }, ['✨ مثال']));
+
+    const hbox = $('#history');
+    function drawHistory() {
+      if (!hbox) return;
+      const h = hist.get(); hbox.innerHTML = '';
+      if (!h.length) { hbox.appendChild(el('p', { class: 'hint', text: 'لسه مفيش عمليات.' })); return; }
+      h.forEach((item, i) => hbox.appendChild(el('div', { class: 'item' }, [
+        el('div', { class: 'grow' }, [el('b', { text: item.label }), el('small', { text: new Date(item.at).toLocaleTimeString('ar-EG') })]),
+        el('button', { class: 'btn sm', onclick: () => { Object.assign(values, JSON.parse(item.snap));
+          (cfg.fields || []).forEach((f, k) => { const inp = form.querySelectorAll('.ctl')[k].querySelector('input,textarea,select'); if (inp) inp.value = values[f.id]; });
+          render(); toast('رجعت للحالة دي'); } }, ['استرجاع'])
+      ])));
+    }
+    if (hbox) drawHistory();
+    render();
+    return { values, render, show };
+  };
+})();
+
+</script>
+<script>
+Bench({id:'uuid',
+  fields:[
+    {id:'kind',label:'النوع',type:'select',value:'v4',options:['v4','hex','random']},
+    {id:'n',label:'العدد',type:'number',value:'5'},
+    {id:'len',label:'الطول (للنص)',type:'number',value:'16'}
+  ],
+  actions:[{label:'توليد',primary:true,run:v=>{
+    const n=Math.max(1,Math.min(100,parseInt(v.n)||1));
+    const out=[];
+    for(let i=0;i<n;i++){
+      if(v.kind==='v4'&&crypto.randomUUID) out.push(crypto.randomUUID());
+      else if(v.kind==='hex') out.push([...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join(''));
+      else { const L=Math.max(4,Math.min(64,parseInt(v.len)||16)); out.push([...crypto.getRandomValues(new Uint8Array(L))].map(b=>(b%36).toString(36)).join('')); }
+    }
+    return out.join('\n');
+  }}]
+});
+</script>
+</body>
+</html>
