@@ -6,4 +6,4 @@ A small arcade of complete mini games: play on a computer or on a phone, put you
 
 > Mimo Arcade: ألعاب صغيرة كاملة من صنع أحمد قنانة (Mimo). العب على الكمبيوتر أو الموبايل، سجّل اسمك، واكسر رقمك.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 876 live web projects.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of the [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/) lab by [Ahmed Qunana](https://github.com/ahmedemad0311); the portfolio lists 1000 live web projects.

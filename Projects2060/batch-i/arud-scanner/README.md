@@ -6,4 +6,4 @@ An Arabic poetry meter checker. Paste a line and it splits it into moving and st
 
 > فاحص أوزان الشعر: تلزق شطر من قصيدة، والأداة تقطعه لمتحرك وساكن، وتقارنه بأوزان البحور الستاشر وتقولك أقرب بحر ونسبة المطابقة وأنهي تفعيلة مكسورة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

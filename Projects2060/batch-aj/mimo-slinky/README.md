@@ -6,4 +6,4 @@ A slinky modelled as masses and springs: pluck one end and the wave travels down
 
 > زنبرك كتل ونوابض، اسحب طرفه أو ابعت نبضة وتشوف الموجة ماشية وبتنعكس.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ Plot up to three equations in x, such as sin(x) and x^2, at the same moment. Dra
 
 > ارسم لحد 3 معادلات بدلالة x زي sin(x) و x^2 في نفس اللحظة، واسحب للتحريك وكبّر بعجلة الماوس أو بصباعين على الموبايل، والشبكة بتتظبط تلقائيًا مع التكبير.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

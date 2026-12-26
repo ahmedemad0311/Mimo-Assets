@@ -10,4 +10,4 @@ A single-purpose Python playground. Pyodide 0.29.5 loads from jsDelivr as soon a
 
 Arabic interface, dark red palette taken from the portfolio, line-numbered editor, Ctrl+Enter to run, sound effects with a mute toggle.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
