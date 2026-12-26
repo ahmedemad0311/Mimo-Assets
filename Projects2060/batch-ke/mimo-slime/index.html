@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Slime mould: thousands of agents leave a trail and follow the strongest trail ahead, forming a transport network.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Slime Mold · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#4de2c0;--ac2:#42d392}
+.slab{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:860px){.slab{grid-template-columns:1fr}}
+.slab .stage canvas{aspect-ratio:16/10}
+.ctl{margin-bottom:12px}
+.ctl .fld{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ctl .val{color:var(--ac);font-size:.82rem}
+.seedline{font-size:.8rem;color:var(--mut);margin-top:8px}
+.seedline b{color:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Slime Mold <small>عفن غروي</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>شبكة <em>من أثر</em></h1>
+    <p>كل وكيل بيحس تلات نقط قدامه (قدام، شمال، يمين) وبيتحرك ناحية الأقوى، وبيسيب أثر بيخف مع الوقت. الأثر بيتجمع في مسارات وبتبقى هي الشبكة.</p>
+    <div class="tags"><span class="tag">محاكاة</span><span class="tag">أفواج</span><span class="tag">canvas</span><span class="tag">مباشر</span></div>
+  </div>
+<p class="hint">عفن غروي: آلاف الجزيئات بتسيب أثر وبتتبع أثر غيرها، فبتطلع شبكة طرق.</p>
+<div class="slab">
+  <div>
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="row" id="actions" style="margin-top:10px"></div>
+    <p class="seedline">البذرة: <b id="seed">—</b> · كل بذرة بتطلع نتيجة مختلفة بنفس الإعدادات · <span class="kbd">R</span> بذرة جديدة · <span class="kbd">S</span> حفظ الصورة</p>
+  </div>
+  <div class="card">
+    <h3>الإعدادات</h3>
+    <div id="controls"></div>
+    <p class="hint" style="margin-top:10px">الإعدادات والبذرة بيتحفظوا في اللينك، فتقدر ترجع لنفس اللوحة تاني.</p>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Slime Mold · عفن غروي</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Studio — engine for the generative and visual pages.
+   window.Studio({ id, animate, controls, draw, setup, onPointer, seedLabel }) */
+(function () {
+  'use strict';
+  const { $, el, toast, clamp, rng, download, saveCanvas } = Lab;
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  window.Studio = function (cfg) {
+    const cv = $('#cv');
+    const { ctx } = Lab.mkCanvas(cv);
+    const ctlBox = $('#controls');
+    const params = {};
+    const state = { seed: cfg.seed == null ? Math.floor(Math.random() * 1e6) : cfg.seed, t: 0, paused: false };
+    let R = rng(hashSeed(String(state.seed)));
+
+    // build controls
+    const controls = cfg.controls || [];
+    controls.forEach(c => {
+      params[c.id] = c.value;
+      if (c.type === 'range') {
+        const out = el('b', { class: 'val', text: String(c.value) });
+        const inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step || 1, value: c.value });
+        inp.addEventListener('input', () => {
+          params[c.id] = parseFloat(inp.value);
+          out.textContent = (c.fmt ? c.fmt(params[c.id]) : params[c.id]);
+          if (c.onChange) c.onChange(params[c.id]);
+          changed();
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [
+          el('label', { class: 'fld' }, [el('span', { text: c.label }), out]), inp
+        ]));
+      } else if (c.type === 'select') {
+        const sel = el('select', {});
+        (c.options || []).forEach(o => {
+          const v = typeof o === 'string' ? o : o.value;
+          const t = typeof o === 'string' ? o : o.label;
+          sel.appendChild(el('option', { value: v, text: t }));
+        });
+        sel.value = c.value;
+        sel.addEventListener('change', () => { params[c.id] = sel.value; if (c.onChange) c.onChange(sel.value); changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), sel]));
+      } else if (c.type === 'color') {
+        const inp = el('input', { type: 'color', value: c.value, style: 'height:38px;padding:2px' });
+        inp.addEventListener('input', () => { params[c.id] = inp.value; changed(); });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'file') {
+        const inp = el('input', { type: 'file', accept: 'image/*', style: 'padding:8px;font-size:.8rem' });
+        inp.addEventListener('change', () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => { state.img = img; if (cfg.onFile) cfg.onFile(img, params, state); changed(); };
+          img.src = URL.createObjectURL(f);
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'check') {
+        const inp = el('input', { type: 'checkbox' });
+        inp.checked = !!c.value;
+        inp.addEventListener('change', () => { params[c.id] = inp.checked; changed(); });
+        ctlBox.appendChild(el('label', { class: 'chk', style: 'margin:6px 0' }, [inp, el('span', { text: c.label })]));
+      }
+    });
+
+    const seedOut = $('#seed');
+    if (seedOut) seedOut.textContent = state.seed;
+
+    function changed() {
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onChange) cfg.onChange(params, state, R);
+      if (cfg.static) renderOnce();
+    }
+    function regenerate() {
+      state.seed = Math.floor(Math.random() * 1e6);
+      if (seedOut) seedOut.textContent = state.seed;
+      R = rng(hashSeed(String(state.seed) + JSON.stringify(params)));
+      if (cfg.onReset) cfg.onReset(params, state, R);
+      if (cfg.static) renderOnce();
+      toast('بذرة جديدة: ' + state.seed);
+    }
+    function renderOnce() {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      cfg.draw(ctx, r.width, r.height, params, state, rng(hashSeed(String(state.seed) + JSON.stringify(params))));
+    }
+
+    // buttons
+    const actions = $('#actions');
+    if (actions) {
+      actions.appendChild(el('button', { class: 'btn pri', onclick: regenerate }, ['🎲 بذرة جديدة']));
+      if (cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: renderOnce }, ['↻ إعادة الرسم']));
+      if (!cfg.static) actions.appendChild(el('button', { class: 'btn', onclick: () => { state.paused = !state.paused; } }, ['⏸ إيقاف']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { saveCanvas(cv, cfg.id + '-' + state.seed + '.png'); toast('الصورة اتحفظت'); } }, ['⬇️ PNG']));
+      actions.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-params.json', JSON.stringify({ seed: state.seed, params }, null, 2), 'application/json'); toast('الإعدادات اتحفظت'); } }, ['📄 الإعدادات']));
+    }
+    if (cfg.onPointer) {
+      cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); });
+      cv.addEventListener('pointermove', e => { if (e.buttons) { const r = cv.getBoundingClientRect(); cfg.onPointer(e.clientX - r.left, e.clientY - r.top, params, state, e); } });
+    }
+    Lab.keys({ r: regenerate, s: () => saveCanvas(cv, cfg.id + '-' + state.seed + '.png') });
+
+    if (cfg.setup) cfg.setup(params, state, R);
+    if (cfg.static) { renderOnce(); window.addEventListener('resize', () => renderOnce()); }
+    else {
+      Lab.loop((dt) => {
+        if (state.paused) return;
+        state.t += dt;
+        const r = cv.getBoundingClientRect();
+        if (cfg.clear !== false) ctx.clearRect(0, 0, r.width, r.height);
+        cfg.draw(ctx, r.width, r.height, params, state, R, dt);
+      });
+    }
+    return { params, state, regenerate, renderOnce };
+  };
+})();
+
+</script>
+<script>
+Studio({id:'slime', animate:true, clear:false,
+  controls:[
+    {id:'n',label:'عدد الجزيئات',type:'range',min:500,max:12000,step:500,value:4000},
+    {id:'speed',label:'السرعة',type:'range',min:.3,max:2,step:.1,value:1},
+    {id:'sense',label:'حساسية',type:'range',min:2,max:20,step:1,value:9},
+    {id:'turn',label:'الدوران',type:'range',min:.05,max:.8,step:.05,value:.3},
+    {id:'decay',label:'تلاشي الأثر',type:'range',min:.9,max:.999,step:.001,value:.985,fmt:v=>v.toFixed(3)}
+  ],
+  setup:(p,s)=>{ s.a=null; },
+  onReset:(p,s)=>{ s.a=null; },
+  draw:(ctx,w,h,p,s)=>{
+    const sc=3, W=Math.floor(w/sc), H=Math.floor(h/sc);
+    if(!s.a||s.a.W!==W||s.a.H!==H){ s.a={W,H,grid:new Float32Array(W*H),ps:[]}; }
+    const A=s.a;
+    if(A.ps.length!==p.n){ A.ps=[]; for(let i=0;i<p.n;i++) A.ps.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28}); }
+    for(let i=0;i<A.grid.length;i++) A.grid[i]*=p.decay;
+    const sample=(x,y)=>{ const xi=Math.floor((x+A.W)%A.W), yi=Math.floor((y+A.H)%A.H); return A.grid[yi*A.W+xi]; };
+    A.ps.forEach(q=>{
+      const ahead=sample(q.x+Math.cos(q.a)*p.sense, q.y+Math.sin(q.a)*p.sense);
+      const left=sample(q.x+Math.cos(q.a-.6)*p.sense, q.y+Math.sin(q.a-.6)*p.sense);
+      const right=sample(q.x+Math.cos(q.a+.6)*p.sense, q.y+Math.sin(q.a+.6)*p.sense);
+      if(ahead>left&&ahead>right){} else if(left>right) q.a-=p.turn; else if(right>left) q.a+=p.turn; else q.a+=(Math.random()-.5)*p.turn;
+      q.x+=Math.cos(q.a)*p.speed; q.y+=Math.sin(q.a)*p.speed;
+      q.x=(q.x+A.W)%A.W; q.y=(q.y+A.H)%A.H;
+      const xi=Math.floor(q.x), yi=Math.floor(q.y);
+      A.grid[yi*A.W+xi]=Math.min(1,A.grid[yi*A.W+xi]+.5);
+    });
+    ctx.fillStyle='#07070b'; ctx.fillRect(0,0,w,h);
+    const img=ctx.createImageData(A.W,A.H);
+    for(let i=0;i<A.grid.length;i++){ const v=Math.min(1,A.grid[i]);
+      img.data[i*4]=Math.floor(40+v*215); img.data[i*4+1]=Math.floor(180+v*75); img.data[i*4+2]=Math.floor(220-v*160); img.data[i*4+3]=255; }
+    const off=document.createElement('canvas'); off.width=A.W; off.height=A.H;
+    off.getContext('2d').putImageData(img,0,0);
+    ctx.imageSmoothingEnabled=false; ctx.drawImage(off,0,0,w,h);
+  }
+});
+</script>
+</body>
+</html>

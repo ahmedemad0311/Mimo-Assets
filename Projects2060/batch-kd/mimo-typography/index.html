@@ -105,6 +105,16 @@
         const inp = el('input', { type: 'color', value: c.value, style: 'height:38px;padding:2px' });
         inp.addEventListener('input', () => { params[c.id] = inp.value; changed(); });
         ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
+      } else if (c.type === 'file') {
+        const inp = el('input', { type: 'file', accept: 'image/*', style: 'padding:8px;font-size:.8rem' });
+        inp.addEventListener('change', () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => { state.img = img; if (cfg.onFile) cfg.onFile(img, params, state); changed(); };
+          img.src = URL.createObjectURL(f);
+        });
+        ctlBox.appendChild(el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: c.label }), inp]));
       } else if (c.type === 'check') {
         const inp = el('input', { type: 'checkbox' });
         inp.checked = !!c.value;

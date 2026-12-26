@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A unit converter for length, mass, temperature, data and time, showing every unit at once in a table.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Units · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#4de2c0;--ac2:#a78bfa}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Units <small>محوّل وحدات</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>كل الوحدات <em>مع بعض</em></h1>
+    <p>كل نوع ليه جدول معاملات بالنسبة لوحدة أساس، والقيمة بتتحول للأساس وبعدها لكل وحدة تانية. الحرارة ليها معادلاتها الخاصة.</p>
+    <div class="tags"><span class="tag">وحدات</span><span class="tag">تحويل</span><span class="tag">جدول</span><span class="tag">مباشر</span></div>
+  </div>
+<p class="hint">محوّل وحدات: طول ووزن وحجم وحرارة وبيانات ووقت، مع جدول بكل الوحدات مرة واحدة.</p>
+<div class="blab">
+  <div class="card">
+    <h3>المدخلات</h3>
+    <div id="form"></div>
+    <div class="row" id="bar" style="margin-top:10px"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>النتيجة <span class="k">بتتحدث مع الكتابة</span></h3>
+      <div id="out"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>آخر العمليات</h3>
+      <div id="history"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Units · محوّل وحدات</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+/* Mimo Bench — engine for the input/output tool pages.
+   Bench({ id, fields:[{id,label,type,value,options,placeholder,rows,min,max,step}],
+           actions:[{label, primary, run(v)=>string|{html}|{table:{head,rows}} }],
+           run: (values, field)=> string|{...},  // live run on input
+           history: true, sample: values }) */
+(function () {
+  'use strict';
+  const { $, el, toast, copy, download, store } = Lab;
+
+  window.Bench = function (cfg) {
+    const form = $('#form');
+    const out = $('#out');
+    const bar = $('#bar');
+    const values = {};
+    const hist = store(cfg.id + ':hist', []);
+
+    (cfg.fields || []).forEach(f => {
+      values[f.id] = f.value != null ? f.value : '';
+      let input;
+      if (f.type === 'textarea') input = el('textarea', { rows: f.rows || 6, placeholder: f.placeholder || '' });
+      else if (f.type === 'select') {
+        input = el('select', {});
+        (f.options || []).forEach(o => input.appendChild(el('option', { value: o, text: o })));
+      } else input = el('input', { type: f.type || 'text', placeholder: f.placeholder || '' });
+      if (f.type === 'number' || f.type === 'range') { if (f.min != null) input.min = f.min; if (f.max != null) input.max = f.max; if (f.step != null) input.step = f.step; }
+      input.value = values[f.id];
+      input.addEventListener('input', () => { values[f.id] = input.value; if (cfg.run) render(); });
+      if (f.type === 'select') input.addEventListener('change', () => { values[f.id] = input.value; if (cfg.run) render(); });
+      const wrap = el('div', { class: 'ctl' }, [el('label', { class: 'fld', text: f.label }), input]);
+      if (f.hint) wrap.appendChild(el('p', { class: 'hint', text: f.hint }));
+      form.appendChild(wrap);
+    });
+
+    function show(res) {
+      if (res == null) { out.textContent = ''; return; }
+      if (typeof res === 'string') { out.textContent = res; return; }
+      if (res.html) { out.innerHTML = res.html; return; }
+      if (res.table) {
+        const t = el('table', {}, [el('thead', {}, [el('tr', {}, res.table.head.map(h => el('th', { text: h })))]),
+        el('tbody', {}, res.table.rows.map(r => el('tr', {}, r.map(c => el('td', { text: String(c) })))))]); 
+        out.innerHTML = ''; out.appendChild(t); return;
+      }
+    }
+    function render() {
+      try { show(cfg.run(values)); }
+      catch (e) { show({ html: '<span style="color:var(--bad)">خطأ: ' + e.message + '</span>' }); }
+    }
+    function runAction(a) {
+      try {
+        const res = a.run(values);
+        show(res);
+        if (a.remember !== false && cfg.history) {
+          const h = hist.get(); h.unshift({ at: Date.now(), label: a.label, snap: JSON.stringify(values).slice(0, 400) });
+          hist.set(h.slice(0, 12)); drawHistory();
+        }
+      } catch (e) { show({ html: '<span style="color:var(--bad)">خطأ: ' + e.message + '</span>' }); }
+    }
+
+    (cfg.actions || []).forEach(a => {
+      bar.appendChild(el('button', { class: 'btn' + (a.primary ? ' pri' : ''), onclick: () => runAction(a) }, [a.label]));
+    });
+    if (cfg.actions) {
+      bar.appendChild(el('button', { class: 'btn', onclick: () => { copy(out.innerText); } }, ['📋 نسخ']));
+      bar.appendChild(el('button', { class: 'btn', onclick: () => { download(cfg.id + '-output.txt', out.innerText); toast('اتنزل'); } }, ['⬇️ تنزيل']));
+    }
+    if (cfg.sample) bar.appendChild(el('button', { class: 'btn', onclick: () => {
+      Object.assign(values, cfg.sample);
+      (cfg.fields || []).forEach((f, i) => { const inp = form.querySelectorAll('.ctl')[i].querySelector('input,textarea,select'); if (inp) inp.value = values[f.id]; });
+      render(); toast('مثال اتحط');
+    } }, ['✨ مثال']));
+
+    const hbox = $('#history');
+    function drawHistory() {
+      if (!hbox) return;
+      const h = hist.get(); hbox.innerHTML = '';
+      if (!h.length) { hbox.appendChild(el('p', { class: 'hint', text: 'لسه مفيش عمليات.' })); return; }
+      h.forEach((item, i) => hbox.appendChild(el('div', { class: 'item' }, [
+        el('div', { class: 'grow' }, [el('b', { text: item.label }), el('small', { text: new Date(item.at).toLocaleTimeString('ar-EG') })]),
+        el('button', { class: 'btn sm', onclick: () => { Object.assign(values, JSON.parse(item.snap));
+          (cfg.fields || []).forEach((f, k) => { const inp = form.querySelectorAll('.ctl')[k].querySelector('input,textarea,select'); if (inp) inp.value = values[f.id]; });
+          render(); toast('رجعت للحالة دي'); } }, ['استرجاع'])
+      ])));
+    }
+    if (hbox) drawHistory();
+    render();
+    return { values, render, show };
+  };
+})();
+
+</script>
+<script>
+Bench({id:'units',
+  fields:[
+    {id:'kind',label:'النوع',type:'select',value:'length',options:['length','mass','temp','data','time']},
+    {id:'val',label:'القيمة',type:'number',value:'1'},
+    {id:'from',label:'من',type:'select',value:'m',options:['mm','cm','m','km','in','ft','mi']}
+  ],
+  run:v=>{
+    const tabs={
+      length:{m:1,mm:.001,cm:.01,km:1000,in:.0254,ft:.3048,mi:1609.34},
+      mass:{kg:1,g:.001,mg:1e-6,lb:.453592,oz:.0283495,t:1000},
+      data:{MB:1,KB:.001,GB:1000,TB:1e6,B:1e-6},
+      time:{s:1,ms:.001,min:60,h:3600,d:86400}
+    };
+    const n=parseFloat(v.val)||0;
+    if(v.kind==='temp'){
+      const c=v.from==='C'?n:v.from==='F'?(n-32)*5/9:n-273.15;
+      return {table:{head:['الوحدة','القيمة'],rows:[['Celsius',c.toFixed(2)],['Fahrenheit',(c*9/5+32).toFixed(2)],['Kelvin',(c+273.15).toFixed(2)]]}};
+    }
+    const t=tabs[v.kind]; const base=n*(t[v.from]||1);
+    return {table:{head:['الوحدة','القيمة'],rows:Object.keys(t).map(k=>[k,(base/t[k]).toLocaleString('en-US',{maximumFractionDigits:6})])}};
+  },
+  actions:[{label:'تحويل',primary:true,run:v=>'النتيجة في الجدول على اليمين'}]
+});
+</script>
+</body>
+</html>
