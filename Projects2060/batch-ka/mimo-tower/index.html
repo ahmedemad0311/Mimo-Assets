@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A lane tower defence: three tower types, upgradeable levels, waves that scale, and a boss every fifth wave.">
+<meta name="theme-color" content="#08080c">
+<title>Mimo Tower · Mimo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.css">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-lab.js"></script>
+<style>
+:root{--ac:#ff6b81;--ac2:#ffc46b}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tool{border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:.86rem;display:flex;gap:8px;align-items:center;transition:.15s}
+.tool:hover{border-color:var(--ac)}
+.tool.on{background:var(--ac);color:#0a0a10;border-color:transparent}
+.tool small{opacity:.7;font-weight:600}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:620px){.hud{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Mimo Tower <small>برج الدفاع</small></div>
+  <div class="spacer"></div>
+  <a class="ghost" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">كل المشاريع</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>برجك <em>والمسار</em></h1>
+    <p>لعبة دفاع كاملة على شبكة: تختار مكان البرج، ترفعه لأربع مستويات، وتبيع لو الخط خسر. الموجات بتزيد عدد وسرعة وصحة، وكل خامس موجة بوس محتاج مدفع مش سهم.</p>
+    <div class="tags"><span class="tag">canvas</span><span class="tag">موجات</span><span class="tag">ترقيات</span><span class="tag">موبايل</span></div>
+  </div>
+<div class="stage"><canvas id="cv" style="height:440px;cursor:crosshair"></canvas></div>
+<div class="hud">
+  <div class="stat"><b id="gold">120</b><span>ذهب</span></div>
+  <div class="stat"><b id="lives">20</b><span>قلب</span></div>
+  <div class="stat"><b id="wave">0</b><span>موجة</span></div>
+  <div class="stat"><b id="score">0</b><span>نقاط</span></div>
+</div>
+<div class="tools" id="tools"></div>
+<p class="hint" style="margin-top:12px">اضغط على خلية فاضية تحط برج. اضغط على برج موجود تختاره، وبعدين <span class="kbd">ترقية</span> أو <span class="kbd">بيع</span>. المسار مش بيتحط عليه. كل موجة أصعب من اللي قبلها.</p>
+</div>
+
+<footer><div class="wrap"><div class="row between">
+  <span>Mimo — Mimo Tower · برج الدفاع</span>
+  <span><a href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">المعرض الكامل</a></span>
+</div></div></footer>
+
+<script>
+(function(){
+const {$,el,toast,clamp,randi,fmt} = Lab;
+const cv = $('#cv'), {ctx,fit} = Lab.mkCanvas(cv);
+const COLS=18, ROWS=11;
+let cell=40, W=COLS*cell, H=ROWS*cell;
+const PATH=[[-1,5],[3,5],[3,2],[7,2],[7,8],[11,8],[11,3],[15,3],[15,6],[18,6]];
+function pathPts(){ return PATH.map(([x,y])=>({x:(x+.5)*cell,y:(y+.5)*cell})); }
+const TYPES={
+  arrow:{name:'سهم',cost:40,color:'#4de2c0',dmg:11,range:110,rate:.55,icon:'🏹'},
+  frost:{name:'تجميد',cost:60,color:'#6fb2ff',dmg:6,range:95,rate:.9,icon:'❄️',slow:.45},
+  cannon:{name:'مدفع',cost:90,color:'#ffb04d',dmg:26,range:135,rate:1.35,icon:'💥',splash:34}
+};
+let towers=[],enemies=[],shots=[],parts=[];
+let gold=120,lives=20,wave=0,score=0,sel=null,placing='arrow',running=false,waveTimer=0,spawnLeft=0,spawnCd=0,hpMul=1;
+function onPath(cx,cy){
+  for(let i=0;i<PATH.length-1;i++){
+    const [x1,y1]=PATH[i],[x2,y2]=PATH[i+1];
+    const minx=Math.min(x1,x2),maxx=Math.max(x1,x2),miny=Math.min(y1,y2),maxy=Math.max(y1,y2);
+    if(cx>=minx&&cx<=maxx&&cy>=miny&&cy<=maxy) return true;
+  }
+  return false;
+}
+function reset(){ towers=[];enemies=[];shots=[];parts=[];gold=120;lives=20;wave=0;score=0;sel=null;running=false;hpMul=1;draw();sync(); }
+function sync(){ $('#gold').textContent=fmt(gold); $('#lives').textContent=lives; $('#wave').textContent=wave; $('#score').textContent=fmt(score); }
+function nextWave(){
+  wave++; hpMul=1+wave*.28; spawnLeft=5+wave*2; spawnCd=0; running=true;
+  toast('الموجة '+wave+' بدأت'); sync();
+}
+function spawn(){
+  const pts=pathPts(); const hp=Math.round(38*hpMul);
+  const kind = wave%5===0 && spawnLeft===1 ? 'boss' : (Math.random()<.25?'fast':'norm');
+  enemies.push({i:0,t:0,x:pts[0].x,y:pts[0].y,hp:hp*(kind==='boss'?7:kind==='fast'?0.7:1),maxhp:hp*(kind==='boss'?7:kind==='fast'?0.7:1),
+    speed:kind==='fast'?78:kind==='boss'?38:54, slow:0, kind, pts, r:kind==='boss'?14:9});
+}
+function tick(dt){
+  if(running){
+    spawnCd-=dt;
+    if(spawnLeft>0&&spawnCd<=0){ spawn(); spawnLeft--; spawnCd=.75; }
+    if(spawnLeft===0&&enemies.length===0){ running=false; gold+=25+wave*4; score+=120*wave; toast('خلصت الموجة '+wave); sync(); }
+  }
+  enemies.forEach(e=>{
+    e.slow=Math.max(0,e.slow-dt);
+    const sp=e.speed*(e.slow>0?.45:1)*dt;
+    const a=e.pts[e.i], b=e.pts[e.i+1];
+    if(!b){ e.dead=true; lives--; if(lives<=0){ toast('خلصت القلوب'); reset(); } sync(); return; }
+    const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy);
+    e.t+=sp/d;
+    if(e.t>=1){ e.i++; e.t=0; e.x=b.x; e.y=b.y; } else { e.x=a.x+dx*e.t; e.y=a.y+dy*e.t; }
+  });
+  enemies=enemies.filter(e=>!e.dead);
+  towers.forEach(t=>{
+    t.cd-=dt; if(t.cd>0) return;
+    const cfg=TYPES[t.type]; const range=cfg.range*(1+(t.level-1)*.16);
+    let target=null,best=-1;
+    enemies.forEach(e=>{ const d=Math.hypot(e.x-t.x,e.y-t.y); if(d<range){ const prog=e.i*100+e.t*100; if(prog>best){best=prog;target=e;} } });
+    if(!target) return;
+    t.cd=cfg.rate/(1+(t.level-1)*.2);
+    const dmg=cfg.dmg*(1+(t.level-1)*.55);
+    if(t.type==='cannon'){
+      shots.push({x:t.x,y:t.y,tx:target.x,ty:target.y,t:0,dur:.28,dmg,splash:cfg.splash,color:cfg.color});
+    } else {
+      target.hp-=dmg; target.slow = t.type==='frost'?1.1:target.slow;
+      parts.push({x:target.x,y:target.y,t:0,color:cfg.color,life:.3});
+      if(target.hp<=0){ target.dead=true; gold+=6+Math.floor(wave/2); score+=12; sync(); }
+    }
+  });
+  shots.forEach(s=>{
+    s.t+=dt; if(s.t>=s.dur){
+      s.done=true;
+      enemies.forEach(e=>{ if(Math.hypot(e.x-s.tx,e.y-s.ty)<s.splash){ e.hp-=s.dmg; if(e.hp<=0){e.dead=true;gold+=6;score+=12;} } });
+      parts.push({x:s.tx,y:s.ty,t:0,color:s.color,life:.35,r:s.splash});
+      sync();
+    }
+  });
+  shots=shots.filter(s=>!s.done);
+  enemies=enemies.filter(e=>!e.dead);
+  parts.forEach(p=>p.t+=dt); parts=parts.filter(p=>p.t<p.life);
+}
+function draw(){
+  const r=cv.getBoundingClientRect(); cell=Math.min(r.width/COLS, 440/ROWS); W=cell*COLS; H=cell*ROWS;
+  ctx.clearRect(0,0,r.width,r.height);
+  const ox=(r.width-W)/2, oy=(r.height-H)/2;
+  ctx.save(); ctx.translate(ox,oy);
+  ctx.fillStyle='#07070b'; ctx.fillRect(0,0,W,H);
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+    ctx.strokeStyle='#ffffff08'; ctx.strokeRect(x*cell,y*cell,cell,cell);
+    if(onPath(x,y)){ ctx.fillStyle='#1a1a26'; ctx.fillRect(x*cell+1,y*cell+1,cell-2,cell-2); }
+  }
+  const pts=pathPts();
+  ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=cell*.55; ctx.lineJoin='round'; ctx.beginPath();
+  pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
+  ctx.strokeStyle='#3a3a52'; ctx.lineWidth=2; ctx.setLineDash([6,8]); ctx.beginPath();
+  pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke(); ctx.setLineDash([]);
+  towers.forEach(t=>{
+    const cfg=TYPES[t.type];
+    if(sel===t){ ctx.strokeStyle=cfg.color+'55'; ctx.beginPath(); ctx.arc(t.x,t.y,cfg.range*(1+(t.level-1)*.16),0,7); ctx.stroke(); }
+    ctx.fillStyle=cfg.color; ctx.beginPath(); ctx.arc(t.x,t.y,cell*.32,0,7); ctx.fill();
+    ctx.fillStyle='#0a0a10'; ctx.font=`${cell*.34}px Cairo,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(cfg.icon,t.x,t.y+1);
+    if(t.level>1){ ctx.fillStyle='#fff'; ctx.font=`700 ${cell*.24}px Cairo`; ctx.fillText('★'+t.level,t.x,t.y-cell*.4); }
+  });
+  enemies.forEach(e=>{
+    ctx.fillStyle = e.kind==='boss'?'#ff5c72':e.kind==='fast'?'#ffd166':'#ff8fab';
+    ctx.beginPath(); ctx.arc(e.x,e.y,e.r,0,7); ctx.fill();
+    ctx.fillStyle='#00000066'; ctx.fillRect(e.x-e.r,e.y-e.r-7,e.r*2,3);
+    ctx.fillStyle='#42d392'; ctx.fillRect(e.x-e.r,e.y-e.r-7,e.r*2*clamp(e.hp/e.maxhp,0,1),3);
+  });
+  shots.forEach(s=>{ const k=s.t/s.dur; ctx.fillStyle=s.color; ctx.beginPath(); ctx.arc(s.x+(s.tx-s.x)*k,s.y+(s.ty-s.y)*k,4,0,7); ctx.fill(); });
+  parts.forEach(p=>{ const k=p.t/p.life; ctx.strokeStyle=p.color; ctx.globalAlpha=1-k; ctx.beginPath(); ctx.arc(p.x,p.y,(p.r||10)*(1+k),0,7); ctx.stroke(); ctx.globalAlpha=1; });
+  ctx.restore();
+}
+Lab.loop((dt)=>{ tick(Math.min(dt,.05)); draw(); });
+cv.addEventListener('click',ev=>{
+  const r=cv.getBoundingClientRect();
+  const ox=(r.width-W)/2, oy=(r.height-H)/2;
+  const x=ev.clientX-r.left-ox, y=ev.clientY-r.top-oy;
+  const cx=Math.floor(x/cell), cy=Math.floor(y/cell);
+  if(cx<0||cy<0||cx>=COLS||cy>=ROWS) return;
+  const hit=towers.find(t=>Math.hypot(t.x-(cx+.5)*cell,t.y-(cy+.5)*cell)<cell*.5);
+  if(hit){ sel=hit; draw(); return; }
+  if(onPath(cx,cy)){ toast('ده المسار'); return; }
+  const cfg=TYPES[placing];
+  if(gold<cfg.cost){ toast('محتاج '+cfg.cost+' ذهب'); return; }
+  gold-=cfg.cost;
+  const t={x:(cx+.5)*cell,y:(cy+.5)*cell,type:placing,level:1,cd:0};
+  towers.push(t); sel=t; sync();
+});
+function renderTools(){
+  const box=$('#tools'); box.innerHTML='';
+  Object.entries(TYPES).forEach(([k,v])=>{
+    box.appendChild(el('button',{class:'tool'+(placing===k?' on':''),onclick:()=>{placing=k;renderTools();}},
+      [el('span',{text:v.icon}), el('span',{text:v.name}), el('small',{text:v.cost+' ذهب'})]));
+  });
+  box.appendChild(el('button',{class:'tool',onclick:()=>{
+    if(!sel){toast('اختار برج الأول');return;}
+    const cost=Math.round(TYPES[sel.type].cost*.8*sel.level);
+    if(gold<cost){toast('محتاج '+cost+' ذهب');return;}
+    if(sel.level>=4){toast('أقصى مستوى');return;}
+    gold-=cost; sel.level++; sync(); toast('البرج بقى مستوى '+sel.level);
+  }},[el('span',{text:'⬆️'}),el('span',{text:'ترقية'})]));
+  box.appendChild(el('button',{class:'tool',onclick:()=>{
+    if(!sel){toast('اختار برج');return;}
+    gold+=Math.round(TYPES[sel.type].cost*.5*sel.level);
+    towers=towers.filter(t=>t!==sel); sel=null; sync(); toast('اتبيع');
+  }},[el('span',{text:'💸'}),el('span',{text:'بيع'})]));
+  box.appendChild(el('button',{class:'tool',onclick:()=>{ if(running){toast('الموجة شغالة');return;} nextWave(); }},
+    [el('span',{text:'🌊'}),el('span',{text:'موجة جديدة'})]));
+  box.appendChild(el('button',{class:'tool',onclick:reset},[el('span',{text:'🔄'}),el('span',{text:'من الأول'})]));
+}
+Lab.keys({' ':()=>{ if(!running) nextWave(); }});
+renderTools(); draw(); sync();
+})();
+</script>
+</body>
+</html>
