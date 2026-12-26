@@ -6,4 +6,4 @@ An Arabic parse tree. Pick a sentence structure and the tree draws itself branch
 
 > شجرة الإعراب: تختار تركيب الجملة فالشجرة بترسم نفسها فرع فرع، وكل كلمة بتظهر بموقعها الإعرابي وعلامة إعرابها، وتدوس على أي كلمة تشوف سبب الحكم بالتفصيل.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

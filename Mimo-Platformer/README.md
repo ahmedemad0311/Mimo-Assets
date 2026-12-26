@@ -6,4 +6,4 @@ A platform game over three levels. Jumping, gravity and collisions, coins, movin
 
 > لعبة منصات بتلات مستويات: قفز وجاذبية وصدامات، عملات وأعداء متحركين وكاميرا بتتبعك، وأزرار لمس للموبايل.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

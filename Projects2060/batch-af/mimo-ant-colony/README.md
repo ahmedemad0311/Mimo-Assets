@@ -6,4 +6,4 @@ Seventy ants hunting for food and carrying it home: the pheromone evaporates, so
 
 > سبعين نملة بتدور على الأكل وترجع للعش. الأثر الكيماوي بيتبخر، فالطريق القصير بيتزحم أسرع ويفضل ظاهر. مفيش خريطة ولا قائد.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

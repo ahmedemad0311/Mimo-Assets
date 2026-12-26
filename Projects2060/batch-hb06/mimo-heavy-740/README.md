@@ -6,4 +6,4 @@ Build a weekly training split from the days you can train and focus areas.
 
 > وزع أيام تمرينك على مناطق التركيز اللي تختارها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

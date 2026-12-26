@@ -6,4 +6,4 @@ Dots. Join the dots with lines and whoever closes a square takes it and plays ag
 
 > لعبة النقط: وصّل بين النقط بخطوط، واللي يقفل المربع بياخده ويلعب تاني — بتلعب ضد الكمبيوتر اللي بيحاول ياخد المربعات الكبيرة، وممكن تكبّر الشبكة لـ7×7.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

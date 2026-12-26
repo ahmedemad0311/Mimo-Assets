@@ -6,4 +6,4 @@ A study group organiser. Enter four students' strength in each subject and it tr
 
 > منسّق مجموعة مذاكرة: تدخل قوة أربع طلبة في كل مادة، والأداة تجرب كل التوزيعات الممكنة وتختار التوزيع اللي بيطلع مجموع الفريقين متقارب وكل ثنائي فيه واحد قوي في المادة والتاني محتاجها.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

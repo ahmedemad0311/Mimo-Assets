@@ -6,4 +6,4 @@ Sudoku with a full board and a fresh puzzle every time. Three difficulties, row,
 
 > سودوكو بلوحة كاملة وتوليد ألغاز عشوائية كل مرة: تلات صعوبات، تمييز الصف والعمود والمربع، عدّاد وقت وغلطات، مساعدة وتحقق، وشغال بالكيبورد أو بلوحة أرقام على الشاشة.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).

@@ -6,4 +6,4 @@ A 2048 merge puzzle. Swipe or use the arrow keys, animated merges, a score and a
 
 > لعبة 2048 بدمج الأرقام: سحب باللمس أو أسهم الكيبورد، أنيميشن للدمج، نقاط وأفضل نتيجة محفوظة، وزرار رجوع حركة لو غلطت.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 1000 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 876 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
