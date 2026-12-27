@@ -723,7 +723,7 @@ GB.img = function (src) {
     it = IMG.cache[src] = { img: im, ok: false };
     im.onload = () => { it.ok = true; };
     im.onerror = () => { it.ok = false; };
-    im.src = src;
+    im.src = GB.asset(src);   // مسار الصورة → data URI في نسخة الملف الواحد
   }
   return it;
 };
