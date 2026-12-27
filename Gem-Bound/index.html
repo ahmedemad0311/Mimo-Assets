@@ -2256,7 +2256,7 @@ const UI = GB.ui = {
   showScene(part, cb) {
     const c = (typeof CAMPAIGN !== 'undefined' && CAMPAIGN[part - 1]) || null;
     const scene = c ? c.scene : ((part - 1) % 10) + 1;
-    $('sceneImg').src = 'scenes/c' + scene + '.webp';
+    $('sceneImg').src = GB.asset('scenes/c' + scene + '.webp');
     $('scenePart').textContent = 'الجزء ' + GB.ar(part) + ' من ١٠';
     $('sceneTitle').textContent = c ? c.name : 'الجزء ' + GB.ar(part);
     $('sceneLine').textContent = c ? c.text.join(' ') : '';
