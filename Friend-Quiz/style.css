@@ -169,3 +169,18 @@ textarea{resize:vertical;min-height:120px;line-height:1.8}
   .btn{width:auto}
   form .btn[type=submit]{width:100%}
 }
+
+/* نتايج الكويز */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 16px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11.5px;color:#a5939e;margin-top:2px}
+.rank{display:grid;gap:10px}
+.rrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rname{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rscore{font-weight:900;color:var(--txt);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.rscore em{font-style:normal;color:var(--gold);font-size:12.5px;margin-inline-start:4px}
+.rbar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:8px 0 5px}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red2));border-radius:99px}
+.rtime{font-size:11.5px;color:#8d7b86}
