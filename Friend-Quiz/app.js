@@ -429,12 +429,12 @@
     if (q.unlocked) { fireNotify(q); }
 
     var giftBlock = q.unlocked
-      ? '<div class="card"><h3>🎁 الهدايا فتحت</h3><p class="dim">' + (q.gift_count ? q.gift_count + ' هدية مستنياك' : 'لسه مفيش هدايا') + '</p>' +
+      ? '<div class="card"><h3>🎁 الهدايا فتحت</h3><p class="dim">' + (q.gift_count ? 'الهدايا: ' + q.gift_count : 'لسه مفيش هدايا') + '</p>' +
         '<a class="btn btn-gold" href="#/q/' + id + '/gifts">شوف الهدايا</a></div>'
       : '<div class="locked"><div class="lock">🔒</div><h3>صندوق الهدايا مقفول</h3>' +
         '<p class="dim" style="margin:0">كل هدية بتتحفظ ومحدش يشوفها — ولا إنت — لحد الميعاد.</p>' +
         '<div class="cd" id="cd"></div>' +
-        '<div class="cnt">' + (q.gift_count ? q.gift_count + ' هدية جوه الصندوق لحد دلوقتي' : 'لسه مفيش هدايا جوه الصندوق') + '</div>' +
+        '<div class="cnt">' + (q.gift_count ? 'الهدايا في الصندوق: ' + q.gift_count : 'لسه مفيش هدايا جوه الصندوق') + '</div>' +
         '<div style="margin-top:12px;font-size:13px;color:#9b8a95">' + esc(niceDate(q.unlock_at)) + '</div>' +
         '</div>';
 
@@ -615,7 +615,7 @@
         store.setName(name);
         app.innerHTML =
           '<div class="ok-box">هديتك اتقفلت في الصندوق 🔒</div>' +
-          '<div class="card"><h3>باقي ' + res.count + ' هدية معاها</h3>' +
+          '<div class="card"><h3>الهدايا في الصندوق دلوقتي: ' + res.count + '</h3>' +
           '<p class="dim">كلهم هيتفتحوا مع بعض يوم ' + esc(niceDate(q.unlock_at)) + '.</p>' +
           '<a class="btn btn-primary" href="#/q/' + id + '">ارجع للكويز</a>' +
           '<div style="height:8px"></div>' +
@@ -640,7 +640,7 @@
           '<h3>لسه مقفول</h3>' +
           '<p class="dim" style="margin:0">الهدايا هتفتح كلها مع بعض.</p>' +
           '<div class="cd" id="cd"></div>' +
-          '<div class="cnt">' + (g.count ? g.count + ' هدية مستنية' : 'لسه مفيش هدايا') + '</div>' +
+          '<div class="cnt">' + (g.count ? 'الهدايا المستنية: ' + g.count : 'لسه مفيش هدايا') + '</div>' +
           '<div style="margin-top:12px;font-size:13px;color:#9b8a95">' + esc(niceDate(g.unlock_at)) + '</div>' +
         '</div>' +
         '<a class="btn btn-ghost" style="margin-top:14px" href="#/q/' + id + '">ارجع للكويز</a>';
@@ -651,7 +651,7 @@
 
     app.innerHTML =
       '<h1 style="font-size:28px">الهدايا 🎁</h1>' +
-      '<p class="dim">' + (g.count ? g.count + ' هدية' : 'مفيش هدايا لسه') + '</p>' +
+      '<p class="dim">' + (g.count ? 'الهدايا: ' + g.count : 'مفيش هدايا لسه') + '</p>' +
       '<div class="gift-list">' +
       (g.gifts || []).map(function (x) {
         return '<div class="gift"><div class="who">🎁 ' + esc(x.name) + '</div>' +
@@ -697,7 +697,7 @@
       '</div>' +
       '<div class="card">' +
         '<h3>الهدايا</h3>' +
-        '<p class="dim">' + (v.gift_count ? v.gift_count + ' هدية جوه الصندوق' : 'لسه مفيش هدايا') + ' — ' + (v.unlocked ? 'الصندوق فتح.' : 'الصندوق مقفول لحد الميعاد، حتى عليك.') + '</p>' +
+        '<p class="dim">' + (v.gift_count ? 'الهدايا في الصندوق: ' + v.gift_count : 'لسه مفيش هدايا') + ' — ' + (v.unlocked ? 'الصندوق فتح.' : 'الصندوق مقفول لحد الميعاد، حتى عليك.') + '</p>' +
         '<a class="btn btn-gold btn-sm" href="#/q/' + id + '/gifts">' + (v.unlocked ? 'افتح الهدايا' : 'شوف الصندوق') + '</a>' +
       '</div>' +
       '<div class="card">' +
