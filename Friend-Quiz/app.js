@@ -471,9 +471,7 @@
     catch (e) { app.innerHTML = '<div class="card"><div class="err">' + esc(e.message) + '</div></div>'; return; }
     if (!q || !q.found) { location.hash = '#/q/' + id; return; }
     play = { quiz: q, idx: 0, answers: [] };
-    var saved = store.name();
-    if (saved) startPlay(saved);
-    else nameGate();
+    nameGate();
   }
 
   function nameGate() {
@@ -482,7 +480,8 @@
       '<div class="card" style="margin-top:20px">' +
         '<h2 style="margin-top:0">قبل ما نبدأ</h2>' +
         '<p class="dim">اسمك إيه؟ عشان ' + esc(q.owner_name) + ' يعرف مين جاوب ومين ساب الهدية.</p>' +
-        '<input type="text" id="playerName" maxlength="40" placeholder="اسمك" value="">' +
+        '<input type="text" id="playerName" maxlength="40" placeholder="اسمك" value="' + esc(store.name()) + '">' +
+        '<p class="hint">لو الجهاز ده بيستخدمه أكتر من واحد، اكتب اسمك إنت قبل ما تبدأ.</p>' +
         '<div style="height:12px"></div>' +
         '<button class="btn btn-primary" id="startBtn">يلا نبدأ</button>' +
       '</div>';
@@ -561,6 +560,7 @@
       '<div class="score-wrap">' +
         '<div class="score-big">' + res.score + '/' + res.total + '</div>' +
         '<div class="score-of">' + pct + '%</div>' +
+        '<div class="dim" style="font-size:14px;margin-top:8px">اتسجل باسم: <b>' + esc(play.name) + '</b></div>' +
         '<div class="verdict">' + esc(v.t) + '</div>' +
         '<div class="verdict-d">' + esc(v.d) + '</div>' +
       '</div>' +
