@@ -677,19 +677,34 @@
         return { q: q.q, options: (q.options || []).slice(0, 4), correct: q.correct || 0 };
       })
     };
-    var resp = (v.responses || []).slice().sort(function (a, b) {
+    var allResp = (v.responses || []).slice();
+    var byName = {};
+    allResp.forEach(function (r) {
+      var key = String(r.name || '').trim().toLowerCase() || '\u2014';
+      var pct = r.total ? r.score / r.total : 0;
+      var cur = byName[key];
+      if (!cur) { byName[key] = { name: r.name, score: r.score, total: r.total, at: r.at, tries: 1 }; return; }
+      cur.tries += 1;
+      var curPct = cur.total ? cur.score / cur.total : 0;
+      if (pct > curPct || (pct === curPct && String(r.at) < String(cur.at))) {
+        cur.name = r.name; cur.score = r.score; cur.total = r.total; cur.at = r.at;
+      }
+    });
+    var resp = Object.keys(byName).map(function (k) { return byName[k]; }).sort(function (a, b) {
       var pa = a.total ? a.score / a.total : 0, pb = b.total ? b.score / b.total : 0;
       if (pb !== pa) return pb - pa;
       return String(a.at) < String(b.at) ? -1 : 1;
     });
     var answered = resp.length;
+    var totalAnswers = allResp.length;
     var avg = answered ? Math.round(resp.reduce(function (sum, r) { return sum + (r.total ? (r.score / r.total) * 100 : 0); }, 0) / answered) : 0;
     var best = answered ? resp[0] : null;
     var medals = ['\uD83E\uDD47', '\uD83E\uDD48', '\uD83E\uDD49'];
     var rankHtml = resp.map(function (r, i) {
       var pct = r.total ? Math.round((r.score / r.total) * 100) : 0;
       return '<div class="rrow">' +
-        '<div class="rtop"><span class="rname">' + (i < 3 ? medals[i] + ' ' : '') + esc(r.name) + '</span>' +
+        '<div class="rtop"><span class="rname">' + (i < 3 ? medals[i] + ' ' : '') + esc(r.name) +
+          (r.tries > 1 ? ' <em class="tries">\u00d7' + r.tries + '</em>' : '') + '</span>' +
         '<span class="rscore">' + r.score + '/' + r.total + ' <em>' + pct + '%</em></span></div>' +
         '<div class="rbar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="rtime">' + esc(niceDate(r.at)) + '</div>' +
@@ -706,7 +721,12 @@
               '<div class="stat"><b>' + avg + '%</b><span>\u0645\u062a\u0648\u0633\u0637 \u0627\u0644\u062f\u0631\u062c\u0627\u062a</span></div>' +
               '<div class="stat"><b>' + best.score + '/' + best.total + '</b><span>\u0623\u0639\u0644\u0649 \u062f\u0631\u062c\u0629</span></div>' +
             '</div>' +
-            '<div class="rank">' + rankHtml + '</div>'
+            '<div class="rank">' + rankHtml + '</div>' +
+            '<p class="hint" style="margin-top:12px">' +
+              (totalAnswers === answered
+                ? 'الإجمالي ' + totalAnswers + ' إجابة.'
+                : 'الإجمالي ' + totalAnswers + ' إجابة من ' + answered + ' اسم — بنعرض أفضل درجة لكل اسم.') +
+            '</p>'
           : '<p class="dim">\u0644\u0633\u0647 \u0645\u062d\u062f\u0634 \u062c\u0627\u0648\u0628. \u0627\u0628\u0639\u062a \u0644\u064a\u0646\u0643 \u0627\u0644\u0643\u0648\u064a\u0632 \u0644\u0635\u062d\u0627\u0628\u0643.</p>') +
       '</div>';
 
