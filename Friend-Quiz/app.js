@@ -308,6 +308,7 @@
         '<p class="lead">اعمل كويز عن نفسك، صحابك يجاوبوا ويعرفوا هم فاهمينك قد إيه… وكل واحد يسيبلك <b>هدية رسالة</b> تتقفل في الصندوق لحد أول السنة.</p>' +
         '<div class="hero-actions">' +
           '<a class="btn btn-primary" href="#/create">اعمل الكويز بتاعي</a>' +
+          '<a class="btn btn-ghost" href="#/mine">نتايجي 🏆</a>' +
           '<button class="btn btn-ghost" id="haveLink">عندي لينك كويز</button>' +
         '</div>' +
       '</section>' +
@@ -324,6 +325,65 @@
       var m = link.match(/q\/([0-9a-f-]{36})/i);
       if (!m) { toast('اللينك مش مفهوم، جرّب تنسخه تاني.'); return; }
       location.hash = '#/q/' + m[1];
+    });
+  }
+
+  function viewMine() {
+    var mine = store.all();
+    var ids = Object.keys(mine);
+    var quick = '';
+    if (ids.length) {
+      quick = '<div class="card" style="margin-top:12px"><h3>كويزاتك على الجهاز ده</h3>' +
+        '<div class="stack" style="margin-top:8px">' +
+        ids.map(function (id) {
+          var it = mine[id];
+          return '<a class="btn btn-ghost" style="justify-content:space-between" href="#/q/' + id + '/admin/' + it.code + '">' +
+            '<span>' + esc(it.name || 'كويز') + '</span><span style="color:#f7c159">النتايج ←</span></a>';
+        }).join('') + '</div></div>';
+    }
+
+    app.innerHTML =
+      '<h1 style="font-size:30px">نتايجي \uD83C\uDFC6</h1>' +
+      '<p class="dim">حط الكود اللي جالك وقت ما عملت الكويز، وهنفتحلك صفحة نتايج كويزك إنت بس.</p>' +
+      '<form class="card" id="mineForm" style="margin-top:14px" novalidate>' +
+        '<label class="fld" for="mineCode">الكود أو لينك التحكم</label>' +
+        '<input type="text" id="mineCode" placeholder="a6607066e8" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:left">' +
+        '<p class="hint">ينفع تلصق لينك التحكم كله برضه، هنطلّع منه الكود لوحده.</p>' +
+        '<div id="mineErr"></div>' +
+        '<button class="btn btn-primary" type="submit" id="mineBtn" style="margin-top:12px">افتح نتايجي</button>' +
+      '</form>' +
+      quick +
+      '<div class="card"><h3>مش لاقي الكود؟</h3>' +
+        '<p class="hint">الكود بيظهر مرة واحدة وقت إنشاء الكويز ومحدش يقدر يطلّعه تاني. لو الكويز اتعمل على الجهاز ده، هتلاقيه فوق على طول. غير كده، اعمل كويز جديد واحفظ الكود.</p>' +
+      '</div>';
+
+    document.getElementById('mineForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var err = document.getElementById('mineErr');
+      err.innerHTML = '';
+      var raw = document.getElementById('mineCode').value.trim();
+      if (!raw) { err.innerHTML = '<div class="err">حط الكود الأول.</div>'; return; }
+      var linkId = (raw.match(/q\/([0-9a-f-]{36})/i) || [])[1];
+      var linkCode = (raw.match(/admin\/([A-Za-z0-9]+)/) || [])[1];
+      if (linkId && linkCode) { location.hash = '#/q/' + linkId + '/admin/' + linkCode; return; }
+      var code = linkCode || raw.replace(/[^A-Za-z0-9]/g, '');
+      if (code.length < 4) { err.innerHTML = '<div class="err">الكود قصير — راجع اللي جالك وقت الإنشاء.</div>'; return; }
+      var btn = document.getElementById('mineBtn');
+      btn.disabled = true; btn.textContent = 'بندوّر…';
+      try {
+        var res = await rpc('fq_lookup_code', { p_code: code });
+        if (!res || !res.found) {
+          err.innerHTML = '<div class="err">مفيش كويز بالكود ده. راجع الكود وجرب تاني.</div>';
+          btn.disabled = false; btn.textContent = 'افتح نتايجي';
+          return;
+        }
+        var prev = store.get(res.id) || {};
+        store.save(res.id, { code: code, name: prev.name || '' });
+        location.hash = '#/q/' + res.id + '/admin/' + code;
+      } catch (ex) {
+        err.innerHTML = '<div class="err">' + esc(ex.message) + '</div>';
+        btn.disabled = false; btn.textContent = 'افتح نتايجي';
+      }
     });
   }
 
@@ -407,6 +467,7 @@
       '<div class="card">' +
         '<h3>لينك التحكم بتاعك 🔑</h3>' +
         '<p class="hint">ده بتاعك إنت بس — منه تعدّل الأسئلة وتغيّر ميعاد الفتح وتشوف مين جاوب. متبعتوش لحد.</p>' +
+        '<p class="hint">كودك: <b style="color:#f7c159;direction:ltr;display:inline-block;letter-spacing:1px">' + esc(code) + '</b> — تقدر تدخل بيه في أي وقت من «نتايجي 🏆» في الصفحة الرئيسية، حتى من جهاز تاني.</p>' +
         '<div class="linkbox"><input type="text" readonly value="' + esc(adminUrl(id, code)) + '"><button class="copy" data-copy>انسخ</button></div>' +
         '<a class="btn btn-ghost" style="margin-top:6px" href="#/q/' + id + '/admin/' + code + '">افتح صفحة التحكم</a>' +
       '</div>' +
@@ -819,6 +880,7 @@
     window.scrollTo(0, 0);
     if (!p.length) return viewHome();
     if (p[0] === 'create') return viewCreate();
+    if (p[0] === 'mine') return viewMine();
     if (p[0] === 'q' && p[1]) {
       var id = p[1];
       if (!/^[0-9a-f-]{36}$/i.test(id)) { app.innerHTML = '<div class="card"><h2>لينك غلط</h2></div>'; return; }
