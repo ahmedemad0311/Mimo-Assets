@@ -47,6 +47,30 @@
     background:rgba(255,220,170,.10);box-shadow:inset 0 0 0 1px rgba(255,200,130,.35);
     font-size:11.5px;font-family:ui-monospace,Consolas,monospace}
 
+  #badge{position:absolute;top:22px;left:50%;transform:translateX(-50%) translateY(-8px);
+    font-size:14px;letter-spacing:.06em;color:#ffdca8;opacity:0;transition:opacity .5s ease,transform .5s ease;
+    text-shadow:0 2px 12px rgba(0,0,0,.9);white-space:nowrap}
+  #badge.show{opacity:.95;transform:translateX(-50%) translateY(0)}
+  #count{position:absolute;top:46px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.18em;color:#c9a877;opacity:.75;white-space:nowrap}
+
+  #hurt{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .12s linear;
+    background:radial-gradient(120% 100% at 50% 50%, rgba(255,0,0,0) 35%, rgba(190,10,0,.55) 100%)}
+
+  #overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+    background:rgba(6,2,1,.72);backdrop-filter:blur(3px);z-index:15}
+  #overlay.on{display:flex}
+  #overlay .card{width:min(90vw,420px);padding:30px 26px;border-radius:16px;text-align:center;
+    background:linear-gradient(180deg,rgba(38,18,10,.96),rgba(18,8,5,.98));
+    box-shadow:0 0 0 1px rgba(255,190,110,.22),0 24px 60px rgba(0,0,0,.7)}
+  #overlay .ov-title{font-size:26px;font-weight:800;letter-spacing:.04em;
+    background:linear-gradient(180deg,#ffe7b0,#e0aa3e 60%,#8a5c14);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  #overlay .ov-text{margin-top:12px;font-size:14px;line-height:1.9;color:#d9c3a4}
+  #overlay .ov-btn{margin-top:22px;padding:12px 26px;border:none;border-radius:10px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;color:#2a1408;
+    background:linear-gradient(180deg,#ffd79a,#d9a13c);box-shadow:0 8px 22px rgba(220,150,50,.35)}
+
   #fps{position:absolute;bottom:18px;left:20px;font-size:11px;color:#8a7358;opacity:.65;
     font-family:ui-monospace,Consolas,monospace}
 
@@ -98,6 +122,8 @@
     <div class="sub">TEMPLE GUARDIAN</div>
     <div class="sub2">حارس المعبد</div>
   </div>
+  <div id="badge">المرحلة ١</div>
+  <div id="count"></div>
   <div id="bar">
     <div class="lbl">VITALITY</div>
     <div class="track"><div class="fill" id="hpfill"></div></div>
@@ -115,6 +141,16 @@
   <div id="stick"><div id="knob"></div></div>
   <div id="jump">قفز</div>
   <div id="atk">هجوم</div>
+</div>
+
+<div id="hurt"></div>
+
+<div id="overlay">
+  <div class="card">
+    <div class="ov-title" id="ov-title">المرحلة خلصت</div>
+    <div class="ov-text" id="ov-text">كل الأعداء وقعوا.</div>
+    <button class="ov-btn" id="ov-btn" data-act="next">المرحلة الجاية</button>
+  </div>
 </div>
 
 <div id="loader">
@@ -1144,6 +1180,542 @@
 })();
 
 /* ============================================================
+   part 6: enemies — models + simple AI
+   ============================================================ */
+(function () {
+  'use strict';
+  var T = THREE, M = window.MIMO, scene = M.scene;
+
+  var matWrap = new T.MeshStandardMaterial({ color: 0x8e7c5c, roughness: 0.9, metalness: 0.04, envMapIntensity: 0.35 });
+  var matBand = new T.MeshStandardMaterial({ color: 0x6b5a3c, roughness: 0.8, metalness: 0.1 });
+  var matBone = new T.MeshStandardMaterial({ color: 0xffe0c0, roughness: 0.7, metalness: 0.05 });
+  var matChitin = new T.MeshStandardMaterial({ color: 0x1c1410, roughness: 0.35, metalness: 0.7, envMapIntensity: 1.2 });
+  var matStoneE = new T.MeshStandardMaterial({ color: 0x5a4a36, roughness: 0.9, metalness: 0.08 });
+  var matShade = new T.MeshStandardMaterial({ color: 0x120a12, roughness: 0.9, metalness: 0.1, transparent: true, opacity: 0.92 });
+  var matEyeE = new T.MeshBasicMaterial({ color: 0xff3a10 });
+  var matEyeG = new T.MeshBasicMaterial({ color: 0x66e0ff });
+
+  function m(geo, mat, x, y, z, parent) {
+    var o = new T.Mesh(geo, mat);
+    o.position.set(x || 0, y || 0, z || 0);
+    o.castShadow = true;
+    parent.add(o);
+    return o;
+  }
+
+  /* ---------------- models ---------------- */
+  function makeMummy() {
+    var g = new T.Group();
+    var body = m(new T.CylinderGeometry(0.20, 0.26, 0.85, 10), matWrap, 0, 1.05, 0, g);
+    m(new T.CylinderGeometry(0.215, 0.215, 0.06, 10), matBand, 0, 1.30, 0, g);
+    m(new T.CylinderGeometry(0.235, 0.235, 0.06, 10), matBand, 0, 1.00, 0, g);
+    var head = m(new T.SphereGeometry(0.16, 14, 12), matWrap, 0, 1.62, 0.02, g);
+    head.scale.set(0.95, 1.1, 1);
+    m(new T.BoxGeometry(0.22, 0.10, 0.06), matBand, 0, 1.58, 0.13, g);
+    var eL = m(new T.SphereGeometry(0.026, 8, 6), matEyeE, -0.055, 1.63, 0.14, g);
+    var eR = m(new T.SphereGeometry(0.026, 8, 6), matEyeE, 0.055, 1.63, 0.14, g);
+    var armL = new T.Group(); armL.position.set(-0.22, 1.38, 0); g.add(armL);
+    m(new T.CylinderGeometry(0.062, 0.052, 0.62, 8), matWrap, 0, -0.31, 0, armL);
+    var armR = new T.Group(); armR.position.set(0.22, 1.38, 0); g.add(armR);
+    m(new T.CylinderGeometry(0.062, 0.052, 0.62, 8), matWrap, 0, -0.31, 0, armR);
+    var legL = new T.Group(); legL.position.set(-0.11, 0.62, 0); g.add(legL);
+    m(new T.CylinderGeometry(0.075, 0.06, 0.62, 8), matWrap, 0, -0.31, 0, legL);
+    var legR = new T.Group(); legR.position.set(0.11, 0.62, 0); g.add(legR);
+    m(new T.CylinderGeometry(0.075, 0.06, 0.62, 8), matWrap, 0, -0.31, 0, legR);
+    g.userData = { armL: armL, armR: armR, legL: legL, legR: legR, head: head, eyes: [eL, eR], h: 1.7 };
+    return g;
+  }
+
+  function makeScorpion() {
+    var g = new T.Group();
+    var body = m(new T.SphereGeometry(0.34, 12, 10), matChitin, 0, 0.42, 0, g);
+    body.scale.set(1.15, 0.7, 1.5);
+    m(new T.SphereGeometry(0.22, 10, 8), matChitin, 0, 0.38, 0.42, g).scale.set(1.1, 0.7, 1);
+    var claws = [];
+    [-1, 1].forEach(function (s) {
+      var c = m(new T.BoxGeometry(0.20, 0.12, 0.34), matChitin, 0.30 * s, 0.34, 0.60, g);
+      claws.push(c);
+      m(new T.ConeGeometry(0.05, 0.16, 6), matChitin, 0.36 * s, 0.34, 0.78, g).rotation.x = Math.PI / 2;
+    });
+    var tail = new T.Group(); tail.position.set(0, 0.55, -0.35); g.add(tail);
+    var seg = tail;
+    for (var i = 0; i < 4; i++) {
+      var n = new T.Group(); n.position.set(0, 0.06, -0.24); n.rotation.x = -0.35;
+      m(new T.CylinderGeometry(0.10 - i * 0.012, 0.085 - i * 0.012, 0.26, 8), matChitin, 0, 0, -0.13, n).rotation.x = Math.PI / 2;
+      seg.add(n); seg = n;
+    }
+    var sting = m(new T.ConeGeometry(0.055, 0.26, 6), matEyeE, 0, 0.04, -0.20, seg);
+    sting.rotation.x = -1.2;
+    var legs = [];
+    for (var k = 0; k < 4; k++) {
+      [-1, 1].forEach(function (s) {
+        var lg = new T.Group(); lg.position.set(0.26 * s, 0.34, 0.26 - k * 0.20); g.add(lg);
+        m(new T.BoxGeometry(0.34, 0.05, 0.05), matChitin, 0.17 * s, -0.06, 0, lg).rotation.z = 0.5 * s;
+        legs.push({ g: lg, ph: k * 1.1 + (s > 0 ? 0 : 1.6) });
+      });
+    }
+    g.userData = { tail: tail, legs: legs, claws: claws, eyes: [], h: 1.0 };
+    return g;
+  }
+
+  function makeGuardian() {
+    var g = new T.Group();
+    m(new T.BoxGeometry(0.62, 0.80, 0.42), matStoneE, 0, 1.05, 0, g);
+    m(new T.BoxGeometry(0.70, 0.18, 0.48), matStoneE, 0, 1.46, 0, g);
+    var head = m(new T.BoxGeometry(0.34, 0.34, 0.34), matStoneE, 0, 1.70, 0, g);
+    m(new T.BoxGeometry(0.40, 0.10, 0.40), matGoldDark(), 0, 1.86, 0, g);
+    var eL = m(new T.SphereGeometry(0.035, 8, 6), matEyeE, -0.08, 1.72, 0.17, g);
+    var eR = m(new T.SphereGeometry(0.035, 8, 6), matEyeE, 0.08, 1.72, 0.17, g);
+    // glowing cracks
+    m(new T.BoxGeometry(0.05, 0.5, 0.02), matEyeE, 0.12, 1.05, 0.22, g);
+    m(new T.BoxGeometry(0.3, 0.04, 0.02), matEyeE, -0.1, 0.85, 0.22, g);
+    var armL = new T.Group(); armL.position.set(-0.42, 1.38, 0); g.add(armL);
+    m(new T.BoxGeometry(0.20, 0.66, 0.22), matStoneE, 0, -0.33, 0, armL);
+    m(new T.BoxGeometry(0.26, 0.26, 0.28), matStoneE, 0, -0.72, 0, armL);
+    var armR = new T.Group(); armR.position.set(0.42, 1.38, 0); g.add(armR);
+    m(new T.BoxGeometry(0.20, 0.66, 0.22), matStoneE, 0, -0.33, 0, armR);
+    m(new T.BoxGeometry(0.26, 0.26, 0.28), matStoneE, 0, -0.72, 0, armR);
+    var legL = new T.Group(); legL.position.set(-0.16, 0.66, 0); g.add(legL);
+    m(new T.BoxGeometry(0.22, 0.66, 0.24), matStoneE, 0, -0.33, 0, legL);
+    var legR = new T.Group(); legR.position.set(0.16, 0.66, 0); g.add(legR);
+    m(new T.BoxGeometry(0.22, 0.66, 0.24), matStoneE, 0, -0.33, 0, legR);
+    g.userData = { armL: armL, armR: armR, legL: legL, legR: legR, head: head, eyes: [eL, eR], h: 2.0 };
+    return g;
+  }
+  function matGoldDark() { return new T.MeshStandardMaterial({ color: 0x8a6a22, roughness: 0.5, metalness: 0.9 }); }
+
+  function makeWraith() {
+    var g = new T.Group();
+    var body = m(new T.ConeGeometry(0.34, 1.30, 10, 1, true), matShade, 0, 0.95, 0, g);
+    body.material.side = T.DoubleSide;
+    var head = m(new T.SphereGeometry(0.19, 14, 12), matShade, 0, 1.62, 0, g);
+    var eL = m(new T.SphereGeometry(0.032, 8, 6), matEyeG, -0.06, 1.64, 0.16, g);
+    var eR = m(new T.SphereGeometry(0.032, 8, 6), matEyeG, 0.06, 1.64, 0.16, g);
+    var glow = new T.Sprite(new T.SpriteMaterial({
+      map: M.texGlow, color: 0x66d8ff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.5
+    }));
+    glow.position.set(0, 1.0, 0); glow.scale.set(2.2, 2.6, 1); g.add(glow);
+    g.userData = { body: body, head: head, eyes: [eL, eR], glow: glow, h: 1.8, float: true };
+    return g;
+  }
+
+  var FACTORY = { mummy: makeMummy, scorpion: makeScorpion, guardian: makeGuardian, wraith: makeWraith };
+
+  /* ---------------- enemy behaviour ---------------- */
+  var enemies = M.enemies = [];
+  var tmpV = new T.Vector3();
+
+  function spawn(type, x, z, cfg) {
+    var model = FACTORY[type]();
+    model.position.set(x, 0, z);
+    scene.add(model);
+    var e = {
+      type: type, root: model, ud: model.userData,
+      hp: cfg.hp, maxHp: cfg.hp, speed: cfg.speed, dmg: cfg.dmg, range: cfg.range || 1.9,
+      state: 'chase', t: 0, cd: Math.random() * 1.2, phase: Math.random() * 6.28,
+      hurtT: 0, dead: false, deadT: 0, kb: new T.Vector3(), float: !!model.userData.float
+    };
+    enemies.push(e);
+    return e;
+  }
+  M.spawnEnemy = spawn;
+
+  M.clearEnemies = function () {
+    for (var i = 0; i < enemies.length; i++) {
+      scene.remove(enemies[i].root);
+      enemies[i].root.traverse(function (o) { if (o.geometry) o.geometry.dispose(); });
+    }
+    enemies.length = 0;
+  };
+
+  function hitFlash(e, on) {
+    var list = e.ud.eyes || [];
+    for (var i = 0; i < list.length; i++) {
+      list[i].material = on ? matBone : (e.type === 'wraith' ? matEyeG : matEyeE);
+    }
+  }
+
+  M.damageEnemy = function (e, amount, dir) {
+    if (e.dead) return false;
+    e.hp -= amount;
+    e.hurtT = 0.22;
+    if (dir) { e.kb.copy(dir).setY(0).normalize().multiplyScalar(3.2); }
+    if (e.hp <= 0) {
+      e.dead = true; e.state = 'dead'; e.deadT = 0;
+      e.root.userData.deadFall = true;
+    }
+    return true;
+  };
+
+  M.updateEnemies = function (dt, t, playerPos, playerAlive) {
+    for (var i = enemies.length - 1; i >= 0; i--) {
+      var e = enemies[i], r = e.root, ud = e.ud;
+
+      if (e.dead) {
+        e.deadT += dt;
+        r.rotation.z = Math.min(1.35, e.deadT * 2.2);
+        r.position.y = -Math.min(0.7, e.deadT * 0.5);
+        r.traverse(function (o) {
+          if (o.isMesh && o.material && o.material.transparent !== true) {
+            o.material.transparent = true; o.material.opacity = Math.max(0, 1 - e.deadT * 0.7);
+          }
+        });
+        if (e.deadT > 1.6) {
+          scene.remove(r);
+          r.traverse(function (o) { if (o.geometry) o.geometry.dispose(); });
+          enemies.splice(i, 1);
+        }
+        continue;
+      }
+
+      e.t += dt;
+      e.cd -= dt;
+      if (e.hurtT > 0) e.hurtT -= dt;
+
+      // knockback
+      if (e.kb.lengthSq() > 0.001) {
+        r.position.addScaledVector(e.kb, dt);
+        e.kb.multiplyScalar(Math.pow(0.02, dt));
+      }
+
+      tmpV.set(playerPos.x - r.position.x, 0, playerPos.z - r.position.z);
+      var dist = tmpV.length();
+      var toPlayer = tmpV.clone().normalize();
+
+      // face the player
+      if (dist > 0.05) {
+        var want = Math.atan2(toPlayer.x, toPlayer.z);
+        var cur = r.rotation.y;
+        var d = ((want - cur + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        r.rotation.y = cur + d * Math.min(1, dt * 7);
+      }
+
+      var animSpeed = 0;
+      if (e.state === 'chase') {
+        if (dist > e.range * 0.85) {
+          r.position.addScaledVector(toPlayer, e.speed * dt);
+          animSpeed = e.speed;
+        } else if (e.cd <= 0) {
+          e.state = 'windup'; e.t = 0;
+        }
+        // simple back-off so they do not all pile into the same spot
+        if (dist < e.range * 0.55) {
+          r.position.addScaledVector(toPlayer, -e.speed * 0.55 * dt);
+          animSpeed = e.speed * 0.4;
+        }
+      } else if (e.state === 'windup') {
+        if (e.t > 0.45) {
+          e.state = 'strike'; e.t = 0;
+          if (dist < e.range + 0.5 && playerAlive && M.playerHit) M.playerHit(e.dmg, r.position);
+        }
+      } else if (e.state === 'strike') {
+        if (e.t > 0.18) { e.state = 'recover'; e.t = 0; }
+      } else if (e.state === 'recover') {
+        if (e.t > 0.5) { e.state = 'chase'; e.cd = 0.9 + Math.random() * 0.7; }
+      }
+
+      // keep inside the temple and out of the pillars
+      var b = M.temple.bounds;
+      r.position.x = Math.max(b.minX, Math.min(b.maxX, r.position.x));
+      r.position.z = Math.max(b.minZ, Math.min(b.maxZ, r.position.z));
+      var P = M.temple.pillars;
+      for (var p = 0; p < P.length; p++) {
+        var dx = r.position.x - P[p][0], dz = r.position.z - P[p][1];
+        var rr = Math.sqrt(dx * dx + dz * dz);
+        if (rr < 1.5 && rr > 0.001) {
+          r.position.x = P[p][0] + dx / rr * 1.5;
+          r.position.z = P[p][1] + dz / rr * 1.5;
+        }
+      }
+
+      // ---- animation ----
+      var walk = Math.min(1, animSpeed / 2.2);
+      e.phase += dt * (2 + animSpeed * 2.4);
+      var sw = Math.sin(e.phase);
+      if (ud.legL) {
+        ud.legL.rotation.x = sw * 0.7 * walk;
+        ud.legR.rotation.x = -sw * 0.7 * walk;
+        ud.armL.rotation.x = -sw * 0.5 * walk - (e.state === 'windup' ? 1.6 : 0);
+        ud.armR.rotation.x = sw * 0.5 * walk - (e.state === 'windup' ? 1.6 : 0);
+        if (e.state === 'strike') { ud.armL.rotation.x = 0.9; ud.armR.rotation.x = 0.9; }
+      }
+      if (ud.tail) {
+        ud.tail.rotation.x = -0.3 + Math.sin(e.phase * 1.4) * 0.25 + (e.state === 'windup' ? 0.8 : 0);
+        ud.tail.rotation.y = Math.sin(e.phase * 0.7) * 0.3;
+      }
+      if (ud.legs) {
+        for (var l = 0; l < ud.legs.length; l++) {
+          ud.legs[l].g.rotation.z = Math.sin(e.phase * 2 + ud.legs[l].ph) * 0.35;
+        }
+      }
+      if (e.float) {
+        r.position.y = 0.15 + Math.sin(t * 1.7 + e.phase) * 0.12;
+        if (ud.glow) ud.glow.material.opacity = 0.35 + Math.sin(t * 3 + e.phase) * 0.12;
+      }
+      // windup lean and hit flash
+      r.rotation.x = e.state === 'windup' ? -0.18 : (e.state === 'strike' ? 0.16 : 0);
+      var flashOn = e.hurtT > 0;
+      var eyes = ud.eyes || [];
+      for (var q = 0; q < eyes.length; q++) {
+        eyes[q].material = flashOn ? matBone : (e.type === 'wraith' ? matEyeG : matEyeE);
+      }
+    }
+  };
+
+  M.enemyCount = function () { return enemies.length; };
+})();
+
+/* ============================================================
+   part 7: levels, player health, win/lose flow, HUD
+   ============================================================ */
+(function () {
+  'use strict';
+  var T = THREE, M = window.MIMO, scene = M.scene, rig = M.rig;
+  var root = rig.root;
+
+  var LEVELS = [
+    {
+      name: 'المرحلة ١ — المعبد الغارق في الرمل',
+      fog: 0x140a05, fogD: 0.026, sun: 0xffdca6, sunI: 2.0, hemi: 0xffcf9a, hemiI: 0.13,
+      floor: 0x9c8768, floorTint: 0xffffff,
+      enemies: [['mummy', -3.2, -6], ['mummy', 3.4, -9], ['mummy', 0.5, -15], ['scorpion', -4.2, -20]],
+      hpMul: 1, spdMul: 1, props: null
+    },
+    {
+      name: 'المرحلة ٢ — قاعة الظل',
+      fog: 0x08070f, fogD: 0.045, sun: 0xa8c0ff, sunI: 1.25, hemi: 0x6a7ac0, hemiI: 0.16,
+      floor: 0x2c3448, floorTint: 0xb8c4e0,
+      enemies: [['scorpion', -3.0, -5], ['scorpion', 3.2, -7], ['scorpion', -2.4, -13],
+                ['scorpion', 4.0, -17], ['wraith', -1.0, -21], ['wraith', 2.0, -25]],
+      hpMul: 1.15, spdMul: 1.1, props: 'shadow'
+    },
+    {
+      name: 'المرحلة ٣ — قدس الشمس',
+      fog: 0x2a0a04, fogD: 0.030, sun: 0xff8a3a, sunI: 2.5, hemi: 0xffa060, hemiI: 0.18,
+      floor: 0x6a3a26, floorTint: 0xffd0b0,
+      enemies: [['guardian', -4.0, -6], ['guardian', 4.2, -10], ['wraith', 0, -14],
+                ['wraith', -3.5, -19], ['guardian', 0.5, -24]],
+      hpMul: 1.25, spdMul: 1.15, props: 'sanctum'
+    }
+  ];
+
+  var BASE = {
+    mummy: { hp: 46, speed: 1.55, dmg: 9, range: 1.8 },
+    scorpion: { hp: 30, speed: 2.45, dmg: 7, range: 1.6 },
+    guardian: { hp: 105, speed: 1.25, dmg: 15, range: 2.0 },
+    wraith: { hp: 38, speed: 2.1, dmg: 11, range: 2.1 }
+  };
+
+  var G = M.game = {
+    level: 0, hp: 100, maxHp: 100, invuln: 0, alive: true,
+    state: 'play',   // play | won | dead
+    hurtFlash: 0, clearT: 0
+  };
+
+  var propsGroup = null;
+  var hud = document.getElementById('hud');
+  var hpFill = document.getElementById('hpfill');
+  var badge = document.getElementById('badge');
+  var overlay = document.getElementById('overlay');
+  var ovTitle = document.getElementById('ov-title');
+  var ovText = document.getElementById('ov-text');
+  var ovBtn = document.getElementById('ov-btn');
+  var hurtEl = document.getElementById('hurt');
+
+  /* ---------- level props ---------- */
+  function clearProps() {
+    if (!propsGroup) return;
+    scene.remove(propsGroup);
+    propsGroup.traverse(function (o) { if (o.geometry) o.geometry.dispose(); });
+    propsGroup = null;
+  }
+
+  function buildProps(kind) {
+    clearProps();
+    if (!kind) return;
+    propsGroup = new T.Group();
+    scene.add(propsGroup);
+    var goldM = new T.MeshStandardMaterial({ color: 0xc99a34, metalness: 1, roughness: 0.3 });
+    var glowC = kind === 'shadow' ? 0x59d8ff : 0xff5a20;
+
+    if (kind === 'shadow') {
+      // black obelisks with cold runes + a shallow flooded floor
+      var water = new T.Mesh(new T.PlaneGeometry(26, 50),
+        new T.MeshStandardMaterial({ color: 0x0d1622, roughness: 0.08, metalness: 0.9, envMapIntensity: 1.6 }));
+      water.rotation.x = -Math.PI / 2; water.position.set(0, 0.03, -10);
+      propsGroup.add(water);
+      for (var i = 0; i < 6; i++) {
+        var s = i % 2 ? 1 : -1;
+        var ob = new T.Mesh(new T.ConeGeometry(0.55, 4.4, 4),
+          new T.MeshStandardMaterial({ color: 0x141822, metalness: 0.6, roughness: 0.4 }));
+        ob.position.set(s * (4.6 + (i % 3)), 2.2, 6 - i * 6);
+        ob.castShadow = true; propsGroup.add(ob);
+        var rune = new T.Mesh(new T.PlaneGeometry(0.5, 1.6), new T.MeshBasicMaterial({
+          map: M.texRunes, color: glowC, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.8
+        }));
+        rune.position.copy(ob.position); rune.position.y = 2.4;
+        rune.position.x -= s * 0.55; rune.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+        propsGroup.add(rune);
+      }
+      var fogLight = new T.PointLight(0x4aa8ff, 1.1, 26, 2);
+      fogLight.position.set(0, 6, -12); propsGroup.add(fogLight);
+    }
+
+    if (kind === 'sanctum') {
+      // sun altar at the far end + gold ring of columns
+      var altar = new T.Mesh(new T.CylinderGeometry(3.2, 3.8, 0.8, 24), goldM);
+      altar.position.set(0, 0.4, -26); altar.castShadow = true; altar.receiveShadow = true;
+      propsGroup.add(altar);
+      var disc = new T.Mesh(new T.CylinderGeometry(1.9, 1.9, 0.25, 32),
+        new T.MeshStandardMaterial({ color: 0xff6a1e, emissive: 0xff4a10, emissiveIntensity: 1.4, roughness: 0.4 }));
+      disc.position.set(0, 1.0, -26); disc.rotation.x = Math.PI / 2; propsGroup.add(disc);
+      var halo = new T.Sprite(new T.SpriteMaterial({
+        map: M.texGlow, color: 0xff7a22, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.55
+      }));
+      halo.position.set(0, 2.6, -26); halo.scale.set(11, 11, 1); propsGroup.add(halo);
+      for (var k = 0; k < 8; k++) {
+        var a = k / 8 * Math.PI * 2;
+        var col = new T.Mesh(new T.CylinderGeometry(0.32, 0.32, 6.4, 12), goldM);
+        col.position.set(Math.sin(a) * 4.4, 3.2, -26 + Math.cos(a) * 4.4);
+        col.castShadow = true; propsGroup.add(col);
+      }
+      var fire = new T.PointLight(0xff6a20, 2.2, 30, 2);
+      fire.position.set(0, 3.2, -24); propsGroup.add(fire);
+    }
+  }
+
+  /* ---------- level load ---------- */
+  function loadLevel(idx) {
+    G.level = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    var L = LEVELS[G.level];
+
+    scene.fog.color.setHex(L.fog);
+    scene.fog.density = L.fogD;
+    M.sun.color.setHex(L.sun);
+    M.sun.intensity = L.sunI;
+    M.temple.floor.material.color.setHex(L.floorTint);
+    M.temple.floor.material.map = M.temple.floor.material.map;
+    scene.environment && (scene.environmentIntensity = 1);
+
+    buildProps(L.props);
+    M.clearEnemies();
+    for (var i = 0; i < L.enemies.length; i++) {
+      var e = L.enemies[i], base = BASE[e[0]];
+      M.spawnEnemy(e[0], e[1], e[2], {
+        hp: Math.round(base.hp * L.hpMul), speed: base.speed * L.spdMul,
+        dmg: base.dmg, range: base.range
+      });
+    }
+
+    root.position.set(0, 0, 8);
+    root.rotation.y = Math.PI;
+    G.hp = G.maxHp; G.alive = true; G.state = 'play'; G.invuln = 1.0; G.clearT = 0;
+    updateHud();
+    badge.textContent = L.name;
+    badge.classList.add('show');
+    setTimeout(function () { badge.classList.remove('show'); }, 3200);
+    overlay.classList.remove('on');
+  }
+  M.loadLevel = loadLevel;
+
+  /* ---------- hud ---------- */
+  function updateHud() {
+    hpFill.style.width = Math.max(0, G.hp / G.maxHp * 100) + '%';
+    hpFill.style.background = G.hp > 50 ? '' : (G.hp > 25 ? 'linear-gradient(90deg,#b34a00,#ff8a2a)' : 'linear-gradient(90deg,#6b0000,#ff2010)');
+    var left = M.enemyCount();
+    if (badge.dataset.n !== String(left)) {
+      badge.dataset.n = String(left);
+    }
+    var cnt = document.getElementById('count');
+    if (cnt) cnt.textContent = left > 0 ? ('أعداء متبقين: ' + left) : 'الطريق فاضي';
+  }
+
+  /* ---------- damage to the player ---------- */
+  M.playerHit = function (dmg, from) {
+    if (!G.alive || G.invuln > 0 || G.state !== 'play') return;
+    G.hp -= dmg;
+    G.invuln = 0.9;
+    G.hurtFlash = 0.55;
+    if (M.cam) M.cam.shake = Math.max(M.cam.shake, 0.18);
+    if (G.hp <= 0) { G.hp = 0; die(); }
+    updateHud();
+  };
+
+  function die() {
+    G.alive = false; G.state = 'dead';
+    ovTitle.textContent = 'اتقتلت';
+    ovText.textContent = 'الحارس وقع. تقدر ترجع من أول المرحلة.';
+    ovBtn.textContent = 'ارجع من الأول';
+    ovBtn.dataset.act = 'retry';
+    overlay.classList.add('on');
+  }
+
+  /* ---------- player strike (called from the attack animation) ---------- */
+  M.playerStrike = function () {
+    if (!G.alive) return;
+    var enemies = M.enemies;
+    var fx = Math.sin(root.rotation.y), fz = Math.cos(root.rotation.y);
+    var hitAny = false;
+    for (var i = 0; i < enemies.length; i++) {
+      var e = enemies[i];
+      if (e.dead) continue;
+      var dx = e.root.position.x - root.position.x, dz = e.root.position.z - root.position.z;
+      var d = Math.sqrt(dx * dx + dz * dz);
+      if (d > 2.6) continue;
+      var dot = (dx / (d || 1)) * fx + (dz / (d || 1)) * fz;
+      if (dot < 0.35) continue;
+      M.damageEnemy(e, 40, new T.Vector3(dx, 0, dz));
+      hitAny = true;
+    }
+    if (hitAny) { M.cam.shake = Math.max(M.cam.shake, 0.1); M.audio.whoosh(true); }
+    updateHud();
+  };
+
+  /* ---------- overlay button ---------- */
+  ovBtn.addEventListener('click', function () {
+    var act = ovBtn.dataset.act;
+    if (act === 'retry') loadLevel(G.level);
+    else if (act === 'next') loadLevel(G.level + 1);
+    else loadLevel(0);
+  });
+
+  /* ---------- win ---------- */
+  function win() {
+    G.state = 'won';
+    var last = G.level >= LEVELS.length - 1;
+    try { localStorage.setItem('mimoTempleLevel', String(Math.min(LEVELS.length - 1, G.level + 1))); } catch (e) {}
+    ovTitle.textContent = last ? 'خلصت المعبد' : 'المرحلة خلصت';
+    ovText.textContent = last ? 'قتلت كل حراس المعبد الثلاثة. الحارس MIMO صمد.' : 'كل الأعداء وقعوا. المرحلة الجاية مستنياك.';
+    ovBtn.textContent = last ? 'العب من الأول' : 'المرحلة الجاية';
+    ovBtn.dataset.act = last ? 'restart' : 'next';
+    overlay.classList.add('on');
+  }
+
+  /* ---------- per-frame ---------- */
+  M.combatUpdate = function (dt, t) {
+    if (G.invuln > 0) G.invuln -= dt;
+    if (G.hurtFlash > 0) {
+      G.hurtFlash -= dt;
+      hurtEl.style.opacity = Math.max(0, G.hurtFlash * 1.3).toFixed(2);
+    }
+    var alive = G.alive && G.state === 'play';
+    M.updateEnemies(dt, t, root.position, alive);
+
+    if (G.state === 'play' && M.enemyCount() === 0) {
+      G.clearT += dt;
+      if (G.clearT > 0.9) win();
+    }
+    updateHud();
+  };
+
+  /* ---------- boot ---------- */
+  var start = 0;
+  try { start = parseInt(localStorage.getItem('mimoTempleLevel') || '0', 10) || 0; } catch (e) { start = 0; }
+  loadLevel(Math.max(0, Math.min(LEVELS.length - 1, start)));
+  setTimeout(function () { hud.classList.add('on'); }, 600);
+})();
+
+/* ============================================================
    part 5: movement, animation, camera, effects, main loop
    ============================================================ */
 (function () {
@@ -1344,6 +1916,7 @@
           var fx = root.position.x - Math.sin(root.rotation.y) * 1.1;
           var fz = root.position.z - Math.cos(root.rotation.y) * 1.1;
           burst(fx, 1.15 + st.y, fz);
+          if (M.playerStrike) M.playerStrike();
           shock.position.set(root.position.x, 0.05, root.position.z);
           shock.visible = true; shock.scale.setScalar(0.4);
           shockMat.opacity = 0.55;
@@ -1483,6 +2056,15 @@
     }
   }
 
+  if (qs.get('nointro')) {
+    intro.active = false;
+    cam.yaw = cam.yawT = 0; cam.pitch = cam.pitchT = 0.2; cam.dist = cam.distT = 6.4;
+    cam.target.set(root.position.x, 1.12, root.position.z);
+    camPos.copy(cam.target).add(new T.Vector3(0, Math.sin(cam.pitch) + 0.12, Math.cos(cam.pitch)).multiplyScalar(cam.dist));
+    camera.position.copy(camPos);
+    camera.lookAt(cam.target);
+  }
+
   /* ---------------- main loop ---------------- */
   var hud = document.getElementById('hud');
   var loader = document.getElementById('loader');
@@ -1496,10 +2078,12 @@
     M.state.time += dt;
     var t = M.state.time;
 
+    var canPlay = !M.game || (M.game.state === 'play' && M.game.alive);
     if (!shot) {
       if (intro.active) updateIntro(dt);
-      updateMove(dt);
-      if (input.attack) { input.attack = false; startAttack(); }
+      if (canPlay) { updateMove(dt); }
+      else { input.moveX = 0; input.moveZ = 0; st.speed = 0; }
+      if (input.attack) { input.attack = false; if (canPlay) startAttack(); }
     } else if (shot === 'wide') {
       // slow drift for a living frame
       camera.position.x = 2.5 + Math.sin(t * 0.2) * 1.2;
@@ -1508,6 +2092,7 @@
     animate(dt, st.frozen ? 0.9 : t);
     if (shot !== 'wide') updateCamera(dt, t);
 
+    if (M.combatUpdate) M.combatUpdate(dt, t);
     for (var i = 0; i < M.updaters.length; i++) M.updaters[i](t, dt);
 
     M.renderer.render(scene, camera);
