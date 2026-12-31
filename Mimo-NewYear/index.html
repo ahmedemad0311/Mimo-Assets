@@ -622,7 +622,8 @@
     party.classList.add("yearmode");
     yearList.classList.add("on");
     yearList.setAttribute("aria-hidden","false");
-    listBtn.style.display = "none";
+    listBtn.style.display = "";
+    listBtn.textContent = "لف تحت للقايمة ↓";
   }
   function updateSince(){
     var now = Date.now();
@@ -640,6 +641,7 @@
     yearList.classList.remove("on");
     yearList.setAttribute("aria-hidden","true");
     listBtn.style.display = "";
+    listBtn.textContent = "شوف إنجازات السنة ↓";
     document.body.classList.remove("final","shake");
     fxStop();
     celebrating = false;
@@ -688,7 +690,8 @@
   listBtn.addEventListener("click", function(){
     partyTimers.forEach(function(t){ clearTimeout(t); });
     revealList();
-    setTimeout(function(){ try{ party.scrollTo({top: yearList.offsetTop - 16, behavior: "smooth"}); }catch(e){} }, 80);
+    setTimeout(function(){ try{ party.scrollTo({top: yearList.offsetTop - 16, behavior: "smooth"}); }catch(e){ party.scrollTop = yearList.offsetTop - 16; } }, 80);
+    setTimeout(function(){ listBtn.style.display = "none"; }, 900);
   });
 
   var resizeT = null;
