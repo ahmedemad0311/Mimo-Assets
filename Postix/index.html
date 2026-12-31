@@ -2043,7 +2043,7 @@ window.POSTIX_CONFIG = {
     return '' +
       '<a class="product" href="#/poster/' + esc(poster.id) + '" aria-label="' + esc(poster.title) + '">' +
         '<div class="product-media" style="aspect-ratio:' + prim.size.w + ' / ' + prim.size.h + '">' +
-          '<img src="' + imageUrl(poster, prim.sizeId) + '" alt="بوستر ' + esc(poster.title) + '" loading="lazy" decoding="async">' +
+          '<img src="' + esc(imageUrl(poster, prim.sizeId)) + '" alt="بوستر ' + esc(poster.title) + '" loading="lazy" decoding="async">' +
           '<span class="badge-stock" data-state="' + avail.state + '">' + avail.label + '</span>' +
         '</div>' +
         '<div class="product-info">' +
@@ -2060,7 +2060,7 @@ window.POSTIX_CONFIG = {
     return '' +
       '<div class="cart-item" data-key="' + esc(poster.id + '|' + item.sizeId) + '">' +
         '<div class="cart-thumb" style="aspect-ratio:' + meta.w + ' / ' + meta.h + '">' +
-          '<img src="' + imageUrl(poster, item.sizeId) + '" alt="' + esc(poster.title) + '">' +
+          '<img src="' + esc(imageUrl(poster, item.sizeId)) + '" alt="' + esc(poster.title) + '">' +
         '</div>' +
         '<div>' +
           '<h4>' + esc(poster.title) + '</h4>' +
@@ -2314,7 +2314,7 @@ window.POSTIX_CONFIG = {
       var priceLine = ps.map(function (s) { return s.size.label + ' ' + ui.money(s.price); }).join(' · ');
       return '<div class="admin-row" data-id="' + ui.esc(p.id) + '">' +
         '<div class="thumb" style="aspect-ratio:' + prim.size.w + ' / ' + prim.size.h + '">' +
-          '<img src="' + ui.imageUrl(p, prim.sizeId) + '" alt="">' +
+          '<img src="' + ui.esc(ui.imageUrl(p, prim.sizeId)) + '" alt="">' +
         '</div>' +
         '<div class="info">' +
           '<h3>' + ui.esc(p.title) + '</h3>' +
@@ -3018,7 +3018,7 @@ window.POSTIX_CONFIG = {
             picks.map(function (p) {
               var ps = ui.primarySize(p);
               return '<div class="poster-mini" style="aspect-ratio:' + ps.size.w + ' / ' + ps.size.h + '">' +
-                '<img src="' + ui.imageUrl(p, ps.sizeId) + '" alt=""></div>';
+                '<img src="' + ui.esc(ui.imageUrl(p, ps.sizeId)) + '" alt=""></div>';
             }).join('') +
           '</div>' +
         '</div></section>' +
@@ -3090,7 +3090,7 @@ window.POSTIX_CONFIG = {
             '<div>' +
               '<div class="stage">' +
                 '<div class="sheet sheet-ratio" id="sheet" style="--ar:' + sel.size.w + ' / ' + sel.size.h + '">' +
-                  '<img id="sheetImg" src="' + ui.imageUrl(poster, sel.sizeId) + '" alt="بوستر ' + ui.esc(poster.title) + '">' +
+                  '<img id="sheetImg" src="' + ui.esc(ui.imageUrl(poster, sel.sizeId)) + '" alt="بوستر ' + ui.esc(poster.title) + '">' +
                 '</div>' +
               '</div>' +
               '<p class="stage-note" id="stageNote">المقاس المختار: ' + ui.esc(sel.size.label) + ' · ' + ui.esc(sel.size.dim) + ' — بيتطبع من المتصفح على ورقة كاملة من غير أي إضافات.</p>' +
@@ -3363,7 +3363,7 @@ window.POSTIX_CONFIG = {
             '<div class="summary-list">' +
               lines.map(function (l) {
                 return '<div class="summary-item">' +
-                  '<div class="cart-thumb" style="aspect-ratio:' + l.size.w + ' / ' + l.size.h + '"><img src="' + ui.imageUrl(l.poster, l.item.sizeId) + '" alt=""></div>' +
+                  '<div class="cart-thumb" style="aspect-ratio:' + l.size.w + ' / ' + l.size.h + '"><img src="' + ui.esc(ui.imageUrl(l.poster, l.item.sizeId)) + '" alt=""></div>' +
                   '<div><div class="t">' + ui.esc(l.poster.title) + '</div>' +
                   '<div class="v">' + ui.esc(l.size.label) + ' × ' + l.item.qty + '</div></div>' +
                   '<div class="p">' + ui.money(l.line) + '</div></div>';

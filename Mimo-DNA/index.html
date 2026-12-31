@@ -59,6 +59,7 @@ var W=0,H=0;
 function resize(){W=cv.width=Math.min(window.innerWidth,1200);H=cv.height=Math.min(window.innerHeight,800)}
 resize();window.addEventListener('resize',resize);
 function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function sfx(n){try{if(window.MimoSFX)window.MimoSFX.play(n)}catch(e){}}
 
 /* deterministic gene pool from a name */
@@ -131,7 +132,7 @@ function setCreature(nm,noAge){
 function drawStats(){
   var el=$('stats');
   el.innerHTML=''+
-    '<div>الاسم: <b>'+G.name+'</b></div>'+
+    '<div>الاسم: <b>'+esc(G.name)+'</b></div>'+
     '<div>الجسم: <b>'+G.segs+'</b> قطع · عرض <b>'+G.width.toFixed(1)+'</b></div>'+
     '<div>أطراف: <b>'+G.legs+'</b> · قرون: <b>'+G.horns+'</b> · عيون: <b>'+G.eyes+'</b></div>'+
     '<div>سرعة: <b>'+G.speed.toFixed(2)+'</b> · تمايل: <b>'+G.wobble.toFixed(1)+'</b></div>'+
