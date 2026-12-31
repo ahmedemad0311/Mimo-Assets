@@ -45,6 +45,9 @@
   .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,45,85,.07);color:var(--txt);border-radius:999px;padding:7px 13px;font:inherit;font-size:12px;cursor:pointer;transition:.2s;letter-spacing:.02em}
   .pill:hover{background:rgba(255,45,85,.16)}
   .pill.off{opacity:.72}
+  .pill.gold{border-color:rgba(255,207,107,.65);background:rgba(255,207,107,.14);color:#ffe6b3;font-weight:700}
+  .pill.gold:hover{background:rgba(255,207,107,.24)}
+  #party .close{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
   /* ---------- hero ---------- */
   .ghost{position:fixed;z-index:1;top:50%;left:50%;transform:translate(-50%,-52%);font-size:min(46vw,44vh);font-weight:900;line-height:.8;color:rgba(255,45,85,.055);letter-spacing:-.03em;pointer-events:none;user-select:none;white-space:nowrap}
@@ -175,7 +178,10 @@
   <h2>كل سنة وانت طيب يا أحمد ❤️</h2>
   <p>سنة عدّت، وسنة أحلى جاية. كل حاجة حلوة نفسها فيها، وحاجات أكبر من اللي فاتت.</p>
   <div class="since">بقالك <b id="sinceT">00:00:00</b> في 2027</div>
-  <div class="close"><button class="pill" id="backBtn" type="button">رجّعني للعدّاد</button>
+  <div class="close">
+    <button class="pill gold" id="listBtn" type="button">شوف إنجازات السنة ↓</button>
+    <button class="pill" id="backBtn" type="button">رجّعني للعدّاد</button>
+  </div>
 
   <section id="yearList" aria-hidden="true">
     <h3>سنة <span>٢٠٢٦</span> مع ميمو</h3>
@@ -275,7 +281,8 @@
   var elFill=$("fill"), elPctL=$("pctL"), elPctR=$("pctR");
   var party=$("party"), partyYear=$("partyYear"), sinceT=$("sinceT"), flash=$("flash");
   var sndBtn=$("sndBtn"), prevBtn=$("prevBtn"), backBtn=$("backBtn");
-  var yearList=$("yearList");
+  var yearList=$("yearList"), listBtn=$("listBtn");
+  var partyOpenedLate = false;
 
   /* ============ sound ============ */
   var actx=null, master=null, soundOn=false;
@@ -595,13 +602,10 @@
     }, 520);
     partyTimers.push(burstTimer);
 
-    // after the celebration, reveal the year list
-    var listDelay = params.get("list") === "1" ? 800 : 10000;
-    partyTimers.push(setTimeout(function(){
-      party.classList.add("yearmode");
-      yearList.classList.add("on");
-      yearList.setAttribute("aria-hidden","false");
-    }, listDelay));
+    // the year list: reachable by scrolling, or straight away with the button
+    listBtn.style.display = "";
+    var listDelay = params.get("list") === "1" ? 400 : (partyOpenedLate ? 1200 : 4000);
+    partyTimers.push(setTimeout(revealList, listDelay));
     for(var i=0;i<3;i++){ (function(i){ partyTimers.push(setTimeout(function(){ launchRocket(); }, i*180)); })(i); }
     setTimeout(function(){ confettiBurst(80); }, 300);
 
@@ -613,6 +617,12 @@
     clearInterval(updateTimer);
     updateTimer = setInterval(updateSince, 1000);
     updateSince();
+  }
+  function revealList(){
+    party.classList.add("yearmode");
+    yearList.classList.add("on");
+    yearList.setAttribute("aria-hidden","false");
+    listBtn.style.display = "none";
   }
   function updateSince(){
     var now = Date.now();
@@ -629,6 +639,7 @@
     party.setAttribute("aria-hidden","true");
     yearList.classList.remove("on");
     yearList.setAttribute("aria-hidden","true");
+    listBtn.style.display = "";
     document.body.classList.remove("final","shake");
     fxStop();
     celebrating = false;
@@ -655,6 +666,7 @@
       startParty(true);
     } else if(justStarted && !(testIn > 0)){
       // opened right after midnight -> the party is already going
+      partyOpenedLate = true;
       startParty(false);
       celebratingSince = j1;
       updateSince();
@@ -673,6 +685,11 @@
     partyTimers.push(setTimeout(endPreview, 12000));
   });
   backBtn.addEventListener("click", function(){ endPreview(); });
+  listBtn.addEventListener("click", function(){
+    partyTimers.forEach(function(t){ clearTimeout(t); });
+    revealList();
+    setTimeout(function(){ try{ party.scrollTo({top: yearList.offsetTop - 16, behavior: "smooth"}); }catch(e){} }, 80);
+  });
 
   var resizeT = null;
   window.addEventListener("resize", function(){
