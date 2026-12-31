@@ -29,12 +29,13 @@
     color:var(--txt);
     font-family:"Segoe UI","Noto Kufi Arabic","Cairo",system-ui,-apple-system,"Tahoma",sans-serif;
     overflow-x:hidden;
+    min-height:100vh;
     min-height:100svh;
   }
   #stars{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
   #fx{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:9;pointer-events:none}
 
-  .wrap{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 34px;text-align:center}
+  .wrap{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 34px;text-align:center}
 
   /* ---------- header ---------- */
   .top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:12px;letter-spacing:.16em;color:var(--dim)}
@@ -89,7 +90,7 @@
     background-image:radial-gradient(100% 75% at 50% 38%,rgba(255,45,85,.26),rgba(8,5,11,0) 62%)}
   #party.on{display:flex;animation:fadeIn .5s ease both}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  #party .big{font-size:clamp(64px,22vw,168px);font-weight:900;line-height:.9;letter-spacing:-.04em;
+  #party .big{font-size:clamp(76px,26vw,168px);font-weight:900;line-height:.9;letter-spacing:-.04em;
     background:linear-gradient(180deg,#fff 8%,#ffd9a8 42%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 42px rgba(255,45,85,.55));animation:zoomIn 1s cubic-bezier(.15,.9,.2,1) both}
   @keyframes zoomIn{0%{transform:scale(.4) rotate(-6deg);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
