@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0509">
+<title>عدّاد السنة · MIMO</title>
+<meta name="description" content="صفحة بتحتفل لوحدها أول ما الساعة تتغير لسنة جديدة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23120a12'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23ff2d55' font-family='sans-serif' font-weight='bold'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --red:#ff2d55;
+    --red-soft:#ff6b81;
+    --gold:#ffcf6b;
+    --ink:#0a0509;
+    --glass:rgba(255,255,255,.045);
+    --line:rgba(255,45,85,.28);
+    --txt:#f6eef1;
+    --dim:rgba(246,238,241,.62);
+  }
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 70% at 50% 115%, rgba(255,45,85,.30) 0%, rgba(255,45,85,0) 60%),
+      radial-gradient(90% 60% at 50% -10%, rgba(120,40,255,.12) 0%, rgba(0,0,0,0) 65%),
+      #07050a;
+    color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic","Cairo",system-ui,-apple-system,"Tahoma",sans-serif;
+    overflow-x:hidden;
+    min-height:100svh;
+  }
+  #stars{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  #fx{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:9;pointer-events:none}
+
+  .wrap{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 34px;text-align:center}
+
+  /* ---------- header ---------- */
+  .top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:12px;letter-spacing:.16em;color:var(--dim)}
+  .mark{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.28em;color:var(--txt);font-size:12px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 2.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,45,85,.07);color:var(--txt);border-radius:999px;padding:7px 13px;font:inherit;font-size:12px;cursor:pointer;transition:.2s;letter-spacing:.02em}
+  .pill:hover{background:rgba(255,45,85,.16)}
+  .pill.off{opacity:.72}
+
+  /* ---------- hero ---------- */
+  .ghost{position:fixed;z-index:1;top:50%;left:50%;transform:translate(-50%,-52%);font-size:min(46vw,44vh);font-weight:900;line-height:.8;color:rgba(255,45,85,.055);letter-spacing:-.03em;pointer-events:none;user-select:none;white-space:nowrap}
+  .kicker{position:relative;font-size:clamp(11px,2.9vw,13px);letter-spacing:.34em;color:var(--red-soft);margin:0 0 14px;text-transform:uppercase}
+  h1{position:relative;margin:0 0 10px;font-size:clamp(26px,7.2vw,46px);line-height:1.22;font-weight:800;letter-spacing:-.01em}
+  h1 .hl{color:var(--red);text-shadow:0 0 34px rgba(255,45,85,.55)}
+  .sub{position:relative;margin:0 0 clamp(18px,4vw,30px);font-size:clamp(13px,3.6vw,16px);color:var(--dim);max-width:34ch;line-height:1.65}
+
+  /* ---------- countdown ---------- */
+  .clock{display:flex;gap:clamp(7px,2.2vw,16px);justify-content:center;align-items:stretch;direction:ltr;position:relative}
+  .unit{position:relative;min-width:clamp(66px,19vw,116px);padding:clamp(12px,3vw,20px) clamp(6px,2vw,14px);border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 18px 44px -22px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);overflow:hidden}
+  .unit::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 50% 120%,rgba(255,45,85,.35),transparent 65%);opacity:.65;pointer-events:none}
+  .num{position:relative;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(28px,9.4vw,58px);line-height:1;letter-spacing:-.02em;color:#fff;text-shadow:0 0 26px rgba(255,45,85,.45)}
+  .num.pop{animation:pop .42s cubic-bezier(.2,.9,.2,1)}
+  @keyframes pop{0%{transform:translateY(-14%) scale(.86);opacity:.35;filter:blur(2px)}60%{transform:translateY(0) scale(1.04)}100%{transform:none;opacity:1;filter:none}}
+  .lab{position:relative;margin-top:8px;font-size:clamp(10px,2.7vw,12px);letter-spacing:.12em;color:var(--dim)}
+  .colon{align-self:center;font-size:clamp(18px,5vw,34px);color:rgba(255,45,85,.55);font-weight:700;padding-bottom:14px}
+
+  /* ---------- year bar ---------- */
+  .bar{position:relative;width:min(520px,88vw);margin:clamp(20px,5vw,34px) auto 0}
+  .bar .track{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff2d55,#ff9a3c,#ffcf6b);box-shadow:0 0 18px rgba(255,45,85,.75);transition:width 1s linear}
+  .bar .meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:9px;letter-spacing:.06em}
+
+  /* ---------- footer ---------- */
+  .foot{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:11.5px;color:rgba(246,238,241,.42);letter-spacing:.08em}
+  .foot a{color:rgba(246,238,241,.6);text-decoration:none;border-bottom:1px dotted rgba(246,238,241,.25)}
+  .ghostbtn{background:none;border:0;color:rgba(246,238,241,.5);font:inherit;font-size:11.5px;cursor:pointer;letter-spacing:.06em;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;padding:0}
+  .ghostbtn:hover{color:var(--red-soft)}
+
+  /* ---------- last 10 seconds ---------- */
+  body.final .num{color:#fff;text-shadow:0 0 34px rgba(255,45,85,.95),0 0 70px rgba(255,45,85,.55)}
+  body.final .unit{border-color:rgba(255,45,85,.55);animation:pulseUnit 1s ease-in-out infinite}
+  @keyframes pulseUnit{0%,100%{transform:none}50%{transform:scale(1.035)}}
+
+  /* ---------- celebration ---------- */
+  #party{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;
+    background:radial-gradient(100% 70% at 50% 40%,rgba(255,45,85,.22),#0a060c 60%,#050308 100%)}
+  #party.on{display:flex;animation:fadeIn .5s ease both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  #party .big{font-size:clamp(64px,22vw,168px);font-weight:900;line-height:.9;letter-spacing:-.04em;
+    background:linear-gradient(180deg,#fff 8%,#ffd9a8 42%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 42px rgba(255,45,85,.55));animation:zoomIn 1s cubic-bezier(.15,.9,.2,1) both}
+  @keyframes zoomIn{0%{transform:scale(.4) rotate(-6deg);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+  #party h2{margin:clamp(8px,2vw,16px) 0 6px;font-size:clamp(22px,6.4vw,42px);font-weight:800;animation:rise .8s .35s ease both}
+  #party p{margin:0;color:rgba(246,238,241,.75);font-size:clamp(13px,3.6vw,17px);line-height:1.8;animation:rise .8s .55s ease both;max-width:30ch}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  #party .since{margin-top:clamp(16px,4vw,26px);font-variant-numeric:tabular-nums;font-size:clamp(13px,3.8vw,16px);color:var(--gold);letter-spacing:.08em;animation:rise .8s .75s ease both}
+  #party .since b{font-size:clamp(18px,5vw,26px);letter-spacing:.02em}
+  #party .close{margin-top:clamp(20px,5vw,32px);animation:rise .8s .9s ease both}
+  .flash{position:fixed;inset:0;z-index:10;background:#fff;opacity:0;pointer-events:none}
+  .flash.go{animation:flash .9s ease-out both}
+  @keyframes flash{0%{opacity:.9}100%{opacity:0}}
+  .shake{animation:shake .6s ease-in-out}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translate(3px,-2px)}40%{transform:translate(-3px,2px)}60%{transform:translate(2px,2px)}80%{transform:translate(-2px,-1px)}}
+
+  @media (max-width:420px){
+    .unit{border-radius:14px;padding:11px 6px;min-width:0;flex:1}
+    .clock{gap:6px;width:100%}
+    .colon{display:none}
+    .foot{font-size:10.5px;gap:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .dot,.unit{animation:none!important}
+    .num.pop{animation:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+<div class="flash" id="flash"></div>
+
+<div class="top">
+  <div class="mark"><span class="dot"></span>MIMO</div>
+  <button class="pill off" id="sndBtn" type="button" aria-live="polite">🔇 دوس للصوت</button>
+</div>
+
+<div class="ghost" id="ghost">2027</div>
+
+<main class="wrap">
+  <p class="kicker" id="kicker">باقي على السنة الجديدة</p>
+  <h1 id="title">السنة الجديدة <span class="hl">بتبدأ لوحدها</span></h1>
+  <p class="sub" id="sub">سيب الصفحة مفتوحة. أول ما الساعة توصل ١٢ بالليل، الاحتفال بيبدأ لوحده.</p>
+
+  <div class="clock" id="clock" aria-live="polite">
+    <div class="unit"><div class="num" id="d">00</div><div class="lab">يوم</div></div>
+    <div class="unit"><div class="num" id="h">00</div><div class="lab">ساعة</div></div>
+    <div class="unit"><div class="num" id="m">00</div><div class="lab">دقيقة</div></div>
+    <div class="unit"><div class="num" id="s">00</div><div class="lab">ثانية</div></div>
+  </div>
+
+  <div class="bar">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="meta"><span id="pctL">سنة 2026</span><span id="pctR">0%</span></div>
+  </div>
+</main>
+
+<div class="foot">
+  <span>Mimo · Ahmed Qunana</span>
+  <button class="ghostbtn" id="prevBtn" type="button">جرّب الاحتفال دلوقتي</button>
+</div>
+
+<div id="party" aria-hidden="true">
+  <div class="big" id="partyYear">2027</div>
+  <h2>كل سنة وانت طيب يا أحمد ❤️</h2>
+  <p>سنة عدّت، وسنة أحلى جاية. كل حاجة حلوة نفسها فيها، وحاجات أكبر من اللي فاتت.</p>
+  <div class="since">بقالك <b id="sinceT">00:00:00</b> في 2027</div>
+  <div class="close"><button class="pill" id="backBtn" type="button">رجّعني للعدّاد</button></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ time ============ */
+  var params = new URLSearchParams(location.search);
+  var testIn = parseFloat(params.get("in")||"0");       // ?in=5  -> celebrate in 5 seconds (testing)
+  var testNow = params.get("party") === "1";             // ?party=1 -> celebration immediately
+
+  function newYearBoundary(nowMs){
+    var d = new Date(nowMs);
+    var jan1 = new Date(d.getFullYear(), 0, 1, 0, 0, 0, 0).getTime();
+    return nowMs < jan1 ? jan1 : new Date(d.getFullYear()+1, 0, 1, 0, 0, 0, 0).getTime();
+  }
+  function yearOf(ms){ return new Date(ms).getFullYear(); }
+  function partyYearFor(nowMs){
+    var d = new Date(nowMs);
+    var j1 = new Date(d.getFullYear(), 0, 1, 0, 0, 0, 0).getTime();
+    if(nowMs >= j1 && (nowMs - j1) < 36*3600*1000) return d.getFullYear();
+    return yearOf(newYearBoundary(nowMs));
+  }
+
+  var startedAt = Date.now();
+  var realTarget = newYearBoundary(Date.now());
+  var target = testIn > 0 ? startedAt + testIn*1000 : realTarget;
+  var targetYear = yearOf(realTarget);
+  var prevYear = targetYear - 1;
+  var celebrating = false;
+  var celebratingSince = 0;
+  var CELEBRATION_WINDOW = 36*3600*1000; // if opened up to 36h after midnight, show the party
+
+  /* ============ elements ============ */
+  var $ = function(id){ return document.getElementById(id); };
+  var elD=$("d"), elH=$("h"), elM=$("m"), elS=$("s");
+  var elGhost=$("ghost"), elKicker=$("kicker"), elTitle=$("title"), elSub=$("sub");
+  var elFill=$("fill"), elPctL=$("pctL"), elPctR=$("pctR");
+  var party=$("party"), partyYear=$("partyYear"), sinceT=$("sinceT"), flash=$("flash");
+  var sndBtn=$("sndBtn"), prevBtn=$("prevBtn"), backBtn=$("backBtn");
+
+  /* ============ sound ============ */
+  var actx=null, master=null, soundOn=false;
+  function audioInit(){
+    if(actx) return actx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = 0.5;
+    master.connect(actx.destination);
+    return actx;
+  }
+  function enableSound(){
+    var a = audioInit();
+    if(!a) return;
+    if(a.state === "suspended") a.resume();
+    soundOn = true;
+    sndBtn.textContent = "🔊 الصوت شغال";
+    sndBtn.classList.remove("off");
+  }
+  function noiseBuffer(sec){
+    var len = Math.floor(actx.sampleRate * sec);
+    var buf = actx.createBuffer(1, len, actx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i=0;i<len;i++){ data[i] = (Math.random()*2-1) * (1 - i/len); }
+    return buf;
+  }
+  function boom(strength){
+    if(!soundOn || !actx) return;
+    var t = actx.currentTime;
+    var src = actx.createBufferSource();
+    src.buffer = noiseBuffer(0.55);
+    var lp = actx.createBiquadFilter(); lp.type="lowpass";
+    lp.frequency.setValueAtTime(1400, t); lp.frequency.exponentialRampToValueAtTime(180, t+0.5);
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.5*(strength||1), t+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.55);
+    src.connect(lp); lp.connect(g); g.connect(master);
+    src.start(t); src.stop(t+0.6);
+
+    var o = actx.createOscillator(); o.type="sine";
+    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(46, t+0.35);
+    var og = actx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.42*(strength||1), t+0.02);
+    og.gain.exponentialRampToValueAtTime(0.0001, t+0.42);
+    o.connect(og); og.connect(master); o.start(t); o.stop(t+0.45);
+  }
+  function tick(){
+    if(!soundOn || !actx) return;
+    var t = actx.currentTime;
+    var o = actx.createOscillator(); o.type="square"; o.frequency.value = 1180;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.09,t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.1);
+  }
+  function chime(){
+    if(!soundOn || !actx) return;
+    var t0 = actx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f,i){
+      var o = actx.createOscillator(); o.type="sine"; o.frequency.value=f;
+      var g = actx.createGain();
+      var t = t0 + i*0.12;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+1.5);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t+1.6);
+    });
+  }
+  function cheer(){
+    if(!soundOn || !actx) return;
+    var t = actx.currentTime;
+    var src = actx.createBufferSource(); src.buffer = noiseBuffer(2.2);
+    var bp = actx.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1300; bp.Q.value=0.7;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(0.16,t+0.35);
+    g.gain.linearRampToValueAtTime(0.0001,t+2.2);
+    src.connect(bp); bp.connect(g); g.connect(master); src.start(t); src.stop(t+2.3);
+  }
+  sndBtn.addEventListener("click", function(){ enableSound(); tick(); });
+  ["pointerdown","keydown","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, function once(){ enableSound(); window.removeEventListener(ev, once); }, {once:true, passive:true});
+  });
+
+  /* ============ stars ============ */
+  var stars = $("stars"), sctx = stars.getContext("2d");
+  var starArr = [], dpr = Math.min(window.devicePixelRatio||1, 2);
+  function sizeCanvas(c, ctx){
+    var w = window.innerWidth, h = window.innerHeight;
+    c.width = Math.floor(w*dpr); c.height = Math.floor(h*dpr);
+    c.style.width = w+"px"; c.style.height = h+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h};
+  }
+  var dim = {w:0,h:0};
+  function buildStars(){
+    dim = sizeCanvas(stars, sctx);
+    var n = Math.round(Math.min(190, dim.w*dim.h/9000));
+    starArr = [];
+    for(var i=0;i<n;i++){
+      starArr.push({
+        x: Math.random()*dim.w,
+        y: Math.random()*dim.h,
+        r: Math.random()*1.5+0.3,
+        a: Math.random()*0.7+0.15,
+        sp: Math.random()*0.02+0.004,
+        ph: Math.random()*Math.PI*2
+      });
+    }
+  }
+  function drawStars(t){
+    sctx.clearRect(0,0,dim.w,dim.h);
+    for(var i=0;i<starArr.length;i++){
+      var st = starArr[i];
+      var tw = st.a * (0.55 + 0.45*Math.sin(t*st.sp*3 + st.ph));
+      sctx.beginPath();
+      sctx.fillStyle = "rgba(255,255,255,"+tw.toFixed(3)+")";
+      sctx.arc(st.x, st.y, st.r, 0, 6.2832);
+      sctx.fill();
+    }
+  }
+
+  /* ============ fireworks / confetti ============ */
+  var fx = $("fx"), fctx = fx.getContext("2d");
+  var parts = [], rockets = [], confetti = [], fxDim = {w:0,h:0};
+  var FX_MAX = 1600;
+  function buildFx(){ fxDim = sizeCanvas(fx, fctx); }
+  function launchRocket(x){
+    rockets.push({
+      x: x!=null ? x : fxDim.w*(0.15+Math.random()*0.7),
+      y: fxDim.h + 10,
+      vy: -(fxDim.h*0.0075 + Math.random()*fxDim.h*0.004),
+      vx: (Math.random()-0.5)*0.8,
+      hue: [0, 348, 22, 42, 200, 280][Math.floor(Math.random()*6)],
+      targetY: fxDim.h*(0.14 + Math.random()*0.34)
+    });
+  }
+  function explode(x,y,hue,power){
+    var n = Math.round(70 + Math.random()*60);
+    for(var i=0;i<n;i++){
+      var ang = Math.random()*6.2832;
+      var sp = (Math.random()*Math.random())*6.6*(power||1) + 0.9;
+      parts.push({
+        x:x, y:y,
+        vx: Math.cos(ang)*sp,
+        vy: Math.sin(ang)*sp,
+        life: 1,
+        decay: 0.008 + Math.random()*0.012,
+        hue: hue + (Math.random()*34-17),
+        size: 1.7 + Math.random()*2.4
+      });
+    }
+    if(parts.length > FX_MAX) parts.splice(0, parts.length-FX_MAX);
+  }
+  function confettiBurst(n){
+    for(var i=0;i<(n||70);i++){
+      confetti.push({
+        x: Math.random()*fxDim.w,
+        y: -20 - Math.random()*fxDim.h*0.5,
+        w: 5 + Math.random()*7,
+        h: 8 + Math.random()*10,
+        vy: 1.2 + Math.random()*2.4,
+        vx: (Math.random()-0.5)*1.4,
+        rot: Math.random()*6.28,
+        vr: (Math.random()-0.5)*0.22,
+        hue: [0, 348, 22, 42, 200, 280, 120][Math.floor(Math.random()*7)]
+      });
+    }
+    if(confetti.length > 420) confetti.splice(0, confetti.length-420);
+  }
+  var fxRunning = false, fxLast = 0;
+  function fxLoop(ts){
+    if(!fxRunning) return;
+    var dt = Math.min(2.5, (ts - fxLast)/16.7 || 1); fxLast = ts;
+    fctx.clearRect(0,0,fxDim.w,fxDim.h);
+
+    // rockets
+    for(var i=rockets.length-1;i>=0;i--){
+      var r = rockets[i];
+      r.x += r.vx*dt; r.y += r.vy*dt; r.vy += 0.055*dt;
+      fctx.beginPath();
+      fctx.fillStyle = "rgba(255,220,190,.95)";
+      fctx.arc(r.x, r.y, 2.1, 0, 6.2832);
+      fctx.fill();
+      fctx.beginPath();
+      fctx.strokeStyle = "rgba(255,150,90,.35)";
+      fctx.lineWidth = 2;
+      fctx.moveTo(r.x, r.y);
+      fctx.lineTo(r.x - r.vx*4, r.y - r.vy*4);
+      fctx.stroke();
+      if(r.y <= r.targetY || r.vy >= -0.6){
+        explode(r.x, r.y, r.hue, 1);
+        boom(0.75);
+        rockets.splice(i,1);
+      }
+    }
+    // particles
+    for(var j=parts.length-1;j>=0;j--){
+      var p = parts[j];
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      p.vy += 0.062*dt; p.vx *= 0.985; p.vy *= 0.988;
+      p.life -= p.decay*dt;
+      if(p.life <= 0){ parts.splice(j,1); continue; }
+      fctx.beginPath();
+      fctx.fillStyle = "hsla("+p.hue.toFixed(0)+",100%,"+(58+30*p.life).toFixed(0)+"%,"+Math.max(0,p.life).toFixed(3)+")";
+      fctx.arc(p.x, p.y, p.size*Math.max(0.35,p.life), 0, 6.2832);
+      fctx.fill();
+    }
+    // confetti
+    for(var k=confetti.length-1;k>=0;k--){
+      var c = confetti[k];
+      c.x += c.vx*dt; c.y += c.vy*dt; c.rot += c.vr*dt;
+      if(c.y > fxDim.h + 30){ confetti.splice(k,1); continue; }
+      fctx.save();
+      fctx.translate(c.x, c.y); fctx.rotate(c.rot);
+      fctx.fillStyle = "hsla("+c.hue+",92%,62%,.92)";
+      fctx.fillRect(-c.w/2, -c.h/2, c.w, c.h);
+      fctx.restore();
+    }
+    requestAnimationFrame(fxLoop);
+  }
+  function fxStart(){ if(fxRunning) return; fxRunning = true; fxLast = performance.now(); requestAnimationFrame(fxLoop); }
+  function fxStop(){
+    fxRunning = false;
+    fctx.clearRect(0,0,fxDim.w,fxDim.h);
+    parts.length = 0; rockets.length = 0; confetti.length = 0;
+  }
+
+  /* ============ countdown ============ */
+  var prev = {d:null,h:null,m:null,s:null};
+  function pad(n){ return n<10 ? "0"+n : ""+n; }
+  function setNum(el, key, val){
+    if(prev[key] === val) return;
+    prev[key] = val;
+    el.textContent = val;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+  function two(n){ return n<10 ? "0"+n : ""+n; }
+
+  var tickedFinal = -1;
+  function updateCountdown(){
+    var now = Date.now();
+    var left = target - now;
+
+    if(left <= 0){ if(!celebrating) startParty(false); return; }
+
+    var secs = Math.floor(left/1000);
+    var days = Math.floor(secs/86400);
+    var hrs  = Math.floor((secs%86400)/3600);
+    var mins = Math.floor((secs%3600)/60);
+    var sss  = secs%60;
+
+    setNum(elD, "d", two(days));
+    setNum(elH, "h", two(hrs));
+    setNum(elM, "m", two(mins));
+    setNum(elS, "s", two(sss));
+
+    // last 10 seconds drama
+    var finalTen = left <= 10500;
+    document.body.classList.toggle("final", finalTen);
+    if(finalTen && sss !== tickedFinal){ tickedFinal = sss; tick(); }
+
+    // year progress
+    var y = yearOf(target);
+    var yStart = new Date(y-1, 0, 1, 0, 0, 0, 0).getTime();
+    var yEnd = target;
+    var pct = Math.max(0, Math.min(100, (now - yStart)/(yEnd - yStart)*100));
+    elFill.style.width = pct.toFixed(2)+"%";
+    elPctR.textContent = pct.toFixed(1)+"%";
+    elPctL.textContent = "سنة " + (y-1);
+
+    // tab title
+    document.title = "باقي " + two(days)+":"+two(hrs)+":"+two(mins)+":"+two(sss) + " · MIMO";
+  }
+
+  /* ============ party ============ */
+  var partyTimers = [];
+  function startParty(preview){
+    if(celebrating) return;
+    celebrating = true;
+    celebratingSince = preview ? Date.now() : target;
+
+    var shownYear = partyYearFor(Date.now());
+    partyYear.textContent = shownYear;
+    party.querySelector("h2").textContent = preview ? "كده هتبقى ليلة رأس السنة" : "كل سنة وانت طيب يا أحمد ❤️";
+    party.querySelector(".since").firstChild.textContent = "بقالك ";
+    party.querySelector(".since").lastChild.textContent = " في " + shownYear;
+
+    party.classList.add("on");
+    party.setAttribute("aria-hidden","false");
+    backBtn.style.display = preview ? "inline-flex" : "none";
+    document.body.classList.add("final");
+    flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+    document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake");
+
+    fxStart();
+    chime();
+    cheer();
+    var burst = 0;
+    var burstTimer = setInterval(function(){
+      launchRocket();
+      if(burst % 2 === 1) launchRocket();
+      if(burst === 2) confettiBurst(120);
+      if(burst === 8) confettiBurst(90);
+      burst++;
+    }, 520);
+    partyTimers.push(burstTimer);
+    for(var i=0;i<3;i++){ (function(i){ partyTimers.push(setTimeout(function(){ launchRocket(); }, i*180)); })(i); }
+    setTimeout(function(){ confettiBurst(140); }, 300);
+
+    elKicker.textContent = "سنة جديدة";
+    elTitle.innerHTML = "أهلاً بـ <span class=\"hl\">" + shownYear + "</span>";
+    elSub.textContent = "الاحتفال شغال. لو قفلت الصفحة وفتحتها تاني، هتلاقيها لسه بتحتفل.";
+
+    document.title = "كل سنة وانت طيب · " + shownYear + " · MIMO";
+    clearInterval(updateTimer);
+    updateTimer = setInterval(updateSince, 1000);
+    updateSince();
+  }
+  function updateSince(){
+    var now = Date.now();
+    var el = now - celebratingSince;
+    if(el < 0) el = 0;
+    var hh = Math.floor(el/3600000), mm = Math.floor((el%3600000)/60000), ss = Math.floor((el%60000)/1000);
+    sinceT.textContent = two(hh)+":"+two(mm)+":"+two(ss);
+  }
+  function endPreview(){
+    if(!celebrating) return;
+    partyTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); });
+    partyTimers = [];
+    party.classList.remove("on");
+    party.setAttribute("aria-hidden","true");
+    document.body.classList.remove("final","shake");
+    fxStop();
+    celebrating = false;
+    elKicker.textContent = "باقي على السنة الجديدة";
+    elTitle.innerHTML = "السنة الجديدة <span class=\"hl\">بتبدأ لوحدها</span>";
+    elSub.textContent = "سيب الصفحة مفتوحة. أول ما الساعة توصل ١٢ بالليل، الاحتفال بيبدأ لوحده.";
+    clearInterval(updateTimer);
+    updateTimer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  }
+
+  /* ============ boot ============ */
+  var updateTimer = null;
+  function boot(){
+    buildStars(); buildFx();
+    elGhost.textContent = String(targetYear);
+
+    // already past midnight (opened right after) -> celebrate straight away
+    var now = Date.now();
+    var j1 = new Date(new Date(now).getFullYear(), 0, 1, 0, 0, 0, 0).getTime();
+    var justStarted = now >= j1 && (now - j1) < CELEBRATION_WINDOW;
+
+    if(testNow){
+      startParty(true);
+    } else if(justStarted && !(testIn > 0)){
+      // opened right after midnight -> the party is already going
+      startParty(false);
+      celebratingSince = j1;
+      updateSince();
+    } else {
+      updateTimer = setInterval(updateCountdown, 1000);
+      updateCountdown();
+    }
+
+    // ambient stars animation (cheap)
+    (function starLoop(t){ drawStars(t/1000); requestAnimationFrame(starLoop); })(0);
+  }
+
+  prevBtn.addEventListener("click", function(){
+    if(celebrating){ endPreview(); return; }
+    startParty(true);
+    partyTimers.push(setTimeout(endPreview, 12000));
+  });
+  backBtn.addEventListener("click", function(){ endPreview(); });
+
+  var resizeT = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function(){ buildStars(); buildFx(); }, 180);
+  });
+
+  // keep the clock honest when the tab comes back after being throttled
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && !celebrating){ updateCountdown(); }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
