@@ -106,6 +106,23 @@
   .shake{animation:shake .6s ease-in-out}
   @keyframes shake{0%,100%{transform:none}20%{transform:translate(3px,-2px)}40%{transform:translate(-3px,2px)}60%{transform:translate(2px,2px)}80%{transform:translate(-2px,-1px)}}
 
+
+  /* ---------- year list ---------- */
+  #party.yearmode{justify-content:flex-start;overflow-y:auto;padding-top:34px;padding-bottom:52px;-webkit-overflow-scrolling:touch}
+  #yearList{display:none;width:min(780px,93vw);margin:32px auto 0;text-align:right;opacity:0;transition:opacity .7s ease}
+  #yearList.on{display:block;opacity:1}
+  #yearList h3{margin:0 0 4px;font-size:clamp(19px,5vw,26px);font-weight:800;color:#fff}
+  #yearList h3 span{color:var(--red)}
+  #yearList .ylsub{margin:0 0 20px;font-size:clamp(12px,3.2vw,14px);color:rgba(246,238,241,.55)}
+  #yearList .ygroup{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+  #yearList h4{margin:0 0 9px;font-size:clamp(14px,3.7vw,16px);font-weight:800;color:var(--red-soft);letter-spacing:.01em}
+  #yearList ul{margin:0;padding:0;list-style:none}
+  #yearList li{position:relative;padding-right:15px;margin:0 0 7px;font-size:clamp(13px,3.5vw,15px);line-height:1.75;color:rgba(246,238,241,.9)}
+  #yearList li:last-child{margin-bottom:0}
+  #yearList li::before{content:"";position:absolute;right:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(255,45,85,.8)}
+  #yearList li b{color:#fff;font-weight:800}
+  #yearList .yfoot{margin:18px 0 0;text-align:center;font-size:11.5px;color:rgba(246,238,241,.38);letter-spacing:.06em}
+
   @media (max-width:420px){
     .unit{border-radius:14px;padding:11px 6px;min-width:0;flex:1}
     .clock{gap:6px;width:100%}
@@ -158,7 +175,78 @@
   <h2>كل سنة وانت طيب يا أحمد ❤️</h2>
   <p>سنة عدّت، وسنة أحلى جاية. كل حاجة حلوة نفسها فيها، وحاجات أكبر من اللي فاتت.</p>
   <div class="since">بقالك <b id="sinceT">00:00:00</b> في 2027</div>
-  <div class="close"><button class="pill" id="backBtn" type="button">رجّعني للعدّاد</button></div>
+  <div class="close"><button class="pill" id="backBtn" type="button">رجّعني للعدّاد</button>
+
+  <section id="yearList" aria-hidden="true">
+    <h3>سنة <span>٢٠٢٦</span> مع ميمو</h3>
+    <p class="ylsub">كل اللي اتعمل السنة دي. الأرقام من السجلات، مش من الخيال.</p>
+
+    <div class="ygroup">
+      <h4>المواقع والمشاريع</h4>
+      <ul>
+        <li><b>أكتر من ٣٠٠ مشروع</b> على جيت هاب، كلهم باسم ميمو</li>
+        <li><b>٤ بورتفوليوات</b>: الرئيسي، Mimo Space، Mimo-World، والـCV</li>
+        <li><b>Mimo OS</b> — نظام تشغيل جوه المتصفح فيه ملفات و١٠ تطبيقات</li>
+        <li><b>Mimo Space</b> — موقع بشكل ديسكتوب، معمول كأنه من سنة ٣٠٢٦</li>
+        <li><b>Mimo-World</b> — عالم 3D فيه أكتر من ١٢٥ باب على ٥ أدوار</li>
+        <li><b>Mimo Offline</b> — مكتبة بتحفظ النت وتشتغل من غيره</li>
+        <li><b>Time Machine</b> — ٩ عصور من ٣٢٠٠ قبل الميلاد لحد ٢١٤٠</li>
+        <li><b>Mimo-Plants</b> — ١٨ نبتة بصور حقيقية وبحث وتفاصيل</li>
+        <li><b>Mimo-Temple</b> — لعبة ٣ مستويات و٤ أنواع وحوش بذكاء</li>
+        <li><b>Dorange</b> — لعبة جري، نسخة 2D ونسخة 3D</li>
+      </ul>
+    </div>
+
+    <div class="ygroup">
+      <h4>القناة والفيديوهات</h4>
+      <ul>
+        <li><b>قناة Random history tricks</b> على يوتيوب — تاريخ الحاجات العادية</li>
+        <li><b>أكتر من ٣٠ فيديو قصير</b> منشور، بجدول نشر منتظم</li>
+        <li>حاجات زي الكيبورد والـQR والبلوتوث والـWi-Fi والبريد الإلكتروني</li>
+      </ul>
+    </div>
+
+    <div class="ygroup">
+      <h4>تيك توك</h4>
+      <ul>
+        <li><b>١٤ فيديو</b> اتنقلوا على تيك توك من نفس الفيديوهات</li>
+      </ul>
+    </div>
+
+    <div class="ygroup">
+      <h4>بوستيكس</h4>
+      <ul>
+        <li><b>متجر بوسترات</b> بينك وبين أصحابك، والموقع شغال على النت</li>
+      </ul>
+    </div>
+
+    <div class="ygroup">
+      <h4>الشغل واللينكدان</h4>
+      <ul>
+        <li><b>بروفايل لينكدان</b> اتبنى من الأول وأول بوست اتنشر</li>
+        <li><b>متابعة يومية</b> لفرص الشغل والإعلانات المدفوعة</li>
+        <li><b>CV</b> جاهز ومحدّث بكل المشاريع</li>
+      </ul>
+    </div>
+
+    <div class="ygroup">
+      <h4>المدرسة والدراسة</h4>
+      <ul>
+        <li><b>ملخصات ساينس</b> بأسلوب بسيط وسريع</li>
+        <li><b>نماذج استرشادية</b> لتالتة إعدادي</li>
+      </ul>
+    </div>
+
+    <div class="ygroup">
+      <h4>حاجات تانية</h4>
+      <ul>
+        <li><b>تنضيف الإيميل</b> وتظبيط الحسابات</li>
+        <li><b>الصفحة دي</b> — بتحتفل لوحدها أول ما الساعة تتغير</li>
+      </ul>
+    </div>
+
+    <p class="yfoot">Mimo · Ahmed Qunana · 2026</p>
+  </section>
 </div>
 
 <script>
@@ -199,6 +287,7 @@
   var elFill=$("fill"), elPctL=$("pctL"), elPctR=$("pctR");
   var party=$("party"), partyYear=$("partyYear"), sinceT=$("sinceT"), flash=$("flash");
   var sndBtn=$("sndBtn"), prevBtn=$("prevBtn"), backBtn=$("backBtn");
+  var yearList=$("yearList");
 
   /* ============ sound ============ */
   var actx=null, master=null, soundOn=false;
@@ -517,6 +606,14 @@
       burst++;
     }, 520);
     partyTimers.push(burstTimer);
+
+    // after the celebration, reveal the year list
+    var listDelay = params.get("list") === "1" ? 800 : 10000;
+    partyTimers.push(setTimeout(function(){
+      party.classList.add("yearmode");
+      yearList.classList.add("on");
+      yearList.setAttribute("aria-hidden","false");
+    }, listDelay));
     for(var i=0;i<3;i++){ (function(i){ partyTimers.push(setTimeout(function(){ launchRocket(); }, i*180)); })(i); }
     setTimeout(function(){ confettiBurst(80); }, 300);
 
@@ -540,8 +637,10 @@
     if(!celebrating) return;
     partyTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); });
     partyTimers = [];
-    party.classList.remove("on");
+    party.classList.remove("on","yearmode");
     party.setAttribute("aria-hidden","true");
+    yearList.classList.remove("on");
+    yearList.setAttribute("aria-hidden","true");
     document.body.classList.remove("final","shake");
     fxStop();
     celebrating = false;
