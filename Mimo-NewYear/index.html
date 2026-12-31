@@ -400,6 +400,7 @@
       }
     }
     // particles
+    fctx.globalCompositeOperation = "lighter";
     for(var j=parts.length-1;j>=0;j--){
       var p = parts[j];
       p.x += p.vx*dt; p.y += p.vy*dt;
@@ -411,6 +412,7 @@
       fctx.arc(p.x, p.y, p.size*Math.max(0.35,p.life), 0, 6.2832);
       fctx.fill();
     }
+    fctx.globalCompositeOperation = "source-over";
     // confetti
     for(var k=confetti.length-1;k>=0;k--){
       var c = confetti[k];
@@ -477,7 +479,9 @@
     elPctL.textContent = "سنة " + (y-1);
 
     // tab title
-    document.title = "باقي " + two(days)+":"+two(hrs)+":"+two(mins)+":"+two(sss) + " · MIMO";
+    document.title = (days > 0
+      ? "باقي " + days + " يوم و " + two(hrs)+":"+two(mins)+":"+two(sss)
+      : "باقي " + two(hrs)+":"+two(mins)+":"+two(sss)) + " · " + y;
   }
 
   /* ============ party ============ */
