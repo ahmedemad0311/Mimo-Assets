@@ -363,8 +363,8 @@
       confetti.push({
         x: Math.random()*fxDim.w,
         y: -20 - Math.random()*fxDim.h*0.5,
-        w: 5 + Math.random()*7,
-        h: 8 + Math.random()*10,
+        w: 4 + Math.random()*5,
+        h: 6 + Math.random()*7,
         vy: 1.2 + Math.random()*2.4,
         vx: (Math.random()-0.5)*1.4,
         rot: Math.random()*6.28,
@@ -372,7 +372,7 @@
         hue: [0, 348, 22, 42, 200, 280, 120][Math.floor(Math.random()*7)]
       });
     }
-    if(confetti.length > 420) confetti.splice(0, confetti.length-420);
+    if(confetti.length > 240) confetti.splice(0, confetti.length-240);
   }
   var fxRunning = false, fxLast = 0;
   function fxLoop(ts){
@@ -421,7 +421,7 @@
       if(c.y > fxDim.h + 30){ confetti.splice(k,1); continue; }
       fctx.save();
       fctx.translate(c.x, c.y); fctx.rotate(c.rot);
-      fctx.fillStyle = "hsla("+c.hue+",92%,62%,.92)";
+      fctx.fillStyle = "hsla("+c.hue+",92%,62%,.62)";
       fctx.fillRect(-c.w/2, -c.h/2, c.w, c.h);
       fctx.restore();
     }
@@ -512,13 +512,13 @@
     var burstTimer = setInterval(function(){
       launchRocket();
       if(burst % 2 === 1) launchRocket();
-      if(burst === 2) confettiBurst(120);
-      if(burst === 8) confettiBurst(90);
+      if(burst === 2) confettiBurst(70);
+      if(burst === 8) confettiBurst(55);
       burst++;
     }, 520);
     partyTimers.push(burstTimer);
     for(var i=0;i<3;i++){ (function(i){ partyTimers.push(setTimeout(function(){ launchRocket(); }, i*180)); })(i); }
-    setTimeout(function(){ confettiBurst(140); }, 300);
+    setTimeout(function(){ confettiBurst(80); }, 300);
 
     elKicker.textContent = "سنة جديدة";
     elTitle.innerHTML = "أهلاً بـ <span class=\"hl\">" + shownYear + "</span>";
