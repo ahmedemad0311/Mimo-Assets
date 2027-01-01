@@ -2220,6 +2220,7 @@ window.POSTIX_CONFIG = {
     return store.admin.login(phone, '').then(function (r) {
       if (r.ok) return { status: 'ok' };
       if (r.reason === 'pin') { pendingPhone = phone; return { status: 'pin' }; }
+      if (r.reason === 'locked') return { status: 'locked', retryAfter: r.retry_after || 0 };
       return { status: 'not_allowed' };
     }).catch(function () { return { status: 'offline' }; });
   }
@@ -2231,6 +2232,7 @@ window.POSTIX_CONFIG = {
     return store.admin.login(phone, digits(rawPin)).then(function (r) {
       if (r.ok) { pendingPhone = null; return { status: 'ok' }; }
       if (r.reason === 'pin') return { status: 'wrong_pin' };
+      if (r.reason === 'locked') return { status: 'locked', retryAfter: r.retry_after || 0 };
       pendingPhone = null;
       return { status: 'not_allowed' };
     }).catch(function () { return { status: 'offline' }; });
@@ -2813,6 +2815,11 @@ window.POSTIX_CONFIG = {
     wireLoginForm();
   }
 
+  function lockedMsg(retryAfter) {
+    var m = Math.max(1, Math.ceil((Number(retryAfter) || 900) / 60));
+    return 'محاولات كتير غلط. الحساب مقفول مؤقتًا — استنى ' + m + ' دقيقة وجرب تاني.';
+  }
+
   function loginError(msg) {
     var el = document.getElementById('loginErr');
     if (!el) return;
@@ -2830,6 +2837,7 @@ window.POSTIX_CONFIG = {
         window.Postix.gate.finish(pinField.value).then(function (r) {
           if (r.status === 'ok') { render(); return; }
           if (r.status === 'wrong_pin') { loginError('الـ PIN غلط. جرب تاني.'); pinField.select(); return; }
+          if (r.status === 'locked') { loginError(lockedMsg(r.retryAfter)); return; }
           if (r.status === 'offline') { loginError('مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.'); return; }
           loginError('الجلسة انتهت، اكتب الرقم تاني.');
           renderLogin();
@@ -2840,6 +2848,7 @@ window.POSTIX_CONFIG = {
       window.Postix.gate.start(phone).then(function (r) {
         if (r.status === 'ok') { render(); return; }
         if (r.status === 'pin') { renderPinStep(); return; }
+        if (r.status === 'locked') { loginError(lockedMsg(r.retryAfter)); return; }
         if (r.status === 'not_allowed') { loginError('الرقم ده مش مسجل في لوحة التحكم. كلم حد من الفريق.'); return; }
         if (r.status === 'offline') { loginError('مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.'); return; }
         loginError('الرقم مش مظبوط. اكتبه بالشكل 01xxxxxxxxx.');
